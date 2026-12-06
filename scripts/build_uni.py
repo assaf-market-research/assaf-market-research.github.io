@@ -5,6 +5,7 @@ U=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','uni')
 if not os.path.isfile(os.path.join(U,'uni.js')): U='/home/claude/uni'
 rd=lambda n: open(os.path.join(U,n),encoding='utf8').read()
 J=rd('uni.js')+'\n'+rd('srclink.js');C=rd('uni.css');H=rd('head.css')
+L=rd('legal.html').strip()  # legal line on every dashboard: no advice, decisions are the user's responsibility
 SW='<script>'+rd('split.js')+'</script>'
 OLD={'banks','cars','fashion','food','insurance','realestate','restaurants','telecom'}
 files=sys.argv[1:] or sorted(glob.glob('/home/claude/site/*.html'))
@@ -20,6 +21,6 @@ for f in files:
     sw+=1
   css=C+(H if n in OLD else '')
   extra=SW if sw==0 else ''
-  blk=f'<!--uni-start-->{extra}<style id="uni-css">{css}</style><script id="uni-js">{J}</script><!--uni-end-->'
+  blk=f'<!--uni-start-->{L}{extra}<style id="uni-css">{css}</style><script id="uni-js">{J}</script><!--uni-end-->'
   i=s.rfind('</body>'); s=s[:i]+blk+s[i:]
   open(f,'w',encoding='utf8').write(s); print(n,'split-fixed' if sw else '', 'head' if n in OLD else '')
