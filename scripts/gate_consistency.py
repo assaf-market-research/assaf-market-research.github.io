@@ -167,6 +167,15 @@ for f, v in R.items():
     bad = [x for x, ok in v['src'].items() if not ok]
     if bad: fail(f'{f}: {len(bad)} source entries without a link, e.g. "{bad[0]}"')
 
+# ---------- 8. legal line and advice wording ----------
+ADVICE = ['להגדיל חשיפה למניות', 'הזדמנויות קנייה', 'לבנות תיק', 'מומלץ להשקיע', 'כדאי להשקיע', 'המלצת קנייה', 'מחיר יעד']
+for f in pages:
+    if f == 'index.html' or f.startswith('_'): continue
+    T = rd(f)
+    if 'class="amr-legal"' not in T: fail(f'{f}: legal line missing (no advice, decisions are the user\'s responsibility); run scripts/build_uni.py')
+    hit = [w for w in ADVICE if w in T]
+    if hit: fail(f'{f}: investment-advice wording "{hit[0]}"; reword as market monitoring')
+
 print(f'dashboards {N} · pages {len(pages)} · links {L} · census unique {cen["total"]} refs {cen.get("refs")}')
 for w in WARN: print('WARN', w)
 for e in ERR: print('FAIL', e)
