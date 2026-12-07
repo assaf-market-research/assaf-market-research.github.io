@@ -766,5 +766,61 @@ if(window.L){initMap();legend();render();(async()=>{ // live first (ordinary bro
   deskInit()})();}else{setProv('ספריית המפה לא נטענה','bad');showMsg('ספריית Leaflet לא נטענה — נדרש חיבור לאינטרנט.');}
 
 </script>
-</body>
+<!--uni-start--><div class="amr-legal" role="note"><b>הבהרה משפטית.</b> האתר מציג מידע כללי בלבד ואינו נותן ייעוץ השקעות, שיווק השקעות, ייעוץ פיננסי, משפטי או מס, ואינו ממליץ לקנות, למכור או להחזיק נכס כלשהו. כל החלטה שתתקבל בעקבות עיון בנתונים היא על אחריות המשתמש בלבד. <a href="index.html#d-legal">תנאי שימוש</a></div><script>/* split-wide v3 (05.12.2026): a table wider than its box is split into column blocks, so nothing scrolls inside. Re-splits on resize, search and non-link clicks (sorting); waits until scrolling stops, and keeps the element on screen in place instead of restoring an absolute scrollY, so it never cancels an in-page link's smooth scroll. A click on a cloned header sorts the real table. */
+(()=>{let busy=false,lastScroll=0;addEventListener('scroll',()=>{lastScroll=performance.now()},{passive:true});
+const undo=()=>{document.querySelectorAll('[data-split-clone]').forEach(n=>n.remove());document.querySelectorAll('table[data-split-orig]').forEach(t=>{t.hidden=false;t.removeAttribute('data-split-orig')})};
+const cols=t=>{const r=t.tHead?t.tHead.rows[t.tHead.rows.length-1]:t.rows[0];return r?r.cells.length:0};
+const keep=(t,set)=>{[...t.rows].forEach(r=>{const cs=[...r.cells];if(cs.length===1&&cs[0].colSpan>1)return;let c=0;cs.forEach(cell=>{const span=cell.colSpan||1;if(!set.has(c))cell.remove();c+=span})})};
+const anchor=()=>{const y=Math.min(innerHeight*0.4,240);let e=document.elementFromPoint(innerWidth/2,y);while(e&&e.closest&&e.closest('[data-split-clone]'))e=e.parentElement;while(e&&e!==document.body&&!(e.matches&&e.matches('section,.box,.card,table,h3,h4,div')))e=e.parentElement;return e&&e!==document.body&&!e.closest('[data-split-clone]')?e:null};
+const run=()=>{if(busy)return;if(performance.now()-lastScroll<200){sched();return}busy=true;const a=anchor(),t0=a?a.getBoundingClientRect().top:0;undo();
+ document.querySelectorAll('table').forEach(t=>{const box=t.parentElement;if(!t.offsetParent||t.closest('[data-split-clone]'))return;if(box.scrollWidth<=box.clientWidth+2)return;const n=cols(t);if(n<4)return;if(t.tHead)[...t.tHead.rows[t.tHead.rows.length-1].cells].forEach((c,i)=>c.dataset.ci=i);
+ let k=2;for(;k<=6;k++){const per=Math.ceil((n-1)/k);const probe=t.cloneNode(true);keep(probe,new Set([0,...Array.from({length:per},(_,i)=>i+1)]));probe.style.visibility='hidden';box.appendChild(probe);const ok=box.scrollWidth<=box.clientWidth+2;probe.remove();if(ok)break}
+ const per=Math.ceil((n-1)/k),frag=document.createDocumentFragment();for(let b=0;b<k;b++){const set=new Set([0]);for(let i=1+b*per;i<Math.min(n,1+(b+1)*per);i++)set.add(i);if(set.size<2)continue;const c=t.cloneNode(true);c.removeAttribute('id');c.dataset.splitClone='';c.style.marginTop=b?'10px':'';keep(c,set);frag.appendChild(c)}
+ const tn=t.tFoot&&t.tFoot.querySelector('tr>td:first-child .tn, tr>th:first-child .tn');if(tn){frag.querySelectorAll('tfoot .tn').forEach(x=>x.remove());const d=document.createElement('div');d.className='note';d.dataset.splitClone='';d.textContent=tn.textContent;frag.appendChild(d)}t.dataset.splitOrig='';t.hidden=true;t.after(frag)});
+ if(a&&a.isConnected){const d=a.getBoundingClientRect().top-t0;if(Math.abs(d)>1)scrollBy(0,d)}busy=false};
+let q=0;function sched(){if(!q)q=setTimeout(()=>{q=0;run()},250)}
+addEventListener('resize',sched);
+document.addEventListener('click',e=>{const th=e.target.closest&&e.target.closest('table[data-split-clone] th[data-ci]');if(!th)return;let t=th.closest('table');while(t&&!t.hasAttribute('data-split-orig'))t=t.previousElementSibling;const o=t&&t.tHead&&t.tHead.rows[t.tHead.rows.length-1].cells[+th.dataset.ci];if(o){if(o.onclick)o.onclick();else o.click()}},true);
+document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('input[type=search],input[type=text]'))sched()},true);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href^="#"],a[href$=".html"]'))return;setTimeout(sched,300)},true);
+(document.readyState==='complete'?sched():addEventListener('load',()=>setTimeout(run,1200)))})();
+</script><style id="uni-css">table.stk-h thead th{position:sticky;top:var(--stk,0);z-index:4;background:linear-gradient(var(--wash-th,rgba(255,255,255,.05)),var(--wash-th,rgba(255,255,255,.05))),var(--card,#3a4553)}
+@media(max-width:1000px){.mapwrap{grid-template-columns:minmax(0,1fr)!important}}
+.top.xc-tight .pill{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top.xc-tight .tab{padding-inline:8px!important}
+.sl-pub{font-size:11px;color:var(--mut,#a8b2bd);text-decoration:none;white-space:nowrap;border-bottom:1px dotted currentColor}.sl-pub:hover{color:var(--br2,#e2c692)}.cf-e{font-weight:400}
+.amr-legal{direction:rtl;text-align:right;max-width:1240px;margin:28px auto 22px;padding:12px 18px 0;border-top:1px solid var(--line,rgba(255,255,255,.14));font-size:12.5px;line-height:1.7;color:var(--mut,#a8b2bd)}.amr-legal b{color:var(--ink,#e8ecf1);font-weight:600}.amr-legal a{color:var(--br2,#e2c692)}
+</style><script id="uni-js">/* amr-uni v1: frozen headers on tables over 10 rows; sort never moves the page */
+(()=>{const bar=()=>{const t=document.querySelector('.top');if(!t)return 0;const s=getComputedStyle(t);if(!(s.position==='sticky'||s.position==='fixed'))return 0;return Math.max(0,Math.round(t.getBoundingClientRect().bottom))};let lastO=-1;const upd=()=>{const o=bar();if(o===lastO)return;lastO=o;document.querySelectorAll('table.stk-h').forEach(t=>t.style.setProperty('--stk',o+'px'))};let rq=0;let se=0;addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;upd()});clearTimeout(se);se=setTimeout(upd,160)},{passive:true});try{const T=document.querySelector('.top');if(T&&window.ResizeObserver)new ResizeObserver(()=>upd()).observe(T);if(T)T.addEventListener('transitionend',upd)}catch(e){};
+const rows=t=>[...t.tBodies].reduce((a,b)=>a+b.rows.length,0);
+const free=t=>{let p=t.parentElement;while(p&&p!==document.body){const s=getComputedStyle(p);if(/(auto|scroll|hidden|clip)/.test(s.overflowX+' '+s.overflowY))p.style.overflow='visible';p=p.parentElement}};
+const run=()=>{const o=bar();lastO=o;document.querySelectorAll('table').forEach(t=>{if(!t.tHead||!t.offsetParent)return;if(rows(t)>10){t.classList.add('stk-h');t.style.setProperty('--stk',o+'px');free(t);let acc=0;[...t.tHead.rows].forEach(r=>{[...r.cells].forEach(c=>{if(c.rowSpan<2||acc===0)c.style.top=acc?`calc(var(--stk) + ${acc}px)`:''});acc+=r.getBoundingClientRect().height})}else t.classList.remove('stk-h')})};
+let q=0;const sched=()=>{if(!q)q=setTimeout(()=>{q=0;run()},200)};
+addEventListener('resize',sched);document.addEventListener('click',()=>setTimeout(sched,600),true);
+/* sort guard: a click on a sortable header or sort control keeps the page where it was */
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('th,[data-sort],.sort,.srt,[class*=sort] button,[class*=sort] a');if(!h||h.closest('a[href^="#"]'))return;const sy=scrollY;const anc=h.closest('table,section,.card')||h;const top0=anc.getBoundingClientRect().top;
+ const fix=()=>{const d=anc.isConnected?anc.getBoundingClientRect().top-top0:0;const want=anc.isConnected?scrollY+d:sy;if(Math.abs(scrollY-want)>1)scrollTo(0,want)};
+ requestAnimationFrame(fix);[60,320,700,1300].forEach(ms=>setTimeout(()=>{if(anc.isConnected){const d=anc.getBoundingClientRect().top-top0;if(Math.abs(d)>1)scrollTo(0,scrollY+d)}else if(Math.abs(scrollY-sy)>1)scrollTo(0,sy)},ms))},true);
+(document.readyState==='complete'?setTimeout(run,1400):addEventListener('load',()=>setTimeout(run,1400)))})();
+
+/* amr-srclink v1: every source entry gets a link. Entries with their own link keep it; the rest get the publisher's site, marked as such. Also: colour dots (cg/cy/co/cr) are shown as the site-wide 🟢🟡🟠🔴 marks. */
+(()=>{const SEL='ol.src, #tb-src, #srcl, #srcs, #src2';
+const PUB=[[/בנק ישראל|edge\.boi|boi\.org/,'https://www.boi.org.il/'],[/ה?למ["״]ס|cbs\.gov|הלשכה המרכזית/,'https://www.cbs.gov.il/'],[/data\.gov\.il|גמל-נט|פנסיה-נט|ביטוח-נט/,'https://data.gov.il/'],
+[/ביטוח לאומי/,'https://www.btl.gov.il/'],[/הכנסת|מרכז המחקר והמידע/,'https://main.knesset.gov.il/'],[/משרד הביטחון|סיבט/,'https://mod.gov.il/'],[/משרד החינוך/,'https://meyda.education.gov.il/'],
+[/משרד האוצר|החשב(ת)? הכללי(ת)?|אגף הכלכלן|^אוצר|רשות המסים|רשות שוק ההון|הממונה על שוק ההון|משרד |רשות |מנהל התכנון|רשם /,'https://www.gov.il/'],
+[/^מאיה|maya\.tase|הבורסה לני/,'https://maya.tase.co.il/'],[/bizportal|ביזפורטל/i,'https://www.bizportal.co.il/'],[/funder/i,'https://www.funder.co.il/'],[/^ice\b|\bice,|אייס/i,'https://www.ice.co.il/'],
+[/גלובס|globes/i,'https://www.globes.co.il/'],[/כלכליסט|calcalist/i,'https://www.calcalist.co.il/'],[/TheMarker|דה ?מרקר/i,'https://www.themarker.com/'],[/ynet/i,'https://www.ynet.co.il/'],[/וואלה|walla/i,'https://www.walla.co.il/'],
+[/מעריב/,'https://www.maariv.co.il/'],[/mako/i,'https://www.mako.co.il/'],[/ישראל היום/,'https://www.israelhayom.co.il/'],[/Times of Israel/i,'https://www.timesofisrael.com/'],[/JPost/i,'https://www.jpost.com/'],
+[/OECD/,'https://www.oecd.org/'],[/Duns|D&B|dunsguide|דנסגייד/i,'https://www.duns100.co.il/'],[/Lloyd.s List/i,'https://www.lloydslist.com/'],[/KPMG/,'https://kpmg.com/il/'],[/Euromonitor/i,'https://www.euromonitor.com/'],
+[/Statista/i,'https://www.statista.com/'],[/PRNewswire/i,'https://www.prnewswire.com/'],[/דפי זהב/,'https://www.d.co.il/'],[/ויקיפדיה|Wikipedia/i,'https://he.wikipedia.org/'],[/News1/i,'https://www.news1.co.il/'],[/סטורנקסט|StoreNext/i,'https://storenext.co.il/'],[/כאן\b/,'https://www.kan.org.il/'],[/מרכז הנדל/,'https://www.nadlancenter.co.il/'],[/מפעל הפיס|obudget|מפתח התקציב/,'https://next.obudget.org/'],[/Payoneer|Playtika|SEC\b|Nasdaq/i,'https://www.sec.gov/edgar/search/'],[/CofaceBDi|BDi/i,'https://www.cofacebdi.co.il/'],[/^הבורסה|TASE/,'https://www.tase.co.il/'],[/^\d+ הדשבורדים|^דשבורד /,'index.html'],[/הודעת תוצאות|הודעות תוצאות|דוח תקופתי|דוחות כספיים|רבעון|Q[1-4] 20\d\d/,'https://maya.tase.co.il/']];
+const DOM=/\b((?:[a-z0-9-]+\.)+(?:gov\.il|org\.il|co\.il|ac\.il|com|org))\b/i;
+const mark=el=>{if(el.dataset.sl)return;el.dataset.sl=1;if(el.querySelector('a[href^="http"],a[href$=".html"]'))return;const t=el.innerText||'';
+ let u=null,lab='אתר המפרסם';const d=t.match(DOM);if(d){u='https://'+d[1].replace(/^www\./,'www.')+'/';lab=d[1]}else{for(const[rx,url]of PUB){if(rx.test(t)){u=url;break}}}
+ if(!u)return;const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.className='sl-pub';a.textContent=lab+' ↗';a.title='קישור לאתר הגוף המפרסם, לא למסמך עצמו';
+ const host=el.tagName==='TR'?el.cells[0]:el;host.appendChild(document.createTextNode(' '));host.appendChild(a)};
+const run=()=>{document.querySelectorAll(SEL).forEach(c=>{let it=[...c.querySelectorAll('li, tbody tr, p')];if(!it.length)it=[...c.querySelectorAll('tr')];it.forEach(x=>{if(x.closest('thead,tfoot'))return;mark(x)})});
+ document.querySelectorAll('b.cg,b.cy,b.co,b.cr,span.cg,span.cy,span.co,span.cr').forEach(b=>{if(b.textContent.trim()==='●'){b.textContent={cg:'🟢',cy:'🟡',co:'🟠',cr:'🔴'}[[...b.classList].find(k=>/^c[gyor]$/.test(k))];b.classList.add('cf-e')}})};
+let q=0;const sched=()=>{clearTimeout(q);q=setTimeout(run,250)};
+(document.readyState==='loading'?addEventListener('DOMContentLoaded',()=>setTimeout(run,600)):setTimeout(run,600));
+try{new MutationObserver(sched).observe(document.body,{childList:true,subtree:true})}catch(e){}})();
+</script><!--uni-end--></body>
 </html>

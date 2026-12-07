@@ -10,6 +10,7 @@ E = lambda s: html.escape(str(s), quote=False)
 head = pay[:pay.find('<style>')].replace('<title>Assaf Market Research · שוק התשלומים</title>', f'<title>Assaf Market Research · {E(cfg["navLabel"])}</title>')
 assert cfg['navLabel'] in head
 styles = re.findall(r'<style[^>]*>.*?</style>', pay, re.S)
+styles = [x for x in styles if '#panel-xc' not in x]  # payments' own conclusions-tab CSS is not part of the engine shell
 scripts = re.findall(r'(<script[^>]*>)(.*?)</script>', pay, re.S)
 big = max((s for t, s in scripts), key=len); lib = big[:big.find('var GEO=')]
 small = [SPLIT if 'split-wide' in s else t + s + '</script>' for t, s in scripts if len(s) < 5000 and 'amr-polish' not in t]

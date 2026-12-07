@@ -1,135 +1,140 @@
 {
-  "name": "Assaf Market Research",
-  "short_name": "Market Research",
-  "description": "דשבורדים של שווקים בישראל: אופנה, מזון, מסעדנות, נדל״ן, רכב, בנקאות, ביטוח, תקשורת, תיירות ותשלומים, ותמונה מחוברת של כולם",
-  "lang": "he",
-  "dir": "rtl",
-  "id": "./",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "display_override": [
-    "window-controls-overlay",
-    "standalone"
-  ],
-  "background_color": "#2a333f",
-  "theme_color": "#232c37",
-  "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "התמונה המחוברת",
-      "url": "./connected.html"
-    },
-    {
-      "name": "שוק האופנה",
-      "url": "./fashion.html"
-    },
-    {
-      "name": "שוק המזון",
-      "url": "./food.html"
-    },
-    {
-      "name": "שוק המסעדנות",
-      "url": "./restaurants.html"
-    },
-    {
-      "name": "שוק הנדל״ן",
-      "url": "./realestate.html"
-    },
-    {
-      "name": "שוק הרכב",
-      "url": "./cars.html"
-    },
-    {
-      "name": "שוק הבנקאות",
-      "url": "./banks.html"
-    },
-    {
-      "name": "ביטוח ופיננסים",
-      "url": "./insurance.html"
-    },
-    {
-      "name": "תקשורת וסלולר",
-      "url": "./telecom.html"
-    },
-    {
-      "name": "תיירות ותעופה",
-      "url": "./tourism.html"
-    },
-    {
-      "name": "שוק התשלומים",
-      "url": "./payments.html"
-    },
-    {
-      "name": "שוק ההון",
-      "url": "./capital-markets.html"
-    },
-    {
-      "name": "אשראי חוץ-בנקאי",
-      "url": "./nonbank-credit.html"
-    },
-    {
-      "name": "אנרגיה",
-      "url": "./energy.html"
-    },
-    {
-      "name": "הייטק ויצוא",
-      "url": "./hitech.html"
-    },
-    {
-      "name": "בריאות",
-      "url": "./health.html"
-    },
-    {
-      "name": "ממשלה ורשויות",
-      "url": "./government.html"
-    },
-    {
-      "name": "אלקטרוניקה ובית",
-      "url": "./home-electronics.html"
-    },
-    {
-      "name": "לוגיסטיקה ויבוא",
-      "url": "./logistics-imports.html"
-    },
-    {
-      "name": "יצרני מזון",
-      "url": "./food-producers.html"
-    },
-    {
-      "name": "תעשייה ביטחונית",
-      "url": "./defense.html"
-    },
-    {
-      "name": "בידור, תרבות וספורט",
-      "url": "./entertainment.html"
-    },
-    {
-      "name": "שוק החינוך",
-      "url": "./education.html"
-    },
-    {
-      "name": "הכנסות המדינה",
-      "url": "./state-revenue.html"
-    }
-  ]
+ "name": "Assaf Market Research",
+ "short_name": "Market Research",
+ "description": "דשבורדים של שווקים בישראל: אופנה, מזון, מסעדנות, נדל״ן, רכב, בנקאות, ביטוח, תקשורת, תיירות ותשלומים, ותמונה מחוברת של כולם",
+ "lang": "he",
+ "dir": "rtl",
+ "id": "./",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "window-controls-overlay",
+  "standalone"
+ ],
+ "background_color": "#2a333f",
+ "theme_color": "#232c37",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "התמונה המחוברת",
+   "url": "./connected.html"
+  },
+  {
+   "name": "שוק האופנה",
+   "url": "./fashion.html"
+  },
+  {
+   "name": "שוק המזון",
+   "url": "./food.html"
+  },
+  {
+   "name": "שוק המסעדנות",
+   "url": "./restaurants.html"
+  },
+  {
+   "name": "שוק הנדל״ן",
+   "url": "./realestate.html"
+  },
+  {
+   "name": "שוק הרכב",
+   "url": "./cars.html"
+  },
+  {
+   "name": "שוק הבנקאות",
+   "url": "./banks.html"
+  },
+  {
+   "name": "ביטוח ופיננסים",
+   "url": "./insurance.html"
+  },
+  {
+   "name": "תקשורת וסלולר",
+   "url": "./telecom.html"
+  },
+  {
+   "name": "תיירות ותעופה",
+   "url": "./tourism.html"
+  },
+  {
+   "name": "שוק התשלומים",
+   "url": "./payments.html"
+  },
+  {
+   "name": "שוק ההון",
+   "url": "./capital-markets.html"
+  },
+  {
+   "name": "אשראי חוץ-בנקאי",
+   "url": "./nonbank-credit.html"
+  },
+  {
+   "name": "אנרגיה",
+   "url": "./energy.html"
+  },
+  {
+   "name": "הייטק ויצוא",
+   "url": "./hitech.html"
+  },
+  {
+   "name": "בריאות",
+   "url": "./health.html"
+  },
+  {
+   "name": "ממשלה ורשויות",
+   "url": "./government.html"
+  },
+  {
+   "name": "אלקטרוניקה ובית",
+   "url": "./home-electronics.html"
+  },
+  {
+   "name": "לוגיסטיקה ויבוא",
+   "url": "./logistics-imports.html"
+  },
+  {
+   "name": "יצרני מזון",
+   "url": "./food-producers.html"
+  },
+  {
+   "name": "תעשייה ביטחונית",
+   "url": "./defense.html"
+  },
+  {
+   "name": "בידור, תרבות וספורט",
+   "url": "./entertainment.html"
+  },
+  {
+   "name": "שוק החינוך",
+   "url": "./education.html"
+  },
+  {
+   "name": "הכנסות המדינה",
+   "url": "./state-revenue.html"
+  },
+  {
+   "name": "קמעונאות כללית",
+   "url": "./general-retail.html",
+   "short_name": "קמעונאות"
+  }
+ ]
 }
