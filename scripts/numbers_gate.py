@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..'))
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT))
-srv.RequestHandlerClass.log_message = lambda *a: None
+http.server.SimpleHTTPRequestHandler.log_message = lambda *a: None
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 B = f'http://127.0.0.1:{srv.server_port}/'
 src = json.loads(re.search(r'const D=(\{"asOf".*?\});', open(os.path.join(ROOT, 'index.html'), encoding='utf8').read()).group(1))
