@@ -28,7 +28,7 @@ def rd(f): return open(os.path.join(ROOT, f), encoding='utf8').read()
 num = lambda s: s.replace('‎', '').replace('⁦', '').replace('⁩', '').replace('−', '-').replace('‎', '')
 
 ix = rd('index.html'); hub = rd('connected.html')
-tiles = re.findall(r'<a class="tile[^"]*" href="([^"]+)"(.*?)</a>', ix, re.S)
+tiles = re.findall(r'<a class="tile(?! companion)[^"]*" href="([^"]+)"(.*?)</a>', ix, re.S)  # companion tiles (a map beside a dashboard) are not dashboards
 D = sorted({h.split('?')[0] for h, _ in tiles})
 N = len(D)
 # ---------- 1. registry ----------

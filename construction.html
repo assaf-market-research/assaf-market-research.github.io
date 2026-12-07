@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assaf Market Research · בנייה ותשתיות</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#313b4a;--bg2:#2a333f;--band:#232c37;--card:#3a4553;--card2:#434f5f;--card3:#2e3743;--bd:#4a5666;--bd2:#57647a;--bd-control:#919daf;--ink:#f1ede4;--ink2:#bac5d4;--mut:#a8b2bd;--br:#d2af7c;--br2:#e2c692;--onbr:#2b2113;--ok:#8fc897;--bad:#ea9e8e;--warn:#e0b060;--info:#9dbde4;--br-wash:rgba(210,175,124,.10);--br-tint:rgba(210,175,124,.18);--track:rgba(255,255,255,.08);--focus-ring:0 0 0 2px #d2af7c;--wash-th:rgba(0,0,0,.12);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg2)}
+body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font:14px/1.55 "IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.n,.kv,.bv,td.num,.tv{font-feature-settings:"tnum" 1,"lnum" 1;font-variant-numeric:tabular-nums lining-nums}
+a{color:var(--br2)}
+:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+button{font:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--band);border-bottom:1px solid var(--bd);padding:7px max(3vw,10px) 6px}
+.tr1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;max-width:1500px;margin:0 auto}
+.top h1{font-size:16px;font-weight:600;margin:0}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.made{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--br2)}
+.tabs{display:flex;gap:3px;background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:3px;margin-inline-start:auto}
+.tab{font-size:13px;font-weight:600;color:var(--ink2);background:transparent;border:0;border-radius:7px;padding:5px 12px;min-height:32px;cursor:pointer}
+.tab:hover{color:var(--br2)}
+.tab[aria-selected=true]{background:var(--br);color:var(--onbr)}
+nav.lk{display:flex;flex-wrap:wrap;gap:3px;max-width:1500px;margin:5px auto 0}
+nav.lk[hidden]{display:none}
+nav.lk a{font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--bd);border-radius:6px;padding:2px 8px;min-height:26px;display:inline-flex;align-items:center}
+nav.lk a:hover,nav.lk a:focus-visible{border-color:var(--br);color:var(--br2)}
+main{max-width:1500px;margin:0 auto;padding:16px max(3vw,10px) 48px}
+.panel[hidden]{display:none}
+.lead .eyebrow{font-size:12px;font-weight:600;color:var(--br2)}
+.lead h2{font-size:clamp(20px,2.6vw,28px);line-height:1.22;font-weight:600;margin:4px 0 6px;text-wrap:balance}
+.lead p{color:var(--ink2);max-width:92ch;margin:0;font-size:14.5px}
+.conf{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:8px}
+.band{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:14px 0 20px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--br);border-radius:8px;padding:10px 12px}
+.kpi.ok{border-top-color:var(--ok)}.kpi.bad{border-top-color:var(--bad)}.kpi.info{border-top-color:var(--info)}.kpi.warn{border-top-color:var(--warn)}
+.kl{font-size:12px;font-weight:600;color:var(--ink2)}
+.kv{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:2px 0}
+.kn{font-size:12px;color:var(--mut)}
+.part{display:flex;align-items:center;gap:10px;margin:28px 0 12px}
+.part b{font-size:12px;font-weight:700;color:var(--onbr);background:var(--br);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.part span{font-size:13px;color:var(--ink2)}
+.part::after{content:"";flex:1;height:1px;background:var(--bd)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px;scroll-margin-top:var(--topH,90px)}
+section h3{font-size:22px;font-weight:600;color:var(--br2);margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:13px;max-width:104ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.box{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column}
+.box h4{font-size:14px;font-weight:600;margin:0}
+.box .u{font-size:12px;color:var(--mut);margin:1px 0 8px}
+.box .cap{font-size:12px;color:var(--mut);margin-top:auto;padding-top:8px;border-top:1px dashed var(--bd)}
+.read{background:var(--br-wash);border:1px solid var(--br);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink);margin:10px 0 0}
+.read b{color:var(--br2)}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.ctl .lab{font-size:12px;color:var(--mut)}
+.chip{font-size:12px;color:var(--ink2);background:transparent;border:1px solid var(--bd-control);border-radius:999px;padding:3px 10px;min-height:28px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.chip[aria-pressed=true]{border-color:var(--br);color:var(--ink);background:var(--br-tint)}
+.chip.off{opacity:.45}
+.seg{display:inline-flex;gap:3px;padding:4px;border:1px solid var(--bd-control);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;border-radius:6px;color:var(--ink2);font-size:12px;padding:3px 10px;min-height:28px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--br);color:var(--onbr);font-weight:600}
+/* line chart */
+.ch{position:relative;direction:ltr;height:270px;margin:4px 0 0}
+.ch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ch .yl,.ch .xl,.ch .ev{position:absolute;font-size:11px;color:var(--mut);white-space:nowrap;pointer-events:none}
+.ch .yl{transform:translateY(-50%);text-align:right}
+.ch .xl{transform:translateX(-50%);top:calc(100% - 18px)}
+.ch .ev{font-size:11px;color:var(--warn);transform:translateX(-50%);background:var(--card3);padding:0 3px;border-radius:3px}
+.ch .hit{position:absolute;inset:0;cursor:crosshair}
+.tip{position:absolute;z-index:3;background:var(--band);border:1px solid var(--br);border-radius:8px;padding:7px 9px;font-size:12px;min-width:150px;pointer-events:none;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tip b{color:var(--br2)}
+.tip .tr{display:flex;justify-content:space-between;gap:12px}
+.tip .tr i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:5px}
+.tip .tt{border-top:1px solid var(--bd);margin-top:4px;padding-top:4px;font-weight:600}
+/* bar list */
+.bl .hd{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;margin-bottom:4px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.2em 3.9em;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
+.row .pc{font-size:12px;color:var(--mut);text-align:left}
+.trk{height:13px;background:var(--track);border-radius:4px;position:relative;overflow:hidden}
+.fl{height:100%;border-radius:4px;transform-origin:right center}
+.bv{text-align:left;font-weight:600}
+.row.tot{border-top:2px solid var(--br);padding-top:7px;margin-top:9px;font-weight:700}.row.tot>span:first-child{color:var(--br2)}
+.colh{font-size:12px;color:var(--mut);margin:0}
+/* dumbbell */
+.db{position:relative;height:13px;background:var(--track);border-radius:4px}
+.db .dt{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;transform:translate(50%,-50%);border:2px solid var(--card3)}
+.db .ln{position:absolute;top:50%;height:2px;background:var(--bd-control);transform:translateY(-50%)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-size:12px;font-weight:600;text-align:start;background:var(--wash-th);color:var(--ink2);padding:6px 7px;border-bottom:1px solid var(--bd)}
+th.sort{cursor:pointer;user-select:none}
+th.sort::after{content:" ⇅";color:var(--mut);font-weight:400}
+th.sort[data-dir=asc]::after{content:" ↑";color:var(--br2)}
+th.sort[data-dir=desc]::after{content:" ↓";color:var(--br2)}
+td{padding:6px 7px;border-bottom:1px solid var(--bd);vertical-align:top}
+td.num,th.num{text-align:left;white-space:nowrap}
+td.num small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+tbody tr:hover{background:var(--br-wash)}
+tr.tot>*{border-top:2px solid var(--br);font-weight:700}tr.tot>:first-child{color:var(--br2)}
+tr[hidden]{display:none}
+.srch{background:var(--card3);border:1px solid var(--bd-control);border-radius:6px;color:var(--ink);padding:4px 8px;font-size:12.5px;min-height:28px;width:min(100%,220px)}
+.gap td{color:var(--mut)}
+/* donut, stack, treemap */
+.dn{display:grid;grid-template-columns:minmax(0,190px) minmax(0,440px);gap:14px;align-items:center}
+.dn svg{width:100%;height:auto;max-width:190px}
+.lg{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 10px;font-size:12.5px;align-items:center}
+.lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.lg .v,.lg .p{text-align:left}
+.lg .p{color:var(--mut);font-size:12px}
+.lg .t{border-top:2px solid var(--br);padding-top:4px;font-weight:700}
+.lg button{all:unset;cursor:pointer}
+.stk{display:flex;gap:12px;align-items:flex-end;height:210px;direction:ltr;padding-top:6px}
+.stk .col{flex:1;display:flex;flex-direction:column;align-items:stretch;height:100%;min-width:30px}
+.stk .bar{flex:1;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden}
+.stk .sg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#1d242d;transform-origin:bottom}
+.stk .yr{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:4px}
+.tm{position:relative;height:300px;direction:ltr}
+.tm .c{position:absolute;border:2px solid var(--card3);border-radius:6px;padding:5px 7px;overflow:hidden;color:#1d242d;font-size:12px;line-height:1.25;cursor:default}
+.tm .c b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm .c>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm .c span{font-size:11px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:rgba(157,189,228,.08);border:1px solid rgba(157,189,228,.45);border-radius:8px;padding:12px}
+.card.f{background:rgba(143,200,151,.08);border-color:rgba(143,200,151,.45)}.card.r{background:rgba(224,176,96,.08);border-color:rgba(224,176,96,.45)}.card.b{background:rgba(234,158,142,.08);border-color:rgba(234,158,142,.45)}
+.card h5{margin:0 0 4px;font-size:14px;color:var(--ink)}
+.card p{margin:0;font-size:12.5px;color:var(--ink2)}
+.card .s{display:block;font-size:12px;color:var(--mut);margin-top:6px}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--br);padding-inline-start:14px}
+.tl li{margin:0 0 11px;position:relative;font-size:13px}
+.tl li::before{content:"";position:absolute;inset-inline-start:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--br)}
+.tl b{color:var(--br2);font-weight:600}
+.src{columns:2 420px;column-gap:28px;margin:0;padding-inline-start:22px}
+.src li{margin:0 0 6px;font-size:12.5px;color:var(--ink2);break-inside:avoid}
+.gapsbox{background:var(--card3);border:1px dashed var(--warn);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--ink2)}
+.gapsbox li{margin:0 0 5px}
+.perbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding:8px 12px;background:var(--band);border:1px solid var(--br);border-radius:10px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:28px;padding:14px 0 0;border-top:1px solid var(--bd);font-size:12px;color:var(--mut)}
+@media (max-width:640px){
+ .row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.6em 3.4em;font-size:12px}
+ .dn{grid-template-columns:1fr}.dn svg{margin:0 auto}
+ .ch{height:230px}
+ .tm{height:340px}
+ nav.lk a{font-size:12px;padding:1px 6px;min-height:24px}
+ .tab{padding:4px 9px;font-size:12.5px}
+ table.cardify thead{display:none}
+ table.cardify tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--bd);border-radius:8px;margin:0 0 8px;padding:4px}
+ table.cardify td{border:0;padding:3px 6px}
+ table.cardify td:first-child{grid-column:1/-1;font-weight:600;color:var(--br2)}
+ table.cardify td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut);font-weight:400}
+ table.cardify td.num{text-align:right}
+}
+.mapwrap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:14px}
+.mapcol{display:flex;flex-direction:column;align-items:center}
+.mapfig{position:relative;height:min(600px,74vh);aspect-ratio:170.5/400;max-width:100%}
+.mapfig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mlbls{position:absolute;inset:0;pointer-events:none}
+.ml{position:absolute;transform:translate(-50%,-50%);font-size:12px;line-height:1.2;text-align:center;white-space:nowrap;color:var(--ink);text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 2px var(--card)}
+.ml b{display:block;font-size:13px;font-weight:600;font-feature-settings:"tnum" 1,"lnum" 1}
+.ml b.na{color:var(--mut);font-weight:500;font-size:12px}
+.dist{stroke:var(--card);stroke-width:.7;cursor:pointer;outline:none;transition:fill .25s}
+.dist:hover,.dist:focus-visible{stroke:var(--br2);stroke-width:1.3}
+.dist.sel{stroke:var(--br2);stroke-width:1.8}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--ink2);margin-bottom:10px}
+.mlegend .ramp{display:inline-flex;border-radius:3px;overflow:hidden;border:1px solid var(--bd)}
+.mlegend .ramp span{width:22px;height:10px}
+.rcard{background:rgba(157,189,228,.08);border:1px solid rgba(157,189,228,.45);border-radius:8px;padding:12px;margin-bottom:12px}
+.rcard h4{margin:0 0 6px;font-size:16px;color:var(--br2);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rcard .bk{font-size:12px;color:var(--ink2);background:transparent;border:1px solid var(--bd-control);border-radius:999px;padding:2px 10px;min-height:28px;cursor:pointer}
+.mvm .dist{fill-opacity:0}.mvm .ml{opacity:0}
+.mvm.in .dist{fill-opacity:1;transition:fill-opacity .8s cubic-bezier(.22,.61,.36,1)}.mvm.in .ml{opacity:1;transition:opacity .5s .4s}
+html.mvoff .mvm .dist{fill-opacity:1}html.mvoff .mvm .ml{opacity:1}
+@media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}.mapfig{height:min(520px,68vh)}}
+/* motion */
+.mvw .plot{clip-path:inset(0 100% 0 0)}
+.mvw.in .plot{clip-path:inset(0 0 0 0);transition:clip-path 1700ms cubic-bezier(.33,0,.15,1)}
+.mvb .fl{transform:scaleX(0)}
+.mvb.in .fl{transform:scaleX(1);transition:transform 1000ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*90ms)}
+.mvb .bv,.mvb .pc{opacity:0}.mvb.in .bv,.mvb.in .pc{opacity:1;transition:opacity 300ms;transition-delay:calc(var(--i,0)*90ms + 850ms)}
+.mvs .sg{transform:scaleY(0)}
+.mvs.in .sg{transform:scaleY(1);transition:transform 900ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*110ms)}
+.mvs .sg span{opacity:0}.mvs.in .sg span{opacity:1;transition:opacity 250ms;transition-delay:calc(var(--i,0)*110ms + 830ms)}
+.mvd .arc{stroke-dashoffset:100}
+.mvd.in .arc{stroke-dashoffset:0;transition:stroke-dashoffset 900ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*120ms)}
+.mvt .c{opacity:0;transform:scale(.9)}
+.mvt.in .c{opacity:1;transform:none;transition:opacity 520ms,transform 520ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*70ms)}
+.mvp .dt{right:0 !important;opacity:0}.mvp .ln{width:0 !important}
+.mvp.in .dt{transition:right 1000ms cubic-bezier(.22,.61,.36,1),opacity 300ms;opacity:1;transition-delay:calc(var(--i,0)*90ms)}
+.mvp.in .dt{right:var(--x) !important}.mvp.in .ln{width:var(--w) !important;transition:width 1000ms cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*90ms)}
+.mvr{opacity:0;transform:translateY(14px)}
+.mvr.in{opacity:1;transform:none;transition:opacity 520ms cubic-bezier(.22,.61,.36,1),transform 520ms cubic-bezier(.22,.61,.36,1)}
+html.mvoff .mvw .plot{clip-path:none}html.mvoff .mvb .fl{transform:none}html.mvoff .mvb .bv,html.mvoff .mvb .pc,html.mvoff .mvs .sg span{opacity:1}
+html.mvoff .mvs .sg{transform:none}html.mvoff .mvd .arc{stroke-dashoffset:0}html.mvoff .mvt .c{opacity:1;transform:none}
+html.mvoff .mvp .dt{right:var(--x) !important;opacity:1}html.mvoff .mvp .ln{width:var(--w) !important}html.mvoff .mvr{opacity:1;transform:none}
+html.mvoff *{transition:none !important}
+@media print{.top{position:static}}
+.sector{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;background:#1b222b;border-bottom:1px solid var(--bd);padding:0 max(3vw,12px)}
+.sector .sx{display:flex;align-items:center;gap:8px;padding:9px 18px 8px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1px}
+.sector .sx i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sector .sx-fa i{background:#d08ad8}.sector .sx-fo i{background:#8fc897}.sector .sx-re i{background:#f2a65a}.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.sector .sx[aria-current=page]{color:var(--ink)}
+.sector .sx-fa[aria-current=page]{border-bottom-color:#d08ad8;background:rgba(208,138,216,.12)}
+.sector .sx-fo[aria-current=page]{border-bottom-color:#8fc897;background:rgba(143,200,151,.12)}
+.sector .sx-home{margin-inline-start:auto;font-weight:500;font-size:12.5px}
+@media(max-width:520px){.sector .sx{padding:8px 10px 7px;font-size:13px}.sector .sx-home{margin-inline-start:0}}
+.sector .sx-re i{background:#f2a65a}
+.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx-ne i{background:#6fb3e8}.sector .sx-ne[aria-current=page]{border-bottom-color:#6fb3e8;background:rgba(111,179,232,.12)}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+.sector .sx-brand{font-weight:700}
+.sector .sx-ca i{background:#3fc1b0}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
+</style>
+<style>
+.sector .sx-bk i{background:#9dbde4}.sector .sx-in i{background:#f07167}.sector .sx-in[aria-current=page]{color:var(--ink);border-bottom-color:#f07167;background:rgba(240,113,103,.12)}
+.box.wide{grid-column:1/-1}
+.tm{position:absolute}
+#t-prof small.p2,#t-crate small.p2,#t-csm small.p2{display:block;font-size:.82em;color:var(--mut);font-weight:400}
+html{background:#2a333f}
+@media(max-width:600px){.ytab table.sortable{font-size:10.5px}.ytab table.sortable td,.ytab table.sortable th{padding:3px 2px}.ytab td.num{letter-spacing:-.03em}}
+</style>
+<style>
+.sector .sx-tc i{background:#b4e07a}.sector .sx-tc[aria-current=page]{color:var(--ink);border-bottom-color:#b4e07a;background:rgba(180,224,122,.12)}
+.sector .sx-tr i{background:#e6d27a}.sector .sx-tr[aria-current=page]{color:var(--ink);border-bottom-color:#e6d27a;background:rgba(230,210,122,.12)}
+</style>
+<style>.sector .sx-pm i{background:#f58fc0}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#f58fc0;background:rgba(245,143,192,.12)}</style>
+<style>.sector .sx-pm-x i{background:#f58fc0}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#f58fc0;background:rgba(245,143,192,.12)}
+#tm-cat{position:relative;height:420px}
+@media(min-width:521px) and (max-width:900px){#tb-mix table.cardify thead,#tb-geo table.cardify thead{display:none}#tb-mix table.cardify tr,#tb-geo table.cardify tr{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--bd);border-radius:8px;margin:0 0 8px;padding:4px}#tb-mix table.cardify td,#tb-geo table.cardify td{border:0;padding:3px 6px}#tb-mix table.cardify td:first-child,#tb-geo table.cardify td:first-child{grid-column:1/-1;font-weight:600;color:var(--br2)}#tb-mix table.cardify td[data-l]::before,#tb-geo table.cardify td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut);font-weight:400}#tb-mix table.cardify td.num,#tb-geo table.cardify td.num{text-align:right}}
+</style>
+<style id="amr-polish">
+.tk{margin:2px 0 14px;padding:8px 12px;border-inline-start:3px solid var(--br,#d2af7c);background:rgba(210,175,124,.09);border-radius:6px;font-size:14px;line-height:1.55;color:var(--ink,#f1ede4);max-width:110ch}
+.tk b{color:var(--br2,#e2c692);font-weight:700}
+small.p2{font-size:max(11px,.82em)!important}
+@media(max-width:600px){.ytab table.sortable{font-size:11px!important}}
+.lg button[aria-label]{min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center}
+.sbt{min-height:28px}
+.mrow{min-height:28px}
+[id="p-m"] section>h3,[id="p-p"] section>h3{font-size:22px;line-height:1.3}
+.lgb .nm{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+tfoot tr.amr-tot td{font-weight:700;border-top:1px solid var(--br,#d2af7c)}
+tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(--mut,#a8b2bd)}
+</style>
+<style>
+.hubh,.hubr{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) 92px 64px 26px;gap:10px;align-items:center}
+.hubh{font-size:11px;color:var(--mut);padding:0 8px 4px;border-bottom:1px solid var(--bd)}
+.hubh .hsc{position:relative;height:16px}.hubh .hsc span{position:absolute;transform:translateX(50%);white-space:nowrap}
+.hubh .hnm,.hubh .hv,.hubh .hp{font-weight:600}.hubh .hv,.hubh .hp,.hubr .hv,.hubr .hp{text-align:left;font-variant-numeric:tabular-nums lining-nums}
+.hubr{padding:5px 8px;border-radius:6px;cursor:pointer;border:1px solid transparent;min-height:34px}
+.hubr:hover,.hubr:focus-visible{background:var(--card);outline:none;border-color:var(--bd2)}
+.hubr[aria-pressed=true]{background:var(--card);border-color:var(--br)}
+.hubr .hnm{font-size:13px;color:var(--ink);display:flex;gap:6px;align-items:center;line-height:1.25}
+.hubr .hnm i{flex:0 0 9px;height:9px;border-radius:50%}
+.hubr.hsub .hnm{color:var(--ink2);padding-inline-start:14px;font-size:12px}
+.hubr.off{opacity:.38}
+.hubr .htk{position:relative;height:22px}
+.hubr .htk .hg{position:absolute;top:0;bottom:0;width:1px;background:var(--bd)}
+.hubr .ln{position:absolute;right:0;top:10px;height:2px;border-radius:2px}
+.hubr .ln.est{background:none !important;border-top:2px dashed var(--c)}
+.hubr .rg{position:absolute;top:7px;height:8px;border-radius:4px;opacity:.35}
+.hubr .dt{position:absolute;top:4px;width:14px;height:14px;margin-right:-7px;border-radius:50%;border:2px solid var(--card3);box-sizing:border-box}
+.hubr .dt.ring{background:var(--card3) !important;border:2px solid var(--c)}
+.hubr .na{font-size:11.5px;color:var(--mut)}
+.hubr.tot{cursor:default;border-top:1px solid var(--br);border-radius:0;margin-top:4px;font-weight:700}
+.hubr.tot:hover{background:none;border-color:transparent;border-top-color:var(--br)}
+.hubtip{position:fixed;z-index:20;pointer-events:none;background:var(--band);border:1px solid var(--bd2);border-radius:8px;padding:8px 10px;font-size:12px;max-width:300px;box-shadow:0 6px 18px rgba(0,0,0,.35);display:none}
+.hubtip b{color:var(--br2)}
+.hubk{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:6px 0 10px}
+.hubk>div{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 9px}
+.hubk .kl{font-size:11px;color:var(--mut)}.hubk .kv{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums lining-nums}
+.hubf{margin:6px 0 0;padding-inline-start:18px;font-size:12.5px;color:var(--ink2)}
+.hubgo{align-self:flex-start;margin-top:10px;font-size:13px;font-weight:600;color:var(--onbr);background:var(--br);border:0;border-radius:8px;padding:6px 14px;min-height:32px;cursor:pointer}
+details.more{margin-top:12px;border:1px solid var(--bd);border-radius:8px;background:var(--card3);padding:8px 12px}
+details.more>summary{cursor:pointer;font-weight:600;color:var(--br2);min-height:28px;line-height:28px}
+details.more>summary::marker{color:var(--br)}
+.part .pamt{font-size:12px;color:var(--br2);font-weight:600;white-space:nowrap;order:2}
+.part .tohub{margin-inline-start:auto;order:3;font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--bd);border-radius:6px;padding:1px 8px}
+.part .tohub:hover{color:var(--br2);border-color:var(--br)}
+@media(max-width:640px){.part{flex-wrap:wrap;row-gap:4px}.part .pamt{white-space:normal}.part::after{display:none}}
+@media(max-width:640px){.hubh,.hubr{grid-template-columns:minmax(96px,120px) minmax(0,1fr) 62px;gap:6px}.hubh .hp,.hubr .hp,.hubh .hcf,.hubr .hcf{display:none}.hubr .hnm{font-size:12px}.hubr.hsub .hnm{padding-inline-start:6px}}
+.clmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.clcol{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:10px;border-top:3px solid var(--c)}
+.clcol h4{margin:0 0 2px;font-size:15px}.clcol .u{font-size:12px;color:var(--mut);margin-bottom:8px}
+.cltile{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.cltile .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cltile .t b{font-size:14px;color:var(--ink)}
+.cltile .ag{font-size:11px;color:var(--ink2);border:1px solid var(--bd2);border-radius:999px;padding:0 7px;white-space:nowrap}
+.cltile .op{font-size:12.5px;color:var(--ink2);margin-top:2px}.cltile .op b{color:var(--br2);font-weight:600}
+.cltile .sz{font-size:12px;margin-top:3px;font-variant-numeric:tabular-nums lining-nums}.cltile .sz span{color:var(--mut)}
+@media(max-width:900px){.clmap{grid-template-columns:1fr}}
+</style><style>
+.sector .sx-hub i{background:#c3b1f2}.sector .sx-hub[aria-current=page]{color:var(--ink);border-bottom-color:#c3b1f2;background:rgba(195,177,242,.12)}
+.top .made a{color:var(--ink2);text-decoration:none}.top .made a:hover{color:var(--br2)}
+.tm.mvt{position:relative;height:340px;width:100%}
+#tm-wallet{height:380px}
+.stag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--bd-control);border-radius:999px;padding:1px 8px;margin:2px 0 2px 4px;white-space:nowrap}
+.stag i{width:8px;height:8px;border-radius:50%;display:inline-block}
+a.stag:hover{border-color:var(--br);color:var(--br2)}
+.stag.slot{border-style:dashed;color:var(--ink2)}
+.ft{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0 6px}
+small.hot{color:var(--warn) !important;font-weight:600}
+td small{display:block;font-size:.82em;color:var(--mut);font-weight:400}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+/* flow chain */
+.flow{display:grid;grid-template-columns:repeat(11,auto);align-items:stretch;gap:6px}
+.fstep{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:10px;min-width:0}
+.fh{font-size:12px;font-weight:600;color:var(--br2)}
+.fv{font-size:16px;font-weight:600;margin:3px 0;font-variant-numeric:tabular-nums lining-nums}
+.fd{font-size:12px;color:var(--ink2)}
+.farr{display:flex;align-items:center;justify-content:center;color:var(--br);font-size:18px;font-weight:700}
+@media(max-width:1100px){.flow{grid-template-columns:1fr}.farr{transform:rotate(-90deg);height:18px}}
+/* conclusions */
+.concl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:0 0 12px}
+.cn{width:36px;height:36px;border-radius:50%;border:2px solid var(--br);color:var(--br2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.concl h4{font-size:17px;margin:2px 0 2px;color:var(--ink)}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:6px}
+.cg b{display:block;font-size:12px;color:var(--br2);margin-bottom:3px}
+.cg ul{margin:0;padding-inline-start:18px;font-size:13px}.cg li{margin:0 0 4px}
+.cg p{margin:0;font-size:13px;color:var(--ink2)}
+/* slots board */
+.slots{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.slotc{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);background:var(--card3);border:1px solid var(--bd);border-top:3px solid var(--acc)}
+.slotc.open{border-style:dashed;border-top-style:solid;background:transparent}
+.slotc .st{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut)}
+.slotc .st i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.slotc h5{font-size:15px;margin:2px 0 0}
+.slotc .sv{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums lining-nums}
+.slotc p{font-size:12.5px;color:var(--ink2);margin:4px 0 0}
+a.slotc:hover{border-color:var(--acc)}
+
+.nw{white-space:nowrap}
+@media(max-width:600px){.top h1{font-size:14px}.top .made{font-size:11px}nav.lk{gap:2px}nav.lk a{min-height:24px;padding:1px 6px;font-size:11.5px}.tab{min-height:30px;padding:4px 10px}}
+.gl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:12px 0 0}.gl .lab{font-size:12px;color:var(--mut);margin-inline-end:4px}
+.gband{margin:8px 0 4px}
+#gapsecs section h3{margin-top:2px}
+
+.srch{min-height:32px;padding:4px 10px;border-radius:8px;border:1px solid var(--bd-control);background:var(--card3);color:var(--ink);font:inherit}
+#notes ul{margin:0;padding-inline-start:18px;font-size:13px}#notes li{margin:0 0 6px}
+</style>
+</head>
+<body>
+<nav class="sector" aria-label="בחירת שוק"><a class="sx sx-fa" href="fashion.html"><i aria-hidden="true"></i>אופנה</a><a class="sx sx-fo" href="food.html"><i aria-hidden="true"></i>מזון</a><a class="sx sx-re" href="restaurants.html"><i aria-hidden="true"></i>מסעדנות</a><a class="sx sx-ne" href="realestate.html"><i aria-hidden="true"></i>נדל״ן</a><a class="sx sx-ca" href="cars.html"><i aria-hidden="true"></i>רכב</a><a class="sx sx-bk" href="banks.html"><i aria-hidden="true"></i>בנקאות</a><a class="sx sx-in" href="insurance.html"><i aria-hidden="true"></i>ביטוח ופיננסים</a><a class="sx sx-tc" href="telecom.html"><i aria-hidden="true"></i>תקשורת וסלולר</a><a class="sx sx-tr" href="tourism.html"><i aria-hidden="true"></i>תיירות ותעופה</a><a class="sx sx-pm" href="payments.html"><i aria-hidden="true"></i>תשלומים</a><a class="sx sx-hub" href="connected.html"><i aria-hidden="true"></i>התמונה המחוברת</a><a class="sx" href="capital-markets.html"><i style="background:#2e86ab" aria-hidden="true"></i>שוק ההון</a><a class="sx" href="nonbank-credit.html"><i style="background:#d4a017" aria-hidden="true"></i>אשראי חוץ-בנקאי</a><a class="sx" href="energy.html"><i style="background:#b5651d" aria-hidden="true"></i>אנרגיה</a><a class="sx" href="hitech.html"><i style="background:#00b4d8" aria-hidden="true"></i>הייטק ויצוא</a><a class="sx" href="health.html"><i style="background:#7b5ea7" aria-hidden="true"></i>בריאות</a><a class="sx" href="government.html"><i style="background:#8d99ae" aria-hidden="true"></i>ממשלה ורשויות</a><a class="sx" href="home-electronics.html"><i style="background:#5c7cfa" aria-hidden="true"></i>אלקטרוניקה ובית</a><a class="sx" href="logistics-imports.html"><i style="background:#c97c5d" aria-hidden="true"></i>לוגיסטיקה ויבוא</a><a class="sx" href="food-producers.html"><i style="background:#80b918" aria-hidden="true"></i>יצרני מזון</a><a class="sx" href="defense.html"><i style="background:#6b705c" aria-hidden="true"></i>תעשייה ביטחונית</a><a class="sx" href="manufacturing.html"><i style="background:#9c6644" aria-hidden="true"></i>תעשייה וייצור</a><a class="sx" href="construction.html" aria-current="page"><i style="background:#e07a3f" aria-hidden="true"></i>בנייה ותשתיות</a><a class="sx" href="wholesale.html"><i style="background:#5a9e6f" aria-hidden="true"></i>סיטונאות והפצה</a><a class="sx" href="business-services.html"><i style="background:#8e6bbf" aria-hidden="true"></i>שירותים עסקיים</a><a class="sx" href="media.html"><i style="background:#ff006e" aria-hidden="true"></i>מדיה ופרסום</a><a class="sx" href="transport.html"><i style="background:#8338ec" aria-hidden="true"></i>תחבורה ציבורית</a><a class="sx" href="water.html"><i style="background:#06d6a0" aria-hidden="true"></i>מים וסביבה</a><a class="sx" href="entertainment.html"><i style="background:#d9488f" aria-hidden="true"></i>בידור ותרבות</a><a class="sx" href="education.html"><i style="background:#00e5ff" aria-hidden="true"></i>חינוך</a><a class="sx" href="state-revenue.html"><i style="background:#e63946" aria-hidden="true"></i>הכנסות המדינה</a><a class="sx sx-home" href="index.html" lang="en" dir="ltr"><b class="sx-brand">Assaf Market Research</b> · אינדקס</a></nav>
+<header class="top" id="top"><div class="tr1"><div class="brand"><h1>בנייה, קבלנות ותשתיות בישראל</h1><span class="made">Assaf Market Research · <span lang="en" dir="ltr">Made for Assaf Shachar™</span> · <a class="nw" href="tel:+972547700732"><bdi dir="ltr">054-7700732</bdi></a> · <a class="nw" href="mailto:ashachar17@gmail.com"><bdi dir="ltr">ashachar17@gmail.com</bdi></a></span></div><div class="tabs" role="tablist"><button class="tab" role="tab" id="t-m" aria-selected="true" aria-controls="p-m">שוק</button><button class="tab" role="tab" id="t-p" aria-selected="false" aria-controls="p-p">חברות</button><button class="tab" role="tab" id="t-c" aria-selected="false" aria-controls="p-c">מסקנות ותחזית</button></div></div>
+<nav class="lk" id="nav-m" aria-label="ניווט בלשונית השוק"><a href="#s-starts">התחלות וגמר</a><a href="#s-under">בבנייה פעילה</a><a href="#s-inv">השקעה לפי סוג</a><a href="#s-infra">תשתיות</a><a href="#s-renew">מי בונה ולמה</a><a href="#s-labor">עובדים</a><a href="#s-labor2">שוק העבודה</a><a href="#s-credit">אשראי</a><a href="#s-sub">סבסוד ומדיניות</a><a href="#s-geo">אזורים</a><a href="#s-hidden">זוויות נסתרות</a><a href="#s-src">מקורות</a></nav>
+<nav class="lk" id="nav-p" aria-label="ניווט בלשונית החברות" hidden><a href="#c-kpi">מבט על</a><a href="#c-rev">הכנסות</a><a href="#c-net">רווח</a><a href="#c-tbl">טבלת חברות</a><a href="#c-notes">הערות</a></nav>
+<nav class="lk" id="nav-c" aria-label="ניווט בלשונית המסקנות" hidden><a href="#x-concl">מסקנות</a><a href="#x-fc">תחזית</a><a href="#x-risk">סיכונים וסיכויים</a><a href="#x-plan">תוכנית עבודה</a><a href="#x-gaps">פערי נתונים</a><a href="#x-audit">בדיקת נאותות</a></nav>
+</header><main>
+<div class="panel" id="p-m" role="tabpanel" aria-labelledby="t-m"><div class="lead"><h2>שיא של 80 אלף התחלות בנייה, אבל מי שבונה השתנה: פחות פלסטינים, יותר עובדים זרים, ואשראי שגדל מהר מהמכירות</h2><p>היקף ההשקעה בבנייה, התחלות וגמר בנייה, תשתיות לפי סוג, עובדים, אשראי, סבסוד ואזורים, וארבע חברות ציבוריות: שיכון ובינוי, אלקטרה, דניה סיבוס ואשטרום. הדשבורד מודד את מי שבונה (קבלנים, תשתיות, עובדים); מחירי הדירות והעסקאות נמצאים בדשבורד הנדל"ן. הכותרת היא פרשנות.</p><div class="eyebrow" style="margin-top:8px">שוק · נתונים עד Q3 2026</div><div class="conf"><span>🟢 נתון רשמי מדווח</span><span>🟡 משני, מעוגל או מומר</span><span>🟠 אומדן או מודל</span><span>🔴 ניחוש</span></div></div>
+<div class="band" id="kpiM"></div><div class="part"><b>1</b><span>כמה בונים, ומה</span></div><section id="s-starts"><h3>היתרים, התחלות וגמר בנייה, 2018–2025</h3><p class="sub">אלפי דירות בשנה. נתוני הלמ"ס כפי שהם מופיעים במאגר הפתוח (עודכנו 11.2026), ולכן שונים מעט מההודעה של 03.2026.</p><div class="box"><div class="ctl" id="lg-starts"></div><div class="ch" id="ch-starts"></div><div id="tb-starts"></div><div class="cap">הלמ"ס, התחלות וגמר בנייה, דרך govil.ai (מאגר אזרחי, עודכן 10.11.2026) 🟡; ההודעה הרשמית לשנת 2025: 80,010 התחלות, 59,750 גמר 🟢</div></div><p class="read"><b>קריאה (פרשנות):</b> ההתחלות עלו ב-44% מ-2018, אבל הגמר עלה רק ב-14%. הפער נשאר באתרים: יותר דירות נבנות במקביל, וכל דירה נבנית יותר זמן, 37.8 חודשים בממוצע ב-2025 מול 34.3 ב-2024.</p></section><section id="s-under"><h3>דירות בבנייה פעילה בסוף השנה</h3><p class="sub">אלפי דירות.</p><div class="box"><div class="ctl" id="lg-under"></div><div class="ch" id="ch-under"></div><div id="tb-under"></div><div class="cap">הלמ"ס דרך govil.ai 🟡</div></div><p class="read"><b>קריאה (פרשנות):</b> מספר הדירות בבנייה עלה ב-64% משנת 2019. זה המלאי שהענף צריך לסיים, והוא נשען על עובדים, אשראי ומכירות שכולם במתח.</p></section><section id="s-inv"><h3>השקעה גולמית בבינוי לפי סוג, 2024</h3><p class="sub">מיליארדי ₪, מחירים שוטפים. הסכומים חושבו מהאחוזים שפרסמה הלמ"ס מתוך ₪220.3 מיליארד.</p><div class="grid2"><div class="box"><h4>תרשים</h4><div class="u">מיליארדי ₪</div><div class="dn mvd" id="tm-inv"></div><div class="cap">הלמ"ס, שנתון סטטיסטי 2025, פרק 20 🟢; הסכומים חושבו 🟡</div></div><div class="box"><h4>הטבלה</h4><div class="u">מיליארדי ₪ · % מהסך</div><div id="tb-inv"></div></div></div><p class="read"><b>קריאה (פרשנות):</b> חצי מההשקעה היא דירות. בנק ישראל מעריך שההשקעה בבנייה עלתה ב-11.6% ב-2025, אבל עדיין נמוכה ב-13.8% מהמגמה שלפני המלחמה.</p></section><section id="s-infra"><h3>השקעה בתשתיות לפי סוג, 2025</h3><p class="sub">מיליארדי ₪, ~₪53 מיליארד בסך הכול.</p><div class="grid2"><div class="box"><h4>מפה</h4><div class="u">מיליארדי ₪</div><div class="tm mvt" id="tm-infra"></div><div class="cap">התאחדות בוני הארץ, סקירה כלכלית 09.2026 🟡</div></div><div class="box"><h4>הטבלה</h4><div class="u">מיליארדי ₪ · % מהסך</div><div id="tb-infra"></div></div></div><p class="read"><b>קריאה (פרשנות):</b> האנרגיה היא הרכיב הגדול ביותר. ההשקעה בתשתיות עלתה בכ-18% בשקלים מאז 2021, אבל ירדה מ-2.5% ל-2.0% מהתוצר.</p></section><section id="s-renew"><h3>מטרת הבנייה והתחדשות עירונית, 2025</h3><p class="sub">דירות שהחלה בנייתן.</p><div id="tb-renew"></div><div class="cap">הלמ"ס, התחלות וגמר בנייה 2025, 19.03.2026 🟢; הסכומים למכירה ולא למכירה חושבו 🟡</div><p class="read"><b>קריאה (פרשנות):</b> כמעט כל רבע מההתחלות הוא התחדשות עירונית, ורובה בגוש דן. הבנייה החדשה בפריפריה נשענת על סבסוד.</p></section><div class="part"><b>2</b><span>עובדים, אשראי, סבסוד ואזורים</span></div><section id="s-labor"><h3>מי עובד בבנייה, Q1 2025</h3><p class="sub">אלפי מועסקים, ~337 אלף בסך הכול. לפני המלחמה היו בענף כ-109 אלף פלסטינים.</p><div class="grid2"><div class="box"><h4>תרשים</h4><div class="u">אלפי מועסקים</div><div class="dn mvd" id="tm-labor"></div><div class="cap">אגף הכלכלן הראשי באוצר, דרך מרכז הנדל"ן וגלובס, 2025 🟡</div></div><div class="box"><h4>הטבלה</h4><div class="u">אלפי מועסקים · % מהסך</div><div id="tb-labor"></div></div></div><p class="read"><b>קריאה (פרשנות):</b> הפלסטינים ירדו מכ-31% מהעובדים ל-6%. את מקומם תפסו ערבים ישראלים ועובדים זרים, והענף חזר כמעט לגודלו הקודם.</p></section><section id="s-labor2"><h3>שוק העבודה בבנייה, 2025–2026</h3><p class="sub">כל שורה עם המקור ותאריכו.</p><div id="tb-labor2"></div><p class="read"><b>קריאה (פרשנות):</b> הענף איבד כ-50 אלף ישראלים בחצי שנה. האוצר ממליץ לבחון מחדש את הרחבת המכסות, כי העובדים הזרים מחליפים ישראלים ולא רק פלסטינים.</p></section><section id="s-credit"><h3>אשראי לבינוי ונדל"ן</h3><p class="sub">חמש הקבוצות הבנקאיות הגדולות, סוף 2025, אלא אם צוין אחרת.</p><div id="tb-credit"></div><p class="read"><b>קריאה (פרשנות):</b> האשראי לליווי גדל ב-40% בשנה שבה המכירות האטו. היזמים מממנים מבצעי "20/80" בכסף של הבנק, והמרווח לספיגת ירידת מחירים הצטמצם.</p></section><section id="s-sub"><h3>סבסוד, קרקע ומדיניות</h3><p class="sub">כל שורה עם המקור ותאריכו.</p><div id="tb-sub"></div><p class="read"><b>קריאה (פרשנות):</b> המדינה מוכרת קרקע בחצי מחיר ומסבסדת פיתוח, בזמן שהמלאי הלא-מכור בשיא. זה מגדיל היצע בדיוק כשהביקוש לדירות חדשות חלש.</p></section><section id="s-geo"><h3>התחלות בנייה לפי מחוז, יולי 2025–יוני 2026</h3><p class="sub">דירות, 76,040 בסך הכול.</p><div class="grid2"><div class="box"><h4>מפה</h4><div class="u">דירות</div><div class="tm mvt" id="tm-geo"></div><div class="cap">הלמ"ס דרך govil.ai, 17.09.2026 🟡</div></div><div class="box"><h4>הטבלה</h4><div class="u">דירות · % מהסך</div><div id="tb-geo"></div></div></div><p class="read"><b>קריאה (פרשנות):</b> המרכז ותל אביב הם 48% מההתחלות. ירושלים ירדה בשליש בשנה, ושם גם יש הכי פחות התחלות ביחס להיתרים.</p></section><div class="part"><b>3</b><span>מה לא רואים במבט ראשון</span></div><section id="s-hidden"><h3>זוויות נסתרות</h3><p class="sub">עובדה עם מקור, פרשנות וסיכון.</p><div class="cards" id="cd-hidden"></div></section><section id="s-links"><h3>קשרים לשווקים אחרים</h3><p class="sub">סינון לפי שוק בלחיצה.</p><div class="ctl" id="fl-links"></div><div id="tb-links"></div></section><section id="s-src"><h3>מקורות</h3><div id="tb-src"></div></section></div><div class="panel" id="p-p" role="tabpanel" aria-labelledby="t-p" hidden><div class="lead"><h2>ארבעה קבלנים גדולים, ורווח דק</h2><p>שיכון ובינוי, אלקטרה, דניה סיבוס ואשטרום: הכנסות ורווח נקי לרבעון מ-Bizportal, בשקלים. רווח נקי = סך הרווח כולל זכויות מיעוט. לחלק מהחברות פעילות נוספת (נדל"ן, מיזוג, חומרי בנייה, חו"ל), כך שלא כל ההכנסה היא קבלנות בישראל.</p><div class="eyebrow" style="margin-top:8px">חברות · עד Q3 2026</div></div>
+<div class="ctl" id="flt-co"></div><div class="ctl"><span class="lab">תקופה</span><span class="seg" id="seg-per"></span></div><div class="band" id="kpiP"></div>
+<section id="c-kpi"><h3>מבט על</h3><p class="sub">הכנסות בתקופה הנבחרת ונתח כל חברה. חברה בלי נתון מלא לתקופה לא נכנסת לסכום.</p><div class="grid2"><div class="box"><h4>חלוקת ההכנסות</h4><div class="u">מיליוני ₪</div><div class="dn mvd" id="dn-rev"></div><div class="cap">Bizportal, טבלאות הדוחות 🟢</div></div><div class="box"><h4>שולי רווח נקי</h4><div class="u">סך רווח נקי ÷ הכנסות (חישוב)</div><div id="tb-mg"></div></div></div></section>
+<section id="c-rev"><h3>הכנסות לפי רבעון</h3><p class="sub">מיליוני ₪. ריחוף מציג כל חברה וסך.</p><div class="box"><div class="ch" id="ch-rev"></div><div id="tb-rev"></div></div></section>
+<section id="c-net"><h3>סך רווח נקי לפי רבעון</h3><p class="sub">מיליוני ₪, כולל זכויות מיעוט.</p><div class="box"><div class="ch" id="ch-net"></div><div id="tb-net"></div></div></section>
+<section id="c-tbl"><h3>טבלת החברות</h3><p class="sub">חיפוש בשם ובתחום. מיון בלחיצה על כותרת.</p><div class="ctl"><span class="lab">חיפוש</span><input class="srch" id="q-co" type="search" placeholder="שם חברה או תחום" aria-label="חיפוש חברה"></div><div id="tb-co"></div></section>
+
+<section id="c-notes"><h3>הערות לנתונים</h3><div id="notes"></div></section></div><div class="panel" id="p-c" role="tabpanel" aria-labelledby="t-c" hidden><div class="lead"><h2>הענף בונה בשיא, אבל ממומן בהלוואות ונבנה בעובדים מיובאים</h2><p>מסקנות, תחזית בשלושה תרחישים, מרשם סיכונים וסיכויים ותוכנית עבודה. התחזית והתוכנית הן אומדן ופרשנות (🟠).</p><div class="eyebrow" style="margin-top:8px">מסקנות ותחזית · 07.12.2026</div></div>
+<section id="x-concl"><h3>מסקנות</h3><div id="concl"></div></section>
+<section id="x-fc"><h3>תחזית: שלושה תרחישים</h3><p class="sub">התחלות בנייה ודירות בבנייה פעילה (אלפי דירות). אומדן ל-2026–2028.</p><div class="ctl"><span class="lab">מדד</span><span class="seg" id="seg-fc"></span></div><div class="box"><div class="ctl" id="lg-fc"></div><div class="ch" id="ch-fc"></div><div id="tb-fc"></div><div class="cap">בפועל: הלמ"ס 🟢. תרחישים: אומדן 🟠, ההנחות בטבלה שמתחת.</div></div><div id="tb-fca" style="margin-top:12px"></div></section>
+<section id="x-risk"><h3>מרשם סיכונים וסיכויים</h3><p class="sub">הסתברות והשפעה הן אומדן (🟠). מיון בלחיצה על כותרת.</p><div id="tb-risk"></div></section>
+<section id="x-plan"><h3>תוכנית עבודה מומלצת ל-3 שנים</h3><p class="sub">למי שפועל, משקיע או נכנס לשוק. פרשנות.</p><div id="tb-plan"></div></section>
+<section id="x-gaps"><h3>פערי נתונים</h3><div id="tb-gaps"></div></section>
+<section id="x-audit"><h3>בדיקת נאותות</h3><div id="tb-audit"></div></section></div></main>
+<script>
+
+/* ===================== UTIL ===================== */
+function $(s,r){return (r||document).querySelector(s);}
+function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a){if(k==='cls')e.className=a[k];else if(k==='style')e.style.cssText=a[k];else e.setAttribute(k,a[k]);}if(h!=null)e.innerHTML=h;return e;}
+function f0(v){return v==null?'—':Math.round(v).toLocaleString('en-US').replace(/^-/,'−');}
+function f1(v){return v==null?'—':(Math.round(v*10)/10).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}).replace(/^-/,'−');}
+function f2(v){return v==null?'—':(Math.round(v*100)/100).toFixed(2);}
+function pc(a,b){return b?f1(a/b*100)+'%':'—';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function sum(a){var s=0,n=0;a.forEach(function(v){if(v!=null&&isFinite(v)){s+=v;n++;}});return n?s:null;}
+function niceMax(v){if(v<=0)return 1;var p=Math.pow(10,Math.floor(Math.log10(v))),m=v/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;}
+function trendFit(vals){var xs=[],ys=[];vals.forEach(function(v,i){if(v!=null){xs.push(i);ys.push(v);}});var n=xs.length;if(n<3)return null;var mx=sum(xs)/n,my=sum(ys)/n,sxy=0,sxx=0;for(var i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)*(xs[i]-mx);}var b=sxy/sxx;return {a:my-b*mx,b:b};}
+
+/* multi-select legend: first click = only that, click another = add, click selected = remove, empty = all */
+function Sel(n,onChange){this.n=n;this.on=null;this.cb=onChange;}
+Sel.prototype.click=function(i){if(this.on===null){this.on=[i];}else{var k=this.on.indexOf(i);if(k>=0)this.on.splice(k,1);else this.on.push(i);if(!this.on.length||this.on.length===this.n)this.on=null;}this.cb();};
+Sel.prototype.has=function(i){return this.on===null||this.on.indexOf(i)>=0;};
+Sel.prototype.reset=function(){this.on=null;this.cb();};
+function legend(host,items,sel){host.innerHTML='';items.forEach(function(it,i){var b=el('button',{cls:'chip','aria-pressed':String(sel.on!==null&&sel.has(i))},'<i style="background:'+it.c+'"></i>'+esc(it.n));if(sel.on!==null&&!sel.has(i))b.classList.add('off');b.onclick=function(){sel.click(i);};host.appendChild(b);});var a=el('button',{cls:'chip','aria-pressed':String(sel.on===null)},'הכול');a.onclick=function(){sel.reset();};host.appendChild(a);}
+
+/* ===================== MOTION ===================== */
+var MV=(function(){
+ var OFF=/[?&]motion=off\b/.test(location.search)||!('IntersectionObserver' in window);
+ var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+ function calm(){return OFF||(mq&&mq.matches);}
+ var io=null,pend=[];
+ function go(e){if(e.classList.contains('in'))return;e.classList.add('in');}
+ function finishAll(){document.documentElement.classList.add('mvoff');document.querySelectorAll('.mvw,.mvb,.mvs,.mvd,.mvt,.mvp,.mvr').forEach(function(e){e.classList.add('in');});}
+ function seen(es){es.forEach(function(en){var e=en.target;if(e.classList.contains('in')||e._b)return;var r=e.getBoundingClientRect(),vh=innerHeight||1,vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));
+   var ok=en.isIntersecting&&r.height>0&&(vis/r.height>=0.6||vis/vh>=0.55);
+   if(e.classList.contains('mvr'))ok=en.isIntersecting&&r.top<vh*0.9;
+   if(ok){e._b=setTimeout(function(){e._b=0;go(e);io.unobserve(e);},150+(e._d||0));}});}
+ function arm(e,delay){if(!e)return;if(calm()){e.classList.add('in');return;}if(e.classList.contains('in'))return;e._d=delay||0;
+   if(!io)io=new IntersectionObserver(seen,{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});io.observe(e);pend.push(e);}
+ function sweep(){var vh=innerHeight;pend=pend.filter(function(e){if(e.classList.contains('in'))return false;var r=e.getBoundingClientRect();if(!r.width&&!r.height)return true;if(r.bottom<0){e.classList.add('mvskip');go(e);return false;}
+   if(e.classList.contains('mvr')&&r.top<vh*0.9&&!e._b){e._b=setTimeout(function(){e._b=0;go(e);},150+(e._d||0));}return true;});}
+ function rows(host){if(calm())return;var groups=new Map();host.querySelectorAll('tbody tr, .kpi, .card, .tl li, .lg > *').forEach(function(r){var p=r.parentElement,g=groups.get(p)||0;groups.set(p,g+1);r.classList.add('mvr');arm(r,Math.min(g,16)*55);});}
+ if(calm())document.documentElement.classList.add('mvoff');
+ if(mq){var on=function(){if(mq.matches)finishAll();};mq.addEventListener?mq.addEventListener('change',on):mq.addListener(on);}
+ addEventListener('beforeprint',finishAll);addEventListener('scroll',function(){requestAnimationFrame(sweep);},{passive:true});setInterval(sweep,700);
+ return {arm:arm,rows:rows,finishAll:finishAll,calm:calm};
+})();
+window.CHART_GROW=MV;
+
+/* ===================== LINE / AREA CHART ===================== */
+/* cfg: {labels:[], series:[{n,c,v:[]}], stacked:bool, fmt:fn, trend:bool, events:[{i,t}], zero:bool, sel:Sel, unit:'' } */
+function lineChart(host,cfg){
+ var done=host.classList.contains('in')||MV.calm();
+ host.innerHTML='';host.classList.add('mvw');if(done)host.classList.add('in');
+ var W=host.clientWidth||600,H=host.clientHeight||260,pl=52,pr=16,pt=14,pb=26;
+ var iw=W-pl-pr,ih=H-pt-pb,n=cfg.labels.length;
+ var vis=cfg.series.map(function(s,i){return !cfg.sel||cfg.sel.has(i);});
+ var mx=0,mn=0;
+ for(var j=0;j<n;j++){var st=0;cfg.series.forEach(function(s,i){if(!vis[i]||s.v[j]==null)return;if(cfg.stacked){st+=s.v[j];mx=Math.max(mx,st);}else{mx=Math.max(mx,s.v[j]);mn=Math.min(mn,s.v[j]);}});}
+ var span=(mx-(mn<0?mn:0))*1.05||1,stp=niceMax(span/5),top=Math.ceil(mx*1.02/stp)*stp||stp,bot=mn<0?Math.floor(mn*1.02/stp)*stp:0;
+ function X(i){return pl+(n<=1?iw/2:iw*i/(n-1));}
+ function Y(v){return pt+ih*(1-(v-bot)/(top-bot));}
+ var ns='http://www.w3.org/2000/svg';
+ var bg=document.createElementNS(ns,'svg'),fg=document.createElementNS(ns,'svg');
+ bg.setAttribute('viewBox','0 0 '+W+' '+H);fg.setAttribute('viewBox','0 0 '+W+' '+H);bg.setAttribute('aria-hidden','true');fg.setAttribute('aria-hidden','true');
+ var gp=document.createElementNS(ns,'g');gp.setAttribute('class','plot');fg.appendChild(gp);
+ var ticks=Math.round((top-bot)/stp);for(var t=0;t<=ticks;t++){var v=bot+stp*t,y=Y(v);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',pl);ln.setAttribute('x2',W-pr);ln.setAttribute('y1',y);ln.setAttribute('y2',y);ln.setAttribute('stroke',Math.abs(v)<1e-9&&bot<0?'#919daf':'rgba(255,255,255,.08)');ln.setAttribute('stroke-width',Math.abs(v)<1e-9&&bot<0?1.4:1);bg.appendChild(ln);
+  var yl=el('div',{cls:'yl',style:'left:0;width:'+(pl-6)+'px;top:'+y+'px'},(cfg.fmt||f0)(v));host.appendChild(yl);}
+ var step=Math.max(1,Math.ceil(n/(W<500?6:12)));
+ cfg.labels.forEach(function(l,i){if(i%step&&i!==n-1)return;if(i===n-1&&i%step&&(n-1)%step<step*0.6)return;host.appendChild(el('div',{cls:'xl',style:'left:'+X(i)+'px'},esc(l)));});
+ (cfg.events||[]).forEach(function(ev){var x=X(ev.i);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.setAttribute('y1',pt);ln.setAttribute('y2',pt+ih);ln.setAttribute('stroke','#e0b060');ln.setAttribute('stroke-dasharray','3 3');ln.setAttribute('stroke-width','1');bg.appendChild(ln);host.appendChild(el('div',{cls:'ev',style:'left:'+x+'px;top:'+(pt-2)+'px'},esc(ev.t)));});
+ var base=new Array(n).fill(0);
+ cfg.series.forEach(function(s,si){if(!vis[si])return;
+  var pts=[],lo=[];for(var i=0;i<n;i++){if(s.v[i]==null){pts.push(null);lo.push(null);continue;}var b=cfg.stacked?base[i]:0,v=s.v[i]+b;pts.push([X(i),Y(v)]);lo.push([X(i),Y(b)]);if(cfg.stacked)base[i]=v;}
+  var segs=[],cur=[];pts.forEach(function(p,i){if(p){cur.push(i);}else if(cur.length){segs.push(cur);cur=[];}});if(cur.length)segs.push(cur);
+  segs.forEach(function(sg){var d=sg.map(function(i,k){return (k?'L':'M')+pts[i][0].toFixed(1)+' '+pts[i][1].toFixed(1);}).join(' ');
+   if(cfg.stacked){var a=d+' '+sg.slice().reverse().map(function(i){return 'L'+lo[i][0].toFixed(1)+' '+lo[i][1].toFixed(1);}).join(' ')+' Z';var ar=document.createElementNS(ns,'path');ar.setAttribute('d',a);ar.setAttribute('fill',s.c);ar.setAttribute('fill-opacity','.55');gp.appendChild(ar);}
+   var p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',s.c);p.setAttribute('stroke-width','2.4');p.setAttribute('stroke-linejoin','round');gp.appendChild(p);
+   if(sg.length===1||n<=14)sg.forEach(function(i){var c=document.createElementNS(ns,'circle');c.setAttribute('cx',pts[i][0]);c.setAttribute('cy',pts[i][1]);c.setAttribute('r','3');c.setAttribute('fill',s.c);gp.appendChild(c);});});
+  if(cfg.trend&&!cfg.stacked){var tv=s.v.slice();if(cfg.trendSkipLast)tv[tv.length-1]=null;var fit=trendFit(tv);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke',s.c);tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');tl.setAttribute('stroke-opacity','.8');gp.appendChild(tl);}}
+ });
+ if(cfg.stacked&&cfg.trend){var tot=[];for(var i=0;i<n;i++){var s0=null;cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null)s0=(s0||0)+s.v[i];});tot.push(s0);}var fit=trendFit(tot);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke','#f1ede4');tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');gp.appendChild(tl);}}
+ host.insertBefore(bg,host.firstChild);host.appendChild(fg);
+ var cur=document.createElementNS(ns,'line');cur.setAttribute('stroke','#d2af7c');cur.setAttribute('y1',pt);cur.setAttribute('y2',pt+ih);cur.style.display='none';fg.appendChild(cur);
+ var hit=el('div',{cls:'hit',tabindex:'0','aria-label':'גרף: העבירו עכבר או חיצים לקריאת ערכים'}),tip=el('div',{cls:'tip'});tip.style.display='none';host.appendChild(hit);host.appendChild(tip);
+ function show(i){cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.style.display='';var tot=0,h='<b>'+esc(cfg.labels[i])+'</b>',any=false;
+  cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null){tot+=s.v[i];any=true;}});
+  cfg.series.forEach(function(s,si){if(!vis[si])return;var v=s.v[i];h+='<div class="tr"><span><i style="background:'+s.c+'"></i>'+esc(s.n)+'</span><span class="tv">'+(v==null?'אין נתון':(cfg.fmt||f0)(v)+(tot>0&&v>=0?' · '+pc(v,tot):''))+'</span></div>';});
+  h+=cfg.noTot?'<div class="tr tt"><span>אין סכום: יחידות שונות</span><span class="tv">—</span></div>':'<div class="tr tt"><span>'+(cfg.totLabel||'סך הכול')+'</span><span class="tv">'+(any?(cfg.fmt||f0)(tot):'—')+'</span></div>';
+  tip.innerHTML=h;tip.style.display='';var x=X(i),tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,x+(x>W/2?-tw-12:12)))+'px';tip.style.top='8px';hit._i=i;}
+ function idx(cx){var r=host.getBoundingClientRect(),x=cx-r.left;return Math.max(0,Math.min(n-1,Math.round((x-pl)/(iw/(Math.max(1,n-1))))));}
+ hit.addEventListener('mousemove',function(e){show(idx(e.clientX));});
+ hit.addEventListener('touchstart',function(e){show(idx(e.touches[0].clientX));},{passive:true});
+ hit.addEventListener('mouseleave',function(){tip.style.display='none';cur.style.display='none';});
+ hit.addEventListener('keydown',function(e){var i=hit._i==null?n-1:hit._i;if(e.key==='ArrowLeft')show(Math.max(0,i-1));else if(e.key==='ArrowRight')show(Math.min(n-1,i+1));});
+ hit.addEventListener('blur',function(){tip.style.display='none';cur.style.display='none';});
+ if(!done)MV.arm(host);
+}
+var RS=[];function onResize(fn){RS.push(fn);}var rsT=0;addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(function(){RS.forEach(function(f){f();});},150);});
+
+/* ===================== TABLE ===================== */
+/* cols:[{h,num,fmt,key,pct:true}] rows:[{...}] tot:{...} opts:{search:true,sort:true,cardify} */
+function table(host,cols,rows,tot,opts){opts=opts||{};host.innerHTML='';
+ var t=el('table',{cls:'cardify'}),th=el('thead'),tr=el('tr');
+ cols.forEach(function(c,ci){var h=el('th',{cls:(c.num?'num ':'')+(opts.sort!==false?'sort':''),scope:'col'},esc(c.h));if(opts.sort!==false){h.onclick=function(){var d=h.getAttribute('data-dir')==='desc'?'asc':'desc';t.querySelectorAll('th').forEach(function(x){x.removeAttribute('data-dir');});h.setAttribute('data-dir',d);
+   var bodyRows=[].slice.call(tb.querySelectorAll('tr'));bodyRows.sort(function(a,b){var x=a._r[c.key],y=b._r[c.key];if(x==null)return 1;if(y==null)return -1;if(typeof x==='string')return d==='asc'?x.localeCompare(y,'he'):y.localeCompare(x,'he');return d==='asc'?x-y:y-x;});bodyRows.forEach(function(r){tb.appendChild(r);});};}
+  tr.appendChild(h);});th.appendChild(tr);t.appendChild(th);
+ var tb=el('tbody');
+ function cell(c,r,isTot){var v=r[c.key],td=el('td',{cls:c.num?'num':''});if(c.num)td.setAttribute('data-l',c.h);
+  var txt=c.fmt?c.fmt(v,r):(v==null?'—':esc(v));if(c.pct&&v!=null&&r!==tot&&c.base!=null){txt+='<small>'+pc(v,c.base)+'</small>';}if(c.pct&&r===tot&&v!=null)txt+='<small>100%</small>';td.innerHTML=txt;return td;}
+ rows.forEach(function(r){var row=el('tr');row._r=r;cols.forEach(function(c){row.appendChild(cell(c,r));});tb.appendChild(row);});t.appendChild(tb);
+ if(tot){var tf=el('tfoot'),rr=el('tr',{cls:'tot'});cols.forEach(function(c){rr.appendChild(cell(c,tot,true));});tf.appendChild(rr);t.appendChild(tf);}
+ host.appendChild(t);if(opts.search){var inp=$(opts.search);inp.oninput=function(){var q=inp.value.trim();[].forEach.call(tb.rows,function(r){var s=(r.cells[0].textContent+' '+(r.cells[1]?r.cells[1].textContent:''));r.hidden=q&&s.indexOf(q)<0;});};}
+ MV.rows(host);return t;}
+
+/* year table under a time chart: rows = periods, cols = series + total, with % small line */
+function yearTable(host,labels,series,opts){opts=opts||{};var cols=[{h:opts.first||'שנה',key:'y'}],rows=[],totals={y:opts.totLabel||'סך הכול'};
+ series.forEach(function(s,i){cols.push({h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '<span class="na">אין נתון</span>';var t=r.t;return (opts.fmt||f0)(v)+(series.length>1&&t?'<small>'+pc(v,t)+'</small>':'');}});});
+ if(series.length>1)cols.push({h:'סך הכול',key:'t',num:true,fmt:function(v){return v==null?'—':(opts.fmt||f0)(v);}});
+ labels.forEach(function(l,j){var r={y:String(l)},t=null;series.forEach(function(s,i){r['s'+i]=s.v[j];if(s.v[j]!=null)t=(t||0)+s.v[j];});r.t=t;rows.push(r);});
+ series.forEach(function(s,i){totals['s'+i]=opts.avg?(sum(s.v)/s.v.filter(function(v){return v!=null;}).length):sum(s.v);});
+ totals.t=series.length>1?sum(rows.map(function(r){return r.t;})):null;
+ if(opts.avg)totals.y='ממוצע'+(opts.avgWhy?' ('+opts.avgWhy+')':'');
+ var cardify=labels.length>6;
+ if(labels.length>10&&opts.split){host.innerHTML='';var blocks=opts.split(labels);blocks.forEach(function(bk){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},esc(bk.t)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+   var rr=rows.slice(bk.a,bk.b),tt={y:'סך '+bk.t};series.forEach(function(s,i){tt['s'+i]=sum(rr.map(function(r){return r['s'+i];}));});tt.t=series.length>1?sum(rr.map(function(r){return r.t;})):null;table(sub,cols,rr,tt,{cardify:true});});return;}
+ table(host,cols,rows,totals,{cardify:cardify});}
+
+/* ===================== BAR LIST ===================== */
+function barList(host,items,opts){opts=opts||{};var mode=host._mode||'desc';
+ function draw(){host.innerHTML='';host.classList.add('mvb');var done=host.classList.contains('in');
+  var ctl=el('div',{cls:'ctl'});ctl.appendChild(el('span',{cls:'lab'},'מיון'));var sg=el('span',{cls:'seg'});[['desc','גדול לקטן'],['asc','קטן לגדול'],['az','א–ת']].forEach(function(m){var b=el('button',{'aria-pressed':String(mode===m[0])},m[1]);b.onclick=function(){mode=host._mode=m[0];draw();};sg.appendChild(b);});ctl.appendChild(sg);host.appendChild(ctl);
+  var hdr=el('div',{cls:'row colh'},'<span>'+esc(opts.lh||'')+'</span><span></span><span class="bv" style="font-weight:400">'+esc(opts.vh||'ערך')+'</span><span class="pc">% מהסך</span>');host.appendChild(hdr);
+  var tot=sum(items.map(function(x){return x.v;})),mx=Math.max.apply(null,items.map(function(x){return x.v;}));
+  var arr=items.slice();if(mode==='desc')arr.sort(function(a,b){return b.v-a.v;});else if(mode==='asc')arr.sort(function(a,b){return a.v-b.v;});else arr.sort(function(a,b){return a.n.localeCompare(b.n,'he');});
+  arr.forEach(function(x,i){var r=el('div',{cls:'row',style:'--i:'+i,title:x.tip||''});r.innerHTML='<span>'+esc(x.n)+(x.calc?' <span class="na">*</span>':'')+'</span><span class="trk"><span class="fl" style="display:block;width:'+(x.v/mx*100).toFixed(1)+'%;background:'+(x.c||C.blue)+'"></span>'+(x.part!=null?'<span class="fl" style="display:block;position:absolute;top:0;right:0;height:100%;width:'+(x.part/mx*100).toFixed(1)+'%;background:'+C.sand+'"></span>':'')+'</span><span class="bv">'+(opts.fmt||f0)(x.v)+'</span><span class="pc">'+pc(x.v,tot)+'</span>';host.appendChild(r);});
+  var t=el('div',{cls:'row tot'});t.innerHTML='<span>סך הכול</span><span></span><span class="bv">'+(opts.fmt||f0)(tot)+'</span><span class="pc">100%</span>';host.appendChild(t);
+  if(opts.note)host.appendChild(el('div',{cls:'cap',style:'border:0;padding-top:4px;font-size:12px;color:var(--mut)'},opts.note));
+  if(done)host.classList.add('in');else MV.arm(host);}
+ draw();}
+
+/* ===================== DONUT ===================== */
+function donut(host,items,opts){opts=opts||{};host.innerHTML='';host.classList.add('mvd');var tot=sum(items.map(function(x){return x.v;}));
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 120 120');svg.setAttribute('role','img');svg.setAttribute('aria-label',opts.label||'תרשים עוגה');
+ var a0=-Math.PI/2,R=46,r=28;
+ var sel=host._sel;
+ items.forEach(function(x,i){var f=x.v/tot,a1=a0+f*2*Math.PI,large=f>0.5?1:0;
+  var p=document.createElementNS(ns,'path');var cx=60,cy=60,rm=(R+r)/2;
+  var d='M'+(cx+rm*Math.cos(a0))+' '+(cy+rm*Math.sin(a0))+' A'+rm+' '+rm+' 0 '+large+' 1 '+(cx+rm*Math.cos(a1-0.0001))+' '+(cy+rm*Math.sin(a1-0.0001));
+  p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',x.c);p.setAttribute('stroke-width',R-r);p.setAttribute('pathLength','100');p.setAttribute('stroke-dasharray','100 100');p.setAttribute('class','arc');p.style.setProperty('--i',i);
+  if(sel&&!sel.has(i))p.setAttribute('stroke-opacity','.18');
+  var ttl=document.createElementNS(ns,'title');ttl.textContent=x.n+': '+(opts.fmt||f1)(x.v)+' · '+pc(x.v,tot)+' מסך '+(opts.fmt||f1)(tot);p.appendChild(ttl);
+  p.style.cursor='pointer';p.addEventListener('click',function(){if(sel)sel.click(i);});svg.appendChild(p);a0=a1;});
+ host.appendChild(svg);
+ var lg=el('div',{cls:'lg'});items.forEach(function(x,i){var b=el('button',{'aria-label':x.n},'<i style="background:'+x.c+'"></i>');b.onclick=function(){if(sel)sel.click(i);};lg.appendChild(b);lg.appendChild(el('span',null,esc(x.n)+(x.calc?' <span class="na">*</span>':'')));lg.appendChild(el('span',{cls:'v tv'},(opts.fmt||f1)(x.v)));lg.appendChild(el('span',{cls:'p tv'},pc(x.v,tot)));});
+ lg.appendChild(el('span',{cls:'t'},''));lg.appendChild(el('span',{cls:'t'},'סך הכול'));lg.appendChild(el('span',{cls:'t v tv'},(opts.fmt||f1)(tot)));lg.appendChild(el('span',{cls:'t p tv'},'100%'));
+ host.appendChild(lg);MV.arm(host);}
+
+/* ===================== 100% STACK ===================== */
+function stack100(host,cols,segs){host.innerHTML='';cols.forEach(function(c,i){var col=el('div',{cls:'col'}),bar=el('div',{cls:'bar'});segs.forEach(function(s){var v=c[s.k];var g=el('div',{cls:'sg',style:'flex:'+v+' 0 0;background:'+s.c+';--i:'+i,title:s.n+' '+c.y+': '+f1(v)+'%'},v>=8?'<span>'+f1(v)+'%</span>':'');bar.appendChild(g);});col.appendChild(bar);col.appendChild(el('div',{cls:'yr'},esc(c.y)));host.appendChild(col);});MV.arm(host);}
+
+/* ===================== TREEMAP (squarified) ===================== */
+function treemap(host,items,opts){host.innerHTML='';var W=100,H=100,tot=sum(items.map(function(x){return x.v;}));var arr=items.slice().sort(function(a,b){return b.v-a.v;}),out=[];
+ function worst(row,w){var s=sum(row.map(function(r){return r.a;})),mx=Math.max.apply(null,row.map(function(r){return r.a;})),mn=Math.min.apply(null,row.map(function(r){return r.a;}));return Math.max(w*w*mx/(s*s),(s*s)/(w*w*mn));}
+ function lay(row,x,y,w,h){var s=sum(row.map(function(r){return r.a;}));if(w>=h){var cw=s/h,yy=y;row.forEach(function(r){var rh=r.a/cw;out.push({it:r.it,x:x,y:yy,w:cw,h:rh});yy+=rh;});return [x+cw,y,w-cw,h];}else{var ch=s/w,xx=x;row.forEach(function(r){var rw=r.a/ch;out.push({it:r.it,x:xx,y:y,w:rw,h:ch});xx+=rw;});return [x,y+ch,w,h-ch];}}
+ var rects=arr.map(function(it){return {it:it,a:it.v/tot*W*H};}),x=0,y=0,w=W,h=H,row=[];
+ while(rects.length){var c=rects[0],side=Math.min(w,h);if(!row.length||worst(row.concat([c]),side)<=worst(row,side)){row.push(c);rects.shift();}else{var r=lay(row,x,y,w,h);x=r[0];y=r[1];w=r[2];h=r[3];row=[];}}
+ if(row.length)lay(row,x,y,w,h);
+ out.forEach(function(o,i){var d=el('div',{cls:'c',style:'left:'+o.x+'%;top:'+o.y+'%;width:'+o.w+'%;height:'+o.h+'%;background:'+o.it.c+';--i:'+i,title:o.it.n+': '+(opts.fmt||f0)(o.it.v)+' · '+pc(o.it.v,tot)+(o.it.tip?' · '+o.it.tip:'')});
+  var ar=o.w*o.h;d.innerHTML=(ar>150&&o.w>14?'<b>'+esc(o.it.n)+'</b><span>'+(opts.fmt||f0)(o.it.v)+' · '+pc(o.it.v,tot)+'</span>':ar>45&&o.w>9?'<span>'+esc(o.it.n)+'</span>':'');host.appendChild(d);});
+ MV.arm(host);}
+
+/* ===================== MARKET TAB ===================== */
+function kpis(host,list){host.innerHTML='';list.forEach(function(k){host.appendChild(el('div',{cls:'kpi '+(k.cls||'')},'<div class="kl">'+k.l+'</div><div class="kv">'+k.v+'</div><div class="kn">'+k.n+'</div>'));});MV.rows(host);}
+
+
+/* ===================== GENERIC SECTOR ENGINE v1 (Assaf Market Research) ===================== */
+var G={"id": "cn", "file": "construction.html", "navLabel": "בנייה ותשתיות", "h1": "בנייה, קבלנות ותשתיות בישראל", "lead": {"h": "שיא של 80 אלף התחלות בנייה, אבל מי שבונה השתנה: פחות פלסטינים, יותר עובדים זרים, ואשראי שגדל מהר מהמכירות", "p": "היקף ההשקעה בבנייה, התחלות וגמר בנייה, תשתיות לפי סוג, עובדים, אשראי, סבסוד ואזורים, וארבע חברות ציבוריות: שיכון ובינוי, אלקטרה, דניה סיבוס ואשטרום. הדשבורד מודד את מי שבונה (קבלנים, תשתיות, עובדים); מחירי הדירות והעסקאות נמצאים בדשבורד הנדל\"ן. הכותרת היא פרשנות.", "eyebrow": "שוק · נתונים עד Q3 2026"}, "kpis": [{"l": "גודל השוק: השקעה גולמית בבינוי 2024", "v": "₪220.3 מיליארד", "n": "מגורים 49.2%, שלא למגורים 31.3%, הנדסה אזרחית 19.5% (הלמ\"ס) 🟢", "cls": "info"}, {"l": "התחלות בנייה 2025", "v": "80,010 דירות", "n": "+14.6%, השיא מאז 1991 (הלמ\"ס, 19.03.2026) 🟢"}, {"l": "דירות בבנייה פעילה", "v": "~208 אלף", "n": "סוף 2025; 124 אלף ב-2018 (הלמ\"ס) 🟡"}, {"l": "השקעה בתשתיות 2025", "v": "~₪53 מיליארד", "n": "2.0% מהתוצר, מול 2.5% לפני חמש שנים (בוני הארץ) 🟡"}, {"l": "אשראי בנקאי לבינוי ונדל\"ן", "v": "₪366 מיליארד", "n": "סוף 2025, +14%; מזה ליווי בנייה למגורים ₪69 מיליארד (+40%) 🟢", "cls": "warn"}, {"l": "מועסקים בענף", "v": "~330 אלף", "n": "08.2026, אחרי שיא של ~387 אלף בסוף 2025 (בוני הארץ; האוצר) 🟡"}], "sections": [{"type": "part", "n": "1", "t": "כמה בונים, ומה"}, {"id": "starts", "nav": "התחלות וגמר", "type": "chart", "kind": "line", "title": "היתרים, התחלות וגמר בנייה, 2018–2025", "sub": "אלפי דירות בשנה. נתוני הלמ\"ס כפי שהם מופיעים במאגר הפתוח (עודכנו 11.2026), ולכן שונים מעט מההודעה של 03.2026.", "labels": ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], "unit": "אלפי דירות", "dec": 1, "table": "flow", "series": [{"n": "היתרים", "c": "#4e8fe0", "v": [52.3, 57.0, 54.0, 73.7, 77.4, 73.0, 79.3, 80.8]}, {"n": "התחלות בנייה", "c": "#f29a4a", "v": [55.9, 56.6, 56.7, 64.6, 69.6, 65.3, 70.9, 80.6]}, {"n": "גמר בנייה", "c": "#2fb59a", "v": [52.8, 53.3, 50.4, 47.1, 53.4, 61.1, 54.5, 60.4]}], "cap": "הלמ\"ס, התחלות וגמר בנייה, דרך govil.ai (מאגר אזרחי, עודכן 10.11.2026) 🟡; ההודעה הרשמית לשנת 2025: 80,010 התחלות, 59,750 גמר 🟢", "read": "ההתחלות עלו ב-44% מ-2018, אבל הגמר עלה רק ב-14%. הפער נשאר באתרים: יותר דירות נבנות במקביל, וכל דירה נבנית יותר זמן, 37.8 חודשים בממוצע ב-2025 מול 34.3 ב-2024."}, {"id": "under", "nav": "בבנייה פעילה", "type": "chart", "kind": "line", "title": "דירות בבנייה פעילה בסוף השנה", "sub": "אלפי דירות.", "labels": ["2019", "2020", "2021", "2022", "2023", "2024", "2025"], "unit": "אלפי דירות", "dec": 1, "series": [{"n": "בבנייה פעילה", "c": "#a070e0", "v": [127.2, 133.2, 150.8, 167.7, 171.6, 188.0, 208.1]}], "cap": "הלמ\"ס דרך govil.ai 🟡", "read": "מספר הדירות בבנייה עלה ב-64% משנת 2019. זה המלאי שהענף צריך לסיים, והוא נשען על עובדים, אשראי ומכירות שכולם במתח."}, {"id": "inv", "nav": "השקעה לפי סוג", "type": "tm", "pie": true, "pieLabel": "השקעה 2024", "title": "השקעה גולמית בבינוי לפי סוג, 2024", "sub": "מיליארדי ₪, מחירים שוטפים. הסכומים חושבו מהאחוזים שפרסמה הלמ\"ס מתוך ₪220.3 מיליארד.", "u": "מיליארדי ₪", "dec": 1, "colN": "סוג", "colV": "מיליארדי ₪", "totN": "סך ההשקעה", "items": [{"n": "בנייה למגורים", "v": 108.4, "c": "#4e8fe0", "note": "49.2%"}, {"n": "בנייה שלא למגורים", "v": 69.0, "c": "#f29a4a", "note": "31.3%"}, {"n": "עבודות הנדסה אזרחית", "v": 42.9, "c": "#2fb59a", "note": "19.5%"}], "cap": "הלמ\"ס, שנתון סטטיסטי 2025, פרק 20 🟢; הסכומים חושבו 🟡", "read": "חצי מההשקעה היא דירות. בנק ישראל מעריך שההשקעה בבנייה עלתה ב-11.6% ב-2025, אבל עדיין נמוכה ב-13.8% מהמגמה שלפני המלחמה."}, {"id": "infra", "nav": "תשתיות", "type": "tm", "title": "השקעה בתשתיות לפי סוג, 2025", "sub": "מיליארדי ₪, ~₪53 מיליארד בסך הכול.", "u": "מיליארדי ₪", "dec": 1, "colN": "תשתית", "colV": "מיליארדי ₪", "totN": "סך התשתיות", "items": [{"n": "אנרגיה", "v": 17.2, "c": "#ecd572"}, {"n": "כבישים", "v": 14.5, "c": "#4e8fe0", "note": "10.6 ב-2021"}, {"n": "תחבורה אחרת (רכבות, רק\"ל)", "v": 13.5, "c": "#a070e0"}, {"n": "מים", "v": 4.9, "c": "#5ec8e0"}, {"n": "תקשורת", "v": 2.9, "c": "#e5566a"}], "cap": "התאחדות בוני הארץ, סקירה כלכלית 09.2026 🟡", "read": "האנרגיה היא הרכיב הגדול ביותר. ההשקעה בתשתיות עלתה בכ-18% בשקלים מאז 2021, אבל ירדה מ-2.5% ל-2.0% מהתוצר."}, {"id": "renew", "nav": "מי בונה ולמה", "type": "table", "title": "מטרת הבנייה והתחדשות עירונית, 2025", "sub": "דירות שהחלה בנייתן.", "sort": false, "cols": [{"h": "קבוצה", "k": "m"}, {"h": "דירות", "k": "v", "num": true, "dec": 0}, {"h": "הערה", "k": "h"}], "rows": [{"m": "למכירה", "v": 56170, "h": "70.2% מההתחלות (חישוב מ-80,010)"}, {"m": "   מזה בסבסוד ממשלתי", "v": 8820, "h": "15.7% מהדירות למכירה"}, {"m": "לא למכירה", "v": 23840, "h": "29.8%: בנייה עצמית 47.4%, קומבינציה 22.5%, השכרה 16.0%"}, {"m": "הריסה ובנייה מחדש", "v": 17800, "h": "51.8% בתל אביב, 27.1% במרכז"}, {"m": "תוספות לבניינים קיימים", "v": 4780, "h": "47.1% בתמ\"א 38"}, {"m": "דירות שנהרסו", "v": 5750, "h": "התחלות נטו: ~74,260"}], "total": {"m": "סך התחלות הבנייה", "v": 80010, "h": "למכירה + לא למכירה = 80,010"}, "cap": "הלמ\"ס, התחלות וגמר בנייה 2025, 19.03.2026 🟢; הסכומים למכירה ולא למכירה חושבו 🟡", "read": "כמעט כל רבע מההתחלות הוא התחדשות עירונית, ורובה בגוש דן. הבנייה החדשה בפריפריה נשענת על סבסוד."}, {"type": "part", "n": "2", "t": "עובדים, אשראי, סבסוד ואזורים"}, {"id": "labor", "nav": "עובדים", "type": "tm", "pie": true, "pieLabel": "Q1 2025", "title": "מי עובד בבנייה, Q1 2025", "sub": "אלפי מועסקים, ~337 אלף בסך הכול. לפני המלחמה היו בענף כ-109 אלף פלסטינים.", "u": "אלפי מועסקים", "dec": 0, "colN": "קבוצה", "colV": "אלפים", "totN": "סך המועסקים", "items": [{"n": "ישראלים יהודים ואחרים", "v": 138, "c": "#4e8fe0"}, {"n": "ערבים ישראלים", "v": 116, "c": "#f29a4a"}, {"n": "עובדים זרים", "v": 62, "c": "#2fb59a"}, {"n": "פלסטינים", "v": 21, "c": "#a070e0", "note": "109 אלף לפני המלחמה"}], "cap": "אגף הכלכלן הראשי באוצר, דרך מרכז הנדל\"ן וגלובס, 2025 🟡", "read": "הפלסטינים ירדו מכ-31% מהעובדים ל-6%. את מקומם תפסו ערבים ישראלים ועובדים זרים, והענף חזר כמעט לגודלו הקודם."}, {"id": "labor2", "nav": "שוק העבודה", "type": "table", "title": "שוק העבודה בבנייה, 2025–2026", "sub": "כל שורה עם המקור ותאריכו.", "sort": false, "cols": [{"h": "מדד", "k": "m"}, {"h": "ערך", "k": "v"}, {"h": "מקור", "k": "s"}], "rows": [{"m": "שיא המועסקים", "v": "~387 אלף בסוף 2025, 8% מעל ערב המלחמה", "s": "אגף הכלכלן הראשי דרך Bizportal 🟡"}, {"m": "ישראלים בענף", "v": "~284 אלף (12.2025) → ~235 אלף (06.2026), ‎−17%", "s": "אגף הכלכלן הראשי דרך Bizportal 🟡"}, {"m": "עובדים מחו\"ל", "v": "~89 אלף ב-Q2 2026, 26% מהענף; 9% ערב המלחמה", "s": "אגף הכלכלן הראשי דרך Bizportal 🟡"}, {"m": "מכסת הענף כולל פלסטינים", "v": "~116 אלף (08.2026), ~27 אלף מעל המאוישים", "s": "Bizportal 🟡"}, {"m": "מועסקים באוגוסט 2026", "v": "~330 אלף: ~254 אלף ישראלים, ~77 אלף זרים", "s": "התאחדות בוני הארץ, 19.10.2026 🟡"}, {"m": "עובדים זרים חוקיים באתרים", "v": "~77.5 אלף (Q3 2026); עוד ~16 אלף בלי היתר", "s": "רשות האוכלוסין דרך Bizportal; בוני הארץ 🟡"}], "total": {"m": "סך: 6 מדדים", "v": "", "s": ""}, "read": "הענף איבד כ-50 אלף ישראלים בחצי שנה. האוצר ממליץ לבחון מחדש את הרחבת המכסות, כי העובדים הזרים מחליפים ישראלים ולא רק פלסטינים."}, {"id": "credit", "nav": "אשראי", "type": "table", "title": "אשראי לבינוי ונדל\"ן", "sub": "חמש הקבוצות הבנקאיות הגדולות, סוף 2025, אלא אם צוין אחרת.", "sort": false, "cols": [{"h": "מדד", "k": "m"}, {"h": "ערך", "k": "v"}, {"h": "מקור", "k": "s"}], "rows": [{"m": "אשראי מאזני לבינוי ונדל\"ן", "v": "₪366 מיליארד, +14%", "s": "בנק ישראל, סקירת הבנקאות 2025 🟢"}, {"m": "מזה ליווי פרויקטים למגורים", "v": "₪69 מיליארד, +40% (₪49 מיליארד ב-2024)", "s": "בנק ישראל, 12.05.2026 🟢"}, {"m": "אשראי לקרקעות", "v": "₪104 מיליארד, +6%", "s": "בנק ישראל, 12.05.2026 🟢"}, {"m": "משקל הענף בחוב העסקי לבנקים", "v": "38.3%", "s": "בנק ישראל, דין וחשבון 2025, לוח ד'-2 🟢"}, {"m": "יחס כושר ספיגה ממוצע בפרויקטים", "v": "~58%, ירידה של 12 נקודות", "s": "בנק ישראל, 12.05.2026 🟢"}, {"m": "מימון חוץ-בנקאי לנדל\"ן", "v": "₪15.2 מיליארד (₪5.3 מיליארד ב-2023)", "s": "בנק ישראל דרך מרכז הנדל\"ן 🟡"}, {"m": "אשראי עסקי לדיור ובנייה, Q2 2026", "v": "~₪678 מיליארד, 25.6% מהאשראי הבנקאי", "s": "התאחדות בוני הארץ, 19.10.2026 🟡"}], "total": {"m": "סך: 7 מדדים", "v": "", "s": ""}, "read": "האשראי לליווי גדל ב-40% בשנה שבה המכירות האטו. היזמים מממנים מבצעי \"20/80\" בכסף של הבנק, והמרווח לספיגת ירידת מחירים הצטמצם."}, {"id": "sub", "nav": "סבסוד ומדיניות", "type": "table", "title": "סבסוד, קרקע ומדיניות", "sub": "כל שורה עם המקור ותאריכו.", "sort": false, "cols": [{"h": "מדד", "k": "m"}, {"h": "ערך", "k": "v"}, {"h": "מקור", "k": "s"}], "rows": [{"m": "דירות בסבסוד ממשלתי שהחלו ב-2025", "v": "~8,820, 15.7% מהדירות למכירה", "s": "הלמ\"ס, 19.03.2026 🟢"}, {"m": "תוכנית להאצת הבנייה", "v": "~₪1.4 מיליארד, מזה ₪750 מיליון לסבסוד פיתוח באזורי עדיפות", "s": "מרכז הנדל\"ן 🟡"}, {"m": "מחירי קרקע במכרזי רמ\"י, 2026", "v": "~50% מתחת לממוצע 2024–2025", "s": "התאחדות בוני הארץ, 19.10.2026 🟡"}, {"m": "מלאי דירות חדשות שלא נמכרו", "v": "~85–86 אלף (09.2026); ~83 אלף בסוף 2025", "s": "בוני הארץ; בנק ישראל 🟡"}, {"m": "מדד תשומות הבנייה למגורים", "v": "+2.9% ב-2024, +5.1% ב-2025", "s": "הלמ\"ס דרך תשקיף גפן חוצצים (מאיה) 🟡"}, {"m": "משך בנייה ממוצע (משוקלל)", "v": "37.8 חודשים ב-2025, 34.3 ב-2024", "s": "הלמ\"ס, 19.03.2026 🟢"}], "total": {"m": "סך: 6 מדדים", "v": "", "s": ""}, "read": "המדינה מוכרת קרקע בחצי מחיר ומסבסדת פיתוח, בזמן שהמלאי הלא-מכור בשיא. זה מגדיל היצע בדיוק כשהביקוש לדירות חדשות חלש."}, {"id": "geo", "nav": "אזורים", "type": "tm", "title": "התחלות בנייה לפי מחוז, יולי 2025–יוני 2026", "sub": "דירות, 76,040 בסך הכול.", "u": "דירות", "dec": 0, "colN": "מחוז", "colV": "דירות", "totN": "סך ההתחלות", "items": [{"n": "מרכז", "v": 19237, "c": "#4e8fe0", "note": "‎−4.5% בשנה"}, {"n": "תל אביב", "v": 17395, "c": "#f29a4a", "note": "+9.8%"}, {"n": "דרום", "v": 13989, "c": "#2fb59a", "note": "‎−6.5%"}, {"n": "צפון", "v": 8873, "c": "#a070e0", "note": "‎−16.4%"}, {"n": "חיפה", "v": 8795, "c": "#9bd65f", "note": "+2.1%"}, {"n": "ירושלים", "v": 6357, "c": "#e5566a", "note": "‎−36.2%"}, {"n": "יהודה ושומרון", "v": 1394, "c": "#ecd572", "note": "‎−13.5%"}], "cap": "הלמ\"ס דרך govil.ai, 17.09.2026 🟡", "read": "המרכז ותל אביב הם 48% מההתחלות. ירושלים ירדה בשליש בשנה, ושם גם יש הכי פחות התחלות ביחס להיתרים."}, {"type": "part", "n": "3", "t": "מה לא רואים במבט ראשון"}, {"id": "hidden", "nav": "זוויות נסתרות", "type": "cards", "title": "זוויות נסתרות", "sub": "עובדה עם מקור, פרשנות וסיכון.", "items": [{"h": "הבנק מממן את מבצעי היזמים", "f": "ליווי בנייה למגורים ₪69 מיליארד, +40% ב-2025 (בנק ישראל) 🟢", "i": "מבצעי \"20/80\" דוחים את רוב התשלום לסוף, והיזם מגשר באשראי. הסיכון עובר מהקונה לבנק.", "r": "ירידת מחירים שתפגוש פרויקטים עם כושר ספיגה נמוך."}, {"h": "העובדים הזרים מחליפים ישראלים", "f": "כ-50 אלף ישראלים יצאו מהענף בחצי שנה, והזרים כבר 26% (אגף הכלכלן הראשי) 🟡", "i": "המכסות נועדו להחליף פלסטינים, אבל בפועל דוחקות גם ישראלים.", "r": "תלות ארוכה בעובדים זרים, כמו בסיעוד ובחקלאות."}, {"h": "הבנייה נמשכת יותר זמן", "f": "37.8 חודשים בממוצע ב-2025 מול 34.3 ב-2024 (הלמ\"ס) 🟢", "i": "כל חודש נוסף הוא ריבית, פיקוח ומדד תשומות שהיזם משלם.", "r": "שחיקת רווחיות הקבלנים, כמו בהפסדי שיכון ובינוי ואשטרום."}, {"h": "התשתיות קטנות ביחס לתוצר", "f": "~2.0% מהתוצר ב-2025 מול 2.5% לפני חמש שנים (בוני הארץ) 🟡", "i": "הכבישים והרכבות לא מדביקים את קצב הבנייה למגורים.", "r": "שכונות חדשות בלי תחבורה, ופקקים שמורידים פריון."}, {"h": "צבר של קבלן אחד גדול מהכנסות שנה", "f": "צבר העבודות של אלקטרה ~₪39.4 מיליארד (Bizportal, 25.05.2026) 🟡", "i": "לקבלנים הגדולים עבודה לשנים, אבל הרווח הגולמי עליה נמוך.", "r": "מחירי תשומות ועבודה שעולים אחרי החתימה."}]}, {"id": "links", "type": "links", "title": "קשרים לשווקים אחרים", "sub": "סינון לפי שוק בלחיצה.", "items": [{"s": "נדל\"ן", "href": "realestate.html", "t": "ביקוש", "d": "מחירי דירות, עסקאות ומשכנתאות 🟢", "w": "מי קונה את מה שנבנה"}, {"s": "בנקאות", "href": "banks.html", "t": "מימון", "d": "38.3% מהחוב העסקי לבנקים 🟢", "w": "הסיכון בבנקים"}, {"s": "אשראי חוץ-בנקאי", "href": "nonbank-credit.html", "t": "מימון", "d": "₪15.2 מיליארד מימון נדל\"ן חוץ-בנקאי 🟡", "w": "מימון ביניים ליזמים"}, {"s": "תעשייה וייצור", "href": "manufacturing.html", "t": "תשומה", "d": "מלט, מתכת, מינרלים וחומרי בנייה 🟠", "w": "עלויות הבנייה"}, {"s": "ממשלה ורשויות", "href": "government.html", "t": "לקוח", "d": "מכרזי תשתיות וקרקע של רמ\"י 🟢", "w": "הלקוח הגדול בתשתיות"}, {"s": "אנרגיה", "href": "energy.html", "t": "תשתיות", "d": "₪17.2 מיליארד השקעה באנרגיה ב-2025 🟡", "w": "הרכיב הגדול בתשתיות"}]}, {"id": "src", "nav": "מקורות", "type": "src", "title": "מקורות", "rows": [{"s": "הלמ\"ס, התחלות וגמר בנייה, סיכום 2025 (הודעה 089/2026)", "w": "היתרים, התחלות, גמר, מטרה, התחדשות, משך בנייה", "p": "2025", "d": "19.03.2026", "u": "https://www.cbs.gov.il/he/mediarelease/DocLib/2026/089/04_26_089b.pdf"}, {"s": "הלמ\"ס, שנתון סטטיסטי 2025 (הודעה 304/2025)", "w": "השקעה גולמית בבינוי לפי סוג", "p": "2024", "d": "17.09.2025", "u": "https://www.cbs.gov.il/he/mediarelease/DocLib/2025/304/11_25_304b.pdf"}, {"s": "הלמ\"ס דרך govil.ai: התחלות וגמר בנייה", "w": "סדרה שנתית 2018–2025, מחוזות", "p": "2018–06.2026", "d": "עודכן 10.11.2026", "u": "https://govil.ai/datasets/%D7%94%D7%AA%D7%97%D7%9C%D7%95%D7%AA-%D7%95%D7%92%D7%9E%D7%A8-%D7%91%D7%A0%D7%99%D7%99%D7%94-construction-starts/"}, {"s": "בנק ישראל: התפתחות האשראי בענף הבינוי והנדל\"ן", "w": "ליווי, קרקעות, כושר ספיגה", "p": "2025", "d": "12.05.2026", "u": "https://www.boi.org.il/publications/pressreleases/12-05-2026/"}, {"s": "בנק ישראל, דין וחשבון 2025, פרק ד'", "w": "משקל הענף בחוב העסקי", "p": "2025", "d": "03.2026", "u": "https://boi.org.il/media/c4gf00sz/chap-4-2025.pdf"}, {"s": "בנק ישראל, דין וחשבון 2025 (עותק הכנסת)", "w": "השקעה בבנייה +11.6%, ‎−13.8% מהמגמה", "p": "2025", "d": "03.2026", "u": "https://fs.knesset.gov.il/25/SecondaryLaw/25_scl_rp_12092860.pdf"}, {"s": "התאחדות בוני הארץ, סקירה כלכלית של ענף הבנייה, ספטמבר 2026", "w": "תשתיות, עובדים, מלאי, תשומות, קרקע", "p": "2021–08.2026", "d": "19.10.2026", "u": "https://www.acb.org.il/wp-content/uploads/2026/10/%D7%A1%D7%A7%D7%99%D7%A8%D7%94-%D7%9B%D7%9C%D7%9B%D7%9C%D7%99%D7%AA-%D7%A9%D7%9C-%D7%A2%D7%A0%D7%A3-%D7%94%D7%91%D7%A0%D7%99%D7%94-%E2%80%93-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf"}, {"s": "מרכז הנדל\"ן: סקירת אגף הכלכלן הראשי, Q1 2025", "w": "מועסקים לפי קבוצה", "p": "Q1 2025", "d": "2025", "u": "https://www.nadlancenter.co.il/article/12347"}, {"s": "גלובס: סקירת האוצר על פועלים פלסטינים", "w": "21 אלף פלסטינים, 109 אלף לפני המלחמה", "p": "Q1 2025", "d": "2025", "u": "https://www.globes.co.il/news/article.aspx?did=1001513819"}, {"s": "Bizportal: ישראלים שיצאו מענף הבנייה (אגף הכלכלן הראשי)", "w": "שיא 387 אלף, ישראלים, זרים", "p": "12.2025–06.2026", "d": "2026", "u": "https://www.bizportal.co.il/realestates/news/article/20048758"}, {"s": "Bizportal: עובדים זרים בבנייה (רשות האוכלוסין)", "w": "77.5 אלף זרים, מכסה 116 אלף", "p": "Q3 2026", "d": "2026", "u": "https://www.bizportal.co.il/realestates/news/article/20049639"}, {"s": "מרכז הנדל\"ן: אשראי בנקאי לנדל\"ן", "w": "₪366 מיליארד, חוץ-בנקאי ₪15.2 מיליארד", "p": "2025", "d": "2026", "u": "https://www.nadlancenter.co.il/article/14532"}, {"s": "מרכז הנדל\"ן: תוכנית ₪1.4 מיליארד להאצת הבנייה", "w": "פירוט הצעדים", "p": "2025", "d": "2025", "u": "https://www.nadlancenter.co.il/article/13082"}, {"s": "גפן חוצצים, תשקיף 2025 (מאיה)", "w": "מדד תשומות הבנייה 2024–2025", "p": "2024–2025", "d": "2026", "u": "https://mayafiles.tase.co.il/rpdf/1727001-1728000/P1727815-01.pdf"}, {"s": "Bizportal, טבלאות הדוחות", "w": "4 חברות", "p": "Q3 2025–Q3 2026", "d": "נמשך 07.12.2026", "u": "https://www.bizportal.co.il/"}]}], "companies": {"lead": {"h": "ארבעה קבלנים גדולים, ורווח דק", "p": "שיכון ובינוי, אלקטרה, דניה סיבוס ואשטרום: הכנסות ורווח נקי לרבעון מ-Bizportal, בשקלים. רווח נקי = סך הרווח כולל זכויות מיעוט. לחלק מהחברות פעילות נוספת (נדל\"ן, מיזוג, חומרי בנייה, חו\"ל), כך שלא כל ההכנסה היא קבלנות בישראל.", "eyebrow": "חברות · עד Q3 2026"}, "Q": ["Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026", "Q3 2026"], "cur": "₪", "unitS": "מ׳", "unitL": "מיליוני ₪", "cap": "Bizportal, טבלאות הדוחות 🟢", "co": [{"n": "אלקטרה", "seg": "מיזוג, חשמל, מעליות, קבלנות ושירותים", "c": "#4e8fe0", "rev": [3474, 3695, 3853, 3995, 4166], "net": [35, 46, 60, 109, 35], "own": [23, 34, 44, 93, 20]}, {"n": "שיכון ובינוי", "seg": "תשתיות, קבלנות, יזמות וזכיינות", "c": "#f29a4a", "rev": [2365, 2293, 2056, 2292, 2392], "net": [55, -241, -360, 229, 357], "own": [57, -210, -364, 241, 296]}, {"n": "דניה סיבוס", "seg": "קבלנות למגורים, שלא למגורים ותשתיות", "c": "#2fb59a", "rev": [1608.2, 1564.2, 1622.4, 1648.1, 1854.3], "net": [41.9, 42.5, 40.5, 35.3, 30.4], "own": [41.9, 43.8, 40.4, 35.3, 30.7]}, {"n": "אשטרום", "seg": "קבלנות, תעשיות, מגורים להשכרה וזכיינות", "c": "#a070e0", "rev": [1178.6, 1211.6, 1122.4, 1251.9, 1271.8], "net": [36.7, 152.1, -39.6, -76.0, -16.2], "own": [33.7, 141.1, -37.1, -77.8, -19.1]}], "notes": ["רווח נקי = \"סך רווח נקי\" בטבלת Bizportal; \"מיוחס לבעלים\" = שורת \"רווח נקי\".", "הכנסות שיכון ובינוי ב-Q4 2025 עודכנו ל-₪2,293 מיליון בטבלה העדכנית (₪2,273 מיליון בגרסה קודמת של העמוד).", "אלקטרה כוללת פעילויות שאינן בנייה (מיזוג אוויר, שירותים, לוגיסטיקה).", "החברות לא הושוו להודעות התוצאות בתור הזה: לא אומת מול מקור שני."]}, "concl": {"lead": {"h": "הענף בונה בשיא, אבל ממומן בהלוואות ונבנה בעובדים מיובאים", "p": "מסקנות, תחזית בשלושה תרחישים, מרשם סיכונים וסיכויים ותוכנית עבודה. התחזית והתוכנית הן אומדן ופרשנות (🟠)."}, "con": [{"h": "שיא בהתחלות, לא במכירות", "f": ["80,010 התחלות ב-2025 🟢", "מלאי לא-מכור ~85 אלף דירות 🟡"], "i": "הענף מתחיל לבנות יותר ממה שהשוק קונה. המלאי עולה, והבנייה נמשכת יותר זמן.", "r": "האטה חדה בהתחלות ב-2027."}, {"h": "הסיכון עבר לבנקים", "f": ["ליווי למגורים +40% ל-₪69 מיליארד 🟢", "כושר ספיגה ירד ל-~58% 🟢"], "i": "מבצעי המימון של היזמים נשענים על אשראי בנקאי. ירידת מחירים תפגע ביזמים ובבנקים יחד.", "r": "פרויקטים שייתקעו באמצע."}, {"h": "כוח האדם השתנה", "f": ["עובדים מחו\"ל 26% מהענף 🟡", "~50 אלף ישראלים יצאו בחצי שנה 🟡"], "i": "הענף כבר לא תלוי בפלסטינים, אבל תלוי במכסות ובחברות כוח אדם.", "r": "החלטת מדיניות אחת על מכסות."}, {"h": "הקבלנים מרוויחים מעט", "f": ["שולי רווח נקי של 2% ומטה אצל דניה ואלקטרה 🟢", "הפסדים בשיכון ובינוי ואשטרום ברבעונים האחרונים 🟢"], "i": "צבר גבוה לא אומר רווח. התשומות והעיכובים אוכלים את המרווח.", "r": "קריסת קבלני משנה קטנים."}], "fch": "תחזית: שלושה תרחישים", "fcsub": "התחלות בנייה ודירות בבנייה פעילה (אלפי דירות). אומדן ל-2026–2028.", "fccap": "הלמ\"ס", "fc": [{"n": "התחלות בנייה", "short": "התחלות", "labels": ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], "v": [55.9, 56.6, 56.7, 64.6, 69.6, 65.3, 70.9, 80.6], "fy": ["2026", "2027", "2028"], "g": {"bull": [0, 3, 3], "base": [-5, -3, 0], "bear": [-12, -10, -3]}, "histFrom": 0, "histTo": 7, "unit": "אלפי דירות", "dec": 1, "axdec": 0, "note": "קצב 4 הרבעונים עד Q2 2026: ~76 אלף."}, {"n": "דירות בבנייה פעילה", "short": "בבנייה", "labels": ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], "v": [124.2, 127.2, 133.2, 150.8, 167.7, 171.6, 188.0, 208.1], "fy": ["2026", "2027", "2028"], "g": {"bull": [5, 3, 2], "base": [3, 0, -2], "bear": [0, -5, -8]}, "histFrom": 0, "histTo": 7, "unit": "אלפי דירות", "dec": 1, "axdec": 0, "note": "יוני 2026: כ-217 אלף."}], "fca": [{"s": "חיובי", "a": "הורדות ריבית, התאוששות במכירות, עובדים זמינים", "m": "התחלות יציבות סביב 80 אלף; המלאי נספג"}, {"s": "בסיס", "a": "מכירות יציבות, מלאי גבוה, ירידה מתונה בהתחלות", "m": "התחלות ‎−5% ב-2026; בבנייה פעילה מתייצב"}, {"s": "שלילי", "a": "ירידת מחירים, הקשחת אשראי, מחסור בעובדים", "m": "התחלות ‎−12% ב-2026; פרויקטים נעצרים"}], "probs": "הסתברות (אומדן): חיובי 25% · בסיס 50% · שלילי 25% 🟠", "risk": [{"k": "סיכון", "n": "ירידת מחירי דירות", "p": 40, "i": 5, "d": "פגיעה ביזמים ובבנקים", "w": "מדד מחירי הדירות"}, {"k": "סיכון", "n": "מלאי לא-מכור גדל", "p": 55, "i": 4, "d": "עצירת פרויקטים", "w": "מלאי וחודשי היצע"}, {"k": "סיכון", "n": "מחסור בעובדים", "p": 45, "i": 4, "d": "עיכובים והתייקרות", "w": "מועסקים ומכסות"}, {"k": "סיכון", "n": "עליית תשומות", "p": 50, "i": 3, "d": "שחיקת רווחיות", "w": "מדד תשומות הבנייה"}, {"k": "סיכון", "n": "קריסת קבלני משנה", "p": 30, "i": 4, "d": "פרויקטים תקועים", "w": "הליכי חדלות פירעון"}, {"k": "סיכוי", "n": "הורדות ריבית", "p": 55, "i": 4, "d": "חזרת הביקוש", "w": "ריבית בנק ישראל"}, {"k": "סיכוי", "n": "גל תשתיות (מטרו, רכבות, אנרגיה)", "p": 60, "i": 4, "d": "עבודה לקבלני תשתיות", "w": "מכרזים שנחתמו"}, {"k": "סיכוי", "n": "התחדשות עירונית", "p": 60, "i": 3, "d": "ביקוש יציב בגוש דן", "w": "התחלות בפינוי-בינוי"}, {"k": "סיכוי", "n": "שיקום הצפון והדרום", "p": 50, "i": 3, "d": "בנייה ציבורית", "w": "תקציבי שיקום"}], "plan": [{"y": "2027", "w": "לקבלנים", "a": "להצמיד חוזים למדד תשומות; לצמצם חשיפה לפרויקטים עם מבצעי מימון.", "k": "שולי רווח גולמי"}, {"y": "2027", "w": "למשקיע", "a": "להעדיף קבלני תשתיות עם צבר ממשלתי על פני יזמי מגורים עם מלאי.", "k": "צבר מול מלאי"}, {"y": "2028", "w": "לממשלה", "a": "לחבר את קצב שיווק הקרקע למלאי ולמכירות; לקבוע מדיניות מכסות יציבה.", "k": "מלאי ביחס למכירות"}, {"y": "2029", "w": "לכל המשתתפים", "a": "לבחון מחדש לפי הריבית, המלאי וזמינות העובדים.", "k": "התחלות מול 2025"}, {"y": "שוטף", "w": "מעקב", "a": "כל רבעון: התחלות וגמר, מלאי, אשראי ליווי ודוחות 4 החברות.", "k": "עדכון הדשבורד"}], "gaps": [{"g": "תוצר ענף הבינוי בשקלים", "w": "גודל הענף עצמו, לא רק ההשקעה", "s": "הלמ\"ס, חשבונאות לאומית"}, {"g": "מספר הקבלנים הרשומים לפי סיווג", "w": "מבנה התחרות", "s": "רשם הקבלנים"}, {"g": "שכר ממוצע בבנייה", "w": "עלות העבודה", "s": "הלמ\"ס"}, {"g": "פירוט תשתיות 2021–2024 לפי סוג", "w": "מגמה, לא רק נקודה", "s": "בוני הארץ, משרד האוצר"}, {"g": "תאונות עבודה", "w": "עלות בטיחות", "s": "משרד העבודה"}, {"g": "חומרי בנייה ויבוא", "w": "מחיר המלט והברזל", "s": "הלמ\"ס, רשות התחרות"}], "sumchecks": [{"w": "השקעה לפי סוג = ₪220.3 מיליארד", "parts": [[108.4], [69.0], [42.9]], "total": [220.3], "u": "מיליארדי ₪", "tol": 0.15}, {"w": "תשתיות לפי סוג = ~₪53 מיליארד", "parts": [[17.2], [14.5], [13.5], [4.9], [2.9]], "total": [53.0], "u": "מיליארדי ₪", "tol": 0.15}, {"w": "למכירה + לא למכירה = 80,010", "parts": [[56170], [23840]], "total": [80010], "u": "דירות", "tol": 0.5}, {"w": "התחלות לפי מחוז = 76,040", "parts": [[19237], [17395], [13989], [8873], [8795], [6357], [1394]], "total": [76040], "u": "דירות", "tol": 0.5}, {"w": "עובדים לפי קבוצה = ~337 אלף", "parts": [[138], [116], [62], [21]], "total": [337], "u": "אלפים", "tol": 0.5}], "audit": [{"w": "התחלות וגמר 2025", "t": "נתון מדווח", "h": "הודעת הלמ\"ס 19.03.2026", "r": "מאומת 🟢"}, {"w": "סדרה 2018–2025", "t": "נתון מדווח (משני)", "h": "מאגר govil.ai; 2025 שונה מעט מההודעה", "r": "🟡"}, {"w": "השקעה לפי סוג", "t": "נתון מדווח + חישוב", "h": "אחוזים מהלמ\"ס; הסכומים חושבו", "r": "🟡"}, {"w": "אשראי", "t": "נתון מדווח", "h": "בנק ישראל", "r": "מאומת 🟢"}, {"w": "עובדים", "t": "נתון מדווח (משני)", "h": "אגף הכלכלן הראשי דרך עיתונות; בוני הארץ", "r": "🟡"}, {"w": "תשתיות לפי סוג", "t": "נתון מדווח (משני)", "h": "בוני הארץ", "r": "🟡"}, {"w": "4 החברות", "t": "נתון מדווח", "h": "Bizportal", "r": "🟢"}, {"w": "תחזית", "t": "אומדן / מודל", "h": "הנחות בטבלת התרחישים", "r": "🟠"}]}};
+function pct1(a,b){return f1(a/b*100)+'%';}
+function sgn(v){return v==null?'—':(v>=0?'+':'−')+f1(Math.abs(v))+'%';}
+function sgv(v,d){return v==null?'—':(v>=0?'':'−')+(d===0?f0:d===2?f2:f1)(Math.abs(v));}
+function cagr(a,b,n){return (Math.pow(b/a,1/n)-1)*100;}
+function F(d){return d===0?f0:d===2?f2:f1;}
+function blocksOf(n){if(n<=7)return [[0,n]];var h=Math.ceil(n/2);return [[0,h],[h,n]];}
+var CH={};
+
+/* ---------- KPIs ---------- */
+kpis($('#kpiM'),G.kpis);
+
+/* ---------- section renderers ---------- */
+function rChart(s){var sel=new Sel(s.series.length,draw);if(s.sel)sel.on=s.sel.slice();CH[s.id]={s:s,sel:sel};
+ function draw(){legend($('#lg-'+s.id),s.series,sel);lineChart($('#ch-'+s.id),{labels:s.labels,series:s.series,stacked:s.kind==='stack',sel:sel,trend:s.trend!==false,trendSkipLast:!!s.partialLast,fmt:F(s.axdec==null?0:s.axdec),noTot:s.kind!=='stack'&&!s.sumable,totLabel:s.totLabel});}
+ draw();onResize(draw);
+ var d=s.dec==null?1:s.dec,f=F(d),host=$('#tb-'+s.id),mode=s.table||'stock';if(mode==='none')return;
+ var showT=s.kind==='stack'||s.sumable;
+ var cols=[{h:s.first||'שנה',key:'y'}].concat(s.series.map(function(x,i){return {h:x.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '<span class="na">—</span>';if(r&&r._tot)return r._fmt(v);return (mode==='flow'?sgv(v,d):f(v))+(showT&&r.t&&r.pos&&s.series.length>1?'<small>'+pc(v,r.t)+'</small>':'');}};}));
+ if(showT)cols.push({h:s.totName||'סך',key:'t',num:true,fmt:function(v,r){if(v==null)return '—';if(r&&r._tot)return r._fmt(v);return mode==='flow'?sgv(v,d):f(v);}});
+ var rows=s.labels.map(function(l,j){var r={y:l},t=0,any=false;s.series.forEach(function(x,i){r['s'+i]=x.v[j];if(x.v[j]!=null){t+=x.v[j];any=true;}});r.t=any?Math.round(t*1000)/1000:null;r.pos=s.series.every(function(x){return x.v[j]==null||x.v[j]>=0;});return r;}).filter(function(r){return s.series.some(function(x,i){return r['s'+i]!=null;});});
+ host.innerHTML='';var B=blocksOf(rows.length);
+ B.forEach(function(b,bi){var dv=el('div',{style:'margin-top:10px'});dv.appendChild(el('div',{cls:'colh'},esc((s.unit||'')+' · '+rows[b[0]].y+'–'+rows[b[1]-1].y)));var sub=el('div');dv.appendChild(sub);host.appendChild(dv);
+  var rr=rows.slice(b[0],b[1]),tt=null;
+  if(mode==='flow'){tt={y:'סך '+rr[0].y+'–'+rr[rr.length-1].y,_tot:1,_fmt:function(v){return sgv(v,d);}};s.series.forEach(function(x,i){tt['s'+i]=sum(rr.map(function(r){return r['s'+i]||0;}));});tt.t=sum(rr.map(function(r){return r.t||0;}));}
+  else if(mode==='avg'){tt={y:'ממוצע '+rr[0].y+'–'+rr[rr.length-1].y+(s.avgWhy?' ('+s.avgWhy+')':''),_tot:1,_fmt:f};s.series.forEach(function(x,i){var vv=rr.map(function(r){return r['s'+i];}).filter(function(v){return v!=null;});tt['s'+i]=vv.length?sum(vv)/vv.length:null;});var tv=rr.map(function(r){return r.t;}).filter(function(v){return v!=null;});tt.t=tv.length?sum(tv)/tv.length:null;}
+  else if(bi===B.length-1){var F0=rows[0],L=rows[rows.length-1];tt={y:'שינוי '+F0.y+' → '+L.y,_tot:1,_fmt:sgn};s.series.forEach(function(x,i){var a=null,z=null;rows.forEach(function(r){if(r['s'+i]!=null){if(a==null)a=r['s'+i];z=r['s'+i];}});tt['s'+i]=(a&&z!=null&&a>0)?(z/a-1)*100:null;});tt.t=(F0.t&&L.t)?(L.t/F0.t-1)*100:null;}
+  table(sub,cols,rr,tt);});
+ host.appendChild(el('div',{cls:'note'},s.tnote||(mode==='stock'?'ערכים לנקודת זמן אינם מצטברים, ולכן שורת הסיכום היא השינוי מהתקופה הראשונה לאחרונה'+(showT?'; ה-% מתחת לכל ערך הוא חלקו מהסך באותה תקופה.':'.'):mode==='flow'?'זרם שנתי: שורת הסיכום היא סכום התקופות בכל בלוק.':'שורת הסיכום היא ממוצע, כי הסדרה לא מצטברת.')));}
+function rTm(s){var tot=sum(s.items.map(function(x){return x.v;})),f=F(s.dec==null?1:s.dec);
+ if(s.pie)donut($('#tm-'+s.id),s.items,{fmt:function(v){return (s.pre||'')+f(v)+(s.post||'');},label:s.pieLabel||''});
+ else treemap($('#tm-'+s.id),s.items.map(function(x){return {n:x.n,v:x.v,c:x.c,tip:x.tip||((s.pre||'')+f(x.v)+(s.post||''))};}),{fmt:function(v){return (s.pre||'')+f(v)+(s.post||'');}});
+ table($('#tb-'+s.id),[{h:s.colN||'פריט',key:'n'},{h:s.colV||'ערך',key:'v',num:true,fmt:function(v){return f(v);},pct:true,base:tot}].concat(s.items.some(function(x){return x.note;})?[{h:'הערה',key:'note'}]:[]),s.items,{n:s.totN||'סך הכול',v:tot,note:''});}
+function rTable(s){var cols=s.cols.map(function(c){var o={h:c.h,key:c.k,num:!!c.num};if(c.num)o.fmt=function(v,r){if(v==null||v==='')return '<span class="na">—</span>';if(typeof v==='string')return esc(v);return F(c.dec==null?1:c.dec)(v)+(c.pct&&r&&!r._isT?'<small>'+pc(v,c._base)+'</small>':'');};if(c.pct)o._pct=1;return o;});
+ s.cols.forEach(function(c,i){if(c.pct)cols[i].fmt=(function(cc){return function(v,r){if(v==null)return '<span class="na">—</span>';var base=sum(s.rows.map(function(x){return typeof x[cc.k]==='number'?x[cc.k]:0;}));return F(cc.dec==null?1:cc.dec)(v)+'<small>'+pc(v,base)+'</small>';};})(c);});
+ var tot=s.total;if(tot==='sum'){tot={};s.cols.forEach(function(c,i){tot[c.k]=i===0?'סך הכול':(c.num&&c.sum!==false?sum(s.rows.map(function(r){return typeof r[c.k]==='number'?r[c.k]:0;})):'');});}
+ table($('#tb-'+s.id),cols,s.rows,tot,{sort:s.sort!==false,search:s.search?'#q-'+s.id:undefined});}
+function rCards(s){var h=$('#cd-'+s.id);h.innerHTML='';s.items.forEach(function(x,i){h.appendChild(el('div',{cls:'card'},'<h5>'+(i+1)+'. '+esc(x.h)+'</h5><p><b>עובדה:</b> '+esc(x.f)+'</p><p><b>פרשנות:</b> '+esc(x.i)+'</p><p><b>סיכון:</b> '+esc(x.r)+'</p>'));});MV.rows(h);}
+function rLinks(s){var keys=[];s.items.forEach(function(l){if(keys.indexOf(l.s)<0)keys.push(l.s);});var sel=new Sel(keys.length,draw);
+ function draw(){var h=$('#fl-'+s.id);h.innerHTML='';h.appendChild(el('span',{cls:'lab'},'שוק'));keys.forEach(function(k,i){var b=el('button',{cls:'chip','aria-pressed':String(sel.on!==null&&sel.has(i))},esc(k));if(sel.on!==null&&!sel.has(i))b.classList.add('off');b.onclick=function(){sel.click(i);};h.appendChild(b);});var a=el('button',{cls:'chip','aria-pressed':String(sel.on===null)},'הכול');a.onclick=function(){sel.reset();};h.appendChild(a);
+  var rows=s.items.filter(function(l){return sel.has(keys.indexOf(l.s));});
+  table($('#tb-'+s.id),[{h:'שוק',key:'s',fmt:function(v,r){return r.href?'<a class="stag" href="'+r.href+'">'+esc(v)+'</a>':esc(v);}},{h:'סוג',key:'t'},{h:'הקשר',key:'d'},{h:'למה זה חשוב',key:'w'}],rows,{s:'סך הקשרים',t:'',d:rows.length+' מתוך '+s.items.length,w:''});}
+ draw();}
+function rSrc(s){table($('#tb-'+s.id),[{h:'מקור',key:'s',fmt:function(v,r){return r.u?'<a href="'+esc(r.u)+'" target="_blank" rel="noopener">'+esc(v)+'</a>':esc(v);}},{h:'מה נמשך',key:'w'},{h:'תקופה',key:'p',fmt:function(v){return '<bdi dir=\"ltr\">'+esc(v)+'</bdi>';}},{h:'פורסם / נמשך',key:'d'}],s.rows,{s:'סך הכול: '+s.rows.length+' מקורות',w:'',p:'',d:''},{sort:false});}
+G.sections.forEach(function(s){if(s.type==='chart')rChart(s);else if(s.type==='tm')rTm(s);else if(s.type==='table')rTable(s);else if(s.type==='cards')rCards(s);else if(s.type==='links')rLinks(s);else if(s.type==='src')rSrc(s);});
+
+/* ---------- companies ---------- */
+var P=G.companies,selC=null,per=null;
+if(P){var Q=P.Q,PER=P.per||[{t:Q[Q.length-1],ix:[Q.length-1]},{t:'4 רבעונים אחרונים',ix:[Q.length-4,Q.length-3,Q.length-2,Q.length-1]},{t:Q.length+' רבעונים',ix:Q.map(function(q,i){return i;})}];
+ per=PER[P.perDefault==null?1:P.perDefault];selC=new Sel(P.co.length,drawP);
+ (function(){var h=$('#seg-per');PER.forEach(function(p,i){var b=el('button',{'aria-pressed':String(p===per)},esc(p.t));b.onclick=function(){per=p;h.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});drawP();};h.appendChild(b);});})();
+ $('#q-co').addEventListener('input',drawP);}
+function agg(c,k){var v=per.ix.map(function(i){return c[k][i];});if(v.some(function(x){return x==null;}))return null;return sum(v);}
+function drawP(){var on=P.co.filter(function(c,i){return selC.has(i);});legend($('#flt-co'),P.co,selC);
+ var withR=on.filter(function(c){return agg(c,'rev')!=null;}),tr=sum(withR.map(function(c){return agg(c,'rev');})),tn=sum(withR.map(function(c){return agg(c,'net');}));
+ kpis($('#kpiP'),[{l:'הכנסות, '+per.t,v:P.cur+f0(tr)+' '+P.unitS,n:withR.length+' חברות עם נתון מלא 🟢'},{l:'סך רווח נקי',v:P.cur+f0(tn)+' '+P.unitS,n:'כולל זכויות מיעוט 🟢'},{l:'שולי רווח נקי',v:tr?pct1(tn,tr):'—',n:'חישוב'}].concat(P.kpiExtra||[]));
+ donut($('#dn-rev'),withR.map(function(c){return {n:c.n,v:agg(c,'rev'),c:c.c};}),{fmt:function(v){return P.cur+f0(v)+' '+P.unitS;},label:per.t});
+ table($('#tb-mg'),[{h:'חברה',key:'n'},{h:'הכנסות',key:'r',num:true,fmt:f0},{h:'רווח',key:'t',num:true,fmt:f0},{h:'שולי רווח',key:'m',num:true,fmt:function(v){return v==null?'—':f1(v)+'%';}}],withR.map(function(c){var r=agg(c,'rev'),t=agg(c,'net');return {n:c.n,r:r,t:t,m:t/r*100};}),{n:'סך',r:tr,t:tn,m:tr?tn/tr*100:null});
+ var S1=P.co.map(function(c){return {n:c.n,c:c.c,v:c.rev};}),S2=P.co.map(function(c){return {n:c.n,c:c.c,v:c.net};});
+ lineChart($('#ch-rev'),{labels:Q,series:S1,sel:selC,stacked:true,trend:true,fmt:f0});lineChart($('#ch-net'),{labels:Q,series:S2,sel:selC,trend:true,fmt:f0,totLabel:'סך'});
+ qTable($('#tb-rev'),S1);qTable($('#tb-net'),S2);
+ var q=($('#q-co').value||'').trim(),L=Q.length-1,Y=Q.length-5;
+ var crow=on.filter(function(c){return !q||c.n.indexOf(q)>=0||c.seg.indexOf(q)>=0;}).map(function(c){return {n:c.n,seg:c.seg,r:agg(c,'rev'),n2:agg(c,'net'),o:c.own?agg(c,'own'):null,g:(Y>=0&&c.rev[Y]&&c.rev[L]!=null)?(c.rev[L]/c.rev[Y]-1)*100:null};});
+ var rb=sum(crow.map(function(r){return r.r||0;}));
+ table($('#tb-co'),[{h:'חברה',key:'n'},{h:'תחום',key:'seg'},{h:'הכנסות, '+P.unitS,key:'r',num:true,fmt:function(v){return v==null?'<span class="na">חלקי</span>':f0(v)+'<small>'+pc(v,rb)+'</small>';}},{h:'סך רווח נקי',key:'n2',num:true,fmt:function(v){return v==null?'—':f0(v);}},{h:'מיוחס לבעלים',key:'o',num:true,fmt:function(v){return v==null?'—':f0(v);}},{h:Y>=0?Q[L]+' מול '+Q[Y]:'שינוי',key:'g',num:true,fmt:sgn}],crow,{n:'סך '+crow.length+' חברות',seg:per.t,r:rb,n2:sum(crow.map(function(r){return r.n2||0;})),o:sum(crow.map(function(r){return r.o||0;})),g:null});
+ MV.rows($('#kpiP'));}
+function qTable(host,S){var on=S.filter(function(s,i){return selC.has(i);});var colT=P.Q.map(function(q,j){return sum(on.map(function(s){return s.v[j]||0;}));});
+ var cols=[{h:'חברה',key:'n'}].concat(P.Q.map(function(q,j){return {h:q,key:'q'+j,num:true,fmt:function(v,r){if(v==null)return '<span class="na">—</span>';return f1(v)+(r.isT?'':'<small>'+(colT[j]>0&&v>=0?pc(v,colT[j]):'')+'</small>');}};}));
+ var rows=on.map(function(s){var r={n:s.n};P.Q.forEach(function(q,j){r['q'+j]=s.v[j];});return r;});var t={n:'סך',isT:true};P.Q.forEach(function(q,j){t['q'+j]=colT[j];});
+ var host2=host;host2.innerHTML='';var B=P.Q.length>6?[[0,Math.ceil(P.Q.length/2)],[Math.ceil(P.Q.length/2),P.Q.length]]:[[0,P.Q.length]];
+ B.forEach(function(b){var sub=el('div',{style:'margin-top:10px'});host2.appendChild(sub);table(sub,[cols[0]].concat(cols.slice(1+b[0],1+b[1])),rows,t);});}
+if(P&&P.extra)P.extra.forEach(function(s){rTable(s);});
+if(P){var nh=$('#notes');nh.innerHTML='';nh.appendChild(el('ul',{},P.notes.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')));}
+
+/* ---------- conclusions ---------- */
+var X=G.concl;
+function drawConcl(){var h=$('#concl');h.innerHTML='';X.con.forEach(function(c,i){h.appendChild(el('div',{cls:'concl'},'<div class="cn">'+(i+1)+'</div><div><h4>'+esc(c.h)+'</h4><div class="cg"><div><b>עובדות</b><ul>'+c.f.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div><div><b>פרשנות</b><p>'+esc(c.i)+'</p></div><div><b>סיכון</b><p>'+esc(c.r)+'</p></div></div></div>'));});MV.rows(h);}
+var fcK=0,selFC=new Sel(4,drawFC);
+(function(){var h=$('#seg-fc');X.fc.forEach(function(m,i){var b=el('button',{'aria-pressed':String(!i)},esc(m.short||m.n));b.onclick=function(){fcK=i;h.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});drawFC();};h.appendChild(b);});})();
+function proj(base,g){var o=[],v=base;g.forEach(function(x){v=v*(1+x/100);o.push(Math.round(v*10)/10);});return o;}
+function drawFC(){var m=X.fc[fcK],n=m.labels.length,last=m.v[n-1],fy=m.fy||['2027','2028','2029'];
+ var pad=function(arr){var o=[];for(var i=0;i<n-1;i++)o.push(null);o.push(last);return o.concat(arr);};
+ var S=[{n:'בפועל',c:'#d9dee6',v:m.v.concat(fy.map(function(){return null;}))},{n:'תרחיש חיובי',c:'#9bd65f',v:pad(proj(last,m.g.bull))},{n:'תרחיש בסיס',c:'#9fd6f0',v:pad(proj(last,m.g.base))},{n:'תרחיש שלילי',c:'#e5566a',v:pad(proj(last,m.g.bear))}];
+ legend($('#lg-fc'),S,selFC);lineChart($('#ch-fc'),{labels:m.labels.concat(fy),series:S,sel:selFC,noTot:true,fmt:F(m.axdec||0)});
+ var rows=['bull','base','bear'].map(function(k,i){var p=proj(last,m.g[k]);return {n:['חיובי','בסיס','שלילי'][i],a:p[0],b:p[1],c:p[2],g:cagr(last,p[2],3)};});
+ var hist=m.histFrom!=null?cagr(m.v[m.histFrom],m.v[m.histTo],m.histTo-m.histFrom):null;
+ table($('#tb-fc'),[{h:'תרחיש · '+m.n,key:'n'},{h:fy[0],key:'a',num:true,fmt:F(m.dec==null?0:m.dec)},{h:fy[1],key:'b',num:true,fmt:F(m.dec==null?0:m.dec)},{h:fy[2],key:'c',num:true,fmt:F(m.dec==null?0:m.dec)},{h:'קצב שנתי',key:'g',num:true,fmt:function(v){return v==null?'—':f1(v)+'%';}}],rows,{n:'בסיס: '+m.labels[n-1]+' = '+F(m.dec==null?0:m.dec)(last)+' '+(m.unit||''),a:null,b:null,c:null,g:hist},{sort:false});
+ $('#tb-fc').appendChild(el('div',{cls:'note'},(hist!=null?'שורת הסיכום: קצב שנתי בפועל '+m.labels[m.histFrom]+'–'+m.labels[m.histTo]+' ('+f1(hist)+'%), להשוואה. ':'')+(m.note||'')+' 🟠 אומדן.'));}
+function drawRest(){
+ table($('#tb-fca'),[{h:'תרחיש',key:'s'},{h:'הנחות',key:'a'},{h:'מה זה עושה',key:'m'}],X.fca,{s:'סך: 3 תרחישים',a:X.probs,m:''},{sort:false});
+ var rr=X.risk.map(function(r){return {k:r.k,n:r.n,p:r.p,i:r.i,s:r.p*r.i/100,d:r.d,w:r.w};});var nr=rr.filter(function(r){return r.k==='סיכון';}).length;
+ table($('#tb-risk'),[{h:'סוג',key:'k'},{h:'אירוע',key:'n'},{h:'הסתברות ל-3 שנים',key:'p',num:true,fmt:function(v){return f0(v)+'%';}},{h:'השפעה 1–5',key:'i',num:true,fmt:function(v){return v%1?f1(v):f0(v);}},{h:'ציון',key:'s',num:true,fmt:f2},{h:'מה זה עושה',key:'d'},{h:'מה לעקוב',key:'w'}],rr,{k:'סך: '+rr.length,n:nr+' סיכונים, '+(rr.length-nr)+' סיכויים',p:sum(rr.map(function(r){return r.p;}))/rr.length,i:sum(rr.map(function(r){return r.i;}))/rr.length,s:sum(rr.map(function(r){return r.s;}))/rr.length,d:'שורת הסיכום: ממוצע (הסתברויות לא מצטברות)',w:''});
+ table($('#tb-plan'),[{h:'שנה',key:'y'},{h:'למי',key:'w'},{h:'מה לעשות',key:'a'},{h:'מדד הצלחה',key:'k'}],X.plan,{y:'סך: '+X.plan.length+' צעדים',w:'',a:'פרשנות 🟠',k:''},{sort:false});
+ table($('#tb-gaps'),[{h:'מה חסר',key:'g'},{h:'למה זה חשוב',key:'w'},{h:'איפה להשיג',key:'s'}],X.gaps,{g:'סך: '+X.gaps.length+' פערים',w:'',s:''},{sort:false});
+ var chk=(X.sumchecks||[]).map(function(c){var mx=0;c.total.forEach(function(t,j){if(t==null)return;var s=0,ok=true;c.parts.forEach(function(p){if(p[j]==null)ok=false;else s+=p[j];});if(ok)mx=Math.max(mx,Math.abs(s-t));});return {w:c.w,t:'חישוב',h:'הפרש מרבי '+f2(mx)+' '+(c.u||''),r:mx<=(c.tol||0.15)?'מאומת 🟢':'פער 🔴'};}).concat(X.audit);
+ var ok=chk.filter(function(c){return /מאומת/.test(c.r)&&!/לא אומת/.test(c.r);}).length;
+ table($('#tb-audit'),[{h:'מה נבדק',key:'w'},{h:'סוג המידע',key:'t'},{h:'מקור ואיך',key:'h'},{h:'סטטוס',key:'r'}],chk,{w:'סך: '+chk.length+' בדיקות',t:'',h:ok+' מאומתות בתור הזה',r:''},{sort:false});window.__AUDIT=chk;}
+
+/* ---------- tabs ---------- */
+var TABS=P?['m','p','c']:['m','c'],drawn={};
+function setTab(id,keep){TABS.forEach(function(t){var on=t===id;$('#t-'+t).setAttribute('aria-selected',String(on));$('#p-'+t).hidden=!on;$('#nav-'+t).hidden=!on;});
+ if(id==='p'){drawP();}else if(id==='c'){if(!drawn.c){drawn.c=1;drawConcl();drawRest();}drawFC();}else RS.forEach(function(f){f();});
+ topH();if(!keep)window.scrollTo(0,0);}
+TABS.forEach(function(t){$('#t-'+t).onclick=function(){setTab(t);};});
+function topH(){var h=$('#top').offsetHeight;document.documentElement.style.setProperty('--topH',(h+8)+'px');}
+topH();addEventListener('resize',topH);
+onResize(function(){if(!$('#p-c').hidden)drawFC();if(P&&!$('#p-p').hidden)drawP();});
+function goTo(sel){var t=document.querySelector(sel);if(!t)return;var y=t.getBoundingClientRect().top+scrollY-$('#top').offsetHeight-8;window.scrollTo({top:y,behavior:MV.calm()?'auto':'smooth'});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(h.length<2)return;e.preventDefault();
+ var tg=document.querySelector(h),pn=tg&&tg.closest('.panel'),tab=pn?pn.id.slice(2):null;if(tab&&pn.hidden){setTab(tab,true);setTimeout(function(){goTo(h);},60);return;}goTo(h);});
+var qt=(location.search.match(/[?&]tab=([mpc])\b/)||[])[1];if(qt&&qt!=='m'&&TABS.indexOf(qt)>=0)setTab(qt);
+
+</script>
+<script>/* bidi v1: numbers carrying ₪ ~ ≈ ≥ ± + − or a range keep their visual order inside Hebrew text, including content redrawn later */
+(()=>{const RX=/(?:[~≈≥≤±+−]\s?)?₪?\d[\d,.]*%?(?:\s?–\s?[~₪]?\d[\d,.]*%?)?/g,NEED=/[~≈≥≤±+−₪–]/,SKIP='script,style,svg,bdi[data-iso],bdi.n,textarea,input,[dir=ltr]';
+const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(SKIP))return 2;RX.lastIndex=0;const m=n.data.match(RX);return m&&m.some(x=>NEED.test(x))?1:2}});const L=[];while(w.nextNode())L.push(w.currentNode);
+L.forEach(n=>{const t=n.data,f=document.createDocumentFragment();let last=0;t.replace(RX,(m,i)=>{if(!NEED.test(m))return m;if(i>last)f.append(t.slice(last,i));const b=document.createElement('bdi');b.dir='ltr';b.dataset.iso='';b.textContent=m;f.append(b);last=i+m.length;return m});if(last<t.length)f.append(t.slice(last));n.replaceWith(f)})};
+const run=()=>{fix(document.body);let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fix(document.body)})}).observe(document.body,{childList:true,subtree:true})};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run()})();</script>
+<script>if('serviceWorker' in navigator){let r0=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(r0&&!rl){rl=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{}))}</script>
+<script>/* split-wide v3 (05.12.2026): a table wider than its box is split into column blocks, so nothing scrolls inside. Re-splits on resize, search and non-link clicks (sorting); waits until scrolling stops, and keeps the element on screen in place instead of restoring an absolute scrollY, so it never cancels an in-page link's smooth scroll. A click on a cloned header sorts the real table. */
+(()=>{let busy=false,lastScroll=0;addEventListener('scroll',()=>{lastScroll=performance.now()},{passive:true});
+const undo=()=>{document.querySelectorAll('[data-split-clone]').forEach(n=>n.remove());document.querySelectorAll('table[data-split-orig]').forEach(t=>{t.hidden=false;t.removeAttribute('data-split-orig')})};
+const cols=t=>{const r=t.tHead?t.tHead.rows[t.tHead.rows.length-1]:t.rows[0];return r?r.cells.length:0};
+const keep=(t,set)=>{[...t.rows].forEach(r=>{const cs=[...r.cells];if(cs.length===1&&cs[0].colSpan>1)return;let c=0;cs.forEach(cell=>{const span=cell.colSpan||1;if(!set.has(c))cell.remove();c+=span})})};
+const anchor=()=>{const y=Math.min(innerHeight*0.4,240);let e=document.elementFromPoint(innerWidth/2,y);while(e&&e.closest&&e.closest('[data-split-clone]'))e=e.parentElement;while(e&&e!==document.body&&!(e.matches&&e.matches('section,.box,.card,table,h3,h4,div')))e=e.parentElement;return e&&e!==document.body&&!e.closest('[data-split-clone]')?e:null};
+const run=()=>{if(busy)return;if(performance.now()-lastScroll<200){sched();return}busy=true;const a=anchor(),t0=a?a.getBoundingClientRect().top:0;undo();
+ document.querySelectorAll('table').forEach(t=>{const box=t.parentElement;if(!t.offsetParent||t.closest('[data-split-clone]'))return;if(box.scrollWidth<=box.clientWidth+2)return;const n=cols(t);if(n<4)return;if(t.tHead)[...t.tHead.rows[t.tHead.rows.length-1].cells].forEach((c,i)=>c.dataset.ci=i);
+ let k=2;for(;k<=6;k++){const per=Math.ceil((n-1)/k);const probe=t.cloneNode(true);keep(probe,new Set([0,...Array.from({length:per},(_,i)=>i+1)]));probe.style.visibility='hidden';box.appendChild(probe);const ok=box.scrollWidth<=box.clientWidth+2;probe.remove();if(ok)break}
+ const per=Math.ceil((n-1)/k),frag=document.createDocumentFragment();for(let b=0;b<k;b++){const set=new Set([0]);for(let i=1+b*per;i<Math.min(n,1+(b+1)*per);i++)set.add(i);if(set.size<2)continue;const c=t.cloneNode(true);c.removeAttribute('id');c.dataset.splitClone='';c.style.marginTop=b?'10px':'';keep(c,set);frag.appendChild(c)}
+ const tn=t.tFoot&&t.tFoot.querySelector('tr>td:first-child .tn, tr>th:first-child .tn');if(tn){frag.querySelectorAll('tfoot .tn').forEach(x=>x.remove());const d=document.createElement('div');d.className='note';d.dataset.splitClone='';d.textContent=tn.textContent;frag.appendChild(d)}t.dataset.splitOrig='';t.hidden=true;t.after(frag)});
+ if(a&&a.isConnected){const d=a.getBoundingClientRect().top-t0;if(Math.abs(d)>1)scrollBy(0,d)}busy=false};
+let q=0;function sched(){if(!q)q=setTimeout(()=>{q=0;run()},250)}
+addEventListener('resize',sched);
+document.addEventListener('click',e=>{const th=e.target.closest&&e.target.closest('table[data-split-clone] th[data-ci]');if(!th)return;let t=th.closest('table');while(t&&!t.hasAttribute('data-split-orig'))t=t.previousElementSibling;const o=t&&t.tHead&&t.tHead.rows[t.tHead.rows.length-1].cells[+th.dataset.ci];if(o){if(o.onclick)o.onclick();else o.click()}},true);
+document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('input[type=search],input[type=text]'))sched()},true);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href^="#"],a[href$=".html"]'))return;setTimeout(sched,300)},true);
+(document.readyState==='complete'?sched():addEventListener('load',()=>setTimeout(run,1200)))})();
+</script>
+<!--uni-start--><div class="amr-legal" role="note"><b>הבהרה משפטית.</b> האתר מציג מידע כללי בלבד ואינו נותן ייעוץ השקעות, שיווק השקעות, ייעוץ פיננסי, משפטי או מס, ואינו ממליץ לקנות, למכור או להחזיק נכס כלשהו. כל החלטה שתתקבל בעקבות עיון בנתונים היא על אחריות המשתמש בלבד. <a href="index.html#d-legal">תנאי שימוש</a></div><style id="uni-css">table.stk-h thead th{position:sticky;top:var(--stk,0);z-index:4;background:linear-gradient(var(--wash-th,rgba(255,255,255,.05)),var(--wash-th,rgba(255,255,255,.05))),var(--card,#3a4553)}
+@media(max-width:1000px){.mapwrap{grid-template-columns:minmax(0,1fr)!important}}
+.top.xc-tight .pill{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top.xc-tight .tab{padding-inline:8px!important}
+.sl-pub{font-size:11px;color:var(--mut,#a8b2bd);text-decoration:none;white-space:nowrap;border-bottom:1px dotted currentColor}.sl-pub:hover{color:var(--br2,#e2c692)}.cf-e{font-weight:400}
+.amr-legal{direction:rtl;text-align:right;max-width:1240px;margin:28px auto 22px;padding:12px 18px 0;border-top:1px solid var(--line,rgba(255,255,255,.14));font-size:12.5px;line-height:1.7;color:var(--mut,#a8b2bd)}.amr-legal b{color:var(--ink,#e8ecf1);font-weight:600}.amr-legal a{color:var(--br2,#e2c692)}
+</style><script id="uni-js">/* amr-uni v1: frozen headers on tables over 10 rows; sort never moves the page */
+(()=>{const bar=()=>{const t=document.querySelector('.top');if(!t)return 0;const s=getComputedStyle(t);if(!(s.position==='sticky'||s.position==='fixed'))return 0;return Math.max(0,Math.round(t.getBoundingClientRect().bottom))};let lastO=-1;const upd=()=>{const o=bar();if(o===lastO)return;lastO=o;document.querySelectorAll('table.stk-h').forEach(t=>t.style.setProperty('--stk',o+'px'))};let rq=0;let se=0;addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;upd()});clearTimeout(se);se=setTimeout(upd,160)},{passive:true});try{const T=document.querySelector('.top');if(T&&window.ResizeObserver)new ResizeObserver(()=>upd()).observe(T);if(T)T.addEventListener('transitionend',upd)}catch(e){};
+const rows=t=>[...t.tBodies].reduce((a,b)=>a+b.rows.length,0);
+const free=t=>{let p=t.parentElement;while(p&&p!==document.body){const s=getComputedStyle(p);if(/(auto|scroll|hidden|clip)/.test(s.overflowX+' '+s.overflowY))p.style.overflow='visible';p=p.parentElement}};
+const run=()=>{const o=bar();lastO=o;document.querySelectorAll('table').forEach(t=>{if(!t.tHead||!t.offsetParent)return;if(rows(t)>10){t.classList.add('stk-h');t.style.setProperty('--stk',o+'px');free(t);let acc=0;[...t.tHead.rows].forEach(r=>{[...r.cells].forEach(c=>{if(c.rowSpan<2||acc===0)c.style.top=acc?`calc(var(--stk) + ${acc}px)`:''});acc+=r.getBoundingClientRect().height})}else t.classList.remove('stk-h')})};
+let q=0;const sched=()=>{if(!q)q=setTimeout(()=>{q=0;run()},200)};
+addEventListener('resize',sched);document.addEventListener('click',()=>setTimeout(sched,600),true);
+/* sort guard: a click on a sortable header or sort control keeps the page where it was */
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('th,[data-sort],.sort,.srt,[class*=sort] button,[class*=sort] a');if(!h||h.closest('a[href^="#"]'))return;const sy=scrollY;const anc=h.closest('table,section,.card')||h;const top0=anc.getBoundingClientRect().top;
+ const fix=()=>{const d=anc.isConnected?anc.getBoundingClientRect().top-top0:0;const want=anc.isConnected?scrollY+d:sy;if(Math.abs(scrollY-want)>1)scrollTo(0,want)};
+ requestAnimationFrame(fix);[60,320,700,1300].forEach(ms=>setTimeout(()=>{if(anc.isConnected){const d=anc.getBoundingClientRect().top-top0;if(Math.abs(d)>1)scrollTo(0,scrollY+d)}else if(Math.abs(scrollY-sy)>1)scrollTo(0,sy)},ms))},true);
+(document.readyState==='complete'?setTimeout(run,1400):addEventListener('load',()=>setTimeout(run,1400)))})();
+
+/* amr-srclink v1: every source entry gets a link. Entries with their own link keep it; the rest get the publisher's site, marked as such. Also: colour dots (cg/cy/co/cr) are shown as the site-wide 🟢🟡🟠🔴 marks. */
+(()=>{const SEL='ol.src, #tb-src, #srcl, #srcs, #src2';
+const PUB=[[/בנק ישראל|edge\.boi|boi\.org/,'https://www.boi.org.il/'],[/ה?למ["״]ס|cbs\.gov|הלשכה המרכזית/,'https://www.cbs.gov.il/'],[/data\.gov\.il|גמל-נט|פנסיה-נט|ביטוח-נט/,'https://data.gov.il/'],
+[/ביטוח לאומי/,'https://www.btl.gov.il/'],[/הכנסת|מרכז המחקר והמידע/,'https://main.knesset.gov.il/'],[/משרד הביטחון|סיבט/,'https://mod.gov.il/'],[/משרד החינוך/,'https://meyda.education.gov.il/'],
+[/משרד האוצר|החשב(ת)? הכללי(ת)?|אגף הכלכלן|^אוצר|רשות המסים|רשות שוק ההון|הממונה על שוק ההון|משרד |רשות |מנהל התכנון|רשם /,'https://www.gov.il/'],
+[/^מאיה|maya\.tase|הבורסה לני/,'https://maya.tase.co.il/'],[/bizportal|ביזפורטל/i,'https://www.bizportal.co.il/'],[/funder/i,'https://www.funder.co.il/'],[/^ice\b|\bice,|אייס/i,'https://www.ice.co.il/'],
+[/גלובס|globes/i,'https://www.globes.co.il/'],[/כלכליסט|calcalist/i,'https://www.calcalist.co.il/'],[/TheMarker|דה ?מרקר/i,'https://www.themarker.com/'],[/ynet/i,'https://www.ynet.co.il/'],[/וואלה|walla/i,'https://www.walla.co.il/'],
+[/מעריב/,'https://www.maariv.co.il/'],[/mako/i,'https://www.mako.co.il/'],[/ישראל היום/,'https://www.israelhayom.co.il/'],[/Times of Israel/i,'https://www.timesofisrael.com/'],[/JPost/i,'https://www.jpost.com/'],
+[/OECD/,'https://www.oecd.org/'],[/Duns|D&B|dunsguide|דנסגייד/i,'https://www.duns100.co.il/'],[/Lloyd.s List/i,'https://www.lloydslist.com/'],[/KPMG/,'https://kpmg.com/il/'],[/Euromonitor/i,'https://www.euromonitor.com/'],
+[/Statista/i,'https://www.statista.com/'],[/PRNewswire/i,'https://www.prnewswire.com/'],[/דפי זהב/,'https://www.d.co.il/'],[/ויקיפדיה|Wikipedia/i,'https://he.wikipedia.org/'],[/News1/i,'https://www.news1.co.il/'],[/סטורנקסט|StoreNext/i,'https://storenext.co.il/'],[/כאן\b/,'https://www.kan.org.il/'],[/מרכז הנדל/,'https://www.nadlancenter.co.il/'],[/מפעל הפיס|obudget|מפתח התקציב/,'https://next.obudget.org/'],[/Payoneer|Playtika|SEC\b|Nasdaq/i,'https://www.sec.gov/edgar/search/'],[/CofaceBDi|BDi/i,'https://www.cofacebdi.co.il/'],[/^הבורסה|TASE/,'https://www.tase.co.il/'],[/^\d+ הדשבורדים|^דשבורד /,'index.html'],[/הודעת תוצאות|הודעות תוצאות|דוח תקופתי|דוחות כספיים|רבעון|Q[1-4] 20\d\d/,'https://maya.tase.co.il/']];
+const DOM=/\b((?:[a-z0-9-]+\.)+(?:gov\.il|org\.il|co\.il|ac\.il|com|org))\b/i;
+const mark=el=>{if(el.dataset.sl)return;el.dataset.sl=1;if(el.querySelector('a[href^="http"],a[href$=".html"]'))return;const t=el.innerText||'';
+ let u=null,lab='אתר המפרסם';const d=t.match(DOM);if(d){u='https://'+d[1].replace(/^www\./,'www.')+'/';lab=d[1]}else{for(const[rx,url]of PUB){if(rx.test(t)){u=url;break}}}
+ if(!u)return;const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.className='sl-pub';a.textContent=lab+' ↗';a.title='קישור לאתר הגוף המפרסם, לא למסמך עצמו';
+ const host=el.tagName==='TR'?el.cells[0]:el;host.appendChild(document.createTextNode(' '));host.appendChild(a)};
+const run=()=>{document.querySelectorAll(SEL).forEach(c=>{let it=[...c.querySelectorAll('li, tbody tr, p')];if(!it.length)it=[...c.querySelectorAll('tr')];it.forEach(x=>{if(x.closest('thead,tfoot'))return;mark(x)})});
+ document.querySelectorAll('b.cg,b.cy,b.co,b.cr,span.cg,span.cy,span.co,span.cr').forEach(b=>{if(b.textContent.trim()==='●'){b.textContent={cg:'🟢',cy:'🟡',co:'🟠',cr:'🔴'}[[...b.classList].find(k=>/^c[gyor]$/.test(k))];b.classList.add('cf-e')}})};
+let q=0;const sched=()=>{clearTimeout(q);q=setTimeout(run,250)};
+(document.readyState==='loading'?addEventListener('DOMContentLoaded',()=>setTimeout(run,600)):setTimeout(run,600));
+try{new MutationObserver(sched).observe(document.body,{childList:true,subtree:true})}catch(e){}})();
+</script><!--uni-end--></body>
+</html>

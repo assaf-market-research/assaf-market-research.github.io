@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מפת תכניות בנייה, גושים וחלקות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg1:#313b4a;--bg2:#2a333f;--band:#232c37;--rail:#1f2833;--card:#3a4553;--card2:#434f5f;--card3:#2e3743;--bd:#4a5666;--bd2:#57647a;--bd-control:#919daf;--ink:#f1ede4;--ink2:#bac5d4;--mut:#a8b2bd;--br:#d2af7c;--br2:#e2c692;--onbr:#2b2113;--ok:#8fc897;--bad:#ea9e8e;--warn:#e0b060;--info:#9dbde4;--br-wash:rgba(210,175,124,.10);--br-tint:rgba(210,175,124,.18);--track:rgba(255,255,255,.08);--ok-tint:rgba(143,200,151,.18);--warn-tint:rgba(224,176,96,.18);--info-tint:rgba(157,189,228,.18);--focus-ring:0 0 0 2px #d2af7c;
+/* stage ramp – extension of the status tokens for six planning stages */
+--st1:#9dbde4;--st2:#c3a6e0;--st3:#e0b060;--st4:#ea9e8e;--st5:#7fd0c8;--st6:#8fc897;--st0:#a8b2bd;
+--font-sans:"IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;font-feature-settings:"tnum" 1,"lnum" 1;display:flex;flex-direction:column}
+.top{background:var(--band);border-bottom:1px solid var(--bd);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:17px;font-weight:500;margin:0}
+.top .sub{font-size:11.5px;color:var(--ink2)}
+.sp{flex:1}
+.seg{display:inline-flex;border:1px solid var(--bd-control);border-radius:8px;overflow:hidden}
+.seg button{background:var(--card);border:0;border-inline-end:1px solid var(--bd-control);padding:7px 16px;font-size:13px;cursor:pointer;min-height:34px}
+.seg button:focus-visible{outline:0;box-shadow:inset var(--focus-ring)}
+.seg button:last-child{border-inline-end:0}
+.seg button[aria-pressed=true]{background:var(--br);color:var(--onbr);font-weight:600}
+.seg button:hover{color:var(--br2)}.seg button[aria-pressed=true]:hover{color:var(--onbr)}
+.pill{font-size:11px;border:1px solid var(--bd2);border-radius:999px;padding:2px 10px;color:var(--ink2);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.warn{color:var(--warn);border-color:var(--warn)}.pill.bad{color:var(--bad);border-color:var(--bad)}
+button,select,input{font-family:inherit;font-size:13px;color:var(--ink)}
+.btn{background:var(--card);border:1px solid var(--bd-control);border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12.5px}
+.btn:hover{border-color:var(--br);color:var(--br2)}
+.btn.primary{background:var(--br);color:var(--onbr);border-color:var(--br);font-weight:600}
+.btn:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible{outline:0;box-shadow:var(--focus-ring)}
+.band{background:var(--band);border-bottom:1px solid var(--bd);padding:8px 16px 6px;display:flex;flex-direction:column;gap:6px}
+.bgroups{display:flex;gap:16px;flex-wrap:wrap}
+.bgrp{flex:1 1 0;min-width:300px}
+.bcap{font-size:11.5px;font-weight:600;color:var(--br2);margin-bottom:4px;display:flex;gap:8px;align-items:baseline}
+.bcap small{font-size:11px;font-weight:400;color:var(--mut)}
+.bgrid{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:8px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--bd2);border-radius:8px;padding:6px 10px 7px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.kpi .l{font-size:11px;font-weight:600;color:var(--ink2);display:flex;justify-content:space-between;gap:4px 6px;align-items:flex-start;flex-wrap:wrap;line-height:1.3}
+.kpi .v{margin-top:auto}
+.kpi .v{font-size:18px;font-weight:600;letter-spacing:-.015em;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px}
+.kpi .unit{font-size:11px;font-weight:400;color:var(--mut);letter-spacing:0}
+.kpi .n{font-size:11px;color:var(--mut);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:11px;font-weight:500;border-radius:999px;padding:0 7px;white-space:nowrap;flex:none;background:var(--track);color:var(--ink2)}
+.kpi.warn{border-top-color:var(--warn)}.kpi.warn .tag{background:var(--warn-tint);color:var(--warn)}
+.kpi.info{border-top-color:var(--info)}.kpi.info .tag{background:var(--info-tint);color:var(--info)}
+.kpi.ok{border-top-color:var(--ok)}.kpi.ok .tag{background:var(--ok-tint);color:var(--ok)}
+.kpi.br{border-top-color:var(--br)}.kpi.br .tag{background:var(--br-tint);color:var(--br2)}
+.bfoot{font-size:11px;color:var(--mut)}
+.tog{background:var(--card);border:1px solid var(--bd-control);border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;min-height:34px}
+.tog:hover{border-color:var(--br);color:var(--br2)}.tog[aria-pressed=true]{background:var(--br-tint);border-color:var(--br);color:var(--br2);font-weight:600}
+.tog:focus-visible{outline:0;box-shadow:var(--focus-ring)}
+.cadstat{position:absolute;inset-block-end:26px;inset-inline-end:10px;z-index:550;background:var(--band);border:1px solid var(--br);color:var(--ink);border-radius:8px;padding:5px 10px;font-size:11.5px;max-width:min(320px,70%)}
+.cadlbl{position:absolute;left:0;top:0;transform:translate(-50%,-50%);direction:rtl;text-align:center;font:600 11px var(--font-sans);color:var(--ink);text-shadow:0 0 3px var(--rail),0 0 3px var(--rail),0 0 2px var(--rail);white-space:nowrap;pointer-events:none;line-height:1.25}
+.cadlbl.chip{background:var(--band);border:1px solid var(--info);border-radius:6px;padding:2px 6px;text-shadow:none;font-weight:500}
+.cadlbl.chip b{display:block;font-weight:700;font-size:12px;color:var(--info)}
+.cadlbl.home{background:var(--band);border:2px solid var(--ok);border-radius:6px;padding:2px 7px;text-shadow:none;color:var(--ok);font-weight:700}
+.cadlbl.p{font-weight:500;color:var(--br2)}
+[hidden]{display:none!important}
+.wrap{flex:1;display:grid;grid-template-columns:380px 1fr;min-height:0}
+.side{background:var(--rail);border-inline-end:1px solid var(--bd);overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.card h3{font-size:14px;font-weight:600;margin:0 0 8px;color:var(--br2)}
+.field{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}
+.field label{font-size:11.5px;color:var(--ink2)}
+select,input[type=text],input[type=search],input[type=number]{background:var(--card2);border:1px solid var(--bd-control);border-radius:6px;padding:5px 8px;width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:flex;gap:6px;align-items:center;font-size:12.5px;margin:3px 0;cursor:pointer}
+.stage{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:center;padding:5px 6px;border:1px solid var(--bd);border-radius:8px;margin-bottom:5px;cursor:pointer;background:var(--card3);width:100%;text-align:start}
+.stage[aria-pressed=false]{opacity:.5}
+.stage:hover{border-color:var(--br)}
+.stage .dot{width:12px;height:12px;border-radius:999px}
+.stage .nm{font-size:12.5px}
+.stage .ct{font-size:12.5px;font-weight:600}
+.stage .bar{grid-column:1/-1;height:4px;border-radius:4px;background:var(--track);overflow:hidden}
+.stage .bar i{display:block;height:100%}
+.stage .dn{grid-column:1/-1;font-size:11px;color:var(--mut)}
+.list{display:flex;flex-direction:column;gap:4px;max-height:340px;overflow:auto}
+.item{background:var(--card3);border:1px solid var(--bd);border-radius:8px;padding:5px 8px;cursor:pointer;text-align:start;width:100%}
+.item:hover{border-color:var(--br);background:var(--br-wash)}
+.item b{font-size:12.5px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item span{font-size:11px;color:var(--ink2)}
+.item.g{border-inline-start:3px solid var(--ink)}
+.mapbox{position:relative;min-height:420px}
+#map{position:absolute;inset:0;background:var(--bg2)}
+.legend{position:absolute;inset-block-end:14px;inset-inline-start:10px;z-index:500;background:var(--band);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font-size:11.5px;max-width:230px}
+.legend div{display:flex;gap:6px;align-items:center;margin:2px 0}
+.legend i{width:11px;height:11px;border-radius:999px;display:inline-block;flex:none}
+.legend i.sq{border-radius:2px;background:var(--ink)}.legend i.di{border-radius:0;transform:rotate(45deg);background:var(--br)}
+.msg{position:absolute;inset-block-start:10px;inset-inline:60px;z-index:600;background:var(--band);border:1px solid var(--warn);color:var(--ink);border-radius:8px;padding:8px 12px;font-size:12.5px;display:none}
+.src{font-size:11.5px;color:var(--ink2)}.src li{margin-bottom:5px}.src a,.leaflet-popup-content a{color:var(--br2)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--band);color:var(--ink);border:1px solid var(--bd2);border-radius:8px}
+.leaflet-popup-content{font-family:var(--font-sans);font-size:12.5px;direction:rtl;text-align:start;margin:10px 12px;min-width:230px}
+.leaflet-popup-content h4{margin:0 0 4px;font-size:14px;color:var(--br2)}
+.leaflet-popup-content table{border-collapse:collapse;width:100%}
+.leaflet-popup-content td{padding:1px 0;vertical-align:top}.leaflet-popup-content td:first-child{color:var(--ink2);padding-inline-end:8px;white-space:nowrap}
+.leaflet-container a.leaflet-popup-close-button{color:var(--ink2)}
+.leaflet-control-attribution{font-size:10px}
+@media(max-width:1100px){.bgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bgrp{min-width:100%}.top h1{font-size:17px}.mapbox{order:-1;height:60vh}.side{overflow:visible}}
+@media print{.side,.btn,.legend{display:none}.wrap{grid-template-columns:1fr}}
+.live{background:#3a2f1f;border-bottom:1px solid var(--warn);padding:7px 16px;font-size:12.5px;color:var(--ink);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.live a{color:var(--br2)}.back{font-size:12px;color:var(--br2);text-decoration:none;white-space:nowrap}.back:hover{text-decoration:underline}
+#map{background:#1b2a38!important}
+.leaflet-control-layers-toggle{background-image:none!important;width:auto!important;height:auto!important;padding:6px 10px;font:600 12px var(--font-sans);color:#222;text-decoration:none}.leaflet-control-layers-toggle::after{content:"רקע"}
+</style>
+</head>
+<body>
+<header class="top">
+  <div style="flex:1 1 240px;min-width:0"><a class="back" href="realestate.html">→ Assaf Market Research · נדל״ן</a><h1>מפת תכניות בנייה — ישראל</h1><div class="sub" id="sub"></div></div>
+  <div class="seg" id="view" role="group" aria-label="בחירת שימוש"><button data-v="ind" aria-pressed="true">תעשייה ותעסוקה</button><button data-v="res" aria-pressed="false">מגורים</button><button data-v="both" aria-pressed="false">משולב</button></div>
+  <button class="tog" id="cadBtn" aria-pressed="false" title="שכבת קדסטר נפרדת: גושים מזום 12, חלקות מזום 16">גושים וחלקות</button>
+  <button class="tog" id="dealBtn" aria-pressed="false" title="כבוי כברירת מחדל. כשפעיל, חלון החלקה מציג קישור לעסקאות המכר בחלקה באתר הנדל״ן הממשלתי">עסקאות מכר</button>
+  <button class="tog" id="homeBtn" hidden title="קופץ לגוש 12841 חלקה 108 בעתלית ומציג את עסקאות המכר סביבה">המגרש שלנו ⌂</button>
+  <span class="pill" id="prov" role="status">טוען…</span>
+  <button class="btn" id="refresh">רענן מהמקור ⟳</button>
+  <button class="btn primary" id="csv" hidden>ייצוא CSV ⬇</button>
+  <button class="btn" id="snapOut" hidden title="שומר לקובץ את התכניות, הגושים והחלקות ואריחי המפה (רחובות/תצלום) של האזור שבתצוגה, לטעינה בגרסת claude.ai">ייצוא תמונת מצב ⬇</button>
+  <label class="btn primary" id="snapLbl" title="קובץ JSON שיוצא מהמפה המלאה במחשב (כפתור ייצוא תמונת מצב)">טען תמונת מצב ⤒<input type="file" id="snapIn" accept=".json,application/json" hidden></label>
+</header>
+<div class="live" id="live"><b>גרסת האתר</b><span id="liveTxt">עדכון אחרון: 17.11.2026</span><button class="btn primary" id="deskBtn" hidden></button></div><section class="band" aria-label="מדדים"><div class="bgroups" id="band"></div><div class="bfoot" id="bfoot"></div></section>
+<div class="wrap">
+  <aside class="side">
+    <div class="card"><h3>שלב תכנוני</h3><div id="stages"></div>
+      <label class="chk" data-for="ind"><input type="checkbox" id="lyT" checked> מכרזי רמ״י פתוחים (תעשייה/תעסוקה)</label>
+      <label class="chk" data-for="ind"><input type="checkbox" id="lyZ" checked> אזורי תעשייה — משרד הכלכלה</label>
+      <label class="chk" data-for="ind"><input type="checkbox" id="lyM" checked> מלאי קיים לפי רשות — משרד התחבורה (2022)</label>
+    </div>
+    <div class="card"><h3>סינון <span class="pill" id="fstat">ללא סינון</span> <button class="btn" id="fclear" style="float:inline-end;padding:2px 10px">נקה סינון</button></h3>
+      <div class="field"><label for="fq">חיפוש (שם תכנית / מספר / יישוב / רשות) — כמה מילים = כולן</label><input type="search" id="fq" placeholder="למשל: קרית גת · או גוש 12831 חלקה 4"></div>
+      <div class="field"><button class="btn" id="gbtn" type="button">חפש בכל התכניות המקוונות (כל הייעודים) ⌕</button><div class="src" id="gstat" role="status">החיפוש למעלה מסנן רק את התכניות שבתצוגה. הכפתור מחפש בכל כ-38 אלף התכניות המקוונות, לפי שם, מספר או יישוב.</div></div>
+      <div class="row2">
+        <div class="field"><label for="fd">מחוז</label><select id="fd"><option value="">הכול</option></select></div>
+        <div class="field"><label for="ft">סוג תכנית</label><select id="ft"><option value="">הכול</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="fa">שטח תכנית מינ׳ (דונם)</label><input type="number" id="fa" min="0" value="0"></div>
+        <div class="field"><label for="fx">שטח תכנית מקס׳ (דונם)</label><input type="number" id="fx" min="0" placeholder="ללא"></div>
+      </div>
+      <div class="field" id="fhuBox" data-for="res"><label for="fhu">מגורים: תוספת יח״ד מינימלית בתכנית</label><select id="fhu"><option value="50">50 ומעלה (כ-3,200 תכניות)</option><option value="100" selected>100 ומעלה (כ-2,350)</option><option value="250">250 ומעלה (כ-1,360)</option><option value="500">500 ומעלה (כ-840)</option></select></div>
+      <label class="chk" data-for="ind"><input type="checkbox" id="femp"> כלול גם תכניות עם ייעוד תעסוקה (כ-4,500 תכניות, טעינה איטית יותר)</label>
+      <label class="chk" data-for="ind"><input type="checkbox" id="fded"> תעשייה: רק תכניות ששמן מעיד על תעשייה / תעסוקה / מלאכה / לוגיסטיקה</label>
+    </div>
+    <div class="card"><h3>תכניות בתצוגה <span class="pill" id="cnt">0</span></h3><div id="gbox" hidden><div class="src" id="gcap" style="margin-bottom:4px"></div><div class="list" id="glist" style="max-height:240px;margin-bottom:10px"></div></div><div class="list" id="list"></div></div>
+    <div class="card src"><h3>מקורות ומגבלות</h3><ul style="margin:0;padding-inline-start:18px">
+      <li><b>מינהל התכנון — XPLAN, שכבת "קווים כחולים – תכניות מקוונות"</b>: נשלף חי בכל פתיחה. סינון: ייעוד קרקע מכיל תעשייה / מלאכה / אחסנה / לוגיסטיקה (ובבחירה — תעסוקה). כולל רק תכניות מקוונות (מערכת מבא״ת), לא תכניות ישנות שאינן מקוונות.</li>
+      <li><b>מינהל התכנון — XPLAN, שכבת "יעודי קרקע"</b>: "תעשייה נטו" = סכום שטחי תאי השטח שייעודם תעשיה, תעשיה קלה ומלאכה, עתירת ידע, אחסנה, מרכז לוגיסטי וייעודים מעורבים עם תעשייה (קודי מבא״ת 230, 240, 250, 260, 972, 1500, 1530, 1540, 1570, 1580, 1630, 1640). "ברוטו" = שטח התכנית כולה.</li>
+      <li><b>גושים וחלקות — המרכז למיפוי ישראל (מפ״י)</b>, שכבות "חלקות קדסטר בישראל" ו"גושים קדסטריים בישראל" ב-ArcGIS Online (נשלף חי לפי אזור התצוגה; הפריט עודכן 05.11.2026). לחיצה על המפה כשהשכבה פעילה מזהה את החלקה ומציגה את התכניות המקוונות שחלות עליה. חיפוש: "גוש 12831 חלקה 4" או "12831/4". אינו תחליף לנסח טאבו או למפת מדידה.</li>
+      <li><b>עסקאות מכר — אתר הנדל״ן הממשלתי (רשות המסים)</b>: כפתור "עסקאות מכר", כבוי כברירת מחדל. כשפעיל, חלון החלקה כולל קישור ישיר לדף העסקאות של אותה חלקה באתר הרשמי. המחירים אינם נשלפים לקובץ: הממשק מוגן ואין מאגר פתוח לפי חלקה.</li>
+      <li><b>עסקאות מכר בגוש 12841, עתלית (אזור תכנית חכ/400)</b>: 37 עסקאות קרקע, 2016–2026, שנקראו מדפי הרחובות באתר הנדל״ן הממשלתי ב-17.11.2026 (חצב, רותם, שושן, סתוונית, כרכום, פרג, הסחלב). תמונת מצב קפואה. חלקות עם עסקה נצבעות בכחול ומסומנות בכתובת, מחיר וחודש העסקה האחרונה; עסקה בלי כתובת רחוב באתר לא נכללת.</li>
+      <li><b>חיפוש בכל התכניות</b>: מחפש בשם, במספר וביישוב של כל התכניות המקוונות, בלי קשר לייעוד או לסף. תכניות ישנות שאינן מקוונות לא קיימות בשכבות הפתוחות של מינהל התכנון.</li>
+      <li><b>מגורים — XPLAN, אותה שכבת תכניות</b>: תכניות שבהן "שינוי מס' יח' דיור" (תוספת יחידות דיור) עומד בסף שנבחר. יח״ד = תוספת מוצעת בתכנית, לא יחידות שנבנו. בתצוגת "שתיהן" תכנית שמופיעה בשתי הקבוצות מוצגת כתעשייה.</li>
+      <li><b>רמ״י — מערכת מכרזי מקרקעין</b>: 44 מכרזים פעילים בייעוד תעשיה / תעסוקה, תמונת מצב 17.11.2026 (הממשק חוסם שליפה מדפדפן חיצוני). מיקום משוער לפי יישוב.</li>
+      <li><b>משרד הכלכלה והתעשייה — "רשימת איזורי תעשייה"</b> (data.gov.il, עודכן 16.11.2026): 30 אזורים, תמונת מצב. שטחים כפי שמופיעים במאגר.</li>
+      <li><b>משרד התחבורה — "תחום אזורי תעשיה תעסוקה"</b> (data.gov.il, 01/2022): 427 אזורים קיימים, מסוכמים לפי רשות. הגבולות עצמם זמינים רק כ-SHP/KMZ, ולכן המיקום משוער לפי מיקומי התכניות באותה רשות. <span id="motmiss"></span>.</li>
+    </ul><div class="amr-legal" role="note" style="margin-top:8px"><b>הבהרה משפטית.</b> האתר מציג מידע כללי בלבד ואינו נותן ייעוץ השקעות, שיווק השקעות, ייעוץ פיננסי, משפטי או מס, ואינו ממליץ לקנות, למכור או להחזיק נכס כלשהו. כל החלטה שתתקבל בעקבות עיון בנתונים היא על אחריות המשתמש בלבד.</div></div>
+  </aside>
+  <div class="mapbox"><div id="map"></div><div class="msg" id="msg"></div><div class="cadstat" id="cadstat" role="status" hidden></div>
+    <div class="legend" id="legend"></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.0/proj4.js"></script>
+<script>
+'use strict';
+/* ---- network bridge: in the browser fetch() to outside hosts is blocked on claude.ai;
+   in the installed desktop app, requests run through the system's curl ---- */
+let SNAP=null,DK=null,DESK=false,TMP=null,WIN=false,NQ=0;const NWAIT=[];
+const slot=()=>new Promise(r=>{if(NQ<6){NQ++;r()}else NWAIT.push(r)}),free=()=>{const n=NWAIT.shift();n?n():NQ--};
+async function curlTo(url){await slot();try{
+  const f=TMP+(WIN?'\\':'/')+'izm_'+Date.now().toString(36)+Math.random().toString(36).slice(2)+'.tmp';
+  await new Promise((res,rej)=>{const p=DK.childProcess.spawn(WIN?'curl.exe':'curl',['-s','-L','--compressed','-m','30','-o',f,url]);
+    p.on('error',rej);p.on('exit',c=>c===0?res():rej(new Error('curl '+c)))});
+  return f}finally{free()}}
+async function xfetch(url,o){
+  if(SNAP)return {ok:true,status:200,json:async()=>snapAns(url)};
+  if(!DESK)return fetch(url,o);
+  const f=await curlTo(url);const t=await DK.fs.readFile(f,'utf8');DK.fs.rm(f,{force:true}).catch(()=>{});
+  return {ok:true,status:200,json:async()=>JSON.parse(t)}}
+async function xtile(url){const f=await curlTo(url);const b=await DK.fs.readFile(f,'base64');DK.fs.rm(f,{force:true}).catch(()=>{});
+  const mime=b.startsWith('/9j/')?'image/jpeg':'image/png';return 'data:'+mime+';base64,'+b}
+const TL=L=>L.TileLayer.extend({createTile(c,done){const img=document.createElement('img');img.alt='';img.setAttribute('role','presentation');
+  const url=this.getTileUrl(c);
+  const st=SNAP&&SNAP.tiles&&SNAP.tiles[url];
+  if(st){img.onload=()=>done(null,img);img.onerror=e=>done(e,img);img.src=st}
+  else if(SNAP&&SNAP.tiles){ // not in the snapshot: enlarge a saved tile up to two zoom levels lower (Israel is saved to zoom 11); further than that the outline shows instead of a blurred tile
+    const tz=this._getZoomForUrl();let found=null,k=1;
+    for(;k<=2&&tz-k>=0;k++){const u=L.Util.template(this._url,{s:'a',x:c.x>>k,y:c.y>>k,z:tz-k,r:''});if(SNAP.tiles[u]){found=SNAP.tiles[u];break}}
+    const cv=document.createElement('canvas');cv.width=cv.height=256;
+    if(found){const im=new Image();im.onload=()=>{const sz=256/(1<<k),sx=(c.x-((c.x>>k)<<k))*sz,sy=(c.y-((c.y>>k)<<k))*sz;cv.getContext('2d').drawImage(im,sx,sy,sz,sz,0,0,256,256);done(null,cv)};im.onerror=()=>done(null,cv);im.src=found}
+    else setTimeout(()=>done(null,cv),0);
+    return cv}
+  else if(DESK){xtile(url).then(d=>{img.onload=()=>done(null,img);img.onerror=e=>done(e,img);img.src=d}).catch(e=>done(e,img))}
+  else{img.onload=()=>done(null,img);img.onerror=e=>done(e,img);img.src=url}
+  return img}});
+const API='https://ags.iplan.gov.il/arcgisiplan/rest/services/PlanningPublic/Xplan/MapServer/1/query';
+const LK=s=>"pl_landuse_string LIKE '%"+s+"%'";
+const WHERE_IND=['תעשי','מלאכה','אחסנה','לוגיסט'].map(LK).join(' OR ');
+const whereNow=()=>S.emp?WHERE_IND+' OR '+LK('תעסוקה'):WHERE_IND;
+const CELLS='https://ags.iplan.gov.il/arcgisiplan/rest/services/PlanningPublic/Xplan/MapServer/4/query';
+// MAVAT land-use codes (layer 4): industry / storage / logistics, and employment
+const C_IND='230,240,250,260,972,1500,1530,1540,1570,1580,1630,1640',C_EMP='200,1502,1562,1574,1576,1590,1600,1620';
+// Ministry of Transport inventory of existing industrial/employment zones, 01/2022, summed per authority: authority~zones~industrial net dunam~employment net dunam
+const MOT=`תמר~6~28942~0|נאות חובב~2~20790~0|אשקלון~4~15601~96|אשדוד~5~8017~125|חבל אילות~5~6088~0|קיסריה~1~5483~0|באר שבע~5~4746~160|קרית גת~1~3715~0|חיפה~15~3660~6|פתח תקווה~5~3504~31|בני שמעון~6~3061~0|עפולה~5~2871~85|ערד~1~2701~0|באר טוביה~6~2590~43|רמלה~2~2437~142|חולון~1~2400~106|מנשה~14~2262~17|נתניה~2~2155~141|מודיעין~3~2119~8|עמק חפר~7~2054~0|חוף הכרמל~9~1919~18|קריית אתא~2~1829~4|אופקים~3~1813~48|מגדל העמק~3~1765~0|חבל מודיעין~4~1759~71|ירושלים~5~1741~0|הגלבוע~6~1735~0|מעלה אדומים~1~1650~0|גן רווה~2~1633~0|דימונה~2~1605~0|כרמיאל~2~1592~0|אילת~5~1555~0|ראשון לציון~4~1510~16|חדרה~2~1508~92|ירוחם~2~1494~0|נתיבות~3~1470~0|קריית שמונה~1~1445~0|עכו~2~1405~55|מטה אשר~5~1372~0|שער הנגב~7~1305~0|נצרת עלית~2~1250~0|גזר~7~1139~122|יואב~3~1134~16|לוד~3~1101~0|נשר~1~1099~70|יבנה~2~1079~30|מגדל תפן~1~1048~0|אשכול~4~1038~0|רהט~3~994~2|רחובות~3~975~28|שטח גלילי~1~926~0|אור יהודה~4~896~4|דרום השרון~5~890~0|שומרון~3~876~0|בית שמש/ מטה יהודה~1~854~0|מצפה רמון~1~852~0|הערבה התיכונה~2~783~0|קצרין~1~777~0|שדרות~2~758~0|בית שאן~2~757~0|אריאל~3~751~0|זבולון~6~732~13|זכרון יעקב~4~713~0|הגליל העליון~8~710~0|יהוד מונוסון~1~694~0|מטה בנימין~3~645~0|חבל יבנה~3~645~9|כפר סבא~2~642~3|אבו סנאן~1~623~0|נווה מדבר~4~595~1|כפר קאסם~3~579~0|תל אביב~3~576~0|רעננה~1~566~0|קריית ביאליק~1~555~17|נחל שורק~3~548~0|בנימינה~2~530~4|בני ברק~3~528~279|נס ציונה~3~526~0|מגידו~4~519~0|גוש עציון~4~501~0|לב השרון~4~498~0|מרום הגליל~3~490~0|חוף השרון~4~485~0|מעלות תרשיחא/ מעלה יוסף~1~471~14|צפת/ חצור הגלילת/ ראש פינה~1~471~0|משגב~2~464~0|עומר~1~462~35|מג''דל שמס~1~445~0|חוף אשקלון~3~440~0|הרצליה~1~437~0|יקנעם~1~415~0|אל קסום~5~413~0|ראש העין~2~407~0|קריית מלאכי~1~396~0|משהד~1~388~70|טירה~1~380~0|הערבה התיכונית~3~375~0|מעלה אפריים~1~369~0|קריית עקרון~1~345~9|קריית טבעון~1~344~0|טייבה~1~325~0|הוד השרון~2~313~37|טבריה~1~313~13|עמק הירדן~4~309~98|רמת השרון~2~305~0|שלומי~1~301~0|שפרעם~2~298~36|טירת כרמל~2~296~34|ריינה~1~296~0|נצרת~2~275~0|חצור הגלילית~1~270~0|קדומים~1~267~0|צפת~1~265~0|יזרעאל~1~258~0|מבואות חרמון~1~247~0|גולן~2~243~7|ברנר~1~241~0|קרית מלאכי~1~241~0|טמרה~1~238~0|קלנסווה~1~232~0|מעלה יוסף~2~227~0|הר חברון~1~220~0|בית שמש~2~208~1|סח'נין~1~203~0|רמת הנגב~1~201~0|נהריה~2~196~0|שגב שלום~1~194~0|כפר כנא~1~190~0|באקה אל גרביה~2~188~0|כסרא-סמיע~1~184~0|אור עקיבא~1~182~0|תל שבע~1~181~46|יפיע~1~179~0|אבן יהודה~1~178~0|גדרה~1~175~0|שרום השרון~1~173~0|-~1~171~0|רמת נגב~1~169~0|קריית ארבע~1~167~0|יקנעם עילית~1~167~0|חבת אילות~1~156~0|גן יבנה~1~145~0|שפיר~1~132~0|פרדס חנה~1~129~0|אום אל פחם~1~128~0|לקיה~1~128~0|עמנואל~1~124~0|כסייפה~1~116~0|מג'אר~1~104~0|כפר יונה~1~99~0|ג'וליס~1~89~0|מזכרת בתיה~1~83~0|מרחבים~2~82~0|חורה~1~80~0|מעיליא~1~80~0|איכסאל~1~72~0|עמק יזרעאל~1~68~0|רכסים~1~66~0|פוריידיס~1~63~0|שדות נגב~1~63~0|ערערה~1~62~0|קרני-שומרון~1~59~0|גדרות~1~59~0|דלית אל כרמל~1~58~0|ג'ת~1~55~0|ביר טל מכסור~1~55~0|בת ים~1~54~389|מסעדה~1~51~53|סאג'ור~1~50~0|ג'דידה מכר~1~50~0|עילוט~1~45~0|עיילבון~1~45~0|דיר חנא~1~45~0|עראבה~1~44~0|גוש חלב (ג'יש)~1~41~0|בועינה-נוג'ידת~1~41~0|אבו סאנן~1~40~0|ערוער~1~39~0|קריית ים~1~39~0|בית עילית~1~36~0|זרזיר~1~34~0|אלפי מנשה~1~34~0|הגליל התחתון~1~31~0|עין מאהל~1~30~0|עמק המעיינות~2~27~80|יבנאל~1~23~0|זמר~1~20~0|ירכא~1~20~0|מטה יהודה~1~18~0|יסוד המעלה~1~13~0|אלקנה~1~12~0|אום אל גנם~1~11~0|כפר ברא~1~5~109|שדות דן~1~0~44|בוקעתה~1~0~174`.split('|').map(l=>l.split('~'));
+const nk=s=>String(s||'').replace(/קריית/g,'קרית').replace(/[\s"'׳״\-–().]/g,'');
+const FIELDS='quantity_delta_120,mp_id,jurstiction_area_name,objectid,pl_number,pl_name,station_desc,internet_short_status,entity_subtype_desc,district_name,plan_county_name,pl_area_dunam,quantity_delta_60,pl_url,pl_date_8,last_update_date,pl_landuse_string';
+const CACHE='izmap.v2';const ckey=()=>CACHE+(S.emp?'.emp':'.ind');
+const STAGES=[
+ {k:1,n:'בבדיקה תכנונית',m:['בבדיקה תכנונית']},
+ {k:2,n:'במילוי תנאים להפקדה',m:['במילוי תנאים להפקדה']},
+ {k:3,n:'הפקדה להתנגדויות / השגות',m:['הפקדה להתנגדויות/השגות']},
+ {k:4,n:'הכרעה בהתנגדויות',m:['הכרעה בהתנגדויות / אישור']},
+ {k:5,n:'בהליך אישור',m:['בהליך אישור','העברה לממשלה לאישור']},
+ {k:6,n:'מאושרת',m:['אישור']},
+ {k:0,n:'אחר',m:[]}];
+const stageOf=s=>{for(const g of STAGES) if(g.m.includes(s)) return g.k; return 0};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL={};STAGES.forEach(g=>COL[g.k]=css('--st'+g.k));
+const DED=/תעשי|תעסוק|מלאכה|לוגיסט/;
+// RMI tenders snapshot 17.11.2026: id~name~yeud(4 industry,26 employment)~status(1 published,2 open for bids)~locality~site~closing
+const RMI=`20240164~164/2024~4~1~צפת~אז"ת~2027-02-15
+20240300~300/2024~4~2~עמנואל~עמנואל~2026-12-07
+20250085~85/2025~4~1~דימונה~דימונה~2027-01-18
+20250204~204/2025~4~2~אזור~~2026-12-21
+20250226~226/2025~4~2~מ.א. רמת נגב~מ.א. רמת הנגב~2026-11-30
+20250227~227/2025~4~2~מעלה אדומים~מישור אדומים~2026-12-28
+20250236~236/2025~4~2~מעלה אדומים~~2026-12-14
+20250348~348/2025~4~2~מ.מ.ת. נאות חובב~~2027-01-11
+20250349~349/2025~4~2~ספיר~ספיר~2026-12-28
+20250351~351/2025~4~2~אופקים~שקד שלב ב'~2026-11-30
+20250352~352/2025~26~2~אופקים~שקד שלב ב'~2026-11-30
+20250397~397/2025~4~2~ירוחם~ירוחם~2026-12-14
+20250402~402/2025~4~2~ערד~ערד~2026-12-14
+20250435~435/2025~4~1~מגאר~א.ת. מגאר~2027-01-25
+20250436~436/2025~4~1~קרית מלאכי~קרית מלאכי~2027-01-25
+20250497~497/2025~4~2~רמלה~טרמינל 6 רג"מ החדשה~2026-12-14
+20250500~500/2025~4~2~מ.א. ערבות ירדן~ערבות הירדן~2026-12-30
+20250509~509/2025~4~1~הר גילה~הר גילה~2027-03-01
+20250511~511/2025~4~2~מ.א. משגב~א.ת. תרדיון~2026-11-30
+20250517~517/2025~4~2~אריאל~אריאל~2026-12-21
+20250521~521/2025~4~1~חצור הגלילית~א.ת. חצור הגלילית~2027-01-25
+20260003~3/2026~4~2~אלעד~אלעד~2027-01-25
+20260027~27/2026~4~1~ברקן~~2027-02-15
+20260043~43/2026~26~1~עתלית~~2027-01-25
+20260045~45/2026~4~2~מ.א. דרום שרון~אזהת בנימין~2026-12-14
+20260064~64/2026~4~2~אילת~אילת~2026-12-07
+20260066~66/2026~4~2~בית אריה-עופרים~~2026-12-21
+20260068~68/2026~4~2~מעלה אדומים~מעלה אדומים~2027-01-04
+20260069~69/2026~4~2~מודיעין-מכבים-רעות~מודיעין~2026-12-14
+20260073~73/2026~26~2~יהוד-מונוסון~מגשימים~2026-12-14
+20260077~77/2026~26~1~עתלית~~2027-01-25
+20260081~81/2026~26~2~מ.א. חבל יבנה~חבל יבנה~2026-12-14
+20260091~91/2026~4~2~מ.א. בני שמעון~עידן הנגב~2026-12-14
+20260108~108/2026~4~1~אשקלון~אז"ת~2026-12-30
+20260114~114/2026~4~2~מ.א. בני שמעון~בני שמעון~2026-12-14
+20260127~127/2026~26~2~תל אביב יפו~הארד~2027-01-25
+20260128~128/2026~26~2~חריש~חריש~2026-12-14
+20260176~176/2026~4~2~מ.א. בני שמעון~עידן הנגב~2026-12-28
+20260205~205/2026~26~1~מודיעין עלית~מודיעין עלית~2027-01-25
+20260208~208/2026~4~2~רהט~~2026-12-14
+20260209~209/2026~4~2~רהט~מתחם 5~2026-12-14
+20260220~220/2026~4~1~מ.א. בני שמעון~~2027-01-25
+20260226~226/2026~26~2~אומן~~2026-12-28
+20260227~227/2026~26~2~נצרת~א.ת דרומי~2026-12-28`.split('\n').map(l=>l.split('~'));
+// approximate locality coordinates (lat,lon) – estimate, not from the tender record
+const LOC={'צפת':[32.965,35.496],'עמנואל':[32.16,35.137],'דימונה':[31.069,35.033],'אזור':[32.024,34.806],'מ.א. רמת נגב':[31.0,34.76],'מעלה אדומים':[31.777,35.298],'מישור אדומים':[31.795,35.335],'מ.מ.ת. נאות חובב':[31.134,34.789],'ספיר':[30.613,35.186],'אופקים':[31.314,34.62],'ירוחם':[30.988,34.931],'ערד':[31.259,35.213],'מגאר':[32.889,35.407],'קרית מלאכי':[31.73,34.746],'רמלה':[31.929,34.866],'מ.א. ערבות ירדן':[32.05,35.46],'הר גילה':[31.708,35.184],'מ.א. משגב':[32.87,35.27],'אריאל':[32.106,35.174],'חצור הגלילית':[32.981,35.545],'אלעד':[32.052,34.951],'ברקן':[32.107,35.108],'עתלית':[32.688,34.942],'מ.א. דרום שרון':[32.14,34.94],'אילת':[29.557,34.952],'בית אריה-עופרים':[32.038,35.05],'מודיעין-מכבים-רעות':[31.898,35.01],'יהוד-מונוסון':[32.033,34.888],'מ.א. חבל יבנה':[31.82,34.72],'עידן הנגב':[31.37,34.78],'מ.א. בני שמעון':[31.33,34.8],'אשקלון':[31.669,34.571],'תל אביב יפו':[32.08,34.78],'חריש':[32.461,35.045],'מודיעין עלית':[31.933,35.043],'רהט':[31.393,34.754],'אומן':[32.556,35.243],'נצרת':[32.7,35.298]};
+// Ministry of Economy zones snapshot (data.gov.il, 16.11.2026): name~district~ITM x~ITM y~available~occupied~open to market
+const MOE=`אבו קרינאת-בסמה~דרום~197831~561436~30123~26794~1
+תעשיון נוף אדום~דרום~206441~423537~0~0~1
+אלון תבור~חיפה-צפון~234192~726669~10360~774274~1
+אלפי מנשה~יו"ש~200129~675250~0~0~0
+אפרת~יו"ש~214659~617686~0~0~0
+בית שאן~חיפה-צפון~247135~713343~0~0~0
+דימונה~דרום~201565~552526~268482~557296~1
+ירוחם~דרום~194564~544038~84545~360267~1
+מועצה אזורית שער הנגב~דרום~161779~602684~0~0~0
+מישור אדומים~יו"ש~231971~633289~0~0~0
+מעלה אפרים~ירושלים~239448~664017~32514~184299~1
+מרכז ספיר~דרום~217833~500564~75783~28135~1
+נוה צוף~יו"ש~212562~657571~24131~24368~1
+נתיבות~דרום~160480~591368~18190~141098~1
+עמנואל~יו"ש~214594~675525~0~0~0
+עציון~יו"ש~214516~616656~0~0~0
+ערד~דרום~219064~572531~10957~667702~1
+פארק צבאים~חיפה-צפון~247576~716405~77302~400119~1
+צחר~חיפה-צפון~253175~763842~19828~331599~1
+קרית גת~ירושלים~179668~611625~927089~1194218~1
+קרית ארבע~ירושלים~211882~603897~7407~49838~1
+קרית שמונה~חיפה-צפון~254457~790338~47547~429324~1
+רמת נגב~דרום~176977~545377~178144~81047~1
+שדרות~דרום~162821~603706~12036~120195~1
+שחק שקד~חיפה-צפון~216750~708961~8918~206541~1
+שילה~יו"ש~229033~661518~0~0~0
+שלומי~חיפה-צפון~213785~775679~4531~167356~1
+שער הנגב  ספירים~דרום~162279~602684~0~0~0
+נתיבות פארק טכנולוגי~דרום~159674~591162~9848~42191~1
+נתיבות פארק התעשייה המזרחי~דרום~160779~591151~38647~137430~1`.split('\n').map(l=>l.split('~'));
+const GEO=[["Israel",[[[[34.249,31.212],[34.263,31.224],[34.317,31.256],[34.35,31.29],[34.353,31.307],[34.346,31.341],[34.346,31.357],[34.368,31.393],[34.479,31.486],[34.494,31.494],[34.497,31.494],[34.53,31.52],[34.53,31.541],[34.512,31.562],[34.483,31.584],[34.49,31.601],[34.515,31.628],[34.602,31.758],[34.609,31.766],[34.667,31.874],[34.692,31.926],[34.713,31.952],[34.742,32.04],[34.746,32.045],[34.742,32.055],[34.742,32.06],[34.757,32.067],[34.839,32.281],[34.872,32.43],[34.904,32.561],[34.911,32.57],[34.915,32.615],[34.922,32.629],[34.919,32.642],[34.944,32.725],[34.947,32.815],[34.955,32.835],[34.969,32.842],[34.983,32.838],[35.005,32.828],[35.019,32.825],[35.027,32.826],[35.063,32.859],[35.066,32.867],[35.077,32.892],[35.081,32.906],[35.077,32.918],[35.066,32.923],[35.07,32.938],[35.077,32.999],[35.091,33.031],[35.095,33.051],[35.091,33.068],[35.095,33.071],[35.102,33.078],[35.106,33.081],[35.099,33.088],[35.106,33.088],[35.185,33.083],[35.189,33.085],[35.199,33.093],[35.207,33.095],[35.214,33.095],[35.228,33.092],[35.235,33.092],[35.271,33.102],[35.282,33.102],[35.289,33.098],[35.293,33.097],[35.307,33.09],[35.315,33.08],[35.322,33.068],[35.333,33.058],[35.347,33.056],[35.401,33.068],[35.448,33.085],[35.48,33.088],[35.484,33.103],[35.505,33.13],[35.513,33.147],[35.516,33.173],[35.52,33.222],[35.527,33.244],[35.538,33.257],[35.541,33.272],[35.549,33.281],[35.563,33.282],[35.567,33.276],[35.585,33.252],[35.599,33.244],[35.603,33.24],[35.606,33.244],[35.603,33.262],[35.61,33.271],[35.624,33.272],[35.642,33.276],[35.66,33.289],[35.7,33.323],[35.718,33.326],[35.729,33.328],[35.743,33.331],[35.757,33.336],[35.768,33.343],[35.786,33.358],[35.804,33.392],[35.822,33.407],[35.822,33.401],[35.819,33.396],[35.815,33.379],[35.811,33.374],[35.811,33.36],[35.793,33.35],[35.786,33.343],[35.765,33.335],[35.801,33.313],[35.768,33.272],[35.775,33.266],[35.804,33.249],[35.808,33.201],[35.829,33.19],[35.833,33.161],[35.822,33.142],[35.811,33.127],[35.811,33.112],[35.847,33.098],[35.847,33.085],[35.858,32.99],[35.865,32.978],[35.887,32.945],[35.873,32.923],[35.865,32.921],[35.851,32.896],[35.837,32.865],[35.84,32.854],[35.833,32.828],[35.783,32.778],[35.757,32.744],[35.739,32.74],[35.685,32.712],[35.653,32.686],[35.635,32.68],[35.613,32.681],[35.595,32.671],[35.577,32.654],[35.57,32.648],[35.563,32.644],[35.559,32.641],[35.559,32.632],[35.563,32.626],[35.574,32.62],[35.574,32.615],[35.567,32.615],[35.567,32.607],[35.57,32.599],[35.574,32.573],[35.581,32.56],[35.577,32.555],[35.574,32.555],[35.574,32.556],[35.574,32.56],[35.57,32.556],[35.567,32.546],[35.559,32.553],[35.563,32.533],[35.567,32.526],[35.552,32.526],[35.552,32.519],[35.556,32.519],[35.563,32.519],[35.57,32.511],[35.57,32.506],[35.581,32.497],[35.581,32.492],[35.57,32.489],[35.567,32.484],[35.563,32.477],[35.559,32.47],[35.563,32.469],[35.567,32.467],[35.567,32.465],[35.574,32.463],[35.574,32.457],[35.567,32.453],[35.559,32.45],[35.567,32.443],[35.552,32.436],[35.556,32.435],[35.559,32.435],[35.559,32.43],[35.552,32.43],[35.552,32.423],[35.559,32.418],[35.559,32.414],[35.556,32.411],[35.545,32.409],[35.549,32.399],[35.552,32.396],[35.556,32.391],[35.559,32.384],[35.48,32.403],[35.455,32.408],[35.433,32.408],[35.408,32.414],[35.401,32.44],[35.401,32.47],[35.394,32.494],[35.361,32.511],[35.333,32.512],[35.271,32.511],[35.253,32.516],[35.225,32.536],[35.21,32.541],[35.21,32.543],[35.192,32.541],[35.178,32.533],[35.153,32.507],[35.12,32.492],[35.091,32.479],[35.063,32.463],[35.045,32.435],[35.034,32.382],[35.03,32.366],[35.023,32.345],[35.019,32.342],[35.005,32.339],[35.001,32.335],[34.998,32.323],[34.994,32.291],[34.991,32.278],[35.001,32.274],[35.009,32.268],[35.012,32.257],[35.009,32.244],[35.001,32.232],[34.962,32.202],[34.947,32.187],[34.947,32.178],[34.962,32.146],[34.969,32.129],[34.98,32.035],[34.98,32.016],[34.98,31.994],[34.98,31.992],[34.98,31.989],[34.98,31.986],[34.98,31.982],[34.98,31.979],[34.976,31.948],[34.994,31.91],[35.009,31.876],[34.98,31.862],[34.955,31.854],[34.947,31.84],[34.944,31.837],[34.955,31.82],[34.987,31.815],[35.005,31.815],[35.012,31.817],[35.019,31.822],[35.037,31.837],[35.045,31.842],[35.059,31.839],[35.113,31.818],[35.181,31.805],[35.199,31.795],[35.207,31.783],[35.207,31.766],[35.207,31.744],[35.203,31.739],[35.199,31.737],[35.192,31.739],[35.189,31.744],[35.127,31.732],[35.106,31.726],[35.088,31.712],[35.055,31.682],[34.973,31.631],[34.955,31.612],[34.955,31.609],[34.937,31.582],[34.933,31.555],[34.933,31.526],[34.926,31.494],[34.883,31.43],[34.868,31.396],[34.879,31.363],[34.901,31.349],[34.926,31.346],[34.955,31.349],[34.98,31.356],[35.041,31.363],[35.163,31.363],[35.225,31.381],[35.333,31.459],[35.39,31.487],[35.459,31.493],[35.459,31.491],[35.459,31.433],[35.459,31.423],[35.451,31.401],[35.433,31.361],[35.415,31.332],[35.423,31.325],[35.423,31.303],[35.408,31.281],[35.397,31.258],[35.401,31.231],[35.412,31.204],[35.423,31.185],[35.437,31.16],[35.444,31.133],[35.437,31.104],[35.39,31.025],[35.387,30.994],[35.387,30.964],[35.376,30.945],[35.347,30.923],[35.336,30.913],[35.322,30.89],[35.318,30.868],[35.322,30.844],[35.318,30.822],[35.311,30.814],[35.293,30.8],[35.286,30.792],[35.279,30.78],[35.275,30.77],[35.271,30.744],[35.264,30.719],[35.207,30.618],[35.163,30.495],[35.156,30.471],[35.142,30.43],[35.142,30.407],[35.145,30.397],[35.16,30.376],[35.163,30.361],[35.16,30.348],[35.156,30.338],[35.149,30.326],[35.142,30.314],[35.131,30.262],[35.124,30.245],[35.124,30.216],[35.145,30.155],[35.145,30.123],[35.127,30.089],[35.088,30.034],[35.073,29.995],[35.073,29.983],[35.07,29.974],[35.066,29.966],[35.063,29.958],[35.055,29.924],[35.052,29.863],[35.048,29.843],[35.001,29.733],[34.994,29.708],[34.991,29.652],[34.98,29.627],[34.965,29.608],[34.958,29.586],[34.955,29.559],[34.951,29.546],[34.944,29.537],[34.929,29.519],[34.919,29.507],[34.915,29.5],[34.915,29.493],[34.911,29.49],[34.904,29.49],[34.893,29.49],[34.886,29.49],[34.879,29.505],[34.854,29.546],[34.847,29.569],[34.85,29.638],[34.825,29.741],[34.785,29.836],[34.742,29.941],[34.735,29.995],[34.735,30.002],[34.735,30.007],[34.735,30.013],[34.731,30.018],[34.692,30.115],[34.634,30.262],[34.598,30.344],[34.587,30.359],[34.533,30.4],[34.526,30.41],[34.526,30.422],[34.526,30.439],[34.537,30.469],[34.537,30.483],[34.526,30.495],[34.512,30.513],[34.505,30.53],[34.501,30.572],[34.479,30.652],[34.418,30.792],[34.368,30.907],[34.328,30.994],[34.299,31.079],[34.26,31.184],[34.249,31.212]]]]],["Palestine",[[[[34.483,31.584],[34.512,31.562],[34.53,31.541],[34.53,31.52],[34.497,31.494],[34.494,31.494],[34.479,31.486],[34.368,31.393],[34.346,31.357],[34.346,31.341],[34.353,31.307],[34.35,31.29],[34.317,31.256],[34.263,31.224],[34.249,31.212],[34.231,31.259],[34.224,31.276],[34.199,31.314],[34.224,31.327],[34.238,31.342],[34.281,31.376],[34.303,31.408],[34.35,31.438],[34.368,31.469],[34.443,31.535],[34.479,31.579],[34.483,31.584]]],[[[35.559,32.384],[35.563,32.377],[35.567,32.367],[35.559,32.367],[35.559,32.376],[35.552,32.376],[35.552,32.367],[35.556,32.359],[35.556,32.328],[35.567,32.313],[35.563,32.301],[35.559,32.283],[35.563,32.264],[35.574,32.252],[35.567,32.249],[35.563,32.247],[35.559,32.244],[35.559,32.237],[35.574,32.237],[35.559,32.19],[35.556,32.175],[35.559,32.163],[35.559,32.154],[35.552,32.151],[35.545,32.148],[35.545,32.141],[35.552,32.136],[35.534,32.111],[35.534,32.099],[35.545,32.087],[35.527,32.075],[35.523,32.058],[35.523,32.011],[35.534,31.989],[35.538,31.977],[35.538,31.964],[35.541,31.955],[35.545,31.945],[35.545,31.937],[35.541,31.932],[35.534,31.93],[35.527,31.928],[35.523,31.92],[35.549,31.839],[35.538,31.827],[35.538,31.82],[35.559,31.766],[35.527,31.736],[35.502,31.685],[35.48,31.641],[35.466,31.569],[35.459,31.494],[35.459,31.493],[35.459,31.491],[35.459,31.493],[35.39,31.487],[35.333,31.459],[35.225,31.381],[35.163,31.363],[35.041,31.363],[34.98,31.356],[34.955,31.349],[34.926,31.346],[34.901,31.349],[34.879,31.363],[34.868,31.396],[34.883,31.43],[34.926,31.494],[34.933,31.526],[34.933,31.555],[34.937,31.582],[34.955,31.609],[34.955,31.612],[34.973,31.631],[35.055,31.682],[35.088,31.712],[35.106,31.726],[35.127,31.732],[35.189,31.744],[35.192,31.739],[35.199,31.737],[35.203,31.739],[35.207,31.744],[35.207,31.766],[35.207,31.783],[35.199,31.795],[35.181,31.805],[35.113,31.818],[35.059,31.839],[35.045,31.842],[35.037,31.837],[35.019,31.822],[35.012,31.817],[35.005,31.815],[34.987,31.815],[34.955,31.82],[34.944,31.837],[34.947,31.84],[34.955,31.854],[34.98,31.862],[35.009,31.876],[34.994,31.91],[34.976,31.948],[34.98,31.979],[34.98,31.982],[34.98,31.986],[34.98,31.989],[34.98,31.992],[34.98,31.994],[34.98,32.016],[34.98,32.035],[34.969,32.129],[34.962,32.146],[34.947,32.178],[34.947,32.187],[34.962,32.202],[35.001,32.232],[35.009,32.244],[35.012,32.257],[35.009,32.268],[35.001,32.274],[34.991,32.278],[34.994,32.291],[34.998,32.323],[35.001,32.335],[35.005,32.339],[35.019,32.342],[35.023,32.345],[35.03,32.366],[35.034,32.382],[35.045,32.435],[35.063,32.463],[35.091,32.479],[35.12,32.492],[35.153,32.507],[35.178,32.533],[35.192,32.541],[35.21,32.543],[35.21,32.541],[35.225,32.536],[35.253,32.516],[35.271,32.511],[35.333,32.512],[35.361,32.511],[35.394,32.494],[35.401,32.47],[35.401,32.44],[35.408,32.414],[35.433,32.408],[35.455,32.408],[35.48,32.403],[35.559,32.384]]]]],["Lebanon",[[[[35.106,33.088],[35.106,33.09],[35.106,33.095],[35.102,33.095],[35.102,33.098],[35.099,33.102],[35.106,33.112],[35.117,33.124],[35.124,33.132],[35.149,33.141],[35.156,33.151],[35.16,33.163],[35.167,33.171],[35.163,33.178],[35.167,33.178],[35.171,33.176],[35.174,33.171],[35.207,33.225],[35.21,33.255],[35.189,33.281],[35.21,33.294],[35.225,33.313],[35.243,33.355],[35.246,33.369],[35.246,33.396],[35.25,33.409],[35.268,33.433],[35.275,33.445],[35.271,33.458],[35.322,33.49],[35.351,33.514],[35.361,33.544],[35.361,33.556],[35.401,33.644],[35.394,33.651],[35.408,33.661],[35.423,33.703],[35.437,33.711],[35.437,33.723],[35.477,33.804],[35.48,33.824],[35.484,33.865],[35.484,33.872],[35.48,33.884],[35.473,33.894],[35.469,33.902],[35.477,33.911],[35.487,33.912],[35.498,33.911],[35.513,33.907],[35.516,33.902],[35.523,33.902],[35.534,33.907],[35.549,33.906],[35.556,33.906],[35.574,33.911],[35.577,33.917],[35.588,33.936],[35.592,33.944],[35.592,33.949],[35.592,33.951],[35.585,33.951],[35.595,33.96],[35.606,33.983],[35.613,33.993],[35.621,33.995],[35.635,33.995],[35.642,34],[35.642,34.009],[35.635,34.014],[35.631,34.015],[35.628,34.02],[35.628,34.044],[35.642,34.088],[35.649,34.12],[35.646,34.13],[35.631,34.152],[35.628,34.167],[35.628,34.201],[35.631,34.208],[35.646,34.216],[35.649,34.223],[35.649,34.253],[35.653,34.285],[35.664,34.311],[35.689,34.328],[35.707,34.316],[35.721,34.338],[35.736,34.37],[35.75,34.39],[35.808,34.415],[35.822,34.434],[35.804,34.459],[35.804,34.464],[35.826,34.461],[35.905,34.478],[35.955,34.52],[35.973,34.53],[35.984,34.539],[35.988,34.552],[35.991,34.6],[35.988,34.621],[35.981,34.638],[35.97,34.65],[35.984,34.65],[35.991,34.648],[35.999,34.645],[36.017,34.633],[36.038,34.628],[36.06,34.628],[36.089,34.632],[36.114,34.63],[36.157,34.627],[36.161,34.628],[36.171,34.633],[36.179,34.635],[36.182,34.633],[36.197,34.627],[36.2,34.625],[36.261,34.627],[36.272,34.632],[36.279,34.638],[36.283,34.648],[36.287,34.669],[36.287,34.675],[36.308,34.687],[36.323,34.679],[36.348,34.643],[36.366,34.63],[36.391,34.623],[36.416,34.623],[36.441,34.63],[36.438,34.598],[36.431,34.593],[36.42,34.6],[36.405,34.605],[36.387,34.596],[36.387,34.584],[36.387,34.569],[36.384,34.554],[36.366,34.54],[36.337,34.529],[36.319,34.513],[36.33,34.498],[36.333,34.495],[36.337,34.493],[36.341,34.493],[36.344,34.495],[36.362,34.498],[36.391,34.5],[36.42,34.498],[36.434,34.495],[36.441,34.478],[36.449,34.464],[36.463,34.456],[36.481,34.449],[36.495,34.434],[36.503,34.431],[36.51,34.432],[36.524,34.422],[36.531,34.414],[36.531,34.404],[36.528,34.387],[36.524,34.38],[36.521,34.375],[36.517,34.37],[36.517,34.361],[36.517,34.353],[36.524,34.346],[36.546,34.321],[36.557,34.311],[36.564,34.309],[36.571,34.309],[36.578,34.307],[36.582,34.301],[36.578,34.287],[36.571,34.275],[36.564,34.263],[36.567,34.245],[36.575,34.23],[36.6,34.209],[36.603,34.199],[36.575,34.174],[36.553,34.14],[36.51,34.11],[36.488,34.088],[36.481,34.074],[36.481,34.063],[36.474,34.054],[36.459,34.047],[36.445,34.046],[36.423,34.052],[36.413,34.054],[36.391,34.044],[36.359,34.01],[36.319,33.98],[36.301,33.965],[36.29,33.946],[36.269,33.911],[36.269,33.907],[36.276,33.897],[36.283,33.89],[36.312,33.872],[36.351,33.867],[36.369,33.858],[36.369,33.836],[36.359,33.824],[36.337,33.821],[36.301,33.83],[36.251,33.85],[36.233,33.853],[36.218,33.848],[36.204,33.838],[36.186,33.83],[36.164,33.83],[36.157,33.835],[36.146,33.848],[36.139,33.851],[36.103,33.833],[36.085,33.826],[36.067,33.823],[36.049,33.816],[36.042,33.806],[36.027,33.784],[35.995,33.76],[35.981,33.743],[35.973,33.732],[35.955,33.718],[35.948,33.71],[35.948,33.701],[35.948,33.683],[35.948,33.672],[35.941,33.669],[35.93,33.666],[35.927,33.662],[35.923,33.64],[35.934,33.634],[35.955,33.63],[35.981,33.618],[35.995,33.615],[36.013,33.608],[36.031,33.598],[36.038,33.586],[36.035,33.568],[36.02,33.553],[35.999,33.541],[35.981,33.534],[35.955,33.534],[35.934,33.527],[35.923,33.514],[35.934,33.493],[35.919,33.463],[35.887,33.441],[35.869,33.431],[35.844,33.419],[35.822,33.407],[35.804,33.392],[35.786,33.358],[35.768,33.343],[35.757,33.336],[35.743,33.331],[35.729,33.328],[35.718,33.326],[35.7,33.323],[35.66,33.289],[35.642,33.276],[35.624,33.272],[35.61,33.271],[35.603,33.262],[35.606,33.244],[35.603,33.24],[35.599,33.244],[35.585,33.252],[35.567,33.276],[35.563,33.282],[35.549,33.281],[35.541,33.272],[35.538,33.257],[35.527,33.244],[35.52,33.222],[35.516,33.173],[35.513,33.147],[35.505,33.13],[35.484,33.103],[35.48,33.088],[35.448,33.085],[35.401,33.068],[35.347,33.056],[35.333,33.058],[35.322,33.068],[35.315,33.08],[35.307,33.09],[35.293,33.097],[35.289,33.098],[35.282,33.102],[35.271,33.102],[35.235,33.092],[35.228,33.092],[35.214,33.095],[35.207,33.095],[35.199,33.093],[35.189,33.085],[35.185,33.083],[35.106,33.088]]]]],["Syria",[[[[35.757,32.744],[35.783,32.778],[35.833,32.828],[35.84,32.854],[35.837,32.865],[35.851,32.896],[35.865,32.921],[35.873,32.923],[35.887,32.945],[35.865,32.978],[35.858,32.99],[35.847,33.085],[35.847,33.098],[35.811,33.112],[35.811,33.127],[35.822,33.142],[35.833,33.161],[35.829,33.19],[35.808,33.201],[35.804,33.249],[35.775,33.266],[35.768,33.272],[35.801,33.313],[35.765,33.335],[35.786,33.343],[35.793,33.35],[35.811,33.36],[35.811,33.374],[35.815,33.379],[35.819,33.396],[35.822,33.401],[35.822,33.407],[35.844,33.419],[35.869,33.431],[35.887,33.441],[35.919,33.463],[35.934,33.493],[35.923,33.514],[35.934,33.527],[35.955,33.534],[35.981,33.534],[35.999,33.541],[36.02,33.553],[36.035,33.568],[36.038,33.586],[36.031,33.598],[36.013,33.608],[35.995,33.615],[35.981,33.618],[35.955,33.63],[35.934,33.634],[35.923,33.64],[35.927,33.662],[35.93,33.666],[35.941,33.669],[35.948,33.672],[35.948,33.683],[35.948,33.701],[35.948,33.71],[35.955,33.718],[35.973,33.732],[35.981,33.743],[35.995,33.76],[36.027,33.784],[36.042,33.806],[36.049,33.816],[36.067,33.823],[36.085,33.826],[36.103,33.833],[36.139,33.851],[36.146,33.848],[36.157,33.835],[36.164,33.83],[36.186,33.83],[36.204,33.838],[36.218,33.848],[36.233,33.853],[36.251,33.85],[36.301,33.83],[36.337,33.821],[36.359,33.824],[36.369,33.836],[36.369,33.858],[36.351,33.867],[36.312,33.872],[36.283,33.89],[36.276,33.897],[36.269,33.907],[36.269,33.911],[36.29,33.946],[36.301,33.965],[36.319,33.98],[36.359,34.01],[36.391,34.044],[36.413,34.054],[36.423,34.052],[36.445,34.046],[36.459,34.047],[36.474,34.054],[36.481,34.063],[36.481,34.074],[36.488,34.088],[36.51,34.11],[36.553,34.14],[36.575,34.174],[36.603,34.199],[36.6,34.209],[36.575,34.23],[36.567,34.245],[36.564,34.263],[36.571,34.275],[36.578,34.287],[36.582,34.301],[36.578,34.307],[36.571,34.309],[36.564,34.309],[36.557,34.311],[36.546,34.321],[36.524,34.346],[36.517,34.353],[36.517,34.361],[36.517,34.37],[36.521,34.375],[36.524,34.38],[36.528,34.387],[36.531,34.404],[36.531,34.414],[36.524,34.422],[36.51,34.432],[36.503,34.431],[36.495,34.434],[36.481,34.449],[36.463,34.456],[36.449,34.464],[36.441,34.478],[36.434,34.495],[36.42,34.498],[36.391,34.5],[36.362,34.498],[36.344,34.495],[36.341,34.493],[36.337,34.493],[36.333,34.495],[36.33,34.498],[36.319,34.513],[36.337,34.529],[36.366,34.54],[36.384,34.554],[36.387,34.569],[36.387,34.584],[36.387,34.596],[36.405,34.605],[36.42,34.6],[36.431,34.593],[36.438,34.598],[36.441,34.63],[36.416,34.623],[36.391,34.623],[36.366,34.63],[36.348,34.643],[36.323,34.679],[36.308,34.687],[36.287,34.675],[36.287,34.669],[36.283,34.648],[36.279,34.638],[36.272,34.632],[36.261,34.627],[36.2,34.625],[36.197,34.627],[36.182,34.633],[36.179,34.635],[36.171,34.633],[36.161,34.628],[36.157,34.627],[36.114,34.63],[36.089,34.632],[36.06,34.628],[36.038,34.628],[36.017,34.633],[35.999,34.645],[35.991,34.648],[35.984,34.65],[35.97,34.65],[35.966,34.669],[35.948,34.699],[35.941,34.726],[35.93,34.741],[35.93,34.75],[35.93,34.79],[35.927,34.797],[35.909,34.822],[35.905,34.833],[35.898,34.853],[35.865,34.924],[35.873,34.927],[35.873,34.932],[35.88,34.937],[35.88,34.946],[35.88,34.952],[35.873,34.957],[35.873,34.966],[35.88,34.969],[35.88,34.971],[35.876,34.971],[35.873,34.979],[35.883,34.993],[35.887,35],[35.894,35.006],[35.901,35.022],[35.898,35.037],[35.891,35.05],[35.887,35.062],[35.887,35.109],[35.894,35.121],[35.941,35.18],[35.963,35.197],[35.952,35.224],[35.916,35.288],[35.93,35.322],[35.923,35.339],[35.916,35.403],[35.919,35.418],[35.909,35.425],[35.862,35.479],[35.84,35.488],[35.829,35.493],[35.826,35.503],[35.819,35.51],[35.801,35.506],[35.786,35.503],[35.783,35.5],[35.772,35.505],[35.772,35.515],[35.775,35.53],[35.779,35.542],[35.772,35.547],[35.736,35.562],[35.739,35.567],[35.739,35.577],[35.743,35.582],[35.736,35.582],[35.725,35.576],[35.725,35.582],[35.743,35.587],[35.765,35.597],[35.779,35.613],[35.783,35.631],[35.783,35.641],[35.772,35.655],[35.772,35.668],[35.775,35.675],[35.801,35.682],[35.84,35.743],[35.84,35.748],[35.84,35.771],[35.837,35.79],[35.826,35.814],[35.811,35.836],[35.797,35.849],[35.847,35.847],[35.873,35.852],[35.88,35.866],[35.887,35.886],[35.912,35.918],[35.919,35.915],[35.941,35.918],[35.959,35.925],[35.981,35.927],[35.991,35.915],[35.991,35.903],[35.991,35.89],[35.991,35.878],[36.002,35.869],[36.02,35.866],[36.049,35.866],[36.081,35.854],[36.139,35.82],[36.157,35.822],[36.168,35.852],[36.175,35.923],[36.197,35.952],[36.229,35.96],[36.254,35.955],[36.269,35.959],[36.276,35.994],[36.297,36.001],[36.337,35.988],[36.359,35.994],[36.355,36.023],[36.359,36.167],[36.362,36.182],[36.366,36.188],[36.373,36.195],[36.377,36.205],[36.362,36.219],[36.373,36.227],[36.387,36.215],[36.398,36.209],[36.413,36.204],[36.438,36.202],[36.445,36.2],[36.452,36.2],[36.459,36.204],[36.463,36.209],[36.467,36.215],[36.47,36.222],[36.481,36.226],[36.499,36.227],[36.575,36.219],[36.593,36.219],[36.665,36.229],[36.672,36.237],[36.668,36.259],[36.665,36.275],[36.657,36.29],[36.65,36.305],[36.65,36.307],[36.636,36.317],[36.621,36.322],[36.589,36.325],[36.578,36.334],[36.582,36.334],[36.589,36.342],[36.593,36.357],[36.596,36.366],[36.593,36.374],[36.589,36.381],[36.585,36.388],[36.582,36.389],[36.564,36.396],[36.557,36.401],[36.553,36.408],[36.535,36.462],[36.531,36.479],[36.535,36.494],[36.564,36.533],[36.571,36.575],[36.571,36.621],[36.582,36.663],[36.596,36.687],[36.6,36.705],[36.6,36.725],[36.603,36.747],[36.614,36.766],[36.632,36.785],[36.643,36.803],[36.639,36.828],[36.65,36.828],[36.657,36.827],[36.661,36.827],[36.845,36.776],[36.906,36.773],[36.927,36.769],[36.945,36.763],[36.963,36.754],[36.981,36.742],[37.01,36.72],[37.017,36.707],[37.021,36.687],[37.01,36.655],[37.014,36.643],[37.032,36.629],[37.053,36.621],[37.061,36.622],[37.071,36.631],[37.086,36.644],[37.104,36.651],[37.122,36.649],[37.136,36.646],[37.158,36.644],[37.219,36.658],[37.241,36.658],[37.406,36.634],[37.446,36.634],[37.593,36.71],[37.655,36.732],[37.82,36.761],[37.979,36.82],[38.007,36.825],[38.025,36.835],[38.123,36.884],[38.191,36.906],[38.223,36.908],[38.288,36.901],[38.479,36.855],[38.529,36.833],[38.634,36.744],[38.663,36.72],[38.724,36.693],[38.796,36.687],[38.958,36.693],[38.979,36.698],[39.033,36.702],[39.185,36.66],[39.239,36.661],[39.44,36.692],[39.764,36.742],[39.98,36.806],[40.081,36.855],[40.117,36.864],[40.153,36.871],[40.189,36.884],[40.261,36.923],[40.394,36.994],[40.412,37.004],[40.434,37.011],[40.455,37.014],[40.481,37.016],[40.527,37.026],[40.661,37.085],[40.707,37.1],[40.898,37.122],[41.136,37.085],[41.179,37.07],[41.201,37.065],[41.481,37.075],[41.895,37.154],[42.011,37.176],[42.054,37.197],[42.129,37.254],[42.18,37.306],[42.194,37.313],[42.212,37.325],[42.223,37.315],[42.223,37.303],[42.223,37.293],[42.223,37.288],[42.237,37.286],[42.266,37.274],[42.273,37.276],[42.281,37.283],[42.284,37.286],[42.291,37.284],[42.295,37.279],[42.302,37.269],[42.306,37.264],[42.338,37.242],[42.345,37.24],[42.353,37.227],[42.335,37.171],[42.345,37.158],[42.356,37.153],[42.356,37.137],[42.356,37.11],[42.363,37.099],[42.371,37.088],[42.378,37.077],[42.378,37.061],[42.345,37.043],[42.281,36.994],[42.18,36.906],[41.978,36.734],[41.845,36.617],[41.816,36.6],[41.791,36.589],[41.481,36.536],[41.417,36.528],[41.384,36.516],[41.366,36.494],[41.276,36.356],[41.269,36.329],[41.237,36.077],[41.237,36.06],[41.24,36.043],[41.265,35.994],[41.345,35.857],[41.355,35.825],[41.359,35.793],[41.363,35.655],[41.359,35.624],[41.341,35.594],[41.309,35.552],[41.262,35.494],[41.251,35.464],[41.244,35.366],[41.201,35.243],[41.19,35.182],[41.193,35.158],[41.197,34.995],[41.208,34.819],[41.204,34.794],[41.197,34.768],[41.024,34.495],[40.988,34.429],[40.967,34.402],[40.938,34.387],[40.689,34.331],[40.545,34.258],[40.434,34.203],[40.322,34.147],[40.211,34.091],[40.175,34.073],[40.103,34.037],[39.991,33.981],[39.879,33.926],[39.771,33.87],[39.66,33.814],[39.548,33.76],[39.437,33.705],[39.329,33.649],[39.217,33.593],[39.105,33.537],[38.997,33.482],[38.886,33.428],[38.774,33.372],[38.529,33.244],[38.317,33.13],[38.231,33.087],[38.058,32.994],[37.928,32.926],[37.759,32.833],[37.586,32.74],[37.496,32.69],[37.417,32.648],[37.244,32.555],[37.133,32.494],[36.981,32.409],[36.819,32.317],[36.805,32.313],[36.794,32.313],[36.729,32.328],[36.708,32.328],[36.69,32.32],[36.654,32.344],[36.517,32.357],[36.481,32.36],[36.463,32.369],[36.409,32.374],[36.387,32.379],[36.373,32.386],[36.287,32.457],[36.222,32.494],[36.189,32.523],[36.179,32.528],[36.171,32.526],[36.161,32.517],[36.157,32.516],[36.15,32.516],[36.139,32.519],[36.132,32.521],[36.096,32.516],[36.081,32.516],[36.071,32.516],[36.067,32.517],[36.067,32.521],[36.06,32.533],[36.017,32.592],[36.006,32.609],[36.006,32.627],[36.009,32.644],[36.002,32.654],[35.981,32.656],[35.966,32.654],[35.955,32.658],[35.948,32.664],[35.937,32.675],[35.941,32.673],[35.945,32.678],[35.945,32.685],[35.945,32.691],[35.941,32.693],[35.927,32.693],[35.923,32.693],[35.905,32.708],[35.894,32.713],[35.79,32.734],[35.779,32.744],[35.775,32.747],[35.768,32.749],[35.765,32.747],[35.757,32.744]]]]],["Jordan",[[[[35.757,32.744],[35.765,32.747],[35.768,32.749],[35.775,32.747],[35.779,32.744],[35.79,32.734],[35.894,32.713],[35.905,32.708],[35.923,32.693],[35.927,32.693],[35.941,32.693],[35.945,32.691],[35.945,32.685],[35.945,32.678],[35.941,32.673],[35.937,32.675],[35.948,32.664],[35.955,32.658],[35.966,32.654],[35.981,32.656],[36.002,32.654],[36.009,32.644],[36.006,32.627],[36.006,32.609],[36.017,32.592],[36.06,32.533],[36.067,32.521],[36.067,32.517],[36.071,32.516],[36.081,32.516],[36.096,32.516],[36.132,32.521],[36.139,32.519],[36.15,32.516],[36.157,32.516],[36.161,32.517],[36.171,32.526],[36.179,32.528],[36.189,32.523],[36.222,32.494],[36.287,32.457],[36.373,32.386],[36.387,32.379],[36.409,32.374],[36.463,32.369],[36.481,32.36],[36.517,32.357],[36.654,32.344],[36.69,32.32],[36.708,32.328],[36.729,32.328],[36.794,32.313],[36.805,32.313],[36.819,32.317],[36.981,32.409],[37.133,32.494],[37.244,32.555],[37.417,32.648],[37.496,32.69],[37.586,32.74],[37.759,32.833],[37.928,32.926],[38.058,32.994],[38.231,33.087],[38.317,33.13],[38.529,33.244],[38.774,33.372],[38.821,33.228],[38.864,33.1],[38.897,32.994],[38.943,32.852],[38.99,32.705],[39.059,32.497],[38.979,32.475],[38.979,32.474],[38.979,32.472],[39.03,32.328],[39.037,32.313],[39.048,32.308],[39.235,32.354],[39.257,32.342],[39.271,32.311],[39.293,32.244],[39.267,32.214],[39.145,32.126],[39.145,32.119],[39.138,32.116],[39.116,32.102],[38.997,32.008],[38.965,31.994],[38.85,31.967],[38.627,31.911],[38.4,31.856],[38.177,31.8],[37.986,31.753],[37.95,31.744],[37.763,31.697],[37.701,31.682],[37.457,31.617],[37.208,31.555],[36.999,31.501],[36.96,31.491],[37.089,31.369],[37.219,31.249],[37.223,31.248],[37.349,31.128],[37.482,31.008],[37.482,31.005],[37.485,31.001],[37.489,30.998],[37.493,30.994],[37.601,30.883],[37.712,30.772],[37.82,30.66],[37.932,30.55],[37.982,30.5],[37.982,30.498],[37.979,30.498],[37.975,30.495],[37.899,30.459],[37.781,30.4],[37.669,30.348],[37.647,30.331],[37.633,30.312],[37.604,30.251],[37.568,30.175],[37.536,30.105],[37.493,30.012],[37.471,29.995],[37.352,29.973],[37.219,29.949],[37.075,29.924],[36.931,29.897],[36.845,29.882],[36.755,29.865],[36.729,29.853],[36.704,29.831],[36.65,29.75],[36.603,29.681],[36.542,29.589],[36.477,29.495],[36.402,29.439],[36.283,29.355],[36.179,29.279],[36.071,29.199],[36.045,29.191],[36.017,29.189],[35.912,29.206],[35.797,29.223],[35.739,29.232],[35.621,29.25],[35.473,29.272],[35.336,29.292],[35.178,29.316],[35.059,29.335],[34.951,29.351],[34.962,29.36],[34.969,29.451],[34.976,29.476],[34.998,29.519],[34.998,29.534],[34.976,29.552],[34.962,29.552],[34.962,29.556],[34.962,29.557],[34.962,29.559],[34.955,29.559],[34.958,29.586],[34.965,29.608],[34.98,29.627],[34.991,29.652],[34.994,29.708],[35.001,29.733],[35.048,29.843],[35.052,29.863],[35.055,29.924],[35.063,29.958],[35.066,29.966],[35.07,29.974],[35.073,29.983],[35.073,29.995],[35.088,30.034],[35.127,30.089],[35.145,30.123],[35.145,30.155],[35.124,30.216],[35.124,30.245],[35.131,30.262],[35.142,30.314],[35.149,30.326],[35.156,30.338],[35.16,30.348],[35.163,30.361],[35.16,30.376],[35.145,30.397],[35.142,30.407],[35.142,30.43],[35.156,30.471],[35.163,30.495],[35.207,30.618],[35.264,30.719],[35.271,30.744],[35.275,30.77],[35.279,30.78],[35.286,30.792],[35.293,30.8],[35.311,30.814],[35.318,30.822],[35.322,30.844],[35.318,30.868],[35.322,30.89],[35.336,30.913],[35.347,30.923],[35.376,30.945],[35.387,30.964],[35.387,30.994],[35.39,31.025],[35.437,31.104],[35.444,31.133],[35.437,31.16],[35.423,31.185],[35.412,31.204],[35.401,31.231],[35.397,31.258],[35.408,31.281],[35.423,31.303],[35.423,31.325],[35.415,31.332],[35.433,31.361],[35.451,31.401],[35.459,31.423],[35.459,31.433],[35.459,31.491],[35.459,31.493],[35.459,31.491],[35.459,31.493],[35.459,31.494],[35.466,31.569],[35.48,31.641],[35.502,31.685],[35.527,31.736],[35.559,31.766],[35.538,31.82],[35.538,31.827],[35.549,31.839],[35.523,31.92],[35.527,31.928],[35.534,31.93],[35.541,31.932],[35.545,31.937],[35.545,31.945],[35.541,31.955],[35.538,31.964],[35.538,31.977],[35.534,31.989],[35.523,32.011],[35.523,32.058],[35.527,32.075],[35.545,32.087],[35.534,32.099],[35.534,32.111],[35.552,32.136],[35.545,32.141],[35.545,32.148],[35.552,32.151],[35.559,32.154],[35.559,32.163],[35.556,32.175],[35.559,32.19],[35.574,32.237],[35.559,32.237],[35.559,32.244],[35.563,32.247],[35.567,32.249],[35.574,32.252],[35.563,32.264],[35.559,32.283],[35.563,32.301],[35.567,32.313],[35.556,32.328],[35.556,32.359],[35.552,32.367],[35.552,32.376],[35.559,32.376],[35.559,32.367],[35.567,32.367],[35.563,32.377],[35.559,32.384],[35.556,32.391],[35.552,32.396],[35.549,32.399],[35.545,32.409],[35.556,32.411],[35.559,32.414],[35.559,32.418],[35.552,32.423],[35.552,32.43],[35.559,32.43],[35.559,32.435],[35.556,32.435],[35.552,32.436],[35.567,32.443],[35.559,32.45],[35.567,32.453],[35.574,32.457],[35.574,32.463],[35.567,32.465],[35.567,32.467],[35.563,32.469],[35.559,32.47],[35.563,32.477],[35.567,32.484],[35.57,32.489],[35.581,32.492],[35.581,32.497],[35.57,32.506],[35.57,32.511],[35.563,32.519],[35.556,32.519],[35.552,32.519],[35.552,32.526],[35.567,32.526],[35.563,32.533],[35.559,32.553],[35.567,32.546],[35.57,32.556],[35.574,32.56],[35.574,32.556],[35.574,32.555],[35.577,32.555],[35.581,32.56],[35.574,32.573],[35.57,32.599],[35.567,32.607],[35.567,32.615],[35.574,32.615],[35.574,32.62],[35.563,32.626],[35.559,32.632],[35.559,32.641],[35.563,32.644],[35.57,32.648],[35.577,32.654],[35.595,32.671],[35.613,32.681],[35.635,32.68],[35.653,32.686],[35.685,32.712],[35.739,32.74],[35.757,32.744]]]]],["Egypt",[[[[34.249,31.212],[34.26,31.184],[34.299,31.079],[34.328,30.994],[34.368,30.907],[34.418,30.792],[34.479,30.652],[34.501,30.572],[34.505,30.53],[34.512,30.513],[34.526,30.495],[34.537,30.483],[34.537,30.469],[34.526,30.439],[34.526,30.422],[34.526,30.41],[34.533,30.4],[34.587,30.359],[34.598,30.344],[34.634,30.262],[34.692,30.115],[34.731,30.018],[34.735,30.013],[34.735,30.007],[34.735,30.002],[34.735,29.995],[34.742,29.941],[34.785,29.836],[34.825,29.741],[34.85,29.638],[34.847,29.569],[34.854,29.546],[34.879,29.505],[34.886,29.49],[34.875,29.485],[34.868,29.48],[34.861,29.473],[34.854,29.463],[34.847,29.451],[34.843,29.441],[34.839,29.432],[34.825,29.429],[34.829,29.427],[34.832,29.427],[34.832,29.426],[34.832,29.421],[34.825,29.417],[34.818,29.412],[34.814,29.407],[34.818,29.4],[34.811,29.399],[34.807,29.397],[34.807,29.392],[34.811,29.387],[34.8,29.378],[34.778,29.346],[34.771,29.341],[34.764,29.336],[34.757,29.333],[34.753,29.328],[34.749,29.321],[34.746,29.316],[34.735,29.311],[34.735,29.306],[34.746,29.291],[34.742,29.277],[34.735,29.264],[34.728,29.25],[34.728,29.199],[34.724,29.186],[34.713,29.177],[34.699,29.171],[34.695,29.164],[34.695,29.15],[34.692,29.135],[34.685,29.118],[34.674,29.107],[34.677,29.095],[34.674,29.034],[34.677,29.026],[34.688,29.012],[34.688,29],[34.685,28.988],[34.677,28.983],[34.67,28.98],[34.645,28.968],[34.645,28.961],[34.641,28.95],[34.641,28.943],[34.645,28.923],[34.649,28.863],[34.62,28.847],[34.62,28.84],[34.623,28.831],[34.627,28.816],[34.627,28.803],[34.62,28.791],[34.623,28.787],[34.627,28.782],[34.634,28.771],[34.623,28.765],[34.623,28.76],[34.623,28.754],[34.627,28.747],[34.623,28.737],[34.62,28.73],[34.616,28.725],[34.613,28.72],[34.609,28.701],[34.584,28.673],[34.569,28.627],[34.53,28.573],[34.519,28.544],[34.515,28.541],[34.515,28.539],[34.515,28.538],[34.512,28.538],[34.523,28.507],[34.512,28.489],[34.49,28.473],[34.469,28.455],[34.472,28.453],[34.476,28.448],[34.461,28.441],[34.454,28.429],[34.443,28.384],[34.44,28.374],[34.429,28.357],[34.425,28.345],[34.411,28.32],[34.407,28.308],[34.407,28.291],[34.411,28.277],[34.415,28.267],[34.422,28.256],[34.422,28.25],[34.415,28.234],[34.422,28.218],[34.433,28.205],[34.443,28.188],[34.454,28.18],[34.454,28.174],[34.454,28.168],[34.454,28.163],[34.451,28.161],[34.447,28.158],[34.447,28.144],[34.44,28.11],[34.425,28.082],[34.443,28.053],[34.429,27.984],[34.436,27.975],[34.407,27.972],[34.4,27.968],[34.397,27.963],[34.393,27.953],[34.389,27.945],[34.379,27.938],[34.371,27.923],[34.364,27.921],[34.353,27.919],[34.343,27.916],[34.332,27.914],[34.332,27.909],[34.335,27.909],[34.339,27.906],[34.332,27.891],[34.321,27.862],[34.31,27.852],[34.303,27.852],[34.303,27.857],[34.292,27.86],[34.285,27.864],[34.278,27.859],[34.274,27.837],[34.263,27.825],[34.271,27.813],[34.26,27.801],[34.238,27.795],[34.227,27.791],[34.217,27.791],[34.213,27.791],[34.217,27.776],[34.22,27.769],[34.256,27.769],[34.256,27.764],[34.249,27.764],[34.249,27.756],[34.256,27.752],[34.26,27.747],[34.263,27.735],[34.253,27.741],[34.249,27.742],[34.253,27.739],[34.253,27.737],[34.256,27.735],[34.256,27.729],[34.249,27.729],[34.245,27.737],[34.227,27.757],[34.209,27.776],[34.199,27.783],[34.191,27.786],[34.173,27.791],[34.08,27.801],[34.055,27.815],[33.986,27.887],[33.983,27.891],[33.975,27.889],[33.918,27.936],[33.903,27.941],[33.893,27.943],[33.878,27.935],[33.867,27.962],[33.86,27.955],[33.849,27.965],[33.813,27.99],[33.806,27.994],[33.803,27.995],[33.799,28.001],[33.795,28.009],[33.795,28.012],[33.788,28.017],[33.781,28.021],[33.763,28.024],[33.763,28.05],[33.716,28.075],[33.716,28.093],[33.702,28.104],[33.684,28.124],[33.673,28.146],[33.673,28.161],[33.669,28.164],[33.666,28.166],[33.662,28.169],[33.659,28.174],[33.655,28.174],[33.655,28.168],[33.648,28.168],[33.644,28.173],[33.633,28.181],[33.633,28.185],[33.619,28.234],[33.612,28.24],[33.605,28.237],[33.597,28.25],[33.576,28.281],[33.565,28.298],[33.435,28.367],[33.428,28.377],[33.425,28.379],[33.399,28.414],[33.381,28.429],[33.371,28.443],[33.371,28.448],[33.306,28.49],[33.295,28.499],[33.291,28.507],[33.288,28.516],[33.281,28.527],[33.266,28.539],[33.255,28.544],[33.263,28.551],[33.263,28.544],[33.27,28.544],[33.263,28.576],[33.245,28.58],[33.237,28.566],[33.255,28.551],[33.241,28.556],[33.23,28.57],[33.223,28.588],[33.219,28.629],[33.212,28.646],[33.194,28.674],[33.205,28.695],[33.219,28.742],[33.227,28.764],[33.216,28.777],[33.209,28.786],[33.205,28.806],[33.198,28.809],[33.187,28.813],[33.18,28.818],[33.176,28.836],[33.173,28.882],[33.169,28.894],[33.169,28.901],[33.176,28.909],[33.176,28.919],[33.173,28.941],[33.173,28.946],[33.169,28.961],[33.165,28.977],[33.169,28.983],[33.176,28.99],[33.173,29.004],[33.158,29.014],[33.155,29.014],[33.151,29.024],[33.144,29.032],[33.137,29.034],[33.126,29.031],[33.115,29.042],[33.09,29.056],[33.079,29.064],[33.065,29.09],[33.065,29.096],[33.061,29.101],[33.047,29.112],[33.043,29.117],[33.039,29.118],[33.025,29.14],[33.021,29.142],[33.011,29.145],[33.011,29.147],[33.007,29.15],[33.003,29.159],[33.003,29.161],[32.957,29.203],[32.942,29.206],[32.921,29.218],[32.899,29.232],[32.885,29.243],[32.881,29.259],[32.874,29.279],[32.87,29.297],[32.856,29.306],[32.845,29.308],[32.838,29.316],[32.82,29.36],[32.816,29.36],[32.82,29.397],[32.816,29.414],[32.791,29.426],[32.741,29.456],[32.748,29.456],[32.744,29.463],[32.741,29.466],[32.737,29.468],[32.73,29.47],[32.73,29.471],[32.733,29.475],[32.737,29.478],[32.733,29.483],[32.73,29.483],[32.723,29.475],[32.723,29.468],[32.723,29.461],[32.73,29.456],[32.715,29.456],[32.723,29.493],[32.723,29.539],[32.712,29.581],[32.679,29.6],[32.679,29.606],[32.687,29.618],[32.687,29.632],[32.683,29.647],[32.679,29.662],[32.683,29.676],[32.69,29.696],[32.694,29.706],[32.694,29.723],[32.69,29.733],[32.687,29.741],[32.679,29.752],[32.658,29.777],[32.654,29.789],[32.647,29.794],[32.625,29.816],[32.604,29.824],[32.611,29.834],[32.622,29.843],[32.625,29.846],[32.625,29.875],[32.611,29.893],[32.571,29.929],[32.582,29.934],[32.586,29.939],[32.582,29.944],[32.579,29.949],[32.582,29.951],[32.586,29.953],[32.582,29.954],[32.579,29.956],[32.575,29.963],[32.568,29.968],[32.564,29.973],[32.561,29.976],[32.564,29.98],[32.568,29.981],[32.571,29.983],[32.579,29.983],[32.579,29.99],[32.575,29.996],[32.575,30.003],[32.579,30.012],[32.571,30.012],[32.557,29.986],[32.557,29.976],[32.561,29.968],[32.564,29.963],[32.571,29.956],[32.571,29.942],[32.564,29.942],[32.561,29.956],[32.553,29.963],[32.543,29.963],[32.532,29.956],[32.514,29.961],[32.492,29.951],[32.478,29.932],[32.467,29.915],[32.467,29.897],[32.474,29.882],[32.489,29.871],[32.51,29.866],[32.492,29.855],[32.409,29.752],[32.402,29.743],[32.391,29.735],[32.363,29.687],[32.359,29.672],[32.359,29.63],[32.352,29.613],[32.337,29.6],[32.337,29.593],[32.348,29.584],[32.359,29.571],[32.37,29.557],[32.377,29.535],[32.388,29.525],[32.438,29.497],[32.453,29.486],[32.496,29.441],[32.528,29.424],[32.557,29.399],[32.582,29.368],[32.593,29.35],[32.597,29.324],[32.604,29.292],[32.618,29.262],[32.633,29.243],[32.633,29.237],[32.629,29.22],[32.658,29.12],[32.658,29.112],[32.661,29.09],[32.654,29.081],[32.643,29.073],[32.64,29.061],[32.629,29.058],[32.625,29.047],[32.633,29.037],[32.629,29.009],[32.625,28.973],[32.633,28.961],[32.661,28.934],[32.672,28.921],[32.676,28.911],[32.676,28.89],[32.679,28.88],[32.705,28.858],[32.708,28.857],[32.748,28.804],[32.784,28.799],[32.805,28.779],[32.82,28.749],[32.867,28.6],[32.87,28.58],[32.881,28.575],[32.928,28.551],[32.953,28.531],[32.964,28.517],[32.975,28.5],[32.982,28.497],[32.993,28.494],[33.003,28.49],[33.007,28.483],[33.014,28.463],[33.043,28.414],[33.05,28.407],[33.05,28.402],[33.05,28.401],[33.047,28.401],[33.043,28.401],[33.086,28.369],[33.108,28.347],[33.104,28.326],[33.111,28.32],[33.119,28.31],[33.126,28.296],[33.126,28.288],[33.129,28.284],[33.155,28.256],[33.201,28.212],[33.212,28.19],[33.223,28.185],[33.234,28.18],[33.241,28.174],[33.248,28.161],[33.245,28.151],[33.248,28.142],[33.266,28.141],[33.284,28.132],[33.317,28.097],[33.338,28.085],[33.338,28.08],[33.338,28.071],[33.338,28.065],[33.335,28.056],[33.345,28.051],[33.356,28.048],[33.367,28.051],[33.374,28.036],[33.396,28.028],[33.443,28.016],[33.511,27.958],[33.536,27.916],[33.547,27.906],[33.554,27.896],[33.576,27.85],[33.579,27.838],[33.579,27.832],[33.583,27.825],[33.587,27.805],[33.594,27.798],[33.594,27.791],[33.587,27.791],[33.572,27.791],[33.561,27.813],[33.536,27.827],[33.511,27.835],[33.489,27.845],[33.482,27.845],[33.475,27.832],[33.475,27.823],[33.475,27.816],[33.482,27.805],[33.5,27.788],[33.511,27.774],[33.515,27.759],[33.522,27.752],[33.536,27.756],[33.551,27.762],[33.558,27.759],[33.558,27.746],[33.554,27.732],[33.547,27.719],[33.536,27.708],[33.54,27.705],[33.547,27.698],[33.551,27.695],[33.569,27.683],[33.576,27.681],[33.579,27.678],[33.587,27.659],[33.594,27.653],[33.594,27.646],[33.583,27.654],[33.558,27.681],[33.551,27.681],[33.551,27.675],[33.554,27.668],[33.558,27.659],[33.551,27.659],[33.543,27.68],[33.525,27.678],[33.507,27.665],[33.497,27.646],[33.518,27.636],[33.536,27.616],[33.565,27.572],[33.561,27.565],[33.558,27.556],[33.558,27.548],[33.558,27.536],[33.576,27.526],[33.619,27.507],[33.633,27.496],[33.637,27.487],[33.637,27.465],[33.641,27.455],[33.648,27.447],[33.666,27.43],[33.673,27.42],[33.677,27.399],[33.684,27.356],[33.691,27.342],[33.723,27.313],[33.763,27.29],[33.806,27.273],[33.824,27.259],[33.839,27.242],[33.842,27.232],[33.839,27.193],[33.835,27.19],[33.828,27.185],[33.824,27.18],[33.824,27.175],[33.831,27.166],[33.831,27.16],[33.831,27.138],[33.839,27.121],[33.846,27.107],[33.867,27.095],[33.882,27.08],[33.9,27.058],[33.907,27.041],[33.893,27.043],[33.893,27.028],[33.9,27.014],[33.921,26.989],[33.929,26.974],[33.943,26.945],[33.95,26.932],[33.965,26.922],[33.979,26.915],[33.99,26.908],[33.997,26.896],[34.004,26.864],[34.004,26.849],[33.997,26.837],[33.979,26.837],[33.968,26.846],[33.961,26.851],[33.947,26.83],[33.947,26.819],[33.947,26.8],[33.947,26.783],[33.95,26.77],[33.95,26.743],[33.932,26.682],[33.943,26.653],[33.954,26.643],[33.986,26.634],[34.004,26.626],[34.015,26.611],[34.022,26.58],[34.058,26.542],[34.069,26.515],[34.105,26.427],[34.119,26.4],[34.141,26.373],[34.152,26.347],[34.177,26.315],[34.263,26.14],[34.299,26.087],[34.339,26.001],[34.418,25.903],[34.425,25.89],[34.436,25.861],[34.501,25.772],[34.537,25.736],[34.548,25.724],[34.634,25.569],[34.649,25.522],[34.67,25.479],[34.681,25.429],[34.699,25.402],[34.742,25.351],[34.749,25.339],[34.76,25.309],[34.764,25.295],[34.796,25.255],[34.807,25.211],[34.854,25.138],[34.94,25.003],[34.944,24.971],[34.955,24.944],[34.969,24.926],[34.991,24.905],[34.994,24.887],[34.994,24.85],[34.998,24.831],[35.001,24.816],[35.009,24.804],[35.023,24.796],[35.037,24.785],[35.063,24.764],[35.081,24.735],[35.106,24.657],[35.109,24.644],[35.127,24.618],[35.145,24.586],[35.16,24.574],[35.16,24.559],[35.145,24.527],[35.145,24.5],[35.185,24.485],[35.235,24.4],[35.372,24.306],[35.39,24.282],[35.43,24.186],[35.455,24.159],[35.495,24.108],[35.509,24.112],[35.502,24.125],[35.495,24.139],[35.505,24.14],[35.523,24.122],[35.552,24.11],[35.588,24.076],[35.603,24.048],[35.606,24.019],[35.635,24.002],[35.667,24.007],[35.693,24],[35.718,23.994],[35.739,23.983],[35.754,23.968],[35.775,23.924],[35.793,23.902],[35.786,23.892],[35.772,23.912],[35.75,23.933],[35.736,23.933],[35.7,23.918],[35.685,23.911],[35.664,23.919],[35.646,23.926],[35.628,23.929],[35.613,23.928],[35.599,23.929],[35.581,23.936],[35.574,23.945],[35.563,23.956],[35.552,23.96],[35.552,23.965],[35.534,23.972],[35.513,23.977],[35.505,23.972],[35.491,23.948],[35.484,23.918],[35.491,23.87],[35.48,23.828],[35.477,23.798],[35.484,23.772],[35.502,23.769],[35.509,23.757],[35.509,23.742],[35.505,23.735],[35.509,23.718],[35.509,23.706],[35.509,23.685],[35.505,23.642],[35.505,23.556],[35.502,23.539],[35.491,23.512],[35.491,23.497],[35.495,23.482],[35.502,23.467],[35.523,23.44],[35.541,23.409],[35.549,23.394],[35.552,23.377],[35.549,23.33],[35.559,23.283],[35.567,23.246],[35.574,23.212],[35.621,23.139],[35.635,23.11],[35.653,23.073],[35.667,22.982],[35.675,22.967],[35.696,22.931],[35.736,22.884],[35.765,22.871],[35.75,22.886],[35.725,22.931],[35.743,22.931],[35.757,22.923],[35.765,22.908],[35.772,22.891],[35.783,22.842],[35.786,22.833],[35.801,22.823],[35.811,22.812],[35.815,22.8],[35.829,22.785],[35.847,22.763],[35.887,22.736],[35.923,22.722],[35.941,22.717],[35.945,22.714],[35.955,22.705],[35.97,22.698],[35.984,22.693],[36.042,22.69],[36.121,22.676],[36.197,22.651],[36.225,22.636],[36.276,22.592],[36.29,22.568],[36.297,22.523],[36.312,22.492],[36.344,22.467],[36.373,22.445],[36.391,22.438],[36.405,22.433],[36.402,22.449],[36.405,22.449],[36.427,22.427],[36.423,22.398],[36.441,22.356],[36.506,22.329],[36.542,22.31],[36.564,22.297],[36.625,22.249],[36.715,22.17],[36.733,22.16],[36.747,22.161],[36.751,22.167],[36.755,22.173],[36.758,22.177],[36.765,22.175],[36.783,22.165],[36.791,22.158],[36.794,22.151],[36.809,22.121],[36.819,22.109],[36.834,22.096],[36.873,22.074],[36.895,22.067],[36.899,22.03],[36.899,22.018],[36.891,22.006],[36.884,21.996],[36.65,21.996],[36.416,21.996],[36.186,21.996],[35.952,21.996],[35.718,21.996],[35.487,21.996],[35.253,21.996],[35.019,21.996],[34.789,21.996],[34.555,21.996],[34.325,21.996],[34.091,21.996],[34.083,21.996],[33.857,21.996],[33.626,21.996],[33.392,21.996],[33.18,21.996],[33.158,21.996],[33.057,21.996],[32.957,21.996],[32.852,21.996],[32.751,21.996],[32.647,21.996],[32.546,21.996],[32.525,21.996],[32.442,21.996],[32.341,21.996],[32.237,21.996],[32.136,21.996],[32.035,21.996],[31.931,21.996],[31.83,21.996],[31.725,21.996],[31.625,21.996],[31.52,21.996],[31.495,21.996],[31.434,21.996],[31.466,22.084],[31.491,22.148],[31.491,22.173],[31.484,22.195],[31.463,22.215],[31.441,22.224],[31.423,22.227],[31.405,22.224],[31.387,22.214],[31.358,22.188],[31.315,22.102],[31.311,22.096],[31.261,22.001],[31.25,21.994],[31.211,21.994],[31.113,21.994],[31.016,21.994],[30.919,21.994],[30.822,21.994],[30.725,21.994],[30.627,21.994],[30.53,21.994],[30.433,21.994],[30.336,21.994],[30.239,21.994],[30.138,21.994],[30.041,21.994],[29.943,21.994],[29.846,21.994],[29.749,21.994],[29.652,21.994],[29.554,21.994],[29.457,21.994],[29.36,21.994],[29.263,21.994],[29.166,21.994],[29.068,21.994],[28.971,21.994],[28.874,21.994],[28.777,21.994],[28.68,21.994],[28.582,21.994],[28.485,21.994],[28.388,21.994],[28.291,21.994],[28.194,21.994],[28.096,21.994],[27.999,21.994],[27.902,21.994],[27.805,21.994],[27.708,21.994],[27.61,21.994],[27.513,21.994],[27.416,21.994],[27.315,21.994],[27.218,21.994],[27.121,21.994],[27.024,21.994],[26.926,21.994],[26.829,21.994],[26.732,21.994],[26.635,21.994],[26.538,21.994],[26.44,21.994],[26.343,21.994],[26.246,21.996],[26.149,21.996],[26.052,21.996],[25.954,21.996],[25.857,21.996],[25.76,21.996],[25.663,21.996],[25.566,21.996],[25.468,21.996],[25.371,21.996],[25.274,21.996],[25.177,21.996],[25.08,21.996],[24.982,21.996],[24.982,22.286],[24.982,22.579],[24.982,22.871],[24.982,23.163],[24.982,23.455],[24.982,23.747],[24.982,24.037],[24.982,24.33],[24.982,24.622],[24.982,24.914],[24.982,25.206],[24.982,25.498],[24.982,25.789],[24.982,26.081],[24.982,26.373],[24.982,26.665],[24.982,26.861],[24.982,27.05],[24.982,27.138],[24.982,27.475],[24.982,27.627],[24.982,27.666],[24.982,28.019],[24.982,28.097],[24.982,28.492],[24.982,28.89],[24.982,29.058],[24.982,29.181],[24.975,29.238],[24.957,29.292],[24.874,29.468],[24.864,29.503],[24.86,29.542],[24.871,29.615],[24.871,29.638],[24.856,29.679],[24.806,29.755],[24.799,29.797],[24.813,29.848],[24.817,29.868],[24.813,29.89],[24.727,30.079],[24.698,30.123],[24.687,30.143],[24.687,30.182],[24.705,30.218],[24.745,30.284],[24.763,30.317],[24.774,30.331],[24.799,30.361],[24.831,30.388],[24.889,30.464],[24.907,30.498],[24.918,30.532],[24.921,30.552],[24.95,30.621],[24.961,30.677],[24.975,30.716],[24.99,30.751],[24.993,30.785],[24.982,30.826],[24.939,30.907],[24.925,30.957],[24.889,31.018],[24.882,31.038],[24.86,31.146],[24.86,31.227],[24.849,31.312],[24.849,31.349],[24.86,31.381],[25.022,31.494],[25.062,31.579],[25.087,31.614],[25.152,31.656],[25.148,31.65],[25.162,31.584],[25.173,31.552],[25.191,31.531],[25.213,31.526],[25.263,31.523],[25.303,31.506],[25.324,31.506],[25.368,31.513],[25.378,31.509],[25.389,31.504],[25.404,31.503],[25.422,31.513],[25.443,31.518],[25.476,31.521],[25.638,31.56],[25.825,31.614],[25.868,31.621],[25.965,31.616],[26.361,31.521],[26.649,31.489],[26.667,31.481],[26.682,31.476],[26.732,31.479],[26.754,31.477],[26.826,31.449],[26.865,31.437],[26.912,31.437],[26.948,31.449],[26.966,31.45],[26.984,31.44],[26.995,31.428],[27.006,31.425],[27.016,31.425],[27.027,31.422],[27.056,31.408],[27.117,31.391],[27.186,31.384],[27.211,31.378],[27.225,31.368],[27.232,31.373],[27.243,31.378],[27.247,31.381],[27.258,31.379],[27.319,31.381],[27.326,31.379],[27.333,31.374],[27.344,31.368],[27.34,31.364],[27.34,31.361],[27.344,31.354],[27.351,31.341],[27.355,31.335],[27.358,31.334],[27.362,31.33],[27.362,31.315],[27.366,31.31],[27.373,31.298],[27.384,31.268],[27.394,31.254],[27.416,31.238],[27.445,31.224],[27.477,31.214],[27.542,31.205],[27.564,31.197],[27.589,31.194],[27.61,31.204],[27.661,31.18],[27.718,31.189],[27.837,31.238],[27.852,31.241],[27.862,31.234],[27.87,31.219],[27.87,31.2],[27.873,31.192],[27.891,31.155],[27.895,31.123],[27.898,31.114],[27.927,31.099],[27.974,31.092],[28.154,31.094],[28.165,31.091],[28.176,31.086],[28.183,31.079],[28.19,31.074],[28.204,31.07],[28.233,31.074],[28.255,31.072],[28.298,31.062],[28.32,31.06],[28.338,31.064],[28.381,31.082],[28.406,31.087],[28.424,31.084],[28.442,31.077],[28.456,31.067],[28.471,31.057],[28.478,31.052],[28.514,31.052],[28.528,31.05],[28.539,31.047],[28.554,31.038],[28.734,30.984],[28.77,30.967],[28.788,30.959],[28.813,30.957],[28.816,30.95],[28.824,30.925],[28.827,30.915],[28.834,30.91],[28.856,30.907],[29.029,30.827],[29.191,30.834],[29.22,30.837],[29.356,30.895],[29.504,30.957],[29.558,30.991],[29.598,31.01],[29.605,31.011],[29.612,31.021],[29.619,31.03],[29.767,31.121],[29.781,31.148],[29.81,31.143],[29.839,31.155],[29.886,31.19],[29.875,31.2],[29.871,31.2],[29.864,31.197],[29.868,31.207],[29.878,31.214],[29.886,31.214],[29.889,31.204],[29.896,31.204],[29.911,31.214],[29.958,31.249],[29.968,31.258],[29.983,31.263],[30.005,31.287],[30.012,31.293],[30.026,31.295],[30.033,31.3],[30.041,31.307],[30.048,31.314],[30.044,31.314],[30.041,31.315],[30.041,31.32],[30.069,31.334],[30.066,31.305],[30.095,31.285],[30.098,31.285],[30.138,31.275],[30.174,31.271],[30.163,31.266],[30.152,31.256],[30.145,31.251],[30.145,31.246],[30.145,31.244],[30.149,31.244],[30.152,31.244],[30.141,31.238],[30.145,31.229],[30.156,31.222],[30.167,31.217],[30.206,31.238],[30.203,31.226],[30.206,31.221],[30.217,31.219],[30.221,31.221],[30.224,31.227],[30.253,31.251],[30.257,31.246],[30.26,31.244],[30.264,31.249],[30.267,31.253],[30.267,31.258],[30.267,31.265],[30.275,31.265],[30.275,31.254],[30.278,31.246],[30.282,31.241],[30.289,31.238],[30.293,31.244],[30.303,31.271],[30.289,31.278],[30.275,31.275],[30.26,31.27],[30.242,31.265],[30.242,31.271],[30.246,31.271],[30.253,31.271],[30.253,31.278],[30.239,31.275],[30.181,31.271],[30.181,31.278],[30.217,31.287],[30.253,31.303],[30.314,31.351],[30.336,31.381],[30.35,31.422],[30.354,31.464],[30.343,31.498],[30.35,31.498],[30.357,31.479],[30.365,31.46],[30.379,31.447],[30.397,31.444],[30.372,31.462],[30.357,31.491],[30.361,31.509],[30.397,31.491],[30.426,31.474],[30.458,31.462],[30.494,31.459],[30.537,31.464],[30.678,31.496],[30.973,31.587],[30.973,31.58],[30.959,31.579],[30.865,31.548],[30.789,31.511],[30.735,31.489],[30.692,31.464],[30.689,31.462],[30.674,31.46],[30.667,31.457],[30.627,31.435],[30.609,31.428],[30.57,31.427],[30.563,31.422],[30.559,31.422],[30.541,31.403],[30.541,31.395],[30.563,31.39],[30.57,31.39],[30.577,31.395],[30.584,31.395],[30.599,31.388],[30.627,31.388],[30.653,31.396],[30.667,31.405],[30.674,31.422],[30.696,31.417],[30.717,31.401],[30.728,31.388],[30.735,31.388],[30.743,31.405],[30.757,31.423],[30.775,31.437],[30.789,31.444],[30.8,31.447],[30.811,31.442],[30.822,31.435],[30.836,31.428],[30.847,31.43],[30.861,31.433],[30.872,31.435],[30.887,31.428],[30.883,31.428],[30.879,31.428],[30.879,31.427],[30.879,31.422],[30.894,31.42],[30.908,31.423],[30.926,31.433],[30.941,31.444],[30.937,31.445],[30.933,31.444],[30.933,31.445],[30.933,31.45],[30.937,31.452],[30.937,31.454],[30.941,31.457],[30.973,31.444],[30.98,31.437],[30.991,31.444],[30.998,31.45],[31.009,31.471],[31.002,31.479],[31.005,31.486],[31.023,31.498],[31.023,31.504],[31.023,31.509],[31.023,31.514],[31.031,31.518],[31.034,31.52],[31.07,31.518],[31.081,31.514],[31.099,31.504],[31.099,31.501],[31.099,31.496],[31.103,31.493],[31.11,31.491],[31.121,31.493],[31.124,31.498],[31.128,31.504],[31.11,31.513],[31.117,31.516],[31.124,31.518],[31.131,31.516],[31.11,31.54],[31.07,31.565],[31.023,31.584],[30.977,31.584],[30.987,31.589],[31.013,31.597],[31.099,31.607],[31.128,31.606],[31.221,31.58],[31.351,31.53],[31.38,31.518],[31.419,31.491],[31.524,31.45],[31.556,31.444],[31.571,31.444],[31.596,31.445],[31.747,31.482],[31.837,31.525],[31.873,31.536],[31.913,31.535],[31.945,31.521],[31.959,31.494],[31.963,31.482],[31.995,31.445],[32.01,31.417],[32.024,31.4],[32.057,31.374],[32.067,31.371],[32.093,31.366],[32.103,31.361],[32.129,31.337],[32.136,31.334],[32.15,31.327],[32.19,31.3],[32.201,31.295],[32.168,31.3],[32.071,31.354],[32.075,31.354],[32.082,31.354],[32.082,31.352],[32.089,31.347],[32.089,31.354],[32.082,31.359],[32.078,31.361],[32.057,31.363],[32.053,31.366],[32.049,31.371],[32.046,31.374],[32.017,31.388],[32.006,31.395],[32.003,31.395],[31.995,31.395],[31.992,31.408],[31.985,31.42],[31.977,31.43],[31.967,31.437],[31.981,31.437],[31.992,31.438],[31.945,31.491],[31.934,31.508],[31.92,31.525],[31.905,31.53],[31.905,31.525],[31.891,31.531],[31.884,31.528],[31.88,31.518],[31.866,31.525],[31.866,31.523],[31.866,31.516],[31.866,31.513],[31.862,31.514],[31.855,31.516],[31.851,31.518],[31.851,31.511],[31.848,31.504],[31.844,31.498],[31.866,31.498],[31.859,31.487],[31.877,31.464],[31.873,31.45],[31.88,31.45],[31.88,31.444],[31.873,31.444],[31.873,31.438],[31.877,31.433],[31.88,31.428],[31.873,31.428],[31.869,31.442],[31.862,31.45],[31.851,31.455],[31.837,31.457],[31.841,31.464],[31.837,31.466],[31.83,31.459],[31.823,31.444],[31.83,31.442],[31.833,31.444],[31.837,31.45],[31.844,31.445],[31.851,31.444],[31.859,31.444],[31.859,31.437],[31.851,31.437],[31.851,31.428],[31.855,31.423],[31.862,31.418],[31.869,31.417],[31.88,31.417],[31.873,31.41],[31.862,31.408],[31.851,31.41],[31.844,31.417],[31.837,31.417],[31.837,31.411],[31.837,31.41],[31.833,31.41],[31.83,31.408],[31.833,31.406],[31.837,31.403],[31.844,31.395],[31.83,31.379],[31.826,31.368],[31.837,31.363],[31.859,31.361],[31.859,31.354],[31.844,31.356],[31.833,31.359],[31.826,31.361],[31.815,31.354],[31.812,31.354],[31.805,31.361],[31.797,31.359],[31.794,31.354],[31.79,31.344],[31.794,31.339],[31.801,31.335],[31.805,31.332],[31.79,31.327],[31.79,31.32],[31.797,31.31],[31.79,31.307],[31.776,31.305],[31.769,31.298],[31.769,31.285],[31.772,31.276],[31.783,31.273],[31.794,31.278],[31.797,31.278],[31.794,31.28],[31.79,31.281],[31.79,31.285],[31.805,31.28],[31.812,31.278],[31.819,31.278],[31.83,31.275],[31.83,31.265],[31.83,31.256],[31.833,31.251],[31.844,31.249],[31.862,31.243],[31.877,31.232],[31.887,31.224],[31.895,31.239],[31.898,31.246],[31.905,31.251],[31.902,31.243],[31.902,31.236],[31.902,31.231],[31.905,31.224],[31.891,31.224],[31.891,31.217],[31.905,31.217],[31.902,31.214],[31.902,31.212],[31.898,31.211],[31.898,31.204],[31.905,31.204],[31.905,31.205],[31.909,31.209],[31.913,31.211],[31.913,31.209],[31.913,31.207],[31.916,31.204],[31.92,31.204],[31.92,31.211],[31.927,31.211],[31.923,31.197],[31.927,31.187],[31.934,31.187],[31.941,31.204],[31.952,31.204],[31.967,31.219],[31.988,31.231],[32.01,31.224],[31.995,31.224],[31.995,31.217],[32.01,31.211],[32.013,31.216],[32.017,31.219],[32.024,31.224],[32.039,31.217],[32.039,31.211],[32.031,31.205],[32.031,31.202],[32.031,31.19],[32.042,31.194],[32.046,31.197],[32.042,31.189],[32.042,31.182],[32.039,31.178],[32.031,31.175],[32.031,31.17],[32.035,31.162],[32.039,31.15],[32.017,31.135],[32.017,31.128],[32.028,31.128],[32.035,31.129],[32.042,31.135],[32.046,31.141],[32.049,31.141],[32.053,31.131],[32.053,31.129],[32.053,31.123],[32.06,31.118],[32.071,31.114],[32.071,31.108],[32.06,31.104],[32.053,31.101],[32.049,31.096],[32.046,31.087],[32.049,31.084],[32.057,31.079],[32.067,31.086],[32.075,31.086],[32.085,31.084],[32.089,31.079],[32.089,31.074],[32.085,31.074],[32.085,31.065],[32.093,31.059],[32.107,31.053],[32.121,31.053],[32.132,31.06],[32.132,31.065],[32.118,31.067],[32.107,31.072],[32.1,31.082],[32.1,31.094],[32.114,31.091],[32.132,31.082],[32.143,31.081],[32.147,31.079],[32.139,31.094],[32.154,31.094],[32.161,31.094],[32.161,31.101],[32.154,31.102],[32.154,31.104],[32.154,31.106],[32.154,31.108],[32.165,31.114],[32.168,31.108],[32.175,31.108],[32.179,31.108],[32.175,31.118],[32.183,31.124],[32.193,31.126],[32.204,31.109],[32.219,31.106],[32.233,31.104],[32.247,31.108],[32.273,31.119],[32.283,31.136],[32.28,31.155],[32.262,31.17],[32.287,31.17],[32.291,31.17],[32.294,31.199],[32.294,31.214],[32.291,31.231],[32.273,31.249],[32.269,31.258],[32.283,31.265],[32.269,31.273],[32.247,31.28],[32.226,31.281],[32.215,31.278],[32.208,31.295],[32.219,31.293],[32.233,31.293],[32.258,31.288],[32.301,31.281],[32.312,31.273],[32.319,31.273],[32.33,31.271],[32.334,31.254],[32.345,31.243],[32.359,31.234],[32.391,31.226],[32.402,31.217],[32.42,31.197],[32.463,31.162],[32.481,31.148],[32.51,31.108],[32.535,31.087],[32.564,31.07],[32.6,31.062],[32.6,31.06],[32.647,31.06],[32.687,31.064],[32.762,31.081],[32.852,31.119],[32.867,31.129],[32.91,31.148],[32.921,31.155],[32.928,31.155],[32.928,31.148],[32.895,31.138],[32.841,31.101],[32.809,31.094],[32.751,31.072],[32.665,31.052],[32.715,31.052],[32.715,31.045],[32.701,31.038],[32.73,31.038],[32.744,31.043],[32.748,31.052],[32.755,31.052],[32.755,31.047],[32.759,31.045],[32.762,31.047],[32.769,31.045],[32.831,31.079],[32.885,31.094],[32.892,31.101],[32.899,31.101],[32.903,31.096],[32.917,31.092],[32.913,31.087],[32.906,31.087],[32.906,31.079],[32.917,31.082],[32.942,31.094],[32.942,31.101],[32.913,31.101],[32.913,31.108],[32.928,31.113],[32.946,31.108],[32.96,31.099],[32.967,31.087],[32.971,31.081],[32.975,31.07],[32.975,31.065],[32.96,31.065],[32.996,31.055],[33.011,31.057],[33.025,31.065],[33.025,31.074],[33.014,31.079],[33.011,31.079],[33.011,31.087],[33.047,31.096],[33.057,31.101],[33.054,31.108],[33.054,31.116],[33.061,31.124],[33.065,31.135],[33.057,31.135],[33.05,31.128],[33.029,31.114],[33.029,31.111],[33.025,31.108],[33.025,31.104],[33.029,31.101],[33.018,31.097],[32.993,31.099],[32.971,31.101],[32.953,31.108],[32.985,31.109],[33.003,31.124],[33.014,31.145],[33.029,31.162],[33.043,31.167],[33.068,31.172],[33.079,31.175],[33.097,31.192],[33.108,31.197],[33.126,31.197],[33.126,31.19],[33.097,31.19],[33.097,31.184],[33.111,31.175],[33.147,31.135],[33.158,31.118],[33.155,31.113],[33.14,31.109],[33.126,31.101],[33.126,31.102],[33.126,31.106],[33.126,31.108],[33.119,31.108],[33.119,31.101],[33.137,31.091],[33.144,31.077],[33.144,31.062],[33.133,31.045],[33.169,31.059],[33.187,31.062],[33.201,31.06],[33.209,31.06],[33.212,31.06],[33.223,31.06],[33.223,31.065],[33.209,31.074],[33.201,31.074],[33.201,31.065],[33.194,31.065],[33.194,31.074],[33.248,31.091],[33.263,31.101],[33.27,31.101],[33.263,31.094],[33.27,31.087],[33.277,31.092],[33.284,31.092],[33.291,31.089],[33.295,31.079],[33.306,31.079],[33.306,31.089],[33.306,31.097],[33.302,31.099],[33.317,31.101],[33.309,31.106],[33.299,31.104],[33.288,31.104],[33.277,31.108],[33.385,31.114],[33.378,31.133],[33.392,31.136],[33.407,31.138],[33.407,31.155],[33.417,31.151],[33.421,31.148],[33.428,31.148],[33.443,31.151],[33.482,31.133],[33.5,31.128],[33.572,31.121],[33.594,31.114],[33.594,31.121],[33.615,31.116],[33.648,31.118],[33.853,31.163],[34.047,31.229],[34.199,31.314],[34.224,31.276],[34.231,31.259],[34.249,31.212]]],[[[33.378,31.19],[33.407,31.185],[33.432,31.172],[33.475,31.141],[33.453,31.155],[33.299,31.212],[33.27,31.217],[33.302,31.216],[33.353,31.195],[33.378,31.19]]]]]];
+const ITM='+proj=tmerc +lat_0=31.7343936111111 +lon_0=35.2045169444444 +k=1.0000067 +x_0=219529.584 +y_0=626907.39 +ellps=GRS80 +towgs84=-24.0024,-17.1032,-17.8444,-0.33077,-1.85269,1.66969,5.4248 +units=m +no_defs';
+
+const S={deals:false,cad:false,cadSeq:0,glob:[],gq:'',gState:'',terms:[],rows:[],on:new Set([1,2,3,4,5,6,0]),q:'',d:'',t:'',a:0,x:null,ded:false,lyT:true,lyZ:true,lyM:true,emp:false,view:'ind',hu:100,res:[],resFetched:null,resState:'',fetched:null,fromCache:false};
+const $=id=>document.getElementById(id);
+const fmt=n=>n==null||isNaN(n)?'—':Math.round(n).toLocaleString('he-IL');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dstr=ms=>ms?new Date(ms).toLocaleDateString('he-IL'):'—';
+
+let map,canvas,cadCanvas,gPoly,gPts,gT,gZ,gM,gG,gCad,gCadL,gCadSel;
+function initMap(){
+  map=L.map('map',{preferCanvas:true,zoomControl:true}).setView([31.5,35.0],8);
+  canvas=L.canvas({padding:.3});
+  // keyless basemaps only: Esri public tile services + OpenStreetMap
+  const E='https://server.arcgisonline.com/ArcGIS/rest/services/',T='/MapServer/tile/{z}/{y}/{x}',at=' · נתונים: מינהל התכנון, רמ״י, משרד הכלכלה';
+  const DT=TL(L),esri=(n,mz)=>new DT(E+n+T,{maxZoom:19,maxNativeZoom:mz,attribution:'Tiles © Esri'+at});
+  const dark=L.layerGroup([esri('Canvas/World_Dark_Gray_Base',16),esri('Canvas/World_Dark_Gray_Reference',16)]);
+  const bases={'כהה':dark,'רחובות':esri('World_Street_Map',19),'תצלום אוויר':esri('World_Imagery',19),
+    'OpenStreetMap (עברית)':new DT('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'+at})};
+  let pick='כהה';try{const s=localStorage.getItem('izmap.base');if(s&&bases[s])pick=s}catch(e){}
+  bases[pick].addTo(map);window.__bases=bases;L.control.layers(bases,null,{position:'topleft',collapsed:true}).addTo(map);
+  map.on('baselayerchange',e=>{try{localStorage.setItem('izmap.base',e.name)}catch(x){}});
+  map.createPane('geo').style.zIndex=150;
+  window.gGeo=L.layerGroup();
+  GEO.forEach(([n,polys])=>{const own=n==='Israel'||n==='Palestine';polys.forEach(pl=>L.polygon(pl.map(r=>r.map(p=>[p[1],p[0]])),{pane:'geo',interactive:false,color:own?'#8a97a8':'#55606f',weight:own?1.2:.8,fillColor:own?'#34404e':'#2a333f',fillOpacity:own?.9:.6}).addTo(gGeo))});
+  gPoly=L.layerGroup().addTo(map);gPts=L.layerGroup().addTo(map);gT=L.layerGroup().addTo(map);gZ=L.layerGroup().addTo(map);gM=L.layerGroup().addTo(map);gG=L.layerGroup().addTo(map);
+  map.createPane('cad').style.zIndex=350;map.createPane('cadlbl').style.zIndex=450;map.getPane('cadlbl').style.pointerEvents='none';
+  cadCanvas=L.canvas({pane:'cad',padding:.2});gCad=L.layerGroup().addTo(map);gCadL=L.layerGroup().addTo(map);gCadSel=L.layerGroup().addTo(map);
+  let cadT;map.on('moveend',()=>{clearTimeout(cadT);cadT=setTimeout(cadUpdate,300)});map.on('click',cadClick);
+  map.on('zoomend',zoomVis);
+  // the map box can change size after start (fonts, side panel, frame width): redraw tiles to the real size
+  const mapRO=new ResizeObserver(()=>map.invalidateSize({pan:false}));mapRO.observe($('map'));
+  [100,500,1500].forEach(t=>setTimeout(()=>map.invalidateSize({pan:false}),t));
+}
+function zoomVis(){const z=map.getZoom();
+  if(z>=11){if(!map.hasLayer(gPoly))map.addLayer(gPoly)}else map.removeLayer(gPoly);
+  if(z<13){if(!map.hasLayer(gPts))map.addLayer(gPts)}else map.removeLayer(gPts);}
+
+function toRow(f){const a=f.attributes,g=f.geometry;let rings=[],sx=0,sy=0,c=0;
+  if(g&&g.rings){rings=g.rings.map(r=>r.map(p=>[+p[1].toFixed(5),+p[0].toFixed(5)]));
+    rings[0]&&rings[0].forEach(p=>{sx+=p[0];sy+=p[1];c++});}
+  return {hu:a.quantity_delta_120||0,kind:'i',mp:a.mp_id,jur:a.jurstiction_area_name||'',net:null,netE:null,id:a.objectid,num:a.pl_number||'',name:(a.pl_name||'').trim(),st:a.station_desc||'',sub:a.internet_short_status||'',type:a.entity_subtype_desc||'',dist:a.district_name||'',city:a.plan_county_name||'',dn:a.pl_area_dunam||0,emp:a.quantity_delta_60||0,url:a.pl_url||'',d8:a.pl_date_8,upd:a.last_update_date,lu:a.pl_landuse_string||'',rings,lat:c?sx/c:null,lon:c?sy/c:null,k:stageOf(a.station_desc||'')};}
+
+async function getPage(u){ // 25s timeout, 3 attempts – the planning server sometimes hangs
+  let err;for(let a=0;a<3;a++){const c=new AbortController(),id=setTimeout(()=>c.abort(),25000);
+    try{const r=await xfetch(API+'?'+u,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);
+      const j=await r.json();if(j.error)throw new Error(j.error.message||'שגיאת שרת');return j;
+    }catch(e){err=e.name==='AbortError'?new Error('השרת לא ענה תוך 25 שניות'):e}finally{clearTimeout(id)}}
+  throw err;}
+async function fetchAll(onPage,where){
+  const rows=[];let off=0;const PAGE=250;
+  for(let i=0;i<80;i++){
+    const u=new URLSearchParams({f:'json',where:where||whereNow(),outFields:FIELDS,returnGeometry:'true',outSR:'4326',maxAllowableOffset:'0.0004',geometryPrecision:'5',orderByFields:'objectid',resultOffset:String(off),resultRecordCount:String(PAGE)});
+    setProv('טוען מהמקור… '+rows.length+' תכניות','warn');
+    const j=await getPage(u);
+    (j.features||[]).forEach(f=>rows.push(toRow(f)));
+    if(onPage)onPage(rows);
+    if(!j.exceededTransferLimit||!(j.features||[]).length)break;off+=j.features.length;
+  }
+  return rows;
+}
+async function fetchCells(codes){ // net designated area per plan (m2), summed from land-use cells
+  const m=new Map();let off=0;
+  for(let i=0;i<60;i++){const u=new URLSearchParams({f:'json',where:'mavat_code IN ('+codes+')',outFields:'mp_id,shape_area',returnGeometry:'false',orderByFields:'objectid',resultOffset:String(off),resultRecordCount:'1000'});
+    const c=new AbortController(),id=setTimeout(()=>c.abort(),25000);let j;
+    try{const r=await xfetch(CELLS+'?'+u,{signal:c.signal});j=await r.json()}finally{clearTimeout(id)}
+    if(j.error)throw new Error(j.error.message||'cells');
+    (j.features||[]).forEach(f=>{const a=f.attributes;m.set(a.mp_id,(m.get(a.mp_id)||0)+(a.shape_area||0))});
+    if(!j.exceededTransferLimit||!(j.features||[]).length)break;off+=j.features.length;}
+  return m;}
+async function enrich(rows){ // attach net dunams; failure leaves net = null (shown as —)
+  try{const mi=await fetchCells(C_IND);rows.forEach(r=>{r.net=mi.has(r.mp)?mi.get(r.mp)/1000:0});
+    if(S.emp){const me=await fetchCells(C_EMP);rows.forEach(r=>{r.netE=me.has(r.mp)?me.get(r.mp)/1000:0})}
+    S.netOk=true;}catch(e){S.netOk=false}}
+function readCache(key){try{const c=JSON.parse(localStorage.getItem(key||ckey())||'null');return c&&c.rows&&c.rows.length?c:null}catch(e){return null}}
+function writeCache(t,rows,key){key=key||ckey();try{localStorage.setItem(key,JSON.stringify({t,rows}));return}catch(e){}
+  // over quota: keep points only (no polygon outlines)
+  try{localStorage.setItem(key,JSON.stringify({t,rows:rows.map(r=>Object.assign({},r,{rings:[]}))}))}catch(e){}}
+function setProv(t,c){if(SNAP&&/^(חי|מטמון)/.test(t)){t='תמונת מצב · '+new Date(SNAP.t).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'});c='warn'}const e=$('prov');e.textContent=t;e.className='pill '+(c||'')}
+function showMsg(t){const m=$('msg');m.textContent=t;m.style.display=t?'block':'none'}
+
+async function load(force){if(SNAP){afterLoad();return}
+  showMsg('');
+  const c=readCache();
+  if(c){S.rows=c.rows;S.fetched=c.t;S.fromCache=true;S.netOk=c.rows.some(r=>r.net!=null);afterLoad(); // show the saved copy at once
+    if(!force&&Date.now()-c.t<24*3600e3)return;}
+  try{const rows=await fetchAll(part=>{if(!c){S.rows=part;render()}}); // draw as pages arrive
+    S.rows=rows;S.fetched=Date.now();S.fromCache=false;S.netOk=false;afterLoad();
+    setProv('מחשב שטח תעשייה נטו…','warn');await enrich(rows);writeCache(S.fetched,rows);afterLoad();
+  }catch(e){
+    if(c){S.rows=c.rows;S.fetched=c.t;S.fromCache=true;afterLoad();
+      showMsg('הרענון ממינהל התכנון נכשל ('+e.message+'). מוצג העותק השמור מ-'+new Date(c.t).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})+'.');
+    }else{setProv('השליפה נכשלה','bad');
+      showMsg('לא ניתן לשלוף ממינהל התכנון ('+e.message+'). '+(S.rows.length?'מוצגות '+S.rows.length+' תכניות שנטענו עד הכשל. ':'מוצגות רק שכבות רמ״י ומשרד הכלכלה. ')+'לחץ "רענן מהמקור" לניסיון נוסף.');
+      afterLoad(true);}}
+}
+const wantInd=()=>S.view!=='res',wantRes=()=>S.view!=='ind';
+function rowsNow(){if(S.view==='ind')return S.rows;if(S.view==='res')return S.res;
+  const ids=new Set(S.rows.map(r=>r.id));return S.rows.concat(S.res.filter(r=>!ids.has(r.id)));}
+async function loadRes(force){if(SNAP){afterLoad();return} // residential plans: added housing units >= threshold
+  const hu=S.hu,key=CACHE+'.res'+hu,c=readCache(key);
+  if(c){S.res=c.rows;S.resFetched=c.t;S.resState='cache';afterLoad(S.rows.length===0&&wantInd());
+    if(!force&&Date.now()-c.t<24*3600e3)return;}
+  S.resState='loading';
+  try{const rows=await fetchAll(part=>{if(!c&&S.hu===hu){part.forEach(r=>r.kind='r');S.res=part;if(wantRes())render()}},'quantity_delta_120 >= '+hu);
+    rows.forEach(r=>r.kind='r');if(S.hu!==hu)return;
+    S.res=rows;S.resFetched=Date.now();S.resState='live';writeCache(S.resFetched,rows,key);afterLoad(S.rows.length===0&&wantInd());
+  }catch(e){S.resState=c?'cache':'fail';if(wantRes())showMsg('שליפת תכניות המגורים נכשלה ('+e.message+'). '+(c?'מוצג העותק השמור.':'לחץ "רענן מהמקור" לניסיון נוסף.'));afterLoad(S.rows.length===0&&wantInd());}
+}
+function afterLoad(failed){
+  const tm=t=>new Date(t).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'});
+  if(S.view==='res'){if(S.resState==='fail')setProv('שליפת המגורים נכשלה','bad');else if(S.resFetched)setProv((S.resState==='cache'?'מטמון מקומי · ':'חי · ')+'מינהל התכנון · '+tm(S.resFetched),S.resState==='cache'?'warn':'ok');}
+  else if(!failed&&S.fetched)setProv((S.fromCache?'מטמון מקומי · ':'חי · ')+'מינהל התכנון · '+tm(S.fetched),S.fromCache?'warn':'ok');
+  const fill=(id,key)=>{const el=$(id),cur=el.value;const vals=[...new Set(rowsNow().map(r=>r[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'he'));
+    el.innerHTML='<option value="">הכול</option>'+vals.map(v=>'<option>'+esc(v)+'</option>').join('');el.value=vals.includes(cur)?cur:'';};
+  fill('fd','dist');fill('ft','type');S.d=$('fd').value;S.t=$('ft').value; // keep state in step with what the selects show
+  render();
+}
+function baseFilter(r){ // every filter except stage
+  if(S.d&&r.dist!==S.d)return false;if(S.t&&r.type!==S.t)return false;
+  if(r.dn<S.a)return false;if(S.x!=null&&r.dn>S.x)return false;
+  if(S.ded&&r.kind!=='r'&&!DED.test(r.name))return false; // name test applies to industrial plans only
+  if(S.terms.length){let h=HAY.get(r);if(h===undefined){h=nk([r.name,r.num,r.city,r.jur,r.dist,r.type].join(' ')).replace(/יי/g,'י').replace(/וו/g,'ו');HAY.set(r,h)}
+    for(const t of S.terms)if(!h.includes(t))return false}
+  return true;}
+const HAY=new WeakMap();
+const setQ=v=>{S.q=v.trim();S.terms=S.q.split(/\s+/).map(t=>nk(t).replace(/יי/g,'י').replace(/וו/g,'ו')).filter(Boolean)};
+const nActive=()=>(S.terms.length?1:0)+(S.d?1:0)+(S.t?1:0)+(S.a>0?1:0)+(S.x!=null?1:0)+(S.ded?1:0)+(S.on.size<7?1:0);
+function compute(){
+  const all=rowsNow(),base=all.filter(baseFilter);const by={};STAGES.forEach(g=>by[g.k]={n:0,dn:0,net:0,netE:0,hu:0,nI:0,nR:0,emp:0,dnR:0});const dist={};
+  base.forEach(r=>{const b=by[r.k];b.n++;b.dn+=r.dn;b.net+=r.net||0;b.netE+=r.netE||0;
+    if(r.kind==='r'){b.nR++;b.hu+=r.hu||0;b.dnR+=r.dn;if(r.k>=1&&r.k<=5&&r.dist)dist[r.dist]=(dist[r.dist]||0)+(r.hu||0)}else{b.nI++;b.emp+=r.emp||0}});
+  const shown=base.filter(r=>S.on.has(r.k));
+  const pipe=[1,2,3,4,5].reduce((s,k)=>({n:s.n+by[k].n,dn:s.dn+by[k].dn,net:s.net+by[k].net,hu:s.hu+by[k].hu}),{n:0,dn:0,net:0,hu:0});
+  const sum=(ks,f)=>ks.reduce((t,k)=>t+by[k][f],0);
+  return {all,base,by,shown,pipe,sum,dist};
+}
+async function globalSearch(raw){ // server-side search over ALL online plans, any land use
+  const cq=cadParse(raw);if(cq){S.gq=String(raw).replace(/['"%_;\\]/g,' ').replace(/\s+/g,' ').trim();S.glob=[];S.gState='done';drawGlobal();return cadSearch(cq)}
+  const q=String(raw||'').replace(/['"%_;\\]/g,' ').replace(/\s+/g,' ').trim();
+  if(q.length<2){$('gstat').textContent='הקלד לפחות שני תווים לחיפוש בכל התכניות.';return}
+  if(S.gState==='loading'&&S.gq===q)return;
+  S.gq=q;S.gState='loading';S.glob=[];$('gstat').textContent='מחפש "'+q+'" בכל התכניות המקוונות…';drawGlobal();
+  const L1=f=>f+" LIKE '%"+q+"%'";
+  const u=new URLSearchParams({f:'json',where:[L1('pl_name'),L1('pl_number'),L1('plan_county_name')].join(' OR '),outFields:FIELDS,returnGeometry:'true',outSR:'4326',maxAllowableOffset:'0.0004',geometryPrecision:'5',orderByFields:'objectid',resultRecordCount:'200'});
+  try{const j=await getPage(u);if(S.gq!==q)return;
+    S.glob=(j.features||[]).map(toRow);S.glob.forEach(r=>r.kind='g');S.gMore=!!j.exceededTransferLimit;S.gState='done';
+    $('gstat').innerHTML=S.glob.length?'נמצאו '+fmt(S.glob.length)+(S.gMore?'+ (מוצגות 200 הראשונות — דייק את החיפוש)':'')+' תכניות מקוונות עבור "'+esc(q)+'". הן מסומנות במסגרת לבנה ומופיעות בראש הרשימה.':'לא נמצאה תכנית מקוונת עבור "'+esc(q)+'". תכניות ישנות שאינן מקוונות (למשל מספרים בסגנון חכ/400) אינן קיימות בשכבות הפתוחות — אפשר לאתר אותן ב<a href="https://mavat.iplan.gov.il/SV3" target="_blank" rel="noopener">תכנון זמין</a>. תכניות מקוונות שמתייחסות אליהן יופיעו כאן אם שמן מזכיר את המספר.';
+    drawGlobal(true);
+  }catch(e){if(S.gq!==q)return;S.gState='fail';$('gstat').textContent='החיפוש בכל התכניות נכשל ('+e.message+'). נסה שוב.';drawGlobal()}
+}
+function clearGlobal(){S.glob=[];S.gq='';S.gState='';$('gstat').textContent='החיפוש למעלה מסנן רק את התכניות שבתצוגה. הכפתור מחפש בכל כ-38 אלף התכניות המקוונות, לפי שם, מספר או יישוב.';drawGlobal()}
+function drawGlobal(fit){if(!gG)return;gG.clearLayers();const pts=[];
+  S.glob.forEach(r=>{if(r.lat==null)return;const col=COL[r.k];pts.push([r.lat,r.lon]);
+    if(r.rings.length)L.polygon(r.rings,{renderer:canvas,color:css('--ink'),weight:2.5,fillColor:col,fillOpacity:.3}).bindPopup(()=>popup(r)).addTo(gG);
+    L.circleMarker([r.lat,r.lon],{renderer:canvas,radius:7,color:css('--ink'),weight:2.5,fillColor:col,fillOpacity:1}).bindPopup(()=>popup(r)).addTo(gG)});
+  $('gbox').hidden=!S.glob.length;
+  $('gcap').textContent=S.glob.length?'תוצאות חיפוש בכל התכניות המקוונות — '+fmt(S.glob.length)+(S.gMore?'+':''):'';
+  $('glist').innerHTML=S.glob.map((r,i)=>'<button class="item g" data-g="'+i+'"><b>'+esc(r.name||r.num)+'</b><span><i style="display:inline-block;width:8px;height:8px;border-radius:9px;background:'+COL[r.k]+'"></i> '+esc(r.num)+' · '+esc(STAGES.find(g=>g.k===r.k).n)+' · '+esc(r.city)+'</span></button>').join('');
+  if(fit&&pts.length){pts.length===1?map.setView(pts[0],15):map.fitBounds(pts,{padding:[40,40],maxZoom:15})}}
+// Sales snapshot for block 12841 (Atlit, plan area חכ/400), read from nadlan.gov.il street pages on 17.11.2026: date~parcel-sub~address~area m2~price~type
+const DEAL_T={L:'קרקע למגורים',N:'ללא תכנון',K:'קבוצת רכישה – קרקע מגורים'},DEAL_G=12841,HOME={g:12841,p:108};
+const DEALIDX={};`04/09/2024~109-1~כרכום 19~~2600000~L
+24/03/2025~146-3~פרג 39~~2800000~L
+10/10/2024~146-2~פרג 39~250~2950000~L
+01/09/2024~129-2~פרג 6~250~2500000~L
+14/03/2024~120-2~פרג 28~~2550000~L
+13/03/2023~142-1~פרג 21~~2600000~L
+14/07/2022~129-1~פרג 6~~2600000~L
+19/07/2021~127-1~פרג 14~~2050000~N
+19/07/2021~130-1~פרג 2~502~4100000~N
+18/02/2021~122-1~פרג 18~500~1650000~L
+18/02/2021~122-2~פרג 18~251~1950000~L
+25/06/2020~120-1~פרג 28~500~1750000~N
+06/12/2016~146-1~פרג 39~500~1667000~L
+21/01/2025~99-1~סתוונית 15~251~3000000~N
+23/09/2024~105-1~סתוונית 11~250~900000~L
+03/04/2024~133-1~שושן 1~~2350000~L
+01/09/2022~112-2~שושן 12~~10200000~N
+18/08/2022~131-2~שושן 7~~8717000~L
+19/07/2021~113-1~שושן 8~500~1025000~N
+20/06/2021~112-1~שושן 12~1000~7400000~N
+15/06/2021~131-1~שושן 7~1000~7400000~N
+10/05/2021~123-2~שושן 17~251~1850000~L
+18/02/2021~123-1~שושן 17~250~825000~L
+20/03/2024~165-1~רותם 35~~4689000~L
+03/11/2021~147-1~רותם 16~~30178000~N
+28/07/2020~134-1~רותם 46~3500~4250000~L
+05/12/2016~135-1~רותם 42~500~3333000~L
+26/09/2024~47-3~חצב 21~~2219000~L
+08/08/2024~48-3~חצב 1~~750000~N
+08/08/2024~48-4~חצב 1~~1700000~K
+06/06/2024~48-2~חצב 1~~723000~N
+13/02/2024~166-1~חצב 18~~720000~N
+05/02/2023~48-1~חצב 1~~900000~N
+22/01/2023~47-2~חצב 21~~600000~N
+25/12/2022~47-1~חצב 21~~1400000~K
+10/02/2026~6-2~הסחלב 14~~4600000~L
+22/01/2025~6-1~הסחלב 14~~4850000~L`.split('\n').forEach(l=>{const a=l.split('~'),d=a[0].split('/'),ps=a[1].split('-');const o={ts:new Date(+d[2],d[1]-1,+d[0]).getTime(),date:a[0].replace(/\//g,'.'),sub:ps[1],addr:a[2],area:a[3]?+a[3]:null,price:+a[4],type:DEAL_T[a[5]]};(DEALIDX[DEAL_G+'-'+ps[0]]=DEALIDX[DEAL_G+'-'+ps[0]]||[]).push(o)});
+Object.values(DEALIDX).forEach(v=>v.sort((x,y)=>y.ts-x.ts));
+const mil=n=>(n/1e6).toFixed(n>=1e7?1:2).replace(/\.?0+$/,'')+'M';
+const AGOL='https://services8.arcgis.com/JcXY3lLZni6BK4El/arcgis/rest/services/';
+const CAD_P=AGOL+encodeURIComponent('חלקות')+'/FeatureServer/0/query',CAD_G=AGOL+encodeURIComponent('שכבת_גושים')+'/FeatureServer/0/query';
+const XP1='https://ags.iplan.gov.il/arcgisiplan/rest/services/PlanningPublic/Xplan/MapServer/1/query';
+async function jget(url,params,ms){const c=new AbortController(),id=setTimeout(()=>c.abort(),ms||20000);
+  try{const r=await xfetch(url+'?'+new URLSearchParams(Object.assign({f:'json'},params)),{signal:c.signal});const j=await r.json();if(j.error)throw new Error(j.error.message||'שגיאת שרת');return j}
+  catch(e){throw e.name==='AbortError'?new Error('השרת לא ענה בזמן'):e}finally{clearTimeout(id)}}
+const ringsLL=g=>(g&&g.rings||[]).map(r=>r.map(p=>[p[1],p[0]]));
+const ctr=rs=>{const r=rs[0]||[];if(!r.length)return null;let a=0,cx=0,cy=0;for(let i=0,j=r.length-1;i<r.length;j=i++){const f=r[j][1]*r[i][0]-r[i][1]*r[j][0];a+=f;cx+=(r[j][1]+r[i][1])*f;cy+=(r[j][0]+r[i][0])*f}
+  if(Math.abs(a)<1e-14){let x=0,y=0;r.forEach(p=>{x+=p[0];y+=p[1]});return [x/r.length,y/r.length]}return [cy/(3*a),cx/(3*a)]};
+function cadStat(t){const e=$('cadstat');e.hidden=!S.cad||!t;e.textContent=t||''}
+function cadLabel(ll,txt,cls,raw){L.marker(ll,{pane:'cadlbl',interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'<span class="cadlbl '+(cls||'')+'">'+(raw?txt:esc(txt))+'</span>',iconSize:[0,0],iconAnchor:[0,0]})}).addTo(gCadL)}
+async function cadUpdate(){ // blocks from zoom 12, parcels from zoom 16, for the current map view only
+  if(!map)return;const seq=++S.cadSeq;
+  if(!S.cad){gCad.clearLayers();gCadL.clearLayers();gCadSel.clearLayers();cadStat('');return}
+  const z=map.getZoom(),b=map.getBounds();
+  if(z<12){gCad.clearLayers();gCadL.clearLayers();cadStat('גושים וחלקות: התקרב (זום 12 ומעלה) כדי לראות גושים, זום 16 לחלקות.');return}
+  const env={geometry:[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].map(v=>v.toFixed(6)).join(','),geometryType:'esriGeometryEnvelope',inSR:'4326',outSR:'4326',spatialRel:'esriSpatialRelIntersects',where:'1=1',returnGeometry:'true',geometryPrecision:'6',resultRecordCount:'2000'};
+  cadStat('טוען גושים'+(z>=16?' וחלקות':'')+'…');
+  try{const jobs=[jget(CAD_G,Object.assign({outFields:'GUSH_NUM,GUSH_SUFFI,LOCALITY_N',maxAllowableOffset:z>=15?'0.000005':z>=13?'0.00004':'0.00015'},env))];
+    if(z>=16)jobs.push(jget(CAD_P,Object.assign({outFields:'GUSH_NUM,PARCEL',maxAllowableOffset:'0.000003'},env)));
+    const [G,P]=await Promise.all(jobs);if(seq!==S.cadSeq)return;
+    gCad.clearLayers();gCadL.clearLayers();const gf=G.features||[],pf=P?P.features||[]:[];
+    pf.forEach(f=>{const rs=ringsLL(f.geometry);if(!rs.length)return;const A=f.attributes,key=A.GUSH_NUM+'-'+A.PARCEL,dl=S.deals?DEALIDX[key]:null,home=A.GUSH_NUM===HOME.g&&A.PARCEL===HOME.p;
+      L.polygon(rs,{renderer:cadCanvas,pane:'cad',interactive:false,color:dl?css('--info'):css('--br'),weight:dl?2.5:1,fill:!!dl,fillColor:css('--info'),fillOpacity:.38}).addTo(gCad);
+      if(home)L.polygon(rs,{renderer:cadCanvas,pane:'cad',interactive:false,color:css('--ok'),weight:3.5,fillColor:css('--ok'),fillOpacity:.3}).addTo(gCad);
+      const c=ctr(rs);if(!c||!b.contains(c))return;
+      if(home)cadLabel(c,'המגרש שלנו · חלקה '+A.PARCEL,'home');
+      else if(dl)cadLabel(c,'<b>'+esc(mil(dl[0].price))+' ₪</b>חלקה '+esc(A.PARCEL)+' · '+esc(dl[0].addr)+'<br>'+esc(dl[0].date.slice(3))+(dl.length>1?' · '+dl.length+' עסקאות':''),'chip',true);
+      else if(z>=17&&pf.length<=700)cadLabel(c,A.PARCEL,'p')});
+    gf.forEach(f=>{const rs=ringsLL(f.geometry);if(!rs.length)return;L.polygon(rs,{renderer:cadCanvas,pane:'cad',interactive:false,color:css('--ink'),weight:z>=16?2.2:1.3,opacity:.85,fill:false}).addTo(gCad);
+      if(gf.length<=260&&z<18){const c=ctr(rs);if(c&&b.contains(c))cadLabel(c,(z>=14?'גוש ':'')+f.attributes.GUSH_NUM+(f.attributes.GUSH_SUFFI?'/'+f.attributes.GUSH_SUFFI:''))}});
+    const more=G.exceededTransferLimit||(P&&P.exceededTransferLimit);
+    cadStat(fmt(gf.length)+' גושים'+(z>=16?' · '+fmt(pf.length)+' חלקות':' · חלקות מזום 16')+(more?' · חלק מהתצוגה לא נטען — התקרב':'')+(z>=15?' · לחץ על המפה לזיהוי חלקה ותכניות':''));
+  }catch(e){if(seq===S.cadSeq)cadStat('טעינת הגושים והחלקות נכשלה ('+e.message+'). הזז את המפה לניסיון נוסף.')}
+}
+function cadPopupHtml(a,plans){const dn=a.LEGAL_AREA?fmt(a.LEGAL_AREA)+' מ״ר':'—';
+  let h='<h4>גוש '+esc(a.GUSH_NUM)+(a.GUSH_SUFFI?'/'+esc(a.GUSH_SUFFI):'')+' · חלקה '+esc(a.PARCEL)+'</h4><table><tr><td>יישוב</td><td>'+esc(a.LOCALITY_N||'—')+'</td></tr><tr><td>שטח רשום</td><td>'+dn+'</td></tr><tr><td>סטטוס</td><td>'+esc(a.STATUS_TEX||'—')+'</td></tr>'+(a.TALAR_NUMB?'<tr><td>תצ״ר</td><td>'+esc(a.TALAR_NUMB)+(a.TALAR_YEAR?' / '+esc(a.TALAR_YEAR):'')+'</td></tr>':'')+'</table>';
+  if(S.deals){const id=encodeURIComponent(a.GUSH_NUM+'-'+a.PARCEL),dl=DEALIDX[a.GUSH_NUM+'-'+a.PARCEL];
+    if(dl)h+='<div style="margin-top:6px;font-weight:600;color:var(--br2)">עסקאות מכר בחלקה — '+dl.length+' (תמונת מצב 17.11.2026)</div><table style="font-size:11.5px">'+dl.map(d=>'<tr><td>'+d.date+'</td><td><b>'+fmt(d.price)+' ₪</b> · תת-חלקה '+esc(d.sub)+' · '+esc(d.addr)+'<br><span style="color:var(--ink2)">'+esc(d.type)+(d.area?' · '+fmt(d.area)+' מ״ר · '+fmt(d.price/d.area)+' ₪ למ״ר':' · שטח לא ידוע')+'</span></td></tr>').join('')+'</table>';
+    else if(a.GUSH_NUM===DEAL_G)h+='<div style="margin-top:6px;color:var(--ink2)">אין עסקת מכר רשומה לחלקה זו בתמונת המצב של גוש '+DEAL_G+' (17.11.2026).</div>';
+    h+='<div style="margin-top:6px;padding:6px 8px;border:1px solid var(--bd2);border-radius:6px"><div style="font-weight:600;color:var(--br2)">עסקאות מכר בחלקה</div><a href="https://www.nadlan.gov.il/?view=kparcel_all&id='+id+'&page=deals" target="_blank" rel="noopener">פתח את עסקאות גוש '+esc(a.GUSH_NUM)+' חלקה '+esc(a.PARCEL)+' באתר הנדל״ן הממשלתי ◀</a><div style="color:var(--ink2);font-size:11.5px;margin-top:3px">מחירים מוצגים כאן רק לגוש '+DEAL_G+' (תמונת מצב שנקראה מהאתר ב-17.11.2026). לשאר הגושים: ממשק העסקאות מוגן (reCAPTCHA) ואין מאגר פתוח לפי חלקה — הקישור פותח את הדף הרשמי.</div></div>'}
+  h+='<div style="margin-top:6px;font-weight:600;color:var(--br2)">תכניות מקוונות שחלות על הנקודה</div>';
+  if(plans===null)h+='<div>טוען…</div>';else if(plans instanceof Error)h+='<div>השליפה ממינהל התכנון נכשלה ('+esc(plans.message)+').</div>';
+  else if(!plans.length)h+='<div>לא נמצאה תכנית מקוונת בנקודה. תכניות ישנות שאינן מקוונות אינן בשכבה.</div>';
+  else h+='<div style="max-height:170px;overflow:auto">'+plans.map(q=>{const k=stageOf(q.station_desc||'');const ok=/^https:\/\/mavat\.iplan\.gov\.il\//.test(q.pl_url||'');return '<div style="margin:3px 0"><i style="display:inline-block;width:8px;height:8px;border-radius:9px;background:'+COL[k]+'"></i> '+(ok?'<a href="'+esc(q.pl_url)+'" target="_blank" rel="noopener">'+esc(q.pl_number)+'</a>':esc(q.pl_number))+' · '+esc(STAGES.find(g=>g.k===k).n)+'<br><span style="color:var(--ink2)">'+esc(q.pl_name||'')+' · '+fmt(q.pl_area_dunam)+' דונם</span></div>'}).join('')+'</div>';
+  return h}
+async function cadSelect(feature,ll){ // highlight one parcel and list the online plans covering the point
+  gCadSel.clearLayers();const rs=ringsLL(feature.geometry),a=feature.attributes;const at=ll||ctr(rs);if(!at)return;
+  if(rs.length)L.polygon(rs,{renderer:cadCanvas,pane:'cad',interactive:false,color:css('--warn'),weight:3,fillColor:css('--warn'),fillOpacity:.18}).addTo(gCadSel);
+  const pop=L.popup({maxWidth:340}).setLatLng(at).setContent(cadPopupHtml(a,null)).openOn(map);
+  let plans;try{const j=await jget(XP1,{where:'1=1',geometry:at[1].toFixed(6)+','+at[0].toFixed(6),geometryType:'esriGeometryPoint',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:'pl_number,pl_name,station_desc,pl_area_dunam,pl_url',returnGeometry:'false',orderByFields:'pl_area_dunam',resultRecordCount:'40'},25000);plans=(j.features||[]).map(f=>f.attributes)}catch(e){plans=e}
+  if(map.hasLayer(pop))pop.setContent(cadPopupHtml(a,plans));return plans}
+async function cadClick(e){if(!S.cad||map.getZoom()<15)return;const ll=[e.latlng.lat,e.latlng.lng];
+  try{cadStat('מזהה חלקה…');const j=await jget(CAD_P,{where:'1=1',geometry:ll[1].toFixed(6)+','+ll[0].toFixed(6),geometryType:'esriGeometryPoint',inSR:'4326',outSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:'GUSH_NUM,GUSH_SUFFI,PARCEL,LEGAL_AREA,STATUS_TEX,LOCALITY_N,TALAR_NUMB,TALAR_YEAR',returnGeometry:'true',geometryPrecision:'6',resultRecordCount:'1'});
+    const f=(j.features||[])[0];if(!f){cadStat('לא נמצאה חלקה מוסדרת בנקודה שנלחצה.');return}
+    cadStat('גוש '+f.attributes.GUSH_NUM+' · חלקה '+f.attributes.PARCEL);cadSelect(f,ll);
+  }catch(err){cadStat('זיהוי החלקה נכשל ('+err.message+').')}}
+function setCad(on){S.cad=on;$('cadBtn').setAttribute('aria-pressed',on);if(!on){gCadSel.clearLayers();map.closePopup()}cadUpdate()}
+const cadParse=q=>{const m=String(q).trim().match(/^(?:גוש\s*)?(\d{3,6})(?:\s*(?:\/|,|חלקה|\s)\s*(?:חלקה\s*)?(\d{1,4}))?$/);if(!m)return null;if(!m[2]&&!/גוש/.test(q))return null;return {g:+m[1],p:m[2]?+m[2]:null}};
+async function cadSearch(c){ // jump to a block or parcel by number
+  $('gstat').textContent='מחפש גוש '+c.g+(c.p!=null?' חלקה '+c.p:'')+'…';
+  try{const base={outSR:'4326',returnGeometry:'true',geometryPrecision:'6'};
+    const j=c.p!=null?await jget(CAD_P,Object.assign({where:'GUSH_NUM='+c.g+' AND PARCEL='+c.p,outFields:'GUSH_NUM,GUSH_SUFFI,PARCEL,LEGAL_AREA,STATUS_TEX,LOCALITY_N,TALAR_NUMB,TALAR_YEAR'},base)):await jget(CAD_G,Object.assign({where:'GUSH_NUM='+c.g,outFields:'GUSH_NUM,GUSH_SUFFI,LOCALITY_N'},base));
+    const fs=j.features||[];if(!fs.length){$('gstat').textContent='לא נמצא '+(c.p!=null?'גוש '+c.g+' חלקה '+c.p:'גוש '+c.g)+' בשכבת הקדסטר.';return}
+    const pts=[];fs.forEach(f=>ringsLL(f.geometry).forEach(r=>r.forEach(p=>pts.push(p))));
+    if(!S.cad){S.cad=true;$('cadBtn').setAttribute('aria-pressed',true)}
+    map.fitBounds(pts,{padding:[60,60],maxZoom:c.p!=null?18:16});
+    $('gstat').textContent=c.p!=null?'נמצאה חלקה: גוש '+c.g+' חלקה '+c.p+' ('+(fs[0].attributes.LOCALITY_N||'')+'). התכניות שחלות עליה מוצגות בחלון שעל המפה.':'נמצא גוש '+c.g+' ('+(fs[0].attributes.LOCALITY_N||'')+'). לחץ על חלקה לזיהוי ולתכניות.';
+    if(c.p!=null)cadSelect(fs[0]);else{gCadSel.clearLayers();fs.forEach(f=>L.polygon(ringsLL(f.geometry),{renderer:cadCanvas,pane:'cad',interactive:false,color:css('--warn'),weight:3,fill:false}).addTo(gCadSel))}
+  }catch(e){$('gstat').textContent='חיפוש הגוש נכשל ('+e.message+').'}}
+function popup(r){return '<h4>'+esc(r.name||r.num)+'</h4><table>'+
+  '<tr><td>קבוצה</td><td>'+(r.kind==='g'?'תוצאת חיפוש בכלל התכניות'+(r.hu>0?' · '+fmt(r.hu)+' יח״ד':''):r.kind==='r'?'מגורים · תוספת <b>'+fmt(r.hu)+'</b> יח״ד':'תעשייה'+(r.hu>0?' · בתכנית גם '+fmt(r.hu)+' יח״ד':''))+'</td></tr>'+
+  '<tr><td>מספר תכנית</td><td>'+esc(r.num)+'</td></tr>'+
+  '<tr><td>שלב</td><td><b style="color:'+COL[r.k]+'">'+esc(STAGES.find(g=>g.k===r.k).n)+'</b> · '+esc(r.sub)+'</td></tr>'+
+  '<tr><td>סוג</td><td>'+esc(r.type)+'</td></tr>'+
+  '<tr><td>יישוב / מחוז</td><td>'+esc(r.city)+' · '+esc(r.dist)+'</td></tr>'+
+  (r.kind!=='i'?'':'<tr><td>תעשייה נטו</td><td><b>'+(r.net==null?'—':fmt(r.net)+' דונם')+'</b>'+(r.netE!=null?' · תעסוקה נטו '+fmt(r.netE)+' דונם':'')+'</td></tr>')+
+  '<tr><td>שטח תכנית (ברוטו)</td><td>'+fmt(r.dn)+' דונם</td></tr>'+
+  '<tr><td>שינוי שטחי תעסוקה</td><td>'+fmt(r.emp)+' מ״ר</td></tr>'+
+  '<tr><td>ייעודים</td><td>'+esc(r.lu.slice(0,140))+(r.lu.length>140?'…':'')+'</td></tr>'+
+  '<tr><td>פרסום ברשומות</td><td>'+dstr(r.d8)+'</td></tr>'+
+  '</table>'+(/^https:\/\/mavat\.iplan\.gov\.il\//.test(r.url)?'<a href="'+esc(r.url)+'" target="_blank" rel="noopener">פתח בתכנון זמין ◀</a>':'');}
+const marks=new Map();
+function render(){
+  const C=compute();
+  // band – six tiles per use; every value carries unit, stage word and derivation
+  const V=S.view,P=[1,2,3,4,5],N=[3,4,5],tOpen=RMI.filter(t=>t[3]==='2').length;
+  const hasI=S.rows.length>0,hasR=S.res.length>0,dash='—';
+  const T=(label,tag,cls,val,unit,note)=>'<div class="kpi '+cls+'"><div class="l"><span>'+label+'</span><span class="tag">'+tag+'</span></div><div class="v">'+val+(unit&&val!==dash?'<span class="unit">'+unit+'</span>':'')+'</div><div class="n" title="'+esc(note)+'">'+esc(note)+'</div></div>';
+  const pct=(a,b)=>b>0?Math.round(100*a/b)+'%':dash;
+  const netV=f=>hasI&&S.netOk?fmt(f):dash,wait=S.netOk?'':'שכבת יעודי הקרקע בטעינה';
+  const mot=MOT.reduce((t,z)=>t+ +z[2],0);
+  const I={
+    plans:T('תכניות בצנרת','בצנרת','warn',hasI?fmt(C.sum(P,'nI')):dash,'תכניות','שלבים \u20661–5\u2069, לפני אישור · '+fmt(C.by[6].nI)+' מאושרות'),
+    net:T('קרקע לתעשייה בצנרת','בצנרת','warn',netV(C.sum(P,'net')),'דונם נטו',wait||'סכום תאי השטח בייעוד תעשייה, מלאכה, אחסנה ולוגיסטיקה'),
+    emp:T('שטחי תעסוקה מוצעים','בצנרת','warn',hasI?fmt(C.sum(P,'emp')):dash,'מ״ר בנוי','שינוי בשטח מבני תעסוקה בתכניות שבצנרת (נטו)'),
+    near:T('קרוב לאישור','הפקדה ומעלה','info',netV(C.sum(N,'net')),'דונם נטו',wait||fmt(C.sum(N,'nI'))+' תכניות בשלבים \u20663–5\u2069 · '+pct(C.sum(N,'net'),C.sum(P,'net'))+' מהצנרת'),
+    ok:T('קרקע לתעשייה מאושרת','מאושר','ok',netV(C.by[6].net),'דונם נטו',wait||fmt(C.by[6].nI)+' תכניות מאושרות (תכניות מקוונות בלבד)'),
+    mkt:T('שיווק ומלאי קיים','שיווק','br',fmt(RMI.length),'מכרזי רמ״י',tOpen+' פתוחים להצעות (17.11.2026) · מלאי קיים 2022: '+fmt(mot)+' דונם')};
+  const huP=C.sum(P,'hu'),dnP=C.sum(P,'dnR'),topD=Object.entries(C.dist).sort((x,y)=>y[1]-x[1])[0];
+  const R={
+    plans:T('תכניות בצנרת','בצנרת','warn',hasR?fmt(C.sum(P,'nR')):dash,'תכניות','שלבים \u20661–5\u2069 · תכניות עם \u2066'+S.hu+'+\u2069 יח״ד · '+fmt(C.by[6].nR)+' מאושרות'),
+    hu:T('יחידות דיור בצנרת','בצנרת','warn',hasR?fmt(huP):dash,'יח״ד','תוספת יח״ד מוצעת, לא יחידות שנבנו'),
+    near:T('קרוב לאישור','הפקדה ומעלה','info',hasR?fmt(C.sum(N,'hu')):dash,'יח״ד',fmt(C.sum(N,'nR'))+' תכניות בשלבים \u20663–5\u2069 · '+pct(C.sum(N,'hu'),huP)+' מהצנרת'),
+    ok:T('יח״ד בתכניות מאושרות','מאושר','ok',hasR?fmt(C.by[6].hu):dash,'יח״ד',fmt(C.by[6].nR)+' תכניות מאושרות · תוספת מוצעת, לא מימוש'),
+    dens:T('צפיפות ממוצעת בצנרת','מחושב','',hasR&&dnP>0?(huP/dnP).toFixed(1):dash,'יח״ד לדונם','יח״ד בצנרת חלקי שטח התכניות ברוטו ('+fmt(dnP)+' דונם)'),
+    top:T('המחוז המוביל בצנרת','מחושב','',hasR&&topD?esc(topD[0]):dash,'',topD?fmt(topD[1])+' יח״ד · '+pct(topD[1],huP)+' מיח״ד שבצנרת':'אין תכניות בצנרת בסינון')};
+  const G=(cap,sub,tiles)=>'<div class="bgrp" style="--n:'+tiles.length+'"><div class="bcap">'+cap+' <small>'+sub+'</small></div><div class="bgrid">'+tiles.join('')+'</div></div>';
+  const capI=G('תעשייה ותעסוקה',S.emp?'כולל תכניות בייעוד תעסוקה':'ייעודי תעשייה, מלאכה, אחסנה ולוגיסטיקה',V==='both'?[I.plans,I.net,I.emp]:[I.plans,I.net,I.emp,I.near,I.ok,I.mkt]);
+  const capR=G('מגורים','תכניות עם תוספת של '+S.hu+' יח״ד ומעלה',V==='both'?[R.plans,R.hu,R.near]:[R.plans,R.hu,R.near,R.ok,R.dens,R.top]);
+  $('band').innerHTML=V==='ind'?capI:V==='res'?capR:capI+capR;
+  const na0=nActive()-(S.on.size<7?1:0);
+  $('bfoot').textContent='המדדים מחושבים על '+fmt(C.base.length)+' מתוך '+fmt(C.all.length)+' תכניות'+(na0?' ('+na0+' מסננים פעילים)':'')+' · בחירת שלבים משפיעה על המפה והרשימה בלבד';
+  $('sub').textContent=(V==='ind'?'תכניות עם ייעוד תעשייה ותעסוקה':V==='res'?'תכניות בנייה למגורים':'תעשייה ותעסוקה מול מגורים')+' לפי שלב תכנוני · מינהל התכנון (חי)'+(V!=='res'?' · רמ״י · משרד הכלכלה · משרד התחבורה':'');
+  document.querySelectorAll('[data-for]').forEach(e=>{e.hidden=V!=='both'&&e.dataset.for!==V});
+  // stages
+  const mx=Math.max(1,...STAGES.map(g=>C.by[g.k].n));
+  $('stages').innerHTML=STAGES.filter(g=>g.k||C.by[0].n).map(g=>'<button class="stage" data-k="'+g.k+'" aria-pressed="'+S.on.has(g.k)+'"><i class="dot" style="background:'+COL[g.k]+'"></i><span class="nm">'+(g.k?g.k+'. ':'')+g.n+'</span><span class="ct">'+fmt(C.by[g.k].n)+'</span><span class="bar"><i style="width:'+(100*C.by[g.k].n/mx)+'%;background:'+COL[g.k]+'"></i></span><span class="dn">'+(wantRes()?fmt(C.by[g.k].hu)+' יח״ד · ':'')+(wantInd()&&S.netOk?fmt(C.by[g.k].net)+' דונם תעשייה נטו · ':'')+fmt(C.by[g.k].dn)+' דונם ברוטו</span></button>').join('');
+  // map layers
+  gPoly.clearLayers();gPts.clearLayers();marks.clear();
+  C.shown.forEach(r=>{if(r.lat==null)return;const col=COL[r.k];
+    const R=r.kind==='r';
+    if(r.rings.length)L.polygon(r.rings,{renderer:canvas,color:col,weight:1.5,dashArray:R?'5 4':null,fillColor:col,fillOpacity:R?.12:.28}).bindPopup(()=>popup(r)).addTo(gPoly);
+    const m=L.circleMarker([r.lat,r.lon],R?{renderer:canvas,radius:Math.max(3.5,Math.min(12,2+Math.sqrt(r.hu)/5)),color:col,weight:2,fillColor:col,fillOpacity:.12}:{renderer:canvas,radius:Math.max(3.5,Math.min(11,2.5+Math.sqrt(r.net!=null?r.net*6:r.dn)/9)),color:css('--rail'),weight:1,fillColor:col,fillOpacity:.9}).bindPopup(()=>popup(r)).addTo(gPts);marks.set(r.id,m);});
+  gT.clearLayers();if(S.lyT&&wantInd()){const seen={};RMI.forEach(t=>{const p=LOC[t[5]]||LOC[t[4]];if(!p)return;const kx=p.join();const i=seen[kx]=(seen[kx]||0)+1;
+    L.marker([p[0]+(i-1)*0.006,p[1]+(i-1)*0.006],{icon:L.divIcon({className:'',html:'<i style="display:block;width:12px;height:12px;background:'+css('--br')+';border:1.5px solid '+css('--onbr')+';transform:rotate(45deg)"></i>',iconSize:[12,12]})})
+     .bindPopup('<h4>מכרז רמ״י '+esc(t[1])+'</h4><table><tr><td>ייעוד</td><td>'+(t[2]==='4'?'תעשיה':'תעסוקה')+'</td></tr><tr><td>סטטוס</td><td>'+(t[3]==='2'?'פתוח להגשת הצעות':'מפורסם')+'</td></tr><tr><td>יישוב</td><td>'+esc(t[4])+(t[5]?' · '+esc(t[5]):'')+'</td></tr><tr><td>סגירה</td><td>'+esc(t[6].split('-').reverse().join('.'))+'</td></tr><tr><td>מיקום</td><td>משוער, לפי יישוב</td></tr></table><a href="https://apps.land.gov.il/MichrazimSite/#/michraz/'+esc(t[0])+'" target="_blank" rel="noopener">פתח במערכת המכרזים ◀</a>').addTo(gT);});}
+  gZ.clearLayers();if(S.lyZ&&wantInd()&&window.proj4){MOE.forEach(z=>{const ll=proj4(ITM,'WGS84',[+z[2],+z[3]]);
+    L.marker([ll[1],ll[0]],{icon:L.divIcon({className:'',html:'<i style="display:block;width:11px;height:11px;background:'+css('--ink')+';border:1.5px solid '+css('--rail')+';border-radius:2px"></i>',iconSize:[11,11]})})
+     .bindPopup('<h4>'+esc(z[0])+'</h4><table><tr><td>מקור</td><td>מינהל אזורי תעשייה, משרד הכלכלה</td></tr><tr><td>מחוז</td><td>'+esc(z[1])+'</td></tr><tr><td>שטח פנוי</td><td>'+(+z[4]?fmt(+z[4]):'—')+'</td></tr><tr><td>שטח תפוס</td><td>'+(+z[5]?fmt(+z[5]):'—')+'</td></tr><tr><td>פתוח לשיווק</td><td>'+(z[6]==='1'?'כן':'לא')+'</td></tr></table>').addTo(gZ);});}
+  gM.clearLayers();S.motMiss=0;if(S.lyM&&wantInd()){const idx={};S.rows.forEach(r=>{if(r.lat==null)return;[r.city,r.jur].forEach(n=>{const k=nk(n);if(!k)return;const o=idx[k]=idx[k]||{x:0,y:0,c:0,net:0};o.x+=r.lat;o.y+=r.lon;o.c++;if(r.k>=1&&r.k<=5)o.net+=r.net||0})});
+    MOT.forEach(z=>{const o=idx[nk(z[0])];if(!o){S.motMiss++;return}
+      L.marker([o.x/o.c,o.y/o.c],{icon:L.divIcon({className:'',html:'<i style="display:block;width:0;height:0;border-inline:7px solid transparent;border-bottom:12px solid '+css('--info')+'"></i>',iconSize:[14,12]})})
+       .bindPopup('<h4>מלאי קיים — '+esc(z[0])+'</h4><table><tr><td>מקור</td><td>משרד התחבורה, 01/2022</td></tr><tr><td>אזורי תעשייה</td><td>'+esc(z[1])+'</td></tr><tr><td>תעשייה נטו</td><td>'+fmt(+z[2])+' דונם</td></tr><tr><td>תעסוקה נטו</td><td>'+fmt(+z[3])+' דונם</td></tr><tr><td>בצנרת ברשות</td><td>'+(S.netOk?fmt(o.net)+' דונם תעשייה נטו':'—')+'</td></tr><tr><td>מיקום</td><td>משוער — ממוצע מיקומי התכניות ברשות</td></tr></table>').addTo(gM)});}
+  const mm=$('motmiss');if(mm)mm.textContent=S.rows.length?(MOT.length-S.motMiss)+' מתוך '+MOT.length+' רשויות מוקמו על המפה':'ימוקמו לאחר טעינת התכניות';
+  zoomVis();
+  // list
+  $('cnt').textContent=fmt(C.shown.length);
+  if(S.q.length>=2&&C.shown.length===0&&C.all.length>0&&S.gq!==S.q.replace(/['"%_;\\]/g,' ').replace(/\s+/g,' ').trim())globalSearch(S.q);
+  const na=nActive();$('fstat').textContent=na?na+' מסננים פעילים · '+fmt(C.shown.length)+' מתוך '+fmt(C.all.length):'ללא סינון';$('fstat').className='pill'+(na?' warn':'');
+  const sz=r=>r.kind==='r'?r.hu*3:S.netOk?(r.net||0):r.dn;const top=[...C.shown].sort((a,b)=>sz(b)-sz(a)).slice(0,150);
+  $('list').innerHTML=top.length?top.map(r=>'<button class="item" data-id="'+r.id+'"><b>'+esc(r.name||r.num)+'</b><span><i style="display:inline-block;width:8px;height:8px;border-radius:9px;background:'+COL[r.k]+'"></i> '+esc(STAGES.find(g=>g.k===r.k).n)+' · '+esc(r.city)+' · '+(r.kind==='r'?fmt(r.hu)+' יח״ד':S.netOk?fmt(r.net)+' דונם נטו':fmt(r.dn)+' דונם')+'</span></button>').join('')+(C.shown.length>150?'<div class="src">מוצגות 150 הגדולות מתוך '+fmt(C.shown.length)+'. הייצוא כולל את כולן.</div>':''):'<div class="src">אין תכניות בסינון הנוכחי.</div>';
+  window.__last=C;
+}
+function legend(){$('legend').innerHTML=STAGES.filter(g=>g.k).map(g=>'<div><i style="background:'+COL[g.k]+'"></i>'+g.k+'. '+g.n+'</div>').join('')+'<div><i style="background:var(--ink2)"></i>מלא = תעשייה</div><div><i style="background:transparent;border:2px solid var(--ink2)"></i>טבעת = מגורים</div>'+'<div><i class="di"></i>&nbsp;מכרז רמ״י (שיווק)</div><div><i style="border-radius:0;height:0;border-top:2px solid var(--ink);background:none"></i>גוש · <i style="border-radius:0;height:0;border-top:1px solid var(--br);background:none"></i>חלקה (בשכבת הקדסטר)</div><div><i class="sq"></i>אזור משרד הכלכלה</div><div><i style="border-radius:0;width:0;height:0;border-inline:6px solid transparent;border-bottom:11px solid var(--info)"></i>מלאי קיים לפי רשות (2022)</div>';}
+function exportCsv(){const C=window.__last;if(!C)return;const H=['קבוצה','תוספת יח"ד','מספר תכנית','שם תכנית','שלב','סטטוס מפורט','סוג תכנית','יישוב','מחוז','תעשייה נטו דונם','תעסוקה נטו דונם','שטח תכנית דונם','שינוי שטחי תעסוקה מ"ר','פרסום ברשומות','קו רוחב','קו אורך','קישור'];
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const L2=C.shown.map(r=>[r.kind==='r'?'מגורים':'תעשייה',r.hu,r.num,r.name,STAGES.find(g=>g.k===r.k).n,r.sub,r.type,r.city,r.dist,r.net==null?'':Math.round(r.net*10)/10,r.netE==null?'':Math.round(r.netE*10)/10,r.dn,r.emp,r.d8?new Date(r.d8).toISOString().slice(0,10):'',r.lat&&r.lat.toFixed(5),r.lon&&r.lon.toFixed(5),r.url].map(q).join(','));
+  const b=new Blob(['﻿'+H.map(q).join(',')+'\n'+L2.join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='industrial-plans.csv';document.body.appendChild(a);a.click();a.remove();}
+// wiring
+$('stages').addEventListener('click',e=>{const b=e.target.closest('.stage');if(!b)return;const k=+b.dataset.k;S.on.has(k)?S.on.delete(k):S.on.add(k);render()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;const r=rowsNow().find(x=>x.id===+b.dataset.id);if(!r||r.lat==null)return;
+  map.setView([r.lat,r.lon],Math.max(map.getZoom(),14));L.popup().setLatLng([r.lat,r.lon]).setContent(popup(r)).openOn(map)});
+const debs={};const later=(key,f)=>{clearTimeout(debs[key]);debs[key]=setTimeout(f,220)}; // one timer per field
+const onQ=e=>{const v=e.target.value;later('q',()=>{setQ(v);if(!S.q&&S.gq)clearGlobal();render()})};
+$('fq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(debs.q);setQ(e.target.value);render();globalSearch(e.target.value)}});
+$('gbtn').addEventListener('click',()=>{clearTimeout(debs.q);setQ($('fq').value);render();globalSearch($('fq').value)});
+$('glist').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;const r=S.glob[+b.dataset.g];if(!r||r.lat==null)return;map.setView([r.lat,r.lon],Math.max(map.getZoom(),15));L.popup().setLatLng([r.lat,r.lon]).setContent(popup(r)).openOn(map)});$('fq').addEventListener('input',onQ);$('fq').addEventListener('search',onQ);
+$('fd').addEventListener('change',e=>{S.d=e.target.value;render()});
+$('ft').addEventListener('change',e=>{S.t=e.target.value;render()});
+$('fa').addEventListener('input',e=>{const v=e.target.value;later('a',()=>{S.a=Math.max(0,parseFloat(v)||0);render()})});
+$('fx').addEventListener('input',e=>{const v=e.target.value;later('x',()=>{const n=parseFloat(v);S.x=v===''||isNaN(n)?null:n;render()})});
+$('fclear').addEventListener('click',()=>{Object.values(debs).forEach(clearTimeout);clearGlobal();setQ('');S.d='';S.t='';S.a=0;S.x=null;S.ded=false;S.on=new Set([1,2,3,4,5,6,0]);$('fq').value='';$('fd').value='';$('ft').value='';$('fa').value='0';$('fx').value='';$('fded').checked=false;render()});
+$('fded').addEventListener('change',e=>{S.ded=e.target.checked;render()});
+$('lyT').addEventListener('change',e=>{S.lyT=e.target.checked;render()});
+$('lyZ').addEventListener('change',e=>{S.lyZ=e.target.checked;render()});
+$('lyM').addEventListener('change',e=>{S.lyM=e.target.checked;render()});
+$('femp').addEventListener('change',e=>{S.emp=e.target.checked;S.rows=[];S.netOk=false;render();load(false)});
+$('cadBtn').addEventListener('click',()=>setCad(!S.cad));
+$('dealBtn').addEventListener('click',()=>{S.deals=!S.deals;$('dealBtn').setAttribute('aria-pressed',S.deals);if(S.deals&&!S.cad)setCad(true);if(S.deals)cadStat(map.getZoom()<15?'עסקאות מכר: התקרב (זום 15 ומעלה) ולחץ על חלקה.':'עסקאות מכר: לחץ על חלקה.');else map.closePopup();cadUpdate()});
+$('homeBtn').addEventListener('click',()=>{if(!S.deals){S.deals=true;$('dealBtn').setAttribute('aria-pressed',true)}cadSearch(HOME)});
+$('refresh').addEventListener('click',()=>{if(wantInd())load(true);if(wantRes())loadRes(true)});
+$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===S.view)return;S.view=b.dataset.v;
+  [...$('view').children].forEach(x=>x.setAttribute('aria-pressed',x===b));showMsg('');
+  if(wantRes()&&!S.res.length&&S.resState!=='loading')loadRes(false);afterLoad(!S.rows.length&&wantInd());});
+$('fhu').addEventListener('change',e=>{S.hu=+e.target.value;S.res=[];S.resFetched=null;S.resState='';if(wantRes()){render();loadRes(false)}});
+$('csv').addEventListener('click',exportCsv);
+async function goLive(){ // full access granted: switch every request to curl and reload the live layers
+  try{SNAP=null;WIN=(await DK.os.platform())==='win32';TMP=await DK.os.tmpdir();DESK=true;liveUI(true);
+    $('liveTxt').textContent='עדכון אחרון: '+new Date().toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'numeric'})+' (חי)';showMsg('');
+    Object.values(window.__bases||{}).forEach(b=>{if(map.hasLayer(b))(b.eachLayer?b.eachLayer(l=>l.redraw()):b.redraw())});
+    if(wantInd())load(true);if(wantRes())loadRes(true);cadUpdate();
+  }catch(e){DESK=false;}}
+async function deskInit(){ // live mode only for an installed app that already has full access; no install prompts on the site
+  for(let i=0;i<15&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,200));
+  const use=window.claude&&window.claude.use;DK=use?await Promise.race([window.claude.use('desktop'),new Promise(r=>setTimeout(()=>r(null),6000))]).catch(()=>null):null;
+  if(DK&&DK.childProcess&&DK.fs){const st=await DK.permissions.state('full-access').catch(()=>'unavailable');if(st==='granted')goLive()}
+}
+/* ---- snapshot: a JSON exported from the full map on the computer, loaded here and kept in IndexedDB ---- */
+const pip=(x,y,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+const fbb=f=>{if(f._bb)return f._bb;let a=1e9,b=1e9,c=-1e9,d=-1e9;((f.geometry||{}).rings||[]).forEach(r=>r.forEach(p=>{a=Math.min(a,p[0]);b=Math.min(b,p[1]);c=Math.max(c,p[0]);d=Math.max(d,p[1])}));return f._bb=[a,b,c,d]};
+const rowF=r=>({attributes:{objectid:r.id,mp_id:r.mp,pl_number:r.num,pl_name:r.name,station_desc:r.st,internet_short_status:r.sub,entity_subtype_desc:r.type,district_name:r.dist,plan_county_name:r.city,jurstiction_area_name:r.jur,pl_area_dunam:r.dn,quantity_delta_120:r.hu,quantity_delta_60:r.emp,pl_url:r.url,pl_date_8:r.d8,last_update_date:r.upd,pl_landuse_string:r.lu},geometry:{rings:(r.rings||[]).map(g=>g.map(p=>[p[1],p[0]]))}});
+function snapAns(url){const base=url.split('?')[0],p=new URLSearchParams(url.split('?')[1]||''),gt=p.get('geometryType'),geo=(p.get('geometry')||'').split(',').map(Number),wh=p.get('where')||'',lim=+(p.get('resultRecordCount')||2000);
+  if(base===CAD_G||base===CAD_P){let L1=(base===CAD_G?SNAP.cad.g:SNAP.cad.p)||[];
+    const m=wh.match(/GUSH_NUM=(\d+)(?: AND PARCEL=(\d+))?/);if(m)L1=L1.filter(f=>f.attributes.GUSH_NUM===+m[1]&&(m[2]==null||f.attributes.PARCEL===+m[2]));
+    if(gt==='esriGeometryEnvelope')L1=L1.filter(f=>{const b=fbb(f);return b[0]<=geo[2]&&b[2]>=geo[0]&&b[1]<=geo[3]&&b[3]>=geo[1]});
+    if(gt==='esriGeometryPoint')L1=L1.filter(f=>{const b=fbb(f);return geo[0]>=b[0]&&geo[0]<=b[2]&&geo[1]>=b[1]&&geo[1]<=b[3]&&f.geometry.rings.some(r=>pip(geo[0],geo[1],r))});
+    return {features:L1.slice(0,lim),exceededTransferLimit:L1.length>lim}}
+  const all=(SNAP.ind||[]).concat((SNAP.res||[]).filter(r=>!(SNAP.ind||[]).some(x=>x.id===r.id)));
+  if(gt==='esriGeometryPoint'){const hit=all.filter(r=>(r.rings||[]).some(g=>pip(geo[1],geo[0],g)));return {features:hit.slice(0,lim).map(rowF)}}
+  const q=(wh.match(/LIKE '%([^%']+)%'/)||[])[1];
+  if(q){const n=s=>String(s||'');const hit=all.filter(r=>n(r.name).includes(q)||n(r.num).includes(q)||n(r.city).includes(q));return {features:hit.slice(0,lim).map(rowF),exceededTransferLimit:hit.length>lim}}
+  return {features:[]}}
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('izmap',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function idbPut(d){try{const db=await idb();db.transaction('s','readwrite').objectStore('s').put(d,'snap')}catch(e){}}
+async function idbGet(){try{const db=await idb();return await new Promise(r=>{const q=db.transaction('s').objectStore('s').get('snap');q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}catch(e){return null}}
+function applySnap(d,save){
+  if(!d||!Array.isArray(d.ind)||!Array.isArray(d.res))throw new Error('זה לא קובץ תמונת מצב של המפה');
+  d.cad=d.cad||{g:[],p:[]};SNAP=d;S.emp=!!d.emp;$('femp').checked=S.emp;S.rows=d.ind;S.res=d.res;S.hu=d.hu||100;$('fhu').value=String(S.hu);
+  S.netOk=!!d.netOk||d.ind.some(r=>r.net!=null);S.fetched=d.t;S.fromCache=false;S.resFetched=d.t;S.resState='live';showMsg('');afterLoad();
+  
+  $('liveTxt').textContent='עדכון אחרון: '+new Date(d.t).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'numeric'});
+  if(d.cad.g.length&&d.cad.b){S.cad=true;$('cadBtn').setAttribute('aria-pressed',true)}
+  Object.values(window.__bases||{}).forEach(b=>{if(map.hasLayer(b))(b.eachLayer?b.eachLayer(l=>l.redraw()):b.redraw())});
+  const nT=Object.keys(d.tiles||{}).length,miss=[];
+  if(!S.netOk)miss.push('שטח תעשייה נטו');if(!d.res.length)miss.push('תכניות מגורים');if(!d.cad.g.length)miss.push('גושים');if(!d.cad.p.length)miss.push('חלקות');if(!nT)miss.push('אריחי מפה');
+  $('prov').title='בקובץ: '+fmt(d.ind.length)+' תכניות תעשייה · '+fmt(d.res.length)+' מגורים · '+fmt(d.cad.g.length)+' גושים · '+fmt(d.cad.p.length)+' חלקות · '+fmt(nT)+' אריחי מפה';
+  showMsg(miss.length?'תמונת המצב נטענה, אבל חסרים בה: '+miss.join(', ')+'. ייצא אותה מחדש מהמפה המלאה (אחרי שהכול נטען שם).':'');
+  geoVis();cadUpdate();if(save)idbPut(d)}
+$('snapIn').addEventListener('change',async e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;setProv('טוען תמונת מצב…','warn');
+  try{applySnap(JSON.parse(await fl.text()),true);if(SNAP.view)map.setView(SNAP.view.c,SNAP.view.z);else if(SNAP.cad.b&&SNAP.cad.g.length){const b=SNAP.cad.b;map.fitBounds([[b[1],b[0]],[b[3],b[2]]])}}
+  catch(err){setProv('הטעינה נכשלה','bad');showMsg('טעינת תמונת המצב נכשלה ('+err.message+').')}finally{e.target.value=''}});
+/* ---- export (live mode only): plans + cadastre + map tiles of the current view ---- */
+async function pageAll(url,params,max){const out=[];let off=0;
+  for(let i=0;i<(max||15);i++){const j=await jget(url,Object.assign({},params,{resultOffset:String(off),resultRecordCount:'2000'}),30000);
+    const fs=j.features||[];out.push(...fs);if(!j.exceededTransferLimit||!fs.length)break;off+=fs.length;setProv('ייצוא: '+fmt(out.length)+' גושים/חלקות…','warn')}
+  return out}
+const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(blob)});
+async function grabTile(u){try{if(DESK)return await xtile(u);const r=await fetch(u);if(!r.ok)return null;return await b64(await r.blob())}catch(e){return null}}
+function tileJobs(bb){ // every active tile layer: all of Israel at zoom 7–9, the current view from zoom 10 up to two levels past the current zoom
+  const jobs=new Set(),z0=map.getZoom(),lys=[];map.eachLayer(l=>{if(l instanceof L.TileLayer&&l._url)lys.push(l)});
+  const t=(lon,lat,z)=>{const n=2**z,x=Math.floor((lon+180)/360*n),r=lat*Math.PI/180,y=Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n);return [x,y]};
+  const add=(b,z)=>{const [x1,y1]=t(b[0],b[3],z),[x2,y2]=t(b[2],b[1],z);for(let x=x1;x<=x2;x++)for(let y=y1;y<=y2;y++)lys.forEach(l=>{const mz=l.options.maxNativeZoom||l.options.maxZoom||19;if(z<=mz)jobs.add(L.Util.template(l._url,{s:'a',x,y,z,r:''}))})};
+  const IL=[34.2,29.4,35.95,33.4];for(let z=7;z<=11;z++)add(IL,z); // the whole country, sharp enough to zoom 13
+  for(let z=12;z<=Math.min(18,z0+2);z++)add(bb,z);
+  return [...jobs]}
+async function exportSnap(){const btn=$('snapOut');btn.disabled=true;
+  try{
+    if(!S.rows.length){setProv('ייצוא: טוען תכניות תעשייה…','warn');await load(false)}
+    if(!S.res.length){setProv('ייצוא: טוען תכניות מגורים…','warn');await loadRes(false)}
+    if(!S.netOk||S.rows.some(r=>r.net==null)){setProv('ייצוא: מחשב שטח תעשייה נטו…','warn');await enrich(S.rows);if(!S.netOk)throw new Error('שכבת יעודי הקרקע לא נטענה; נסה שוב בעוד רגע')}
+    const z=map.getZoom(),b=map.getBounds(),bb=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];
+    const env={geometry:bb.map(v=>v.toFixed(6)).join(','),geometryType:'esriGeometryEnvelope',inSR:'4326',outSR:'4326',spatialRel:'esriSpatialRelIntersects',where:'1=1',returnGeometry:'true',geometryPrecision:'6'};
+    const cad={b:bb,g:[],p:[]};
+    if(z>=12)cad.g=await pageAll(CAD_G,Object.assign({outFields:'GUSH_NUM,GUSH_SUFFI,LOCALITY_N',maxAllowableOffset:'0.00002'},env));
+    if(z>=14)cad.p=await pageAll(CAD_P,Object.assign({outFields:'GUSH_NUM,GUSH_SUFFI,PARCEL,LEGAL_AREA,STATUS_TEX,LOCALITY_N,TALAR_NUMB,TALAR_YEAR',maxAllowableOffset:'0.000003'},env));
+    const jobs=tileJobs(bb);if(jobs.length>4500)throw new Error('האזור גדול מדי לאריחי מפה ('+fmt(jobs.length)+' אריחים). התקרב ונסה שוב');
+    const tiles={};let done=0,i=0;
+    await Promise.all(Array.from({length:6},async()=>{while(i<jobs.length){const u=jobs[i++];const d=await grabTile(u);if(d)tiles[u]=d;done++;if(done%25===0)setProv('ייצוא: אריחי מפה '+fmt(done)+' מתוך '+fmt(jobs.length),'warn')}}));
+    const d={v:2,t:Date.now(),emp:S.emp,hu:S.hu,netOk:!!S.netOk,ind:S.rows,res:S.res,cad,tiles,view:{c:[map.getCenter().lat,map.getCenter().lng],z}};
+    const blob=new Blob([JSON.stringify(d)],{type:'application/json'}),name='plans-snapshot-'+new Date().toLocaleDateString('he-IL').replace(/\./g,'-')+'.json';
+    const dl=window.claude&&window.claude.use?await window.claude.use('downloads').catch(()=>null):null;
+    if(dl&&dl.save)await dl.save(blob,{name});else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+    setProv('תמונת מצב יוצאה: '+fmt(d.ind.length)+' תעשייה · '+fmt(d.res.length)+' מגורים · '+fmt(cad.g.length)+' גושים · '+fmt(cad.p.length)+' חלקות · '+fmt(Object.keys(tiles).length)+' אריחים','ok');
+    if(z<14)showMsg('הקובץ נשמר בלי חלקות'+(z<12?' וגושים':'')+': כדי לכלול אותם, התקרב לאזור (זום 14 ומעלה) ויצא שוב.');
+    else if(Object.keys(tiles).length<jobs.length)showMsg(fmt(jobs.length-Object.keys(tiles).length)+' אריחי מפה לא נשמרו (השרת לא איפשר העתקה). השכבות האחרות נשמרו.');
+  }catch(e){setProv('הייצוא נכשל','bad');showMsg('ייצוא תמונת המצב נכשל ('+e.message+').')}finally{btn.disabled=false}}
+$('snapOut').addEventListener('click',exportSnap);
+function liveUI(on){$('snapOut').hidden=!on;$('snapLbl').hidden=on;geoVis()}
+function geoVis(){if(!map.hasLayer(gGeo))gGeo.addTo(map)} // the outline sits under the tile pane, so real tiles cover it
+if(window.L){initMap();legend();render();(async()=>{ // live first (ordinary browser, public site); a saved snapshot only where live data is blocked (claude.ai)
+  const ok=await fetch(API+'?f=json&where=1%3D0&returnCountOnly=true').then(r=>r.ok).catch(()=>false);
+  if(ok){liveUI(true);$('liveTxt').textContent='עדכון אחרון: '+new Date().toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'numeric'})+' (חי)';load(false);return}
+  liveUI(false);const d=await idbGet();if(d){try{applySnap(d,false);if(d.view)map.setView(d.view.c,d.view.z)}catch(e){}}
+  deskInit()})();}else{setProv('ספריית המפה לא נטענה','bad');showMsg('ספריית Leaflet לא נטענה — נדרש חיבור לאינטרנט.');}
+
+</script>
+</body>
+</html>
