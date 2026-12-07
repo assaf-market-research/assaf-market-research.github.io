@@ -69,7 +69,15 @@ function rMap(s){var COS=Math.cos(31.5*Math.PI/180);function PJ(p){return [(p[0]
   $('#tb-'+s.id).querySelectorAll('tbody tr').forEach(function(tr,i){var r=s.rows.filter(function(x){return x.n===tr.cells[0].textContent.replace(' ◂','');})[0];if(!r)return;tr.style.cursor='pointer';tr.onclick=function(){st.sel=st.sel===r.k?null:r.k;draw();};});}
  draw();
  var fig=$('#mp-'+s.id).parentNode;if(window.IntersectionObserver&&!document.documentElement.classList.contains('mvoff')){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fig.classList.add('in');io.disconnect();}});},{threshold:.2});io.observe(fig);}else fig.classList.add('in');}
-G.sections.forEach(function(s){if(s.type==='map')rMap(s);else if(s.type==='chart')rChart(s);else if(s.type==='tm')rTm(s);else if(s.type==='table')rTable(s);else if(s.type==='cards')rCards(s);else if(s.type==='links')rLinks(s);else if(s.type==='src')rSrc(s);});
+/* ---------- family cards: grouped compact lists (families of categories, chains by type) ---------- */
+function rFam(s){var host=$('#fm-'+s.id);host.innerHTML='';var mx=0;s.groups.forEach(function(g){g.items.forEach(function(x){if(x.v>mx)mx=x.v;});});
+ s.groups.forEach(function(g){var c=el('div',{cls:'famc',style:'--acc:'+(g.c||'var(--br2)')});var gt=sum(g.items.map(function(x){return x.v||0;})),gm=Math.max.apply(null,g.items.map(function(x){return x.v||0;}).concat([1e-9]));
+  var h='<div class="fh"><i style="background:'+(g.c||'var(--br2)')+'"></i><b>'+esc(g.n)+'</b>'+(g.href?'<a href="'+esc(g.href)+'">'+esc(g.hl||'לדשבורד')+' ←</a>':'')+'</div>';
+  if(g.k)h+='<div class="fk">'+g.k.map(function(k){return '<span><b>'+esc(k.v)+'</b>'+esc(k.l)+'</span>';}).join('')+'</div>';
+  h+='<div class="fl">'+g.items.map(function(x){var w=x.v==null?0:Math.max(2,x.v/gm*100);return '<div class="fr"><span class="fn" title="'+esc(x.t||x.n)+'">'+esc(x.n)+(x.tag?'<em>'+esc(x.tag)+'</em>':'')+'</span><span class="fb"><i style="width:'+w.toFixed(1)+'%;background:'+(g.c||'var(--br2)')+'"></i></span><span class="fv">'+(x.v==null?'—':(s.pre||'')+F(s.dec==null?1:s.dec)(x.v)+(s.post||''))+'</span><span class="fs">'+esc(x.s||'')+'</span></div>';}).join('')+'</div>';
+  h+='<div class="ft"><span>'+esc(s.totL||'סך')+'</span><b>'+(s.pre||'')+F(s.dec==null?1:s.dec)(gt)+(s.post||'')+'</b>'+(g.note?'<span class="fs">'+esc(g.note)+'</span>':'')+'</div>';
+  c.innerHTML=h;host.appendChild(c);});}
+G.sections.forEach(function(s){if(s.type==='fam'){rFam(s);if(s.rows)rTable(s);}else if(s.type==='map')rMap(s);else if(s.type==='chart')rChart(s);else if(s.type==='tm')rTm(s);else if(s.type==='table')rTable(s);else if(s.type==='cards')rCards(s);else if(s.type==='links')rLinks(s);else if(s.type==='src')rSrc(s);});
 
 /* ---------- companies ---------- */
 var P=G.companies,selC=null,per=null;
