@@ -20,7 +20,7 @@ fail = []
 
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1440, 'height': 900})
-    pg.goto(B + 'enter.html?motion=off'); pg.evaluate("localStorage.setItem('amr-terms','v1')")
+    pg.goto(B + 'enter.html?motion=off'); pg.evaluate("sessionStorage.setItem('amr-terms','v2')")
     pg.goto(B + 'index.html?motion=off'); pg.wait_for_timeout(1500)
     ix = pg.evaluate("""()=>{
       const t=[...document.querySelectorAll('a.tile')].filter(a=>!a.classList.contains('companion')&&/^[a-z0-9-]+\\.html$/.test(a.getAttribute('href')));

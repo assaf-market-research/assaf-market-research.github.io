@@ -175,7 +175,7 @@ body{background:#f4f4f0}
           <li><b>אומדנים ופרשנות.</b> אומדנים, מודלים ופרשנות מסומנים ככאלה. הם הערכה של המחבר בלבד, ותוצאות בפועל עשויות להיות שונות מהותית.</li>
           <li><b>הגבלת אחריות.</b> השימוש במידע הוא באחריות המשתמש בלבד. המחבר לא יישא באחריות לכל נזק, הפסד או החלטה שנעשו בהסתמך על התוכן.</li>
           <li><b>זכויות וסימני מסחר.</b> שמות החברות, המותגים וסימני המסחר שייכים לבעליהם. אין לאתר קשר, חסות או אישור מאף אחת מהחברות המוזכרות. הנתונים המדווחים שייכים למפרסמיהם. העיבוד, העיצוב והטקסט © 2026 Assaf Shachar. מותר לצטט בציון המקור וקישור לאתר.</li>
-          <li><b>פרטיות.</b> האתר אינו אוסף מידע אישי, אינו משתמש בעוגיות ואינו מפעיל כלי מעקב. האישור של תנאי השימוש נשמר רק בדפדפן שלך. הגופנים נטענים מ-Google Fonts, שעשויה לקבל את כתובת ה-IP של הדפדפן.</li>
+          <li><b>פרטיות.</b> האתר אינו אוסף מידע אישי, אינו משתמש בעוגיות ואינו מפעיל כלי מעקב. האישור של תנאי השימוש נשמר רק בדפדפן שלך ורק עד סגירתו, ובכל כניסה חדשה לאתר יש לאשר אותם מחדש. הגופנים נטענים מ-Google Fonts, שעשויה לקבל את כתובת ה-IP של הדפדפן.</li>
           <li><b>עדכונים.</b> התוכן עשוי להשתנות או להימחק בכל עת וללא הודעה מוקדמת. תאריך העדכון האחרון מופיע בראש העמוד.</li>
           <li><b>דין וסמכות.</b> על השימוש באתר יחולו דיני מדינת ישראל. סמכות השיפוט הבלעדית נתונה לבתי המשפט המוסמכים בתל אביב-יפו.</li>
         </ol></div></div><label class="ok"><input type="checkbox" id="agree"><span>קראתי את ההבהרה המשפטית ואת תנאי השימוש, ואני מאשר/ת אותם.</span></label><button type="button" class="go" id="go" disabled>כניסה ←</button><p class="hint" id="hint" aria-live="polite">כדי להמשיך יש לאשר את תנאי השימוש.</p></div></div></div></div><script>
@@ -215,13 +215,11 @@ body{background:#f4f4f0}
 })();
 </script><script>
 function persistTermsConsent(){
-  try {
-    localStorage.setItem('amr-terms','v1');
-    localStorage.setItem('amr-terms-at',new Date().toISOString());
-  } catch (error) {
-    // Navigation remains available if browser storage is disabled.
-  }
+  // Consent is kept for this browser session only: closing the browser or app means signing again.
+  try { sessionStorage.setItem('amr-terms','v2'); } catch (error) {}
+  if (window.name.indexOf('amr-terms-v2') < 0) window.name = (window.name ? window.name + ' ' : '') + 'amr-terms-v2';
 }
+try { localStorage.removeItem('amr-terms'); localStorage.removeItem('amr-terms-at'); } catch (error) {}
 (()=>{
   document.querySelectorAll('a.nl').forEach((link)=>{
     link.addEventListener('click',(event)=>{
@@ -249,7 +247,9 @@ function persistTermsConsent(){
   // Permit only a local HTML filename (plus an optional query/hash); reject external and path traversal URLs.
   if(!/^[a-z0-9-]+\.html(?:[?#]\S*)?$/i.test(next)) next='index.html';
 
-  try{if(localStorage.getItem('amr-terms')==='v1'&&params.has('next')){window.location.replace(next);return;}}catch(e){}
+  let signed=false;try{signed=sessionStorage.getItem('amr-terms')==='v2'}catch(e){}
+  if(!signed)signed=window.name.indexOf('amr-terms-v2')>-1;
+  if(signed&&params.has('next')){window.location.replace(next);return;}
   const checkbox=byId('agree');
   const enter=byId('go');
   const hint=byId('hint');

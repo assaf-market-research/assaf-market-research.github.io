@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><script>/* terms gate v1 */(function(){try{if(localStorage.getItem('amr-terms')==='v1')return}catch(e){return}var f=location.pathname.split('/').pop()||'index.html';location.replace('enter.html?next='+encodeURIComponent(f+location.search+location.hash))})()</script>
+<head><script>/* terms gate v2: consent lasts one browser session; every new visit signs again */(function(){var ok=false;try{ok=sessionStorage.getItem('amr-terms')==='v2'}catch(e){}if(!ok)ok=window.name.indexOf('amr-terms-v2')>-1;if(ok)return;var f=location.pathname.split('/').pop()||'index.html';location.replace('enter.html?next='+encodeURIComponent(f+location.search+location.hash))})()</script><noscript><meta http-equiv="refresh" content="0;url=enter.html"></noscript>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Assaf Market Research · הייטק ויצוא</title>
