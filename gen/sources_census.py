@@ -205,6 +205,8 @@ def main():
         print('\n'.join('GATE: ' + e for e in errors))
         sys.exit(1)
     open(ixp, 'w', encoding='utf8').write(inject(ix, data))
+    import subprocess  # headline counts on index + enter follow the census in the same run
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sync_counts.py'), ROOT], check=True)
 
 # ---------- index injection ----------
 def chip_inject(ix, data):
