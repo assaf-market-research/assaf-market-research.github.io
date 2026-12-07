@@ -339,6 +339,7 @@ a.slotc:hover{border-color:var(--acc)}
 .gl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:12px 0 0}.gl .lab{font-size:12px;color:var(--mut);margin-inline-end:4px}
 .gband{margin:8px 0 4px}
 #gapsecs section h3{margin-top:2px}
+@media(max-width:620px){.top nav.lk{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.top nav.lk::-webkit-scrollbar{display:none}.top nav.lk a{flex:none}}
 </style>
 </head>
 <body>
@@ -511,7 +512,7 @@ a.slotc:hover{border-color:var(--acc)}
 <!-- ========== MISSING MARKETS TAB ========== -->
 <div class="panel" id="p-g" role="tabpanel" aria-labelledby="t-g" hidden>
  <div class="lead">
-  <h2>10 השווקים שנוספו ב-05.12.2026, בשכבת המשק: מי מממן, מי מייצא, ומה מתייקר</h2>
+  <h2>שכבת בסיס שנוספה ב-05.12.2026 לשווקים החדשים: מי מממן, מי מייצא, ומה מתייקר</h2>
   <p>לכל אחד מהם, לצד הדשבורד המלא שלו: מספרי מפתח, סדרה של עשור ומה היא אומרת על שאר השווקים. רוב הנתונים נמשכו ישירות מה-API של בנק ישראל (קרנות, הנפקות אג"ח, יצוא הייטק, חוב לפי מלווה, מחירים, שכר ותעסוקה), והשאר מפרסומים רשמיים עם תאריך. מ-05.12.2026 לכל אחד מהם יש גם דשבורד מלא (חברות, זוויות נסתרות, תחזית ותוכנית עבודה); הקישור בתגית של כל שוק.</p>
   <div class="eyebrow" style="margin-top:8px">שכבת הבסיס · נתונים עד נובמבר 2026</div>
   <div class="conf"><span>🟢 נתון רשמי מדווח</span><span>🟡 משני, מעוגל או מומר</span><span>🟠 אומדן או מודל</span><span>🔴 ניחוש</span></div>
@@ -565,7 +566,7 @@ const run=()=>{G.forEach(g=>g.hidden=sel.size>0&&!sel.has(g.dataset.g));B.forEac
 B.forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g;if(!g)sel.clear();else if(sel.has(g))sel.delete(g);else sel.add(g);if(sel.size===B.length-1)sel.clear();run()}));})();</script><!--CONCL-DIGEST:END-->
  <div class="part"><b>3</b><span>מה חסר לתמונה מלאה</span></div>
  <section id="c-gaps">
-  <h3>10 השווקים שנוספו ב-05.12.2026, ומה עוד חסר בכל אחד</h3>
+  <h3>השווקים שקיבלו שכבת בסיס ב-05.12.2026, ומה עוד חסר בכל אחד</h3>
   <p class="sub">לכל אחד מ-10 השווקים האלה יש עכשיו דשבורד מלא ושכבת בסיס בלשונית "שכבת הבסיס". הטבלה מסודרת לפי חשיבות: כמה כסף עובר בשוק, כמה הוא מחובר לדשבורדים הקיימים, ומה עוד חסר בו. העוגן הכספי הוא הנתון הרשמי הקרוב ביותר, לא גודל השוק המלא.</p>
   <div id="tb-gaps"></div>
   <p class="read"><b>קריאה (פרשנות):</b> לכל 10 השווקים האלה כבר יש דשבורד מלא. החשובים מהם הם אלה שמחזיקים את שאר השווקים מלמעלה ומלמטה: שוק ההון והאשראי החוץ-בנקאי (הכסף שמממן את הנדל״ן ואת הצרכן מחוץ לבנקים), אנרגיה (עלות קבועה של כל עסק ובית, ושוק שעובר עכשיו פתיחה לספקים פרטיים), ויצוא והייטק (המנוע שמביא את המט"ח ומחזק את השקל). מה שעוד חסר בהם הוא בעיקר נתונים: מי שולט בזרם (בעלויות וקשרים עסקיים) ולא רק כמה כסף עובר בו. הפירוט בטבלה.</p>
