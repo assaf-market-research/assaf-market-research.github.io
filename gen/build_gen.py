@@ -33,6 +33,8 @@ def section(s):
     elif t == 'table':
         if s.get('search'): h += f'<div class="ctl"><span class="lab">חיפוש</span><input class="srch" id="q-{i}" type="search" placeholder="חיפוש" aria-label="חיפוש בטבלה"></div>'
         h += f'<div id="tb-{i}"></div>' + (f'<div class="cap">{E(s["cap"])}</div>' if s.get('cap') else '')
+    elif t == 'map':
+        h += f'<div class="ctl" id="mm-{i}"></div><div class="mapwrap"><div class="mapcol"><div class="mapfig mvm"><svg id="mp-{i}" viewBox="0 0 170.5 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="מפת מחוזות"></svg><div class="mlbls" id="ml-{i}"></div></div></div><div><div class="mlegend" id="mg-{i}"></div><div id="ms-{i}"></div></div></div><div class="box"><h4>{E(s.get("h4","המחוזות"))}</h4><div class="u">{E(s.get("u",""))}</div><div id="tb-{i}"></div><div class="cap">{E(s.get("cap",""))}</div></div>'
     elif t == 'cards': h += f'<div class="cards" id="cd-{i}"></div>'
     elif t == 'links': h += f'<div class="ctl" id="fl-{i}"></div><div id="tb-{i}"></div>'
     elif t == 'src': h += f'<div id="tb-{i}"></div>'
@@ -69,7 +71,7 @@ body += f'''<div class="panel" id="p-c" role="tabpanel" aria-labelledby="t-c" hi
 <section id="x-gaps"><h3>פערי נתונים</h3><div id="tb-gaps"></div></section>
 <section id="x-audit"><h3>בדיקת נאותות</h3><div id="tb-audit"></div></section></div></main>'''
 app = open('/home/claude/gen/engine.js', encoding='utf8').read().replace('%%CFG%%', json.dumps(cfg, ensure_ascii=False))
-css = open('/home/claude/hub/extra.css', encoding='utf8').read() + '\n.srch{min-height:32px;padding:4px 10px;border-radius:8px;border:1px solid var(--bd-control);background:var(--card3);color:var(--ink);font:inherit}\n#notes ul{margin:0;padding-inline-start:18px;font-size:13px}#notes li{margin:0 0 6px}\n'
+css = open('/home/claude/hub/extra.css', encoding='utf8').read() + '\n.srch{min-height:32px;padding:4px 10px;border-radius:8px;border:1px solid var(--bd-control);background:var(--card3);color:var(--ink);font:inherit}\n#notes ul{margin:0;padding-inline-start:18px;font-size:13px}#notes li{margin:0 0 6px}\n.rcard .rrow{display:grid;grid-template-columns:minmax(0,1fr) auto 56px;gap:8px;align-items:baseline;font-size:13px;padding:4px 0;border-bottom:1px solid var(--bd)}.rcard .rrow small{color:var(--mut);text-align:left}\n'
 out = head + '\n'.join(styles) + '<style>\n' + css + '</style>\n</head>\n<body>\n' + body + '\n<script>\n' + lib + '\n' + app + '\n</script>\n' + '\n'.join(small) + '\n</body>\n</html>\n'
 open(f'{SITE}/{cfg["file"]}', 'w', encoding='utf8').write(out); print(cfg['file'], len(out))
 # page-level layer (frozen headers, sort keeps the page, split-wide v3): always applied, so a new dashboard starts with it

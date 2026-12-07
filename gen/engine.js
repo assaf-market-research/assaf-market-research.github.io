@@ -43,7 +43,33 @@ function rLinks(s){var keys=[];s.items.forEach(function(l){if(keys.indexOf(l.s)<
   table($('#tb-'+s.id),[{h:'שוק',key:'s',fmt:function(v,r){return r.href?'<a class="stag" href="'+r.href+'">'+esc(v)+'</a>':esc(v);}},{h:'סוג',key:'t'},{h:'הקשר',key:'d'},{h:'למה זה חשוב',key:'w'}],rows,{s:'סך הקשרים',t:'',d:rows.length+' מתוך '+s.items.length,w:''});}
  draw();}
 function rSrc(s){table($('#tb-'+s.id),[{h:'מקור',key:'s',fmt:function(v,r){return r.u?'<a href="'+esc(r.u)+'" target="_blank" rel="noopener">'+esc(v)+'</a>':esc(v);}},{h:'מה נמשך',key:'w'},{h:'תקופה',key:'p',fmt:function(v){return '<bdi dir=\"ltr\">'+esc(v)+'</bdi>';}},{h:'פורסם / נמשך',key:'d'}],s.rows,{s:'סך הכול: '+s.rows.length+' מקורות',w:'',p:'',d:''},{sort:false});}
-G.sections.forEach(function(s){if(s.type==='chart')rChart(s);else if(s.type==='tm')rTm(s);else if(s.type==='table')rTable(s);else if(s.type==='cards')rCards(s);else if(s.type==='links')rLinks(s);else if(s.type==='src')rSrc(s);});
+/* ---------- district map (CBS districts, BoI card data by sub-district) ---------- */
+function rMap(s){var COS=Math.cos(31.5*Math.PI/180);function PJ(p){return [(p[0]-33.9)*COS*100,(33.4-p[1])*100];}
+ var K=Object.keys(s.dist),st={m:s.metrics[0].k,sel:null};
+ function val(k,m){return s.dist[k].vals[m];}
+ function mf(v,m){var M=s.metrics.filter(function(x){return x.k===m;})[0];return v==null?'—':(M.pre||'')+F(M.dec==null?1:M.dec)(v)+(M.post||'');}
+ function draw(){var M=s.metrics.filter(function(x){return x.k===st.m;})[0];
+  var mc=$('#mm-'+s.id);mc.innerHTML='';mc.appendChild(el('span',{cls:'lab'},'מדד'));var sg=el('span',{cls:'seg'});s.metrics.forEach(function(m){var b=el('button',{'aria-pressed':String(m.k===st.m)},esc(m.n));b.onclick=function(){st.m=m.k;draw();};sg.appendChild(b);});mc.appendChild(sg);
+  var vs=K.map(function(k){return val(k,st.m);}),mx=Math.max.apply(null,vs),mn=Math.min.apply(null,vs);
+  function c(v){var t=(v-mn)/((mx-mn)||1);return 'color-mix(in srgb, '+(s.ramp||'#4fc1b0')+' '+Math.round(12+Math.pow(t,.85)*80)+'%, var(--card3))';}
+  $('#mp-'+s.id).innerHTML=K.map(function(k){return s.geo[k].map(function(r){return '<path class="dist'+(st.sel===k?' sel':'')+'" data-k="'+k+'" tabindex="0" role="button" aria-label="'+esc(s.dist[k].n)+'" d="M'+r.map(function(p){return PJ(p).map(function(v){return v.toFixed(2);}).join(' ');}).join('L')+'Z" style="fill:'+c(val(k,st.m))+'"><title>'+esc(s.dist[k].n)+': '+mf(val(k,st.m),st.m)+'</title></path>';}).join('');}).join('');
+  $('#ml-'+s.id).innerHTML=K.map(function(k){var xy=PJ(s.dist[k].lab);return '<div class="ml" style="left:'+(xy[0]/170.5*100).toFixed(2)+'%;top:'+(xy[1]/400*100).toFixed(2)+'%">'+esc(s.dist[k].n)+'<b>'+mf(val(k,st.m),st.m)+'</b></div>';}).join('');
+  $('#mg-'+s.id).innerHTML='<span class="ramp">'+[0,.25,.5,.75,1].map(function(x){return '<span style="background:color-mix(in srgb, '+(s.ramp||'#4fc1b0')+' '+Math.round(12+Math.pow(x,.85)*80)+'%, var(--card3))"></span>';}).join('')+'</span> נמוך → גבוה · '+esc(M.n);
+  var side=$('#ms-'+s.id);side.innerHTML='';
+  if(st.sel){var k=st.sel,D=s.dist[k],tot=sum(D.parts.map(function(x){return x.v;}));var card=el('div',{cls:'rcard'});
+   var h='<h4><span>'+esc(D.n)+'</span><button class="bk" type="button">✕ חזרה לכל הארץ</button></h4>';
+   h+=D.parts.map(function(x){return '<div class="rrow"><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+x.c+';margin-inline-end:6px"></i>'+esc(x.n)+'</span><b>'+(s.pre||'')+f0(x.v)+'</b><small>'+pc(x.v,tot)+'</small></div>';}).join('');
+   h+='<div class="rrow"><span><b>סך</b></span><b>'+(s.pre||'')+f0(tot)+'</b><small>100%</small></div>';
+   h+=s.metrics.map(function(m){return '<div class="rrow"><span>'+esc(m.n)+'</span><b>'+mf(val(k,m.k),m.k)+'</b></div>';}).join('');
+   card.innerHTML=h;side.appendChild(card);card.querySelector('.bk').onclick=function(){st.sel=null;draw();};}
+  else side.appendChild(el('p',{cls:'note'},'לחיצה על מחוז במפה או בטבלה פותחת כרטיס מחוז.'));
+  $('#mp-'+s.id).querySelectorAll('path.dist').forEach(function(pth){function go(){st.sel=st.sel===pth.dataset.k?null:pth.dataset.k;draw();}pth.onclick=go;pth.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});
+  var cols=s.cols.map(function(c,i){var o={h:c.h,key:c.k,num:!!c.num};if(c.num)o.fmt=function(v,r){if(v==null)return '—';var t=F(c.dec==null?1:c.dec)(v);if(c.pct&&r&&!r._isT){var b=sum(K.map(function(k){return s.rows.filter(function(x){return x.k===k;})[0][c.k];}));t+='<small>'+pc(v,b)+'</small>';}return t;};if(i===0)o.fmt=function(v,r){return r.k&&r.k===st.sel?'<b>'+esc(v)+' ◂</b>':esc(v);};return o;});
+  table($('#tb-'+s.id),cols,s.rows,s.total);
+  $('#tb-'+s.id).querySelectorAll('tbody tr').forEach(function(tr,i){var r=s.rows.filter(function(x){return x.n===tr.cells[0].textContent.replace(' ◂','');})[0];if(!r)return;tr.style.cursor='pointer';tr.onclick=function(){st.sel=st.sel===r.k?null:r.k;draw();};});}
+ draw();
+ var fig=$('#mp-'+s.id).parentNode;if(window.IntersectionObserver&&!document.documentElement.classList.contains('mvoff')){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fig.classList.add('in');io.disconnect();}});},{threshold:.2});io.observe(fig);}else fig.classList.add('in');}
+G.sections.forEach(function(s){if(s.type==='map')rMap(s);else if(s.type==='chart')rChart(s);else if(s.type==='tm')rTm(s);else if(s.type==='table')rTable(s);else if(s.type==='cards')rCards(s);else if(s.type==='links')rLinks(s);else if(s.type==='src')rSrc(s);});
 
 /* ---------- companies ---------- */
 var P=G.companies,selC=null,per=null;
