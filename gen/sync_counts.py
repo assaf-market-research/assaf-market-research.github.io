@@ -2,7 +2,8 @@
 
 Dashboards are counted from the index directory itself: every <a class="tile">
 whose href is a plain dashboard file (no ?query, not a .companion tile).
-Sources and publishers come from gen/sources.json (written by sources_census.py).
+Sources and publishers come from the census data block injected into index.html
+(const D={...} written by sources_census.py) - exactly what the index shows.
 
 Writes the same numbers into:
   index.html  - directory filter chips (all + per group) and the #dir-count line
@@ -17,6 +18,12 @@ ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.pat
 P = lambda f: os.path.join(ROOT, f)
 
 
+def census(ix):
+    m = re.search(r'const D=(\{"asOf".*?\});', ix)
+    assert m, 'census block missing in index.html'
+    return json.loads(m.group(1))
+
+
 def counts():
     ix = open(P('index.html'), encoding='utf8').read()
     tiles = re.findall(r'<a class="(tile[^"]*)" href="([^"]+)" data-g="([a-z]+)"', ix)
@@ -27,7 +34,7 @@ def counts():
     for _, g in dash:
         groups[g] = groups.get(g, 0) + 1
     names = dict(re.findall(r'<button type="button" class="fc" data-g="([a-z]+)" aria-pressed="[a-z]+">([^<]+?) <span class="n">', ix))
-    src = json.load(open(P('gen/sources.json'), encoding='utf8'))
+    src = census(ix)
     return ix, dict(n=len(files), groups=groups, names=names, unique=src['unique'], publishers=src['publishers'])
 
 

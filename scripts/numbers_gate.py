@@ -15,7 +15,7 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(http.s
 srv.RequestHandlerClass.log_message = lambda *a: None
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 B = f'http://127.0.0.1:{srv.server_port}/'
-src = json.load(open(os.path.join(ROOT, 'gen/sources.json'), encoding='utf8'))
+src = json.loads(re.search(r'const D=(\{"asOf".*?\});', open(os.path.join(ROOT, 'index.html'), encoding='utf8').read()).group(1))
 fail = []
 
 with sync_playwright() as p:
@@ -51,7 +51,8 @@ names = dict(re.findall(r'data-g="([a-z]+)" aria-pressed="[a-z]+">([^<]+?) <span
 want = sorted((names[k], v) for k, v in ix['g'].items())
 if sorted(map(tuple, en['cards'])) != want: fail.append(f"enter group cards {en['cards']} != directory {want}")
 if sum(v for _, v in en['cards']) != N: fail.append('enter group cards do not sum to the dashboard count')
-if src['unique'] != src['total']: fail.append('sources.json unique != total')
+if src['unique'] != src['total']: fail.append('census unique != total')
+if src.get('dashboards', N) != N: fail.append(f"census counted {src.get('dashboards')} dashboards, directory has {N}")
 
 print('NUMBERS', 'dashboards', N, ix['g'], 'unique', src['unique'], 'publishers', src['publishers'])
 if fail:
