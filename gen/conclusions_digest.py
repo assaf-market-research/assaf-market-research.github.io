@@ -48,6 +48,7 @@ async def harvest(files):
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
         pg = await b.new_page(viewport={'width': 1400, 'height': 900})
+        await pg.add_init_script("sessionStorage.setItem('amr-terms','v2');window.name='amr-terms-v2'")
         for f in files:
             await pg.goto('file://' + os.path.join(ROOT, f), wait_until='load')
             await pg.wait_for_timeout(1000)

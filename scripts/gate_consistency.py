@@ -69,6 +69,7 @@ async def render():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
         ctx = await b.new_context(viewport={'width': 1400, 'height': 900}, service_workers='block')
+        await ctx.add_init_script("sessionStorage.setItem('amr-terms','v2');window.name='amr-terms-v2'")
         for f in pages:
             pg = await ctx.new_page(); errs = []
             pg.on('pageerror', lambda e, errs=errs: errs.append(str(e)[:160]))

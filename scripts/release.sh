@@ -6,5 +6,5 @@ python3 scripts/build_uni.py
 python3 gen/sources_census.py "$SITE"
 python3 gen/conclusions_digest.py "$SITE"
 python3 scripts/gate_consistency.py "$SITE"
-for f in "$SITE"/*.html; do n=$(basename "$f" .html); [ "$n" = index ] && continue; python3 scripts/gate_all.py "$n"; done
+for f in "$SITE"/*.html; do n=$(basename "$f" .html); case "$n" in index|enter|_frame_*) continue;; esac; python3 scripts/gate_all.py "$n"; done
 echo RELEASE GATES PASSED

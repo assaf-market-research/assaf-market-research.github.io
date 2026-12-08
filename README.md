@@ -63,6 +63,12 @@
 
 כל הרצה: מחפשת דוחות ופרסומים חדשים, מצליבה מול המקור, מעדכנת רק מה שאומת, מריצה בדיקות Chromium, ומעלה גרסה חדשה רק אם כל הבדיקות עברו.
 
+### שורת השאלות (חיפוש)
+המנוע ב-`search/amr-search.js`, הממשק ב-`search/amr-ask.tpl.js`, המילון ב-`search/lexicon.txt` (שורה לכל קבוצה, המונח הראשון הוא הראשי). אחרי שינוי בדשבורד או במילון:
+1. `python3 scripts/build_search_index.py <site> <out.json>` מחלץ את הנתונים מכל הדפים.
+2. `node search/test_questions.js <out.json> --baseline search/baseline.json` נכשל אם שאלה שעברה בעבר נופלת. שאלות חדשות נכנסות ל-`search/questions.tsv`.
+3. `python3 scripts/build_search.py <site> <out.json>` מסנכרן את המילון, כותב את `amr-ask.js` ו-`amr-index.json`, ומוסיף את התגית לכל הדפים ול-`CORE`.
+
 ## פרסום ב-GitHub Pages
 1. מעלים את כל הקבצים בתיקייה הזו לשורש ה-repo, כולל `.nojekyll`.
 2. Settings → Pages → Source: Deploy from a branch → `main` / root.

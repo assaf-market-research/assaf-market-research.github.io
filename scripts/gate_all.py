@@ -16,7 +16,7 @@ CHECK_JS = r'''() => {
  r.align=r.align.slice(0,8);
  return r;}'''
 async def run_vp(b,w,h):
-    pg=await b.new_page(viewport={'width':w,'height':h}); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)[:100]))
+    pg=await b.new_page(viewport={'width':w,'height':h}); await pg.add_init_script("sessionStorage.setItem('amr-terms','v2');window.name='amr-terms-v2'"); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)[:100]))
     await pg.goto(URL+'?motion=off',wait_until='load'); await pg.wait_for_timeout(1800)
     tabs=await pg.evaluate("[...document.querySelectorAll('[role=tab]')].filter(t=>t.offsetParent).map(t=>t.id).filter(Boolean)") or ['']
     for tab in tabs[:12]:
@@ -44,7 +44,7 @@ async def run_vp(b,w,h):
     await pg.close()
 async def iframe(b):
     open('/home/claude/site/_frame_'+PAGE+'.html','w').write(f'<!doctype html><html><body style="margin:0"><iframe src="{PAGE}.html" style="width:900px;height:700px;border:0"></iframe></body></html>')
-    pg=await b.new_page(viewport={'width':1280,'height':800}); await pg.goto('file:///home/claude/site/_frame_'+PAGE+'.html'); await pg.wait_for_timeout(2500)
+    pg=await b.new_page(viewport={'width':1280,'height':800}); await pg.add_init_script("sessionStorage.setItem('amr-terms','v2');window.name='amr-terms-v2'"); await pg.goto('file:///home/claude/site/_frame_'+PAGE+'.html'); await pg.wait_for_timeout(2500)
     fr=pg.frames[1]; y0=await fr.evaluate('scrollY'); await pg.mouse.move(450,400); await pg.mouse.wheel(0,600); await pg.wait_for_timeout(400)
     if await fr.evaluate('scrollY')<=y0: fail('iframe: no scroll')
     if await fr.evaluate('document.documentElement.scrollWidth-document.documentElement.clientWidth')>1: fail('iframe hscroll')
