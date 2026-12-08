@@ -163,7 +163,7 @@ a{color:var(--br2);text-underline-offset:3px}
       <span class="by" lang="en" dir="ltr" style="text-align:right">Made for Assaf Shachar<sup>™</sup></span>
       <p>31 דשבורדים של שווקים בישראל ותמונה מחוברת אחת מעליהם, באותה שיטה: <b>השוק כולו</b> מול <b>השחקנים המובילים</b>. הנתונים מדוחות החברות ומגופים רשמיים, וכל מספר מסומן במקור ובתאריך. המטרה: להפריד בין מה שמדווח לבין מה שמוערך.</p>
     </div>
-    <div class="meta"><span>גרסה <b><bdi dir="ltr">2026.12.08c</bdi></b></span><span>נתוני החברות עד <b>Q3 2026</b></span><span>עדכון הבא <b>16.12.2026</b></span></div>
+    <div class="meta"><span>גרסה <b><bdi dir="ltr">2026.12.08d</bdi></b></span><span>נתוני החברות עד <b>Q3 2026</b></span><span>עדכון הבא <b>16.12.2026</b></span></div>
   </header>
 
   <section class="hub" aria-labelledby="h-hub">
@@ -516,5 +516,5 @@ const run=()=>{if(busy)return;busy=true;undo();if(MQ.matches){document.querySele
 let q=0;const sched=()=>{if(!q)q=setTimeout(()=>{q=0;run()},250)};
 addEventListener('resize',sched);document.addEventListener('click',()=>setTimeout(sched,300),true);
 (document.readyState==='complete'?sched():addEventListener('load',()=>setTimeout(run,1200)))})();</script>
-<script>/* uniform tile height */(function(){function eq(){var t=[].slice.call(document.querySelectorAll('a.tile'));t.forEach(function(x){x.style.minHeight=''});var m=0;t.forEach(function(x){if(x.offsetParent)m=Math.max(m,x.getBoundingClientRect().height)});if(m)t.forEach(function(x){x.style.minHeight=Math.ceil(m)+'px'})}window.AMR_EQ=eq;var r;window.addEventListener('resize',function(){clearTimeout(r);r=setTimeout(eq,120)});document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.fc,#clr'))setTimeout(eq,30)});document.addEventListener('input',function(e){if(e.target.id==='q')setTimeout(eq,30)});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',eq);else eq();window.addEventListener('load',eq);if(document.fonts)document.fonts.ready.then(eq);})();</script><script src="amr-ask.js" defer></script><!--amr-ask--></body>
+<script>/* uniform tile height */(function(){function eq(){var t=[].slice.call(document.querySelectorAll('a.tile'));t.forEach(function(x){x.style.minHeight=''});var m=0;t.forEach(function(x){if(x.offsetParent)m=Math.max(m,x.getBoundingClientRect().height)});if(m)t.forEach(function(x){x.style.minHeight=Math.ceil(m)+'px'})}window.AMR_EQ=eq;var r;window.addEventListener('resize',function(){clearTimeout(r);r=setTimeout(eq,120)});document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.fc,#clr'))setTimeout(eq,30)});document.addEventListener('input',function(e){if(e.target.id==='q')setTimeout(eq,30)});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',eq);else eq();window.addEventListener('load',eq);if(document.fonts)document.fonts.ready.then(eq);})();</script></body>
 </html>
