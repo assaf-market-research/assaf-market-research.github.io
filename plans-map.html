@@ -115,7 +115,7 @@ select,input[type=text],input[type=search],input[type=number]{background:var(--c
   <div class="seg" id="view" role="group" aria-label="בחירת שימוש"><button data-v="ind" aria-pressed="true">תעשייה ותעסוקה</button><button data-v="res" aria-pressed="false">מגורים</button><button data-v="both" aria-pressed="false">משולב</button></div>
   <button class="tog" id="cadBtn" aria-pressed="false" title="שכבת קדסטר נפרדת: גושים מזום 12, חלקות מזום 16">גושים וחלקות</button>
   <button class="tog" id="dealBtn" aria-pressed="false" title="כבוי כברירת מחדל. כשפעיל, חלון החלקה מציג קישור לעסקאות המכר בחלקה באתר הנדל״ן הממשלתי">עסקאות מכר</button>
-  <button class="tog" id="homeBtn" hidden title="קופץ לגוש 12841 חלקה 108 בעתלית ומציג את עסקאות המכר סביבה">המגרש שלנו ⌂</button>
+  <button class="tog" id="homeBtn" hidden title="קופץ למגרש השמור ומציג את עסקאות המכר סביבו (נפתח בקוד)">המגרש שלנו ⌂</button>
   <span class="pill" id="prov" role="status">טוען…</span>
   <button class="btn" id="refresh">רענן מהמקור ⟳</button>
   <button class="btn primary" id="csv" hidden>ייצוא CSV ⬇</button>
@@ -162,6 +162,53 @@ select,input[type=text],input[type=search],input[type=number]{background:var(--c
   <div class="mapbox"><div id="map"></div><div class="msg" id="msg"></div><div class="cadstat" id="cadstat" role="status" hidden></div>
     <div class="legend" id="legend"></div></div>
 </div>
+<dialog id="amrGate" dir="rtl" style="border:1px solid #c9a36a;border-radius:10px;padding:20px 22px;max-width:340px;font:inherit">
+<form method="dialog" id="amrGateForm" style="display:flex;flex-direction:column;gap:10px;margin:0">
+<b style="font-size:16px">אזור נעול</b>
+<span style="font-size:14px">טעינה וייצוא של תמונת מצב נפתחים רק עם קוד.</span>
+<input id="amrGateCode" type="password" autocomplete="current-password" aria-label="קוד גישה" required style="padding:8px;font-size:15px">
+<label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="amrGateKeep" checked>זכור את המכשיר הזה</label>
+<span id="amrGateErr" role="alert" style="color:#b3261e;font-size:13px;min-height:16px"></span>
+<div style="display:flex;gap:8px;justify-content:flex-start"><button type="submit" class="btn primary" id="amrGateOk">פתח</button><button type="button" class="btn" id="amrGateNo">ביטול</button></div>
+</form></dialog>
+<script>
+(function(){
+'use strict';
+const G={s:'uLxI3GnVbuafQAF9qg/yCQ==',i:'/wn002aGye8AVUIc',c:'Yv/1AbYz1MzIplBnlEB98rRjhOIKzTDZFAk/eexLoWdXxWteEys=',n:310000},K='amr.gate.v1';
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let pending=null;
+function state(){try{return JSON.parse(sessionStorage.getItem(K)||localStorage.getItem(K)||'null')}catch(e){return null}}
+function lockBtn(){if(document.getElementById('amrLock'))return;const h=document.getElementById('homeBtn');if(!h)return;const b=document.createElement('button');b.className='btn';b.id='amrLock';b.type='button';b.textContent='נעל מכשיר';b.title='מוחק את הזכירה מהמכשיר הזה. בפעם הבאה יידרש קוד';b.addEventListener('click',()=>{try{sessionStorage.removeItem(K);localStorage.removeItem(K)}catch(e){}location.reload()});h.after(b)}
+function applyHome(h){try{if(typeof HOME==='object'&&h){HOME.g=h.g;HOME.p=h.p;const b=document.getElementById('homeBtn');if(b)b.hidden=false;lockBtn()}}catch(e){}}
+async function tryCode(code){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(G.s),iterations:G.n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(G.i)},key,ub(G.c));
+  return JSON.parse(new TextDecoder().decode(pt))}
+function open(after){pending=after;const d=document.getElementById('amrGate');document.getElementById('amrGateErr').textContent='';const f=document.getElementById('amrGateCode');f.value='';d.showModal();f.focus()}
+document.addEventListener('click',e=>{
+  if(state())return;
+  const lbl=e.target.closest&&e.target.closest('#snapLbl'),out=e.target.closest&&e.target.closest('#snapOut');
+  if(!lbl&&!out)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  open(lbl?()=>document.getElementById('snapIn').click():()=>document.getElementById('snapOut').click());
+},true);
+document.addEventListener('DOMContentLoaded',()=>{
+  const d=document.getElementById('amrGate'),f=document.getElementById('amrGateCode'),err=document.getElementById('amrGateErr'),ok=document.getElementById('amrGateOk');
+  f.addEventListener('input',()=>{err.textContent=''});
+  document.getElementById('amrGateNo').addEventListener('click',()=>{pending=null;d.close()});
+  document.getElementById('amrGateForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!f.value.trim()){err.textContent='הקלד קוד';return}
+    if(!window.crypto||!crypto.subtle){err.textContent='הדפדפן לא תומך בפתיחה מאובטחת (נדרש https)';return}
+    ok.disabled=true;err.textContent='בודק…';
+    try{const h=await tryCode(f.value);sessionStorage.setItem(K,JSON.stringify(h));try{if(document.getElementById('amrGateKeep').checked)localStorage.setItem(K,JSON.stringify(h))}catch(_){}applyHome(h);d.close();const p=pending;pending=null;if(p)p()}
+    catch(x){err.textContent='קוד שגוי'}
+    finally{ok.disabled=false}});
+});
+window.addEventListener('load',()=>applyHome(state()));
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.0/proj4.js"></script>
 <script>
@@ -459,7 +506,7 @@ function drawGlobal(fit){if(!gG)return;gG.clearLayers();const pts=[];
   $('glist').innerHTML=S.glob.map((r,i)=>'<button class="item g" data-g="'+i+'"><b>'+esc(r.name||r.num)+'</b><span><i style="display:inline-block;width:8px;height:8px;border-radius:9px;background:'+COL[r.k]+'"></i> '+esc(r.num)+' · '+esc(STAGES.find(g=>g.k===r.k).n)+' · '+esc(r.city)+'</span></button>').join('');
   if(fit&&pts.length){pts.length===1?map.setView(pts[0],15):map.fitBounds(pts,{padding:[40,40],maxZoom:15})}}
 // Sales snapshot for block 12841 (Atlit, plan area חכ/400), read from nadlan.gov.il street pages on 17.11.2026: date~parcel-sub~address~area m2~price~type
-const DEAL_T={L:'קרקע למגורים',N:'ללא תכנון',K:'קבוצת רכישה – קרקע מגורים'},DEAL_G=12841,HOME={g:12841,p:108};
+const DEAL_T={L:'קרקע למגורים',N:'ללא תכנון',K:'קבוצת רכישה – קרקע מגורים'},DEAL_G=12841,HOME={g:-1,p:-1};
 const DEALIDX={};`04/09/2024~109-1~כרכום 19~~2600000~L
 24/03/2025~146-3~פרג 39~~2800000~L
 10/10/2024~146-2~פרג 39~250~2950000~L
