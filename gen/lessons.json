@@ -1,0 +1,81 @@
+{
+ "doc": "יומן הטעויות. כל סבב קורא אותו קודם ומריץ את scripts/lessons_check.py בסוף. טעות שחוזרת פעמיים עולה לאסף להחלטה.",
+ "lessons": [
+  {
+   "id": "L01",
+   "date": "09.12.2026",
+   "what": "חוף השרון שויך ליהודה ושומרון בדשבורד התאונות",
+   "root": "שורה בלי מחוז במקור שויכה ידנית בלי בדיקה",
+   "fix": "מפה מפורשת ב-gen/api_series.json (ckan_accidents_blank_district); שורה ריקה שלא במפה עוצרת את השליפה",
+   "check": "core.cjs ckan_blank — נכשל על מפה ריקה (נבדק בדפדפן 09.12.2026)",
+   "where": [
+    "cars.html",
+    "insurance.html"
+   ]
+  },
+  {
+   "id": "L02",
+   "date": "09.12.2026",
+   "what": "הדיווח \"69 נסרקו, 53 מעודכנים\" הטעה",
+   "root": "מקורות שהוסקו מלוח הפרסומים נספרו כנבדקים",
+   "fix": "check_kind בשלושה מצבים בלבד; הדוח מציג כיסוי מתוך 592",
+   "check": "lessons_check.py: L02"
+  },
+  {
+   "id": "L03",
+   "date": "09.12.2026",
+   "what": "בניית הדפים החזירה צבעים כהים",
+   "root": "סקריפט העיצוב הבהיר לא היה ב-repo",
+   "fix": "gen/ora_palette.json, scripts/ora_light.py, scripts/gate_light.py ב-release.sh; סקיל amr-ora-light",
+   "check": "lessons_check.py: L03 (gate_light על האתר הבנוי)"
+  },
+  {
+   "id": "L04",
+   "date": "09.12.2026",
+   "what": "BFR_99 נקרא חלקית",
+   "root": "פיצול CSV שנשבר על פסיקים בתוך מרכאות",
+   "fix": "parseCSV לפי RFC 4180 ובדיקת תקופה חוקית",
+   "check": "scripts/fetch/test_core.cjs"
+  },
+  {
+   "id": "L05",
+   "date": "09.12.2026",
+   "what": "מלל קבוע שנשאר מאחור (46% במקום 38% בתאונות)",
+   "root": "מספר מחושב נכתב ביד במלל",
+   "fix": "מספר במלל שנגזר מסדרה נרשם ב-canon ומחושב מחדש בכל סבב",
+   "check": "lessons_check.py: L05 (נעיצה: s15 בדף הרכב מציג 38%) — חישוב מלא יתווסף כשהסדרה תיכנס לשולף"
+  },
+  {
+   "id": "L06",
+   "date": "09.12.2026",
+   "what": "ריצה חסומה מהענן דרסה את תוצאת ריצת הדפדפן",
+   "root": "run.cjs כתב תמיד לאותו קובץ",
+   "fix": "ריצה חלקית או כושלת נכתבת ל-fetch_result.partial.json",
+   "check": "lessons_check.py: L06"
+  },
+  {
+   "id": "L07",
+   "date": "09.12.2026",
+   "what": "טבלאות Bizportal סווגו כ-API וכתבות עיתון כדיווח חברה",
+   "root": "סיווג לפי מילת מפתח בלי בדיקת המפרסם",
+   "fix": "כללי family ב-build_registry.py",
+   "check": "lessons_check.py: L07"
+  },
+  {
+   "id": "L08",
+   "date": "09.12.2026",
+   "what": "תאריכים שהוזנו ידנית לרשם לא הוחלו",
+   "root": "שדות manual נשמרו אבל לא נקראו",
+   "fix": "apply_manual ב-build_registry.py",
+   "check": "lessons_check.py: L08"
+  },
+  {
+   "id": "L09",
+   "date": "09.12.2026",
+   "what": "ECON_IND דווח כ\"נעצר\" ברמת הזרם, כשרק סדרות MDD13 נעצרו",
+   "root": "בדיקה לפי התקופה המרבית בזרם ולא לפי הסדרות שבשימוש",
+   "fix": "מעקב לפי סדרות (series/prefix) ב-api_series.json",
+   "check": "compare.py: boi_econ_ind_retail מסומן stopped לפי הסדרות עצמן"
+  }
+ ]
+}

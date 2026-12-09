@@ -528,11 +528,26 @@
     "78608e40"
    ],
    "status": "changed"
+  },
+  {
+   "id": "ckan_accidents_blank_district",
+   "site_last": null,
+   "source_last": null,
+   "pages": [
+    "cars.html",
+    "insurance.html"
+   ],
+   "registry": [
+    "52b6f8bc",
+    "2318af62"
+   ],
+   "status": "current",
+   "why": "שורות ממופות: חוף השרון→M, יהודה ושומרון→JS"
   }
  ],
  "counts": {
   "new": 1,
-  "current": 28,
+  "current": 29,
   "changed": 7,
   "unknown": 1,
   "stopped": 1,

@@ -40,6 +40,8 @@ def main():
             row['status'], row['why'] = 'fail', r.get('error')
         elif s.get('status') == 'source_stopped':
             row['status'], row['why'] = 'stopped', s.get('note', '')
+        elif s.get('kind') == 'ckan_blank':
+            row['status'], row['why'] = 'current', 'שורות ממופות: ' + ', '.join(r.get('mapped', []))
         elif s.get('site_pulled'):
             mod = r.get('modified')
             row['source_last'] = mod

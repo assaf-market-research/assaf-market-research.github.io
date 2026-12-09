@@ -642,6 +642,28 @@
    "registry": [
     "78608e40"
    ]
+  },
+  {
+   "id": "ckan_accidents_blank_district",
+   "kind": "ckan_blank",
+   "resource": "b17b1634-c001-4d37-96c6-a661b2ecd98c",
+   "name_field": "MUNICIPAL",
+   "key_field": "DISTRICT",
+   "explicit_map": {
+    "חוף השרון": "M",
+    "יהודה ושומרון": "JS"
+   },
+   "site_last": null,
+   "lesson": "L01",
+   "pages": [
+    "cars.html",
+    "insurance.html"
+   ],
+   "registry": [
+    "52b6f8bc",
+    "2318af62"
+   ],
+   "note": "נבדק בדפדפן 09.12.2026: בדיוק שתי שורות בלי מחוז במקור — חוף השרון (שויכה ל-M) ויהודה ושומרון (JS)"
   }
  ]
 }

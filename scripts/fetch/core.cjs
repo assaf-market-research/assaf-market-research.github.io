@@ -142,7 +142,19 @@
     return { last_period: lp, modified: String(mod).slice(0, 10), n_resources: res.length, url };
   }
 
-  const KINDS = { boi, cbs_price: cbsPrice, cbs_series: cbsSeries, ckan };
+  // lesson 09.12.2026 (Hof HaSharon): a row with an empty key field may only be assigned through an explicit,
+  // reviewed map; any blank that is not in the map stops the run instead of being guessed
+  async function ckanBlank(s) {
+    const url = CKAN + 'datastore_search?resource_id=' + s.resource + '&limit=5000&fields=' + encodeURIComponent(s.name_field + ',' + s.key_field);
+    const j = await get(url, 'json');
+    if (!j.success) throw new Error('CKAN: ' + JSON.stringify(j.error || {}).slice(0, 120));
+    const blanks = [...new Set(j.result.records.filter(r => !String(r[s.key_field] || '').trim()).map(r => r[s.name_field]))];
+    const unmapped = blanks.filter(n => !(n in (s.explicit_map || {})));
+    if (unmapped.length) throw new Error('שורות בלי ' + s.key_field + ' שלא במפה המפורשת: ' + unmapped.join(', ') + ' — לשייך ידנית ולאשר');
+    return { last_period: null, blanks, mapped: blanks.map(n => n + '→' + s.explicit_map[n]), n_records: j.result.total, url };
+  }
+
+  const KINDS = { boi, cbs_price: cbsPrice, cbs_series: cbsSeries, ckan, ckan_blank: ckanBlank };
 
   async function runOne(s) {
     const t0 = Date.now();
