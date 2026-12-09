@@ -1,0 +1,22 @@
+{
+ "_doc": "Ora light palette guard (09.12.2026). 'dark' = the colour each build source emitted in the old dark theme; value = its Ora light replacement. Used by scripts/ora_light.py (repair) and scripts/gate_light.py (fails the release if any dark value is back).",
+ "map": {
+  "rgba(255,255,255,.05)": "rgba(19,18,17,.05)",
+  "#3a4553": "#F2F0EB",
+  "#a8b2bd": "#4E4C47",
+  "#e2c692": "#111111",
+  "rgba(255,255,255,.14)": "rgba(19,18,17,.14)",
+  "#e8ecf1": "#1E1D1B",
+  "#919daf": "#5E5B55",
+  "rgba(210,175,124,.18)": "rgba(17,17,17,.18)",
+  "rgba(0,0,0,.14)": "rgba(252,252,250,.14)",
+  "rgba(255,255,255,.04)": "rgba(19,18,17,.04)",
+  "#1b222b": "#F9F8F6",
+  "rgba(0,0,0,.55)": "rgba(252,252,250,.55)",
+  "rgba(0,0,0,.4)": "rgba(252,252,250,.4)",
+  "#5b9cf5": "#0E69E6",
+  "#8fc897": "#33BF46",
+  "#c3b1f2": "#4B1FBC",
+  "#f2a65a": "#E37B12"
+ }
+}

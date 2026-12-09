@@ -27,10 +27,10 @@ JS = r'''(sel)=>{document.querySelectorAll('.sl-pub').forEach(a=>a.remove());con
 
 # ---------- classification ----------
 CATS = [  # id, label, colour (distinct, non-bronze)
-    ('gov', 'רשמי: בנק ישראל, ממשלה ורגולטורים', '#5b9cf5'),
-    ('co',  'דוחות ותוצאות חברות', '#8fc897'),
-    ('res', 'מחקר, דירוגים ונתוני ענף', '#c3b1f2'),
-    ('med', 'משני: תקשורת, פורטלים וממסרים', '#f2a65a'),
+    ('gov', 'רשמי: בנק ישראל, ממשלה ורגולטורים', '#0E69E6'),
+    ('co',  'דוחות ותוצאות חברות', '#33BF46'),
+    ('res', 'מחקר, דירוגים ונתוני ענף', '#4B1FBC'),
+    ('med', 'משני: תקשורת, פורטלים וממסרים', '#E37B12'),
 ]
 OFFICIAL = r'בנק ישראל|מבקר המדינה|הביטוח הלאומי|עיריית |ה?למ["״]ס|data\.gov\.il|משרד |רשות |הכנסת|מרכז המחקר|ביטוח לאומי|החשב הכללי|הממונה|הרלב["״]ד|רשות שדות|נתב["״]ג|אתר הנדל|מנהל התכנון|רמ["״]י|רשם |אגף הכלכלן|^אוצר'
 OFFICIAL_ANY = r'פניות הציבור|רפורמה ברישוי|^רת["״]א'
@@ -117,7 +117,7 @@ def norm(t):
 # ---------- index parsing ----------
 def index_cards(ix):
     """Dashboards = the hub link plus every directory tile (a.tile) on the index. A new tile is counted automatically."""
-    cards = [{'file': 'connected.html', 'title': 'התמונה המחוברת', 'color': '#c3b1f2'}]
+    cards = [{'file': 'connected.html', 'title': 'התמונה המחוברת', 'color': '#4B1FBC'}]
     assert 'class="hub-main" href="connected.html"' in ix, 'hub link missing'
     for href, acc, body in re.findall(r'<a class="tile" href="([^"#?]+\.html)[^"]*"[^>]*style="--acc:(#[0-9a-fA-F]{6})">(.*?)</a>', ix, re.S):
         if any(c['file'] == href for c in cards):

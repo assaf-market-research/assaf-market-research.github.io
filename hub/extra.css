@@ -1,4 +1,4 @@
-.sector .sx-hub i{background:#c3b1f2}.sector .sx-hub[aria-current=page]{color:var(--ink);border-bottom-color:#c3b1f2;background:rgba(195,177,242,.12)}
+.sector .sx-hub i{background:#4B1FBC}.sector .sx-hub[aria-current=page]{color:var(--ink);border-bottom-color:#4B1FBC;background:rgba(75,31,188,.10)}
 .top .made a{color:var(--ink2);text-decoration:none}.top .made a:hover{color:var(--br2)}
 .tm.mvt{position:relative;height:340px;width:100%}
 #tm-wallet{height:380px}

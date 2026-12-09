@@ -59,8 +59,8 @@ async def harvest(files):
 
 CSS = '''<style>
 .cd-ctl{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
-.cd-ctl button{min-height:32px;padding:3px 12px;border:1px solid var(--bd-control,#919daf);border-radius:999px;background:none;color:var(--ink2);font:inherit;font-size:13px;cursor:pointer}
-.cd-ctl button[aria-pressed="true"]{background:var(--br-tint,rgba(210,175,124,.18));border-color:var(--br);color:var(--ink)}
+.cd-ctl button{min-height:32px;padding:3px 12px;border:1px solid var(--bd-control,#5E5B55);border-radius:999px;background:none;color:var(--ink2);font:inherit;font-size:13px;cursor:pointer}
+.cd-ctl button[aria-pressed="true"]{background:var(--br-tint,rgba(17,17,17,.18));border-color:var(--br);color:var(--ink)}
 .cd-g{margin:18px 0 6px}.cd-g[hidden]{display:none}
 .cd-gh{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:15px;font-weight:600;color:var(--ink2)}
 .cd-gh::after{content:"";flex:1;height:1px;background:var(--bd)}
