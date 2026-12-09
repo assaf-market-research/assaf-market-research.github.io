@@ -4,7 +4,12 @@ Fails if any dark-theme colour from gen/ora_palette.json appears in a built page
 Usage: python3 scripts/gate_light.py [SITE_DIR]   (default /home/claude/site). Exit 1 = GATE FAIL."""
 import glob, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
-M = json.load(open(os.path.join(ROOT, 'gen', 'ora_palette.json'), encoding='utf8'))['map']
+def _palette():
+    here = os.path.dirname(os.path.abspath(__file__))
+    for c in (os.path.join(here, '..', 'gen', 'ora_palette.json'), os.path.join(here, 'ora_palette.json')):
+        if os.path.exists(c): return json.load(open(c, encoding='utf8'))['map']
+    sys.exit('ora_palette.json not found (repo gen/ or next to this script)')
+M = _palette()
 site = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/site'
 targets = glob.glob(os.path.join(site, '*.html'))
 for pat in ('uni/*.css', 'uni/*.js', 'uni/*.html', 'gen/*.py', 'gen/*.html', 'gen/sources.json', 'hub/*.css'):

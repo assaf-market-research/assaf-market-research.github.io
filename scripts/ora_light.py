@@ -4,7 +4,12 @@ Usage: python3 scripts/ora_light.py FILE [FILE ...]   Idempotent. Prints the fil
 The root fix lives in the build sources (uni/uni.css, gen/sources_census.*, gen/conclusions_digest.py, hub/extra.css);
 this tool exists to repair a page or a new template that re-introduces a dark value. gate_light.py must pass afterwards."""
 import json, os, sys
-M = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'gen', 'ora_palette.json'), encoding='utf8'))['map']
+def _palette():
+    here = os.path.dirname(os.path.abspath(__file__))
+    for c in (os.path.join(here, '..', 'gen', 'ora_palette.json'), os.path.join(here, 'ora_palette.json')):
+        if os.path.exists(c): return json.load(open(c, encoding='utf8'))['map']
+    sys.exit('ora_palette.json not found (repo gen/ or next to this script)')
+M = _palette()
 for f in sys.argv[1:]:
     s = open(f, encoding='utf8').read(); o = s
     for dark, light in M.items(): s = s.replace(dark, light)
