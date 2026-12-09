@@ -189,7 +189,22 @@ def main():
     refs = sum(d['n'] for d in dash)
     dated = {q: sum(1 for v in site.values() if v['dq'] == q) for q in ('day', 'month', 'api', 'year')}
     prim = bycat['gov'] + bycat['co']
-    data = {'asOf': date.today().strftime('%d.%m.%Y'), 'cats': CATS, 'total': total, 'unique': total, 'refs': refs,
+    # coverage from the source registry (phase 5, 09.12.2026): how many unique sources were checked against the source
+    cov = None
+    rp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'registry.json')
+    if os.path.exists(rp):
+        from datetime import datetime as _dt
+        _R = json.load(open(rp, encoding='utf8'))['sources']
+        def _d(x):
+            try: return _dt.strptime(x, '%d.%m.%Y').date()
+            except (TypeError, ValueError): return None
+        _chk = [_d(r.get('last_checked')) for r in _R if r.get('check_kind') == 'מול המקור']
+        _chk = [d for d in _chk if d]
+        cov = {'n': len(_R), 'src90': sum(1 for d in _chk if (date.today() - d).days <= 90),
+               'publist': sum(1 for r in _R if r.get('check_kind') == 'מלוח הפרסומים'),
+               'closed': sum(1 for r in _R if r.get('status') == 'closed'),
+               'last': max(_chk).strftime('%d.%m.%Y') if _chk else None, 'next': '17 בכל חודש'}
+    data = {'asOf': date.today().strftime('%d.%m.%Y'), 'coverage': cov, 'cats': CATS, 'total': total, 'unique': total, 'refs': refs,
             'publishers': len(pubs), 'primary': prim, 'bycat': bycat, 'dated': dated, 'dashboards': len(dash) - 1,
             'excluded': sum(d['excl'] for d in dash), 'dash': dash}
     json.dump(data, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sources.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
