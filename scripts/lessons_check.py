@@ -29,4 +29,8 @@ bad7 = [s['id'] for s in reg if (s['family'] == 'api' and re.search(r'Bizportal.
 check('L07', not bad7, f'{len(bad7)} סיווגים שגויים')
 bad8 = [s['id'] for s in reg for k, v in (s.get('manual') or {}).items() if s.get(k) != v]
 check('L08', not bad8, f'{sum(1 for s in reg if s.get("manual"))} רשומות ידניות')
+en = open(os.path.join(ROOT, 'enter.html'), encoding='utf8').read()
+order = re.findall(r'<a class="c nl fly" data-g="([a-z]+)"', en)
+need = ['עושים', 'סדר', 'במספרים', 'רוחב = מספר הדשבורדים', 'כל ישראל, מקצה לקצה', 'תוכנית ל-3 שנים', 'הפעל שוב']
+check('L10', order == ['retail', 'fin', 'infra', 'ind', 'state', 'svc', 're'] and all(x in en for x in need) and os.path.exists(os.path.join(ROOT, 'design', 'enter-approved-2026-12-09.html')), 'סדר אריחים ' + ','.join(order))
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)

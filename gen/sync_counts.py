@@ -53,9 +53,11 @@ def main():
     en = re.sub(r'(class="nl f" href="index\.html#sources"[^>]*><b data-to=")\d+(">)\d+', lambda m: f'{m.group(1)}{c["unique"]}{m.group(2)}{c["unique"]}', en)
     en = re.sub(r'(<a class="nl" href="index\.html#sources"[^>]*><b data-to=")\d+(">)\d+', lambda m: f'{m.group(1)}{c["publishers"]}{m.group(2)}{c["publishers"]}', en)
     en = re.sub(r'<b>\d+ שווקים, תמונה אחת\.</b>', f'<b>{n} שווקים, תמונה אחת.</b>', en)
-    order = ['retail', 'fin', 're', 'ind', 'infra', 'svc', 'state']
-    cards = ''.join(f'<div class="c"><div class="ch"><b>{c["groups"][g]}</b><h3>{c["names"][g]}</h3></div></div>' for g in order)
-    en = re.sub(r'(<div class="cg">).*?(</div></section>)', lambda m: m.group(1) + cards + m.group(2), en, count=1, flags=re.S)
+    # group tiles of the approved entry design (09.12.2026): width (flex) and number follow the directory, markup is kept
+    for g, k in c['groups'].items():
+        en, hit = re.subn(r'(<a class="c nl fly" data-g="' + g + r'"[^>]*?flex:)\d+( 1 0[^>]*>(?:(?!</a>).)*?<b[^>]*>)\d+(</b>)',
+                          lambda m: f'{m.group(1)}{k}{m.group(2)}{k}{m.group(3)}', en, count=1, flags=re.S)
+        assert hit == 1, f'entry tile for group {g} not found'
     open(P('enter.html'), 'w', encoding='utf8').write(en)
     assert sum(c['groups'].values()) == n
     print('SYNC dashboards', n, c['groups'], 'unique', c['unique'], 'publishers', c['publishers'])

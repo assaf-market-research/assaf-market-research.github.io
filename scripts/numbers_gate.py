@@ -33,8 +33,8 @@ with sync_playwright() as p:
         if ix['chips'].get(k) != v: fail.append(f"index chip {k} {ix['chips'].get(k)} != {v} tiles")
     pages = {'index.html': ix['txt']}
     pg.goto(B + 'connected.html?motion=off'); pg.wait_for_timeout(1500); pages['connected.html'] = pg.evaluate('document.body.innerText')
-    pg.goto(B + 'enter.html'); pg.wait_for_timeout(1800)
-    en = pg.evaluate("""()=>({nums:[...document.querySelectorAll('.nums b')].map(b=>+b.textContent.replace(/[^0-9]/g,'')),
+    pg.goto(B + 'enter.html?motion=off'); pg.wait_for_timeout(800)
+    en = pg.evaluate("""()=>({nums:[...document.querySelectorAll('.nums b[data-to]')].map(b=>+b.textContent.replace(/[^0-9]/g,'')),
       cards:[...document.querySelectorAll('.cg .c')].map(c=>[c.querySelector('h3').textContent,+c.querySelector('b').textContent]),
       txt:document.body.innerText})""")
     pages['enter.html'] = en['txt']
