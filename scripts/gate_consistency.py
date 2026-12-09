@@ -53,7 +53,7 @@ if cen['total'] != sum(cen['bycat'].values()): fail('census: categories do not s
 if cen.get('unique') != cen['total']: fail('census: headline total is not the unique count')
 pages = sorted(f for f in os.listdir(ROOT) if f.endswith('.html'))
 for f in D + ['connected.html']:
-    s = rd(f); nav = re.search(r'<nav class="sector"[^>]*>(.*?)</nav>', s, re.S)
+    s = rd(f); nav = re.search(r'<nav class="sector[^"]*"[^>]*>(.*?)</nav>', s, re.S)
     if not nav: fail(f'{f}: no sector bar'); continue
     got = {re.sub(r'[?#].*', '', h) for h in re.findall(r'href="([^"]+\.html)', nav.group(1))}
     miss = (set(D) | {'connected.html'}) - got

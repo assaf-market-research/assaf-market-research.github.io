@@ -7,42 +7,42 @@
     {
      "file": "fashion.html",
      "name": "שוק האופנה בישראל",
-     "color": "#d08ad8"
+     "color": "#AE32BC"
     },
     {
      "file": "food.html",
      "name": "שוק המזון בישראל",
-     "color": "#8fc897"
+     "color": "#33BF46"
     },
     {
      "file": "restaurants.html",
      "name": "שוק המסעדנות בישראל",
-     "color": "#f2a65a"
+     "color": "#E37B12"
     },
     {
      "file": "home-electronics.html",
      "name": "אלקטרוניקה, מחשבים ובית",
-     "color": "#5c7cfa"
+     "color": "#0A37E8"
     },
     {
      "file": "general-retail.html",
      "name": "קמעונאות: כל הסוגים",
-     "color": "#ffb703"
+     "color": "#F5B30D"
     },
     {
      "file": "entertainment.html",
      "name": "בידור, תרבות וספורט",
-     "color": "#d9488f"
+     "color": "#D42E7F"
     },
     {
      "file": "tourism.html",
      "name": "תיירות, תעופה ומלונאות בישראל",
-     "color": "#e6d27a"
+     "color": "#C9AB26"
     },
     {
      "file": "wholesale.html",
      "name": "סיטונאות, יבוא והפצה",
-     "color": "#5a9e6f"
+     "color": "#34C461"
     }
    ]
   },
@@ -53,27 +53,27 @@
     {
      "file": "banks.html",
      "name": "שוק הבנקאות בישראל",
-     "color": "#9dbde4"
+     "color": "#306CB5"
     },
     {
      "file": "insurance.html",
      "name": "ביטוח ופיננסים בישראל",
-     "color": "#f07167"
+     "color": "#DC2416"
     },
     {
      "file": "payments.html",
      "name": "שוק התשלומים בישראל",
-     "color": "#f58fc0"
+     "color": "#D2136E"
     },
     {
      "file": "capital-markets.html",
      "name": "שוק ההון, קרנות וניהול השקעות",
-     "color": "#2e86ab"
+     "color": "#2E86AB"
     },
     {
      "file": "nonbank-credit.html",
      "name": "אשראי חוץ-בנקאי",
-     "color": "#d4a017"
+     "color": "#D4A017"
     }
    ]
   },
@@ -84,12 +84,12 @@
     {
      "file": "realestate.html",
      "name": "שוק הנדל״ן בישראל",
-     "color": "#6fb3e8"
+     "color": "#2184D1"
     },
     {
      "file": "construction.html",
      "name": "בנייה, קבלנות ותשתיות",
-     "color": "#e07a3f"
+     "color": "#DC6927"
     }
    ]
   },
@@ -100,22 +100,22 @@
     {
      "file": "manufacturing.html",
      "name": "התעשייה והייצור",
-     "color": "#9c6644"
+     "color": "#B1612F"
     },
     {
      "file": "food-producers.html",
      "name": "יצרני מזון, יבואנים וחקלאות",
-     "color": "#80b918"
+     "color": "#80B918"
     },
     {
      "file": "defense.html",
      "name": "התעשייה הביטחונית",
-     "color": "#6b705c"
+     "color": "#5B6B2F"
     },
     {
      "file": "hitech.html",
      "name": "הייטק ויצוא",
-     "color": "#00b4d8"
+     "color": "#09AECF"
     }
    ]
   },
@@ -126,27 +126,27 @@
     {
      "file": "transport.html",
      "name": "תחבורה ציבורית ויבשתית",
-     "color": "#8338ec"
+     "color": "#6F18E9"
     },
     {
      "file": "cars.html",
      "name": "שוק הרכב בישראל",
-     "color": "#3fc1b0"
+     "color": "#36CAB6"
     },
     {
      "file": "logistics-imports.html",
      "name": "לוגיסטיקה, נמלים וסחר מקוון",
-     "color": "#c97c5d"
+     "color": "#CA6137"
     },
     {
      "file": "energy.html",
      "name": "אנרגיה, דלק וחשמל",
-     "color": "#b5651d"
+     "color": "#B5651D"
     },
     {
      "file": "water.html",
      "name": "מים, שפכים וסביבה",
-     "color": "#06d6a0"
+     "color": "#09D39F"
     }
    ]
   },
@@ -157,17 +157,17 @@
     {
      "file": "telecom.html",
      "name": "תקשורת וסלולר בישראל",
-     "color": "#b4e07a"
+     "color": "#83C32E"
     },
     {
      "file": "media.html",
      "name": "תקשורת, מדיה ופרסום",
-     "color": "#ff006e"
+     "color": "#F50A6F"
     },
     {
      "file": "business-services.html",
      "name": "שירותים עסקיים ומקצועיים",
-     "color": "#8e6bbf"
+     "color": "#7336CA"
     }
    ]
   },
@@ -178,22 +178,22 @@
     {
      "file": "government.html",
      "name": "הממשלה והרשויות כשוק",
-     "color": "#8d99ae"
+     "color": "#605D57"
     },
     {
      "file": "state-revenue.html",
      "name": "הכנסות המדינה מהציבור",
-     "color": "#e63946"
+     "color": "#E3202E"
     },
     {
      "file": "education.html",
      "name": "חינוך",
-     "color": "#00e5ff"
+     "color": "#0ADDF5"
     },
     {
      "file": "health.html",
      "name": "בריאות ופארמה",
-     "color": "#7b5ea7"
+     "color": "#743ACB"
     }
    ]
   }

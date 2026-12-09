@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><script>/* terms gate v2: consent lasts one browser session; every new visit signs again */(function(){var ok=false;try{ok=sessionStorage.getItem('amr-terms')==='v2'}catch(e){}if(!ok)ok=window.name.indexOf('amr-terms-v2')>-1;if(ok)return;var f=location.pathname.split('/').pop()||'index.html';location.replace('enter.html?next='+encodeURIComponent(f+location.search+location.hash))})()</script><noscript><meta http-equiv="refresh" content="0;url=enter.html"></noscript>
+<head><meta name="amr-theme" content="ora-1"><!--ora-early--><meta name="theme-color" content="#F1EFE8"><script>try{localStorage.removeItem('amr-theme');document.documentElement.classList.remove('dark')}catch(e){}</script><!--/ora-early--><script>/* terms gate v2: consent lasts one browser session; every new visit signs again */(function(){var ok=false;try{ok=sessionStorage.getItem('amr-terms')==='v2'}catch(e){}if(!ok)ok=window.name.indexOf('amr-terms-v2')>-1;if(ok)return;var f=location.pathname.split('/').pop()||'index.html';location.replace('enter.html?next='+encodeURIComponent(f+location.search+location.hash))})()</script><noscript><meta http-equiv="refresh" content="0;url=enter.html"></noscript>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Assaf Market Research · שוק האופנה</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#232c37">
+<meta name="theme-color" content="#F7F6F3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,16 +14,16 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Heebo:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: graphics-desk review of a market, fact separated from reading
    IDEA: one review sheet, two lenses (whole market / public groups) with the same skeleton
    ORDER: KPIs -> map -> charts -> tables -> context -> sources
    COLOUR and TYPE: M&A Cockpit tokens (design-system v1.6), IBM Plex Sans Hebrew */
-:root{--bg1:#313b4a;--bg2:#2a333f;--band:#232c37;--rail:#1f2833;--card:#3a4553;--card2:#434f5f;--card3:#2e3743;--bd:#4a5666;--bd2:#57647a;--bd-control:#919daf;--ink:#f1ede4;--ink2:#bac5d4;--mut:#a8b2bd;--br:#d2af7c;--br2:#e2c692;--onbr:#2b2113;--ok:#8fc897;--bad:#ea9e8e;--warn:#e0b060;--info:#9dbde4;--vio:#d08ad8;--br-wash:rgba(210,175,124,.10);--br-tint:rgba(210,175,124,.18);--ok-tint:rgba(143,200,151,.18);--bad-tint:rgba(234,158,142,.18);--warn-tint:rgba(224,176,96,.18);--info-tint:rgba(157,189,228,.18);--track:rgba(255,255,255,.08);--focus-ring:0 0 0 2px #d2af7c;--wash-th:rgba(0,0,0,.12);color-scheme:dark}
+:root{--bg1:#1A3661;--bg2:#F6F4F1;--band:#F7F6F3;--rail:#F8F7F4;--card:#F2F0EB;--card2:#F0EEE8;--card3:#F5F4EF;--bd:#EFEDE6;--bd2:#ECE9E1;--bd-control:#5E5B55;--ink:#201F1D;--ink2:#2F67B2;--mut:#4E4C47;--br:#111111;--br2:#111111;--onbr:#FFFFFF;--ok:#33BF46;--bad:#C44024;--warn:#D09129;--info:#306CB5;--vio:#AE32BC;--br-wash:rgba(17,17,17,.10);--br-tint:rgba(17,17,17,.18);--ok-tint:rgba(51,191,70,.18);--bad-tint:rgba(196,64,36,.18);--warn-tint:rgba(208,145,41,.18);--info-tint:rgba(48,108,181,.18);--track:rgba(19,18,17,.08);--focus-ring:0 0 0 2px #111111;--wash-th:rgba(252,252,250,.12);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:var(--topH,64px);background:var(--bg2)}
-body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font:14px/1.55 "IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font:14px/1.55 "Inter","Heebo","Inter",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 .n,.kv,.bv,td.num,.tab .cnt{font-feature-settings:"tnum" 1,"lnum" 1;font-variant-numeric:tabular-nums}
 a{color:var(--br2)}
 :focus-visible{outline:none;box-shadow:var(--focus-ring)}
@@ -202,32 +202,32 @@ bdi{unicode-bidi:isolate}
 .fcontact .cl i{font-size:12.5px;font-weight:600}
 .fmeta{font-size:12px;color:var(--mut)}
 @media(max-width:600px){.csep{display:none}.contact,.fcontact{gap:6px 14px}}
-@media print{.contact,.fcontact{border-color:#8a6534}}
+@media print{.contact,.fcontact{border-color:#966728}}
 
 .top .contact{margin:2px 0 8px;padding:6px 14px}
 
 .ci{width:18px;height:18px;flex:none;color:var(--br2)}.fcontact .ci{width:21px;height:21px}
 
 /* sector switcher: three separate dashboards, one site */
-.sector{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;background:#1b222b;border-bottom:1px solid var(--bd);padding:0 max(3vw,12px)}
+.sector{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;background:#F9F8F6;border-bottom:1px solid var(--bd);padding:0 max(3vw,12px)}
 .sector .sx{display:flex;align-items:center;gap:8px;padding:9px 18px 8px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1px}
 .sector .sx i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.sector .sx-fa i{background:#d08ad8}.sector .sx-fo i{background:#8fc897}.sector .sx-re i{background:#f2a65a}
-.sector .sx:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.sector .sx-fa i{background:#AE32BC}.sector .sx-fo i{background:#33BF46}.sector .sx-re i{background:#E37B12}
+.sector .sx:hover{color:var(--ink);background:rgba(19,18,17,.04)}
 .sector .sx[aria-current=page]{color:var(--ink)}
-.sector .sx-fa[aria-current=page]{border-bottom-color:#d08ad8;background:rgba(208,138,216,.12)}
-.sector .sx-fo[aria-current=page]{border-bottom-color:#8fc897;background:rgba(143,200,151,.12)}
-.sector .sx-re[aria-current=page]{border-bottom-color:#f2a65a;background:rgba(242,166,90,.12)}
+.sector .sx-fa[aria-current=page]{border-bottom-color:#AE32BC;background:rgba(174,50,188,.12)}
+.sector .sx-fo[aria-current=page]{border-bottom-color:#33BF46;background:rgba(51,191,70,.12)}
+.sector .sx-re[aria-current=page]{border-bottom-color:#E37B12;background:rgba(227,123,18,.12)}
 .sector .sx-home{margin-inline-start:auto;font-weight:500;font-size:12.5px}
 @media(max-width:520px){.sector .sx{padding:8px 10px 7px;font-size:13px}.sector .sx-home{margin-inline-start:0}}
-.sector .sx-ne i{background:#6fb3e8}.sector .sx-ne[aria-current=page]{border-bottom-color:#6fb3e8;background:rgba(111,179,232,.12)}
-.sector .sx-ca i{background:#3fc1b0}.sx-bk i{background:#9dbde4}.sector .sx-ca[aria-current=page]{border-bottom-color:#3fc1b0;background:rgba(63,193,176,.12)}
-:root{--map:#7fb6e6}
+.sector .sx-ne i{background:#2184D1}.sector .sx-ne[aria-current=page]{border-bottom-color:#2184D1;background:rgba(33,132,209,.12)}
+.sector .sx-ca i{background:#36CAB6}.sx-bk i{background:#306CB5}.sector .sx-ca[aria-current=page]{border-bottom-color:#36CAB6;background:rgba(54,202,182,.12)}
+:root{--map:#277CC7}
 .leadmeta{margin-top:8px;font-size:12px;font-weight:600;color:var(--br2);letter-spacing:.02em}
 .lead .scope{color:var(--br2);font-weight:600}
-.sector .sx-tr i{background:#e6d27a}.sector .sx-tr[aria-current=page]{color:var(--ink);border-bottom-color:#e6d27a;background:rgba(230,210,122,.12)}
+.sector .sx-tr i{background:#C9AB26}.sector .sx-tr[aria-current=page]{color:var(--ink);border-bottom-color:#C9AB26;background:rgba(201,171,38,.12)}
 /* treemap v2 */.tm .c.l2>b,.tm .c.l2>span,.tm .c.l1>b{white-space:normal;overflow-wrap:normal;word-break:keep-all}.tm .c>i{display:none;text-align:right;font-style:normal;font-weight:700;font-size:11px;line-height:1}.tm .c.l1>span{display:none}.tm .c.l0{padding:2px 4px}.tm .c.l0>b,.tm .c.l0>span,.tm .c.lx>*{display:none}.tm .c.l0>i{display:block}.tm .c.hl{outline:3px solid var(--ink);outline-offset:-3px;z-index:2}.tm-leg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 16px;margin-top:10px;direction:rtl}.tm-leg[hidden]{display:none}.tm-lh{grid-column:1/-1;font-size:12px;color:var(--mut);margin-bottom:2px}.tm-leg button{display:grid;grid-template-columns:12px 24px minmax(0,1fr) auto;align-items:center;gap:8px;background:none;border:0;border-bottom:1px solid var(--bd);padding:5px 2px;font:inherit;font-size:12.5px;line-height:1.35;color:var(--ink);text-align:right;cursor:default;min-height:30px}.tm-leg button i{width:12px;height:12px;border-radius:3px}.tm-leg button em{font-style:normal;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums lining-nums}.tm-leg button b{font-weight:600}.tm-leg button span{color:var(--ink2);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}.tm-leg button.hl{background:var(--card2)}</style>
-<style>.sector .sx-in i{background:#f07167}.sector .sx-in[aria-current=page]{border-bottom-color:#f07167;background:rgba(240,113,103,.12)}</style><style>.sector .sx-pm i{background:#f58fc0}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#f58fc0;background:rgba(245,143,192,.12)}</style>
+<style>.sector .sx-in i{background:#DC2416}.sector .sx-in[aria-current=page]{border-bottom-color:#DC2416;background:rgba(220,36,22,.12)}</style><style>.sector .sx-pm i{background:#D2136E}.sector .sx-pm[aria-current=page]{color:var(--ink);border-bottom-color:#D2136E;background:rgba(210,19,110,.12)}</style>
 
 
 
@@ -239,8 +239,8 @@ bdi{unicode-bidi:isolate}
 
 
 <style id="amr-polish">
-.tk{margin:2px 0 14px;padding:8px 12px;border-inline-start:3px solid var(--br,#d2af7c);background:rgba(210,175,124,.09);border-radius:6px;font-size:14px;line-height:1.55;color:var(--ink,#f1ede4);max-width:110ch}
-.tk b{color:var(--br2,#e2c692);font-weight:700}
+.tk{margin:2px 0 14px;padding:8px 12px;border-inline-start:3px solid var(--br,#111111);background:rgba(17,17,17,.09);border-radius:6px;font-size:14px;line-height:1.55;color:var(--ink,#201F1D);max-width:110ch}
+.tk b{color:var(--br2,#111111);font-weight:700}
 small.p2{font-size:max(11px,.82em)!important}
 @media(max-width:600px){.ytab table.sortable{font-size:11px!important}}
 .lg button[aria-label]{min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center}
@@ -248,10 +248,10 @@ small.p2{font-size:max(11px,.82em)!important}
 .mrow{min-height:28px}
 [id="p-m"] section>h3,[id="p-p"] section>h3{font-size:22px;line-height:1.3}
 .lgb .nm{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
-tfoot tr.amr-tot td{font-weight:700;border-top:1px solid var(--br,#d2af7c)}
-tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(--mut,#a8b2bd)}
+tfoot tr.amr-tot td{font-weight:700;border-top:1px solid var(--br,#111111)}
+tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(--mut,#4E4C47)}
 </style>
-<style>.sector .sx-hub i{background:#c3b1f2}.sector .sx-hub[aria-current=page]{color:var(--ink);border-bottom-color:#c3b1f2;background:rgba(195,177,242,.12)}</style>
+<style>.sector .sx-hub i{background:#4B1FBC}.sector .sx-hub[aria-current=page]{color:var(--ink);border-bottom-color:#4B1FBC;background:rgba(75,31,188,.12)}</style>
 
 <style id="xc-css">#panel-xc .n,#panel-xc .kv,#panel-xc .bv,#panel-xc td.num,#panel-xc .tv{font-feature-settings:"tnum" 1,"lnum" 1;font-variant-numeric:tabular-nums lining-nums}
 #panel-xc .lead p{color:var(--ink2);max-width:92ch;margin:0;font-size:14.5px}
@@ -289,7 +289,7 @@ tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(
 #panel-xc .ch .xl{transform:translateX(-50%);top:calc(100% - 18px)}
 #panel-xc .ch .ev{font-size:11px;color:var(--warn);transform:translateX(-50%);background:var(--card3);padding:0 3px;border-radius:3px}
 #panel-xc .ch .hit{position:absolute;inset:0;cursor:crosshair}
-#panel-xc .tip{position:absolute;z-index:3;background:var(--band);border:1px solid var(--br);border-radius:8px;padding:7px 9px;font-size:12px;min-width:150px;pointer-events:none;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#panel-xc .tip{position:absolute;z-index:3;background:var(--band);border:1px solid var(--br);border-radius:8px;padding:7px 9px;font-size:12px;min-width:150px;pointer-events:none;direction:rtl;box-shadow:0 6px 18px rgba(252,252,250,.35)}
 #panel-xc .tip b{color:var(--br2)}
 #panel-xc .tip .tr{display:flex;justify-content:space-between;gap:12px}
 #panel-xc .tip .tr i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:5px}
@@ -321,23 +321,23 @@ tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(
 #panel-xc .lg button{all:unset;cursor:pointer}
 #panel-xc .stk .col{flex:1;display:flex;flex-direction:column;align-items:stretch;height:100%;min-width:30px}
 #panel-xc .stk .bar{flex:1;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden}
-#panel-xc .stk .sg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#1d242d;transform-origin:bottom}
+#panel-xc .stk .sg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#F9F8F5;transform-origin:bottom}
 #panel-xc .stk .yr{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:4px}
-#panel-xc .tm .c{position:absolute;border:2px solid var(--card3);border-radius:6px;padding:5px 7px;overflow:hidden;color:#1d242d;font-size:12px;line-height:1.25;cursor:default}
+#panel-xc .tm .c{position:absolute;border:2px solid var(--card3);border-radius:6px;padding:5px 7px;overflow:hidden;color:#F9F8F5;font-size:12px;line-height:1.25;cursor:default}
 #panel-xc .tm .c b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #panel-xc .tm .c>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #panel-xc .tm .c span{font-size:11px}
 #panel-xc .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-#panel-xc .card{background:rgba(157,189,228,.08);border:1px solid rgba(157,189,228,.45);border-radius:8px;padding:12px}
-#panel-xc .card.f{background:rgba(143,200,151,.08);border-color:rgba(143,200,151,.45)}
-#panel-xc .card.r{background:rgba(224,176,96,.08);border-color:rgba(224,176,96,.45)}
-#panel-xc .card.b{background:rgba(234,158,142,.08);border-color:rgba(234,158,142,.45)}
+#panel-xc .card{background:rgba(48,108,181,.08);border:1px solid rgba(48,108,181,.45);border-radius:8px;padding:12px}
+#panel-xc .card.f{background:rgba(51,191,70,.08);border-color:rgba(51,191,70,.45)}
+#panel-xc .card.r{background:rgba(208,145,41,.08);border-color:rgba(208,145,41,.45)}
+#panel-xc .card.b{background:rgba(196,64,36,.08);border-color:rgba(196,64,36,.45)}
 #panel-xc .card h5{margin:0 0 4px;font-size:14px;color:var(--ink)}
 #panel-xc .card p{margin:0;font-size:12.5px;color:var(--ink2)}
 #panel-xc .card .s{display:block;font-size:12px;color:var(--mut);margin-top:6px}
 @media (max-width:640px){#panel-xc .row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.6em 3.4em;font-size:12px}#panel-xc .ch{height:230px}#panel-xc table.cardify thead{display:none}#panel-xc table.cardify tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--bd);border-radius:8px;margin:0 0 8px;padding:4px}#panel-xc table.cardify td{border:0;padding:3px 6px}#panel-xc table.cardify td:first-child{grid-column:1/-1;font-weight:600;color:var(--br2)}#panel-xc table.cardify td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut);font-weight:400}#panel-xc table.cardify td.num{text-align:right}}
 #panel-xc .ml b.na{color:var(--mut);font-weight:500;font-size:12px}
-#panel-xc .rcard{background:rgba(157,189,228,.08);border:1px solid rgba(157,189,228,.45);border-radius:8px;padding:12px;margin-bottom:12px}
+#panel-xc .rcard{background:rgba(48,108,181,.08);border:1px solid rgba(48,108,181,.45);border-radius:8px;padding:12px;margin-bottom:12px}
 #panel-xc .rcard h4{margin:0 0 6px;font-size:16px;color:var(--br2);display:flex;justify-content:space-between;gap:8px;align-items:center}
 #panel-xc .rcard .bk{font-size:12px;color:var(--ink2);background:transparent;border:1px solid var(--bd-control);border-radius:999px;padding:2px 10px;min-height:28px;cursor:pointer}
 #panel-xc .mvm .dist{fill-opacity:0}
@@ -373,8 +373,8 @@ tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(
 @media(max-width:600px){#panel-xc .ytab table.sortable{font-size:11px!important}}
 #panel-xc .lg button[aria-label]{min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center}
 #panel-xc [id="p-m"] section>h3,#panel-xc [id="p-p"] section>h3{font-size:22px;line-height:1.3}
-#panel-xc tfoot tr.amr-tot td{font-weight:700;border-top:1px solid var(--br,#d2af7c)}
-#panel-xc tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(--mut,#a8b2bd)}
+#panel-xc tfoot tr.amr-tot td{font-weight:700;border-top:1px solid var(--br,#111111)}
+#panel-xc tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(--mut,#4E4C47)}
 #panel-xc #panel-xc .n,#panel-xc #panel-xc .kv,#panel-xc #panel-xc .bv,#panel-xc #panel-xc td.num,#panel-xc #panel-xc .tv{font-feature-settings:"tnum" 1,"lnum" 1;font-variant-numeric:tabular-nums lining-nums}
 #panel-xc #panel-xc .lead p{color:var(--ink2);max-width:92ch;margin:0;font-size:14.5px}
 #panel-xc #panel-xc .kpi.ok{border-top-color:var(--ok)}
@@ -411,7 +411,7 @@ tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(
 #panel-xc #panel-xc .ch .xl{transform:translateX(-50%);top:calc(100% - 18px)}
 #panel-xc #panel-xc .ch .ev{font-size:11px;color:var(--warn);transform:translateX(-50%);background:var(--card3);padding:0 3px;border-radius:3px}
 #panel-xc #panel-xc .ch .hit{position:absolute;inset:0;cursor:crosshair}
-#panel-xc #panel-xc .tip{position:absolute;z-index:3;background:var(--band);border:1px solid var(--br);border-radius:8px;padding:7px 9px;font-size:12px;min-width:150px;pointer-events:none;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#panel-xc #panel-xc .tip{position:absolute;z-index:3;background:var(--band);border:1px solid var(--br);border-radius:8px;padding:7px 9px;font-size:12px;min-width:150px;pointer-events:none;direction:rtl;box-shadow:0 6px 18px rgba(252,252,250,.35)}
 #panel-xc #panel-xc .tip b{color:var(--br2)}
 #panel-xc #panel-xc .tip .tr{display:flex;justify-content:space-between;gap:12px}
 #panel-xc #panel-xc .tip .tr i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:5px}
@@ -443,23 +443,23 @@ tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(
 #panel-xc #panel-xc .lg button{all:unset;cursor:pointer}
 #panel-xc #panel-xc .stk .col{flex:1;display:flex;flex-direction:column;align-items:stretch;height:100%;min-width:30px}
 #panel-xc #panel-xc .stk .bar{flex:1;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden}
-#panel-xc #panel-xc .stk .sg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#1d242d;transform-origin:bottom}
+#panel-xc #panel-xc .stk .sg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#F9F8F5;transform-origin:bottom}
 #panel-xc #panel-xc .stk .yr{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:4px}
-#panel-xc #panel-xc .tm .c{position:absolute;border:2px solid var(--card3);border-radius:6px;padding:5px 7px;overflow:hidden;color:#1d242d;font-size:12px;line-height:1.25;cursor:default}
+#panel-xc #panel-xc .tm .c{position:absolute;border:2px solid var(--card3);border-radius:6px;padding:5px 7px;overflow:hidden;color:#F9F8F5;font-size:12px;line-height:1.25;cursor:default}
 #panel-xc #panel-xc .tm .c b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #panel-xc #panel-xc .tm .c>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #panel-xc #panel-xc .tm .c span{font-size:11px}
 #panel-xc #panel-xc .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-#panel-xc #panel-xc .card{background:rgba(157,189,228,.08);border:1px solid rgba(157,189,228,.45);border-radius:8px;padding:12px}
-#panel-xc #panel-xc .card.f{background:rgba(143,200,151,.08);border-color:rgba(143,200,151,.45)}
-#panel-xc #panel-xc .card.r{background:rgba(224,176,96,.08);border-color:rgba(224,176,96,.45)}
-#panel-xc #panel-xc .card.b{background:rgba(234,158,142,.08);border-color:rgba(234,158,142,.45)}
+#panel-xc #panel-xc .card{background:rgba(48,108,181,.08);border:1px solid rgba(48,108,181,.45);border-radius:8px;padding:12px}
+#panel-xc #panel-xc .card.f{background:rgba(51,191,70,.08);border-color:rgba(51,191,70,.45)}
+#panel-xc #panel-xc .card.r{background:rgba(208,145,41,.08);border-color:rgba(208,145,41,.45)}
+#panel-xc #panel-xc .card.b{background:rgba(196,64,36,.08);border-color:rgba(196,64,36,.45)}
 #panel-xc #panel-xc .card h5{margin:0 0 4px;font-size:14px;color:var(--ink)}
 #panel-xc #panel-xc .card p{margin:0;font-size:12.5px;color:var(--ink2)}
 #panel-xc #panel-xc .card .s{display:block;font-size:12px;color:var(--mut);margin-top:6px}
 @media (max-width:640px){#panel-xc #panel-xc .row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.6em 3.4em;font-size:12px}#panel-xc #panel-xc .ch{height:230px}#panel-xc #panel-xc table.cardify thead{display:none}#panel-xc #panel-xc table.cardify tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--bd);border-radius:8px;margin:0 0 8px;padding:4px}#panel-xc #panel-xc table.cardify td{border:0;padding:3px 6px}#panel-xc #panel-xc table.cardify td:first-child{grid-column:1/-1;font-weight:600;color:var(--br2)}#panel-xc #panel-xc table.cardify td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut);font-weight:400}#panel-xc #panel-xc table.cardify td.num{text-align:right}}
 #panel-xc #panel-xc .ml b.na{color:var(--mut);font-weight:500;font-size:12px}
-#panel-xc #panel-xc .rcard{background:rgba(157,189,228,.08);border:1px solid rgba(157,189,228,.45);border-radius:8px;padding:12px;margin-bottom:12px}
+#panel-xc #panel-xc .rcard{background:rgba(48,108,181,.08);border:1px solid rgba(48,108,181,.45);border-radius:8px;padding:12px;margin-bottom:12px}
 #panel-xc #panel-xc .rcard h4{margin:0 0 6px;font-size:16px;color:var(--br2);display:flex;justify-content:space-between;gap:8px;align-items:center}
 #panel-xc #panel-xc .rcard .bk{font-size:12px;color:var(--ink2);background:transparent;border:1px solid var(--bd-control);border-radius:999px;padding:2px 10px;min-height:28px;cursor:pointer}
 #panel-xc #panel-xc .mvm .dist{fill-opacity:0}
@@ -495,8 +495,8 @@ tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(
 @media(max-width:600px){#panel-xc #panel-xc .ytab table.sortable{font-size:11px!important}}
 #panel-xc #panel-xc .lg button[aria-label]{min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center}
 #panel-xc #panel-xc [id="p-m"] section>h3,#panel-xc #panel-xc [id="p-p"] section>h3{font-size:22px;line-height:1.3}
-#panel-xc #panel-xc tfoot tr.amr-tot td{font-weight:700;border-top:1px solid var(--br,#d2af7c)}
-#panel-xc #panel-xc tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(--mut,#a8b2bd)}
+#panel-xc #panel-xc tfoot tr.amr-tot td{font-weight:700;border-top:1px solid var(--br,#111111)}
+#panel-xc #panel-xc tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(--mut,#4E4C47)}
 #panel-xc #panel-xc .hubr.off{opacity:.38}
 #panel-xc #panel-xc .hubr .na{font-size:11.5px;color:var(--mut)}
 #panel-xc #panel-xc .hubr.tot{cursor:default;border-top:1px solid var(--br);border-radius:0;margin-top:4px;font-weight:700}
@@ -576,13 +576,111 @@ tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(
 #panel-xc .card{background:var(--card3);border:1px solid var(--bd);border-radius:10px;padding:14px}#panel-xc .card h5{margin:0 0 6px;font-size:15px;color:var(--ink)}#panel-xc .card p{margin:4px 0;font-size:13px;color:var(--ink2)}#panel-xc .card b{color:var(--br2);font-weight:600}
 #panel-xc section{margin:0 0 22px}#panel-xc section>h3{margin:0 0 4px}
 </style>
-</head>
-<style>.sector .sx-tc i{background:#b4e07a}.sector .sx-tc[aria-current=page]{color:var(--ink);border-bottom-color:#b4e07a;background:rgba(180,224,122,.12)}</style>
+<!--ora-css--><style id="ora-theme">:root{--bg1:#F1EFE8;--bg2:#F1EFE8;--band:rgba(241,239,232,.94);--rail:#ECE9E1;--card:#F8F7F3;--card2:#FFFFFF;--card3:#F3F1EB;--bd:#E2DFD6;--bd2:#D3CFC4;--bd-control:#BDB8AC;--ink:#111111;--ink2:#4F4D48;--mut:#6B6860;--br:#111111;--br2:#111111;--onbr:#FFFFFF;--ok:#0E8A5F;--bad:#C93A20;--warn:#8A5700;--info:#1859C9;--vio:#7C4DFF;--br-wash:rgba(17,17,17,.035);--br-tint:rgba(17,17,17,.07);--ok-tint:rgba(14,138,95,.10);--bad-tint:rgba(201,58,32,.10);--track:rgba(17,17,17,.07);--focus-ring:0 0 0 2px #1859C9;--wash-th:rgba(17,17,17,.03);--line:#E2DFD6;color-scheme:light}
+html{background:var(--bg2)}
+body{background:var(--bg1)!important;color:var(--ink);font-family:"Inter","Heebo",system-ui,Arial,sans-serif!important;-webkit-font-smoothing:antialiased}
+a{color:#1859C9}
+h1,h2,h3{letter-spacing:-.015em}
+.top{background:var(--band)!important;backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--bd)!important;box-shadow:none!important}
+.top h1{font-weight:500!important;letter-spacing:-.01em}
+.made{color:var(--mut)!important;font-family:"IBM Plex Mono","Heebo",ui-monospace,monospace;font-weight:400!important;letter-spacing:0!important;font-size:11.5px!important}
+.made a{color:var(--mut)!important}
+.tabs{background:transparent!important;border:0!important;gap:6px}
+.tab,.tabs button{border-radius:999px!important;font-weight:500!important;color:var(--ink2)!important;padding:6px 14px!important;background:rgba(17,17,17,.05)!important;border:0!important}
+.tab:hover,.tabs button:hover{background:rgba(17,17,17,.09)!important;color:var(--ink)!important}
+.tab[aria-selected=true],.tabs button[aria-selected=true]{background:#111!important;color:#fff!important}
+nav.lk a{border-radius:999px;border-color:var(--bd)!important;color:var(--ink2)!important;background:transparent}
+nav.lk a:hover,nav.lk a:focus-visible{border-color:#111!important;color:#111!important}
+.sector{background:#ECE9E1!important;border-bottom:1px solid var(--bd)!important}
+.sector .sx{color:var(--ink2)!important}.sector .sx:hover{background:rgba(17,17,17,.04)!important;color:#111!important}
+.sector .sx[aria-current=page]{color:#111!important;font-weight:600}
+main{border-inline:1px solid var(--bd)}
+.lead .eyebrow{font-family:"IBM Plex Mono","Heebo",ui-monospace,monospace;font-weight:400!important;color:#1859C9!important;font-size:13px!important}
+.lead h2{font-weight:400!important;letter-spacing:-.025em;font-size:clamp(26px,3.4vw,44px)!important;line-height:1.14!important;max-width:26ch;margin:10px 0 14px!important}
+.lead p{color:var(--ink2)!important;font-size:15.5px!important;max-width:72ch}
+.conf{font-family:"IBM Plex Mono","Heebo",ui-monospace,monospace;font-size:12px!important;color:var(--mut)!important}
+.band{gap:0!important;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);margin:28px 0 36px!important}
+.band{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto!important;align-items:stretch;height:auto!important;min-height:0!important}
+.band>.kpi{grid-column:auto!important;grid-row:auto!important;display:flex!important;flex-direction:column;min-width:0;border-top:1px solid var(--bd)!important;margin-top:-1px}
+.band>.kpi .kl{min-height:2.9em;display:flex;align-items:flex-end;line-height:1.45!important}
+.band>.kpi .kv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.band>.kpi .kn{margin-top:auto!important;padding-top:8px;line-height:1.55}
+.kpi{background:transparent!important;border:0!important;border-inline-start:1px solid var(--bd)!important;border-radius:0!important;padding:16px 18px!important;box-shadow:none!important}
+.band .kpi:first-child{border-inline-start:0!important}
+.kl{font-weight:400!important;color:var(--ink2)!important;font-size:13px!important}
+.kv{font-weight:300!important;font-size:clamp(26px,2.5vw,40px)!important;letter-spacing:-.035em!important;line-height:1.1;margin:6px 0 4px!important;color:var(--ink)!important}
+.kv small{font-size:14px!important;letter-spacing:0;font-weight:400;color:var(--ink2);white-space:nowrap}
+.kn{font-family:"IBM Plex Mono","Heebo",ui-monospace,monospace;font-size:11.5px!important;color:var(--mut)!important}
+.part{margin:48px 0 16px!important}
+.part b{background:transparent!important;color:var(--mut)!important;font-family:"IBM Plex Mono","Heebo",ui-monospace,monospace;font-weight:400!important;font-size:12px!important;letter-spacing:.06em;padding:0!important}
+.part span{font-size:22px!important;font-weight:400!important;color:var(--ink)!important;letter-spacing:-.015em}
+.part::after{background:var(--bd)!important}
+section{border-color:var(--bd)!important;box-shadow:none!important}
+main section,.panel>section{background:var(--card)!important;border:1px solid var(--bd)!important;border-radius:16px!important}
+section h3{color:var(--ink)!important;font-weight:400!important;letter-spacing:-.02em}
+.sub{font-family:"IBM Plex Mono","Heebo",ui-monospace,monospace;font-size:12.5px!important;color:var(--mut)!important;line-height:1.6}
+.box{background:#FCFBF8!important;border:1px solid var(--bd)!important;border-radius:12px!important}
+.box h4{font-weight:500!important}
+.box .u,.box .cap,.cap{font-family:"IBM Plex Mono","Heebo",ui-monospace,monospace;font-size:11.5px!important;color:var(--mut)!important}
+.box .cap{border-top:1px solid var(--bd)!important}
+.card{background:#FCFBF8!important;border:1px solid var(--bd)!important;border-radius:12px!important;box-shadow:none!important}
+.read{background:transparent!important;border:0!important;border-inline-start:2px solid #111!important;border-radius:0!important;padding:4px 14px!important}
+.read b{color:var(--ink)!important}
+.chip{border-color:var(--bd-control)!important;color:var(--ink2)!important}
+.chip[aria-pressed=true]{background:#111!important;color:#fff!important;border-color:#111!important}
+.seg{border-color:var(--bd)!important;border-radius:999px!important;background:rgba(17,17,17,.04)}
+.seg button{border-radius:999px!important}
+.seg button[aria-pressed=true]{background:#111!important;color:#fff!important;font-weight:500!important}
+.ch .yl,.ch .xl,.ch .ev{font-family:"IBM Plex Mono","Heebo",ui-monospace,monospace}
+.tip,.hubtip,#tip{background:#fff!important;border:1px solid var(--bd)!important;border-radius:12px!important;box-shadow:0 10px 30px rgba(17,17,17,.10)!important;color:var(--ink)!important}
+.tip b,.hubtip b{color:var(--ink)!important}
+th{font-family:"IBM Plex Mono","Heebo",ui-monospace,monospace;font-weight:500!important;color:var(--mut)!important;letter-spacing:.02em}
+td.num,.tv,.bv,.n{font-family:"Inter","Heebo",sans-serif}
+.amr-legal{font-size:12.5px}
+/* home bar: fixed place above every title */
+.hb{display:flex;align-items:center;gap:8px;flex:1 0 100%;order:-1;max-width:1500px;margin:0 auto 3px;padding:0;font-size:12.5px;line-height:1.2}
+.top:has(>.hb){flex-wrap:wrap}
+.hb a{color:var(--ink)!important;text-decoration:none}
+.hb-home{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.hb-home svg{width:16px!important;height:16px!important;flex:none;position:static!important}
+.hb-home:hover span,.hb-brand:hover{text-decoration:underline;text-underline-offset:3px}
+.hb-sep{color:var(--mut)}
+.hb-brand{font-weight:600;letter-spacing:-.01em}
+.hb-page{position:sticky;top:0;z-index:30;background:var(--band);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);padding:8px max(3vw,12px);margin:0;max-width:none}
+.hb-page>*{flex:none}
+body:has(.hb-page) .fbar{top:var(--hbh,45px)!important}
+.hb-in{flex:0 1 auto;order:-1;width:auto;max-width:none;margin:0;padding:0;margin-inline-end:6px;padding-inline-end:14px;border-inline-end:1px solid var(--bd)}
+@media(max-width:1300px){.contact:has(.hb-in){gap:6px 10px!important;font-size:12px!important;padding-inline:12px!important}.contact:has(.hb-in) .cl,.contact:has(.hb-in) .cmade{font-size:12px!important}.hb-in{font-size:12px}.hb-in .hb-sep{display:none}.hb-in{padding-inline-end:10px;margin-inline-end:2px}}
+@media(max-width:560px){.hb{font-size:12px;gap:6px;margin-bottom:2px}.top .made{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.top{padding-top:5px!important}}
+
+</style><!--/ora-css--><style id="sector-board">
+nav.sector.sbd{display:block;padding:14px max(3vw,12px) 16px;background:#F0EEE8;border-bottom:1px solid #DAD7CE}
+.sbd-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
+.sbd-top h2{margin:0;font:400 18px/1.2 "Inter","Heebo",system-ui,sans-serif;letter-spacing:-.02em;color:#111110}
+.sbd-top a{font:12px "IBM Plex Mono","Heebo",ui-monospace,monospace;color:#4E4C47;text-decoration:none;border-bottom:1px solid #DAD7CE}
+.sbd-top a:hover{color:#111110;border-color:#111110}
+.sbd-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:start}
+.sbd-c{background:#F7F6F2;border:1px solid #DAD7CE;border-radius:12px;padding:10px 11px 8px;min-width:0}
+.sbd-c.on{border-color:#111110}
+.sbd-c>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"k n" "t t";align-items:baseline;gap:0 8px;margin:0 0 6px}
+.sbd-c>summary::-webkit-details-marker{display:none}
+.sbd-c{position:relative}.sbd-c>summary{padding-left:16px}.sbd-c>summary::after{content:"+";position:absolute;left:10px;top:10px;font:14px "IBM Plex Mono",monospace;color:#6B6862}.sbd-c[open]>summary::after{content:"−"}.sbd-c:not([open])>summary{margin:0}.sbd-top .tg{font:12px "IBM Plex Mono","Heebo",ui-monospace,monospace;background:none;border:1px solid #DAD7CE;border-radius:999px;padding:3px 10px;cursor:pointer;color:#4E4C47}.sbd-top .tg:hover{border-color:#111110;color:#111110}.sbd-top .r{display:flex;gap:12px;align-items:baseline}
+.sbd-c .k{grid-area:k;font:11px "IBM Plex Mono","Heebo",ui-monospace,monospace;color:#6B6862}
+.sbd-c .n{grid-area:n;text-align:left;font:300 26px/1 "Inter","Heebo",system-ui,sans-serif;letter-spacing:-.04em;color:#111110}
+.sbd-c .t{grid-area:t;font:500 13.5px/1.25 "Inter","Heebo",system-ui,sans-serif;color:#111110;padding-top:4px;border-top:1px solid #DAD7CE;margin-top:6px}
+nav.sector.sbd .sx{display:flex;align-items:center;gap:7px;padding:4px 6px;margin:0 -6px;border:0;border-radius:7px;font-size:13px;font-weight:500;line-height:1.3;color:#2F2E2B;background:none}
+nav.sector.sbd .sx i{flex:0 0 8px;width:8px;height:8px;box-shadow:0 0 0 1px rgba(17,17,16,.25)}
+nav.sector.sbd .sx:hover{background:rgba(17,17,16,.06);color:#111110}
+nav.sector.sbd .sx[aria-current=page]{background:#111110!important;color:#F7F6F2!important;font-weight:600}
+@media(max-width:1180px){.sbd-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.sbd-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sbd-c{padding:8px 9px 6px}.sbd-c>summary{margin:0}.sbd-c[open]>summary{margin-bottom:6px}.sbd-c .n{font-size:20px}.sbd-c .t{font-size:12.5px}}
+</style><style id="cdot-css">.cdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}</style><style id="band-frame">.band{gap:10px!important;border:0!important;background:none!important;overflow:visible}.band>.kpi,.band>.kpi:first-child{background:#F7F6F2!important;border:1px solid #DAD7CE!important;border-radius:12px!important;margin:0!important;transition:border-color .2s}.band>.kpi:hover{border-color:#111110!important}.band>.kpi .kv{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}</style></head>
+<style>.sector .sx-tc i{background:#83C32E}.sector .sx-tc[aria-current=page]{color:var(--ink);border-bottom-color:#83C32E;background:rgba(131,195,46,.12)}</style>
 <body>
-<nav class="sector" aria-label="בחירת שוק"><a class="sx sx-fa" href="fashion.html" aria-current="page"><i aria-hidden="true"></i>אופנה</a><a class="sx sx-fo" href="food.html"><i aria-hidden="true"></i>מזון</a><a class="sx sx-re" href="restaurants.html"><i aria-hidden="true"></i>מסעדנות</a><a class="sx sx-ne" href="realestate.html"><i aria-hidden="true"></i>נדל״ן</a><a class="sx sx-ca" href="cars.html"><i aria-hidden="true"></i>רכב</a><a class="sx sx-bk" href="banks.html"><i aria-hidden="true"></i>בנקאות</a><a class="sx sx-in" href="insurance.html"><i aria-hidden="true"></i>ביטוח ופיננסים</a><a class="sx sx-tc" href="telecom.html"><i aria-hidden="true"></i>תקשורת וסלולר</a><a class="sx sx-tr" href="tourism.html"><i aria-hidden="true"></i>תיירות ותעופה</a><a class="sx sx-pm" href="payments.html"><i aria-hidden="true"></i>תשלומים</a><a class="sx sx-hub" href="connected.html"><i aria-hidden="true"></i>התמונה המחוברת</a><a class="sx" href="capital-markets.html"><i style="background:#2e86ab" aria-hidden="true"></i>שוק ההון</a><a class="sx" href="nonbank-credit.html"><i style="background:#d4a017" aria-hidden="true"></i>אשראי חוץ-בנקאי</a><a class="sx" href="energy.html"><i style="background:#b5651d" aria-hidden="true"></i>אנרגיה</a><a class="sx" href="hitech.html"><i style="background:#00b4d8" aria-hidden="true"></i>הייטק ויצוא</a><a class="sx" href="health.html"><i style="background:#7b5ea7" aria-hidden="true"></i>בריאות</a><a class="sx" href="government.html"><i style="background:#8d99ae" aria-hidden="true"></i>ממשלה ורשויות</a><a class="sx" href="home-electronics.html"><i style="background:#5c7cfa" aria-hidden="true"></i>אלקטרוניקה ובית</a><a class="sx" href="general-retail.html"><i style="background:#ffb703" aria-hidden="true"></i>קמעונאות</a><a class="sx" href="logistics-imports.html"><i style="background:#c97c5d" aria-hidden="true"></i>לוגיסטיקה ויבוא</a><a class="sx" href="food-producers.html"><i style="background:#80b918" aria-hidden="true"></i>יצרני מזון</a><a class="sx" href="defense.html"><i style="background:#6b705c" aria-hidden="true"></i>תעשייה ביטחונית</a><a class="sx" href="manufacturing.html"><i style="background:#9c6644" aria-hidden="true"></i>תעשייה וייצור</a><a class="sx" href="construction.html"><i style="background:#e07a3f" aria-hidden="true"></i>בנייה ותשתיות</a><a class="sx" href="wholesale.html"><i style="background:#5a9e6f" aria-hidden="true"></i>סיטונאות והפצה</a><a class="sx" href="business-services.html"><i style="background:#8e6bbf" aria-hidden="true"></i>שירותים עסקיים</a><a class="sx" href="media.html"><i style="background:#ff006e" aria-hidden="true"></i>מדיה ופרסום</a><a class="sx" href="transport.html"><i style="background:#8338ec" aria-hidden="true"></i>תחבורה ציבורית</a><a class="sx" href="water.html"><i style="background:#06d6a0" aria-hidden="true"></i>מים וסביבה</a><a class="sx" href="entertainment.html"><i style="background:#d9488f" aria-hidden="true"></i>בידור ותרבות</a><a class="sx" href="education.html"><i style="background:#00e5ff" aria-hidden="true"></i>חינוך</a><a class="sx" href="state-revenue.html"><i style="background:#e63946" aria-hidden="true"></i>הכנסות המדינה</a><a class="sx sx-home" href="index.html" lang="en" dir="ltr"><b class="sx-brand">Assaf Market Research</b> · אינדקס</a></nav>
+<nav class="sector sbd" aria-label="בחירת שוק"><div class="sbd-top"><h2>בחירת שוק: שבעה תחומי אב</h2><span class="r"><button type="button" class="tg" aria-label="פתיחה וסגירה של כל התחומים">פתח הכול</button><a href="connected.html">התמונה המחוברת ←</a></span></div><div class="sbd-g"><details class="sbd-c on" open><summary><span class="k">01</span><b class="n">8</b><span class="t">צרכנות ומסחר</span></summary><a class="sx sx-fa" href="fashion.html" aria-current="page"><i aria-hidden="true"></i>אופנה</a><a class="sx sx-fo" href="food.html"><i aria-hidden="true"></i>מזון</a><a class="sx" href="general-retail.html"><i style="background:#F5B30D" aria-hidden="true"></i>קמעונאות</a><a class="sx sx-re" href="restaurants.html"><i aria-hidden="true"></i>מסעדנות</a><a class="sx" href="home-electronics.html"><i style="background:#0A37E8" aria-hidden="true"></i>אלקטרוניקה ובית</a><a class="sx" href="entertainment.html"><i style="background:#D42E7F" aria-hidden="true"></i>בידור ותרבות</a><a class="sx sx-tr" href="tourism.html"><i aria-hidden="true"></i>תיירות ותעופה</a><a class="sx" href="wholesale.html"><i style="background:#34C461" aria-hidden="true"></i>סיטונאות והפצה</a></details><details class="sbd-c" open><summary><span class="k">02</span><b class="n">5</b><span class="t">פיננסים</span></summary><a class="sx sx-bk" href="banks.html"><i aria-hidden="true"></i>בנקאות</a><a class="sx sx-in" href="insurance.html"><i aria-hidden="true"></i>ביטוח ופיננסים</a><a class="sx sx-pm" href="payments.html"><i aria-hidden="true"></i>תשלומים</a><a class="sx" href="capital-markets.html"><i style="background:#2E86AB" aria-hidden="true"></i>שוק ההון</a><a class="sx" href="nonbank-credit.html"><i style="background:#D4A017" aria-hidden="true"></i>אשראי חוץ-בנקאי</a></details><details class="sbd-c" open><summary><span class="k">03</span><b class="n">2</b><span class="t">נדל״ן ובנייה</span></summary><a class="sx sx-ne" href="realestate.html"><i aria-hidden="true"></i>נדל״ן</a><a class="sx" href="construction.html"><i style="background:#DC6927" aria-hidden="true"></i>בנייה ותשתיות</a></details><details class="sbd-c" open><summary><span class="k">04</span><b class="n">4</b><span class="t">תעשייה וייצור</span></summary><a class="sx" href="manufacturing.html"><i style="background:#B1612F" aria-hidden="true"></i>תעשייה וייצור</a><a class="sx" href="food-producers.html"><i style="background:#80B918" aria-hidden="true"></i>יצרני מזון</a><a class="sx" href="defense.html"><i style="background:#5B6B2F" aria-hidden="true"></i>תעשייה ביטחונית</a><a class="sx" href="hitech.html"><i style="background:#09AECF" aria-hidden="true"></i>הייטק ויצוא</a></details><details class="sbd-c" open><summary><span class="k">05</span><b class="n">5</b><span class="t">תחבורה, אנרגיה ומים</span></summary><a class="sx" href="transport.html"><i style="background:#6F18E9" aria-hidden="true"></i>תחבורה ציבורית</a><a class="sx sx-ca" href="cars.html"><i aria-hidden="true"></i>רכב</a><a class="sx" href="logistics-imports.html"><i style="background:#CA6137" aria-hidden="true"></i>לוגיסטיקה ויבוא</a><a class="sx" href="energy.html"><i style="background:#B5651D" aria-hidden="true"></i>אנרגיה</a><a class="sx" href="water.html"><i style="background:#09D39F" aria-hidden="true"></i>מים וסביבה</a></details><details class="sbd-c" open><summary><span class="k">06</span><b class="n">3</b><span class="t">תקשורת ושירותים עסקיים</span></summary><a class="sx sx-tc" href="telecom.html"><i aria-hidden="true"></i>תקשורת וסלולר</a><a class="sx" href="media.html"><i style="background:#F50A6F" aria-hidden="true"></i>מדיה ופרסום</a><a class="sx" href="business-services.html"><i style="background:#7336CA" aria-hidden="true"></i>שירותים עסקיים</a></details><details class="sbd-c" open><summary><span class="k">07</span><b class="n">4</b><span class="t">מדינה וחברה</span></summary><a class="sx" href="government.html"><i style="background:#605D57" aria-hidden="true"></i>ממשלה ורשויות</a><a class="sx" href="state-revenue.html"><i style="background:#E3202E" aria-hidden="true"></i>הכנסות המדינה</a><a class="sx" href="education.html"><i style="background:#0ADDF5" aria-hidden="true"></i>חינוך</a><a class="sx" href="health.html"><i style="background:#743ACB" aria-hidden="true"></i>בריאות</a></details></div></nav>
 
 <header class="top" id="top">
-  <div class="contact" aria-label="פרטי קשר"><span class="cmade" lang="en" dir="ltr">Made for Assaf Shachar<sup>™</sup></span><span class="csep"></span><a class="cl" aria-label="טלפון" href="tel:+972547700732"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">054-7700732</bdi></a><a class="cl" aria-label="אימייל" href="mailto:ashachar17@gmail.com"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><bdi dir="ltr">ashachar17@gmail.com</bdi></a><a class="cl" aria-label="לינקדאין" id="cLinked" href="" target="_blank" rel="noopener" hidden><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg><bdi dir="ltr">linkedin.com/in/assaf-shachar</bdi></a></div>
+  <div class="contact" aria-label="פרטי קשר"><!--ora-hb--><div class="hb hb-in"><a class="hb-home" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span>דף הבית</span></a><span class="hb-sep" aria-hidden="true">·</span><a class="hb-brand" href="index.html" lang="en" dir="ltr">Assaf Market Research</a></div><!--/ora-hb--><span class="cmade" lang="en" dir="ltr">Made for Assaf Shachar<sup>™</sup></span><span class="csep"></span><a class="cl" aria-label="טלפון" href="tel:+972547700732"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">054-7700732</bdi></a><a class="cl" aria-label="אימייל" href="mailto:ashachar17@gmail.com"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><bdi dir="ltr">ashachar17@gmail.com</bdi></a><a class="cl" aria-label="לינקדאין" id="cLinked" href="" target="_blank" rel="noopener" hidden><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg><bdi dir="ltr">linkedin.com/in/assaf-shachar</bdi></a></div>
   <div class="tr1">
     <div class="brand"><h1>שוק האופנה בישראל · 2025–2026</h1></div>
     <span class="pill">מקורות פומביים · נכון ל-02.12.2026</span>
@@ -627,7 +725,7 @@ tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(
     <p class="sub">תמונה מלאה של ארבע הקבוצות נמצאת בטאב "חברות ציבוריות".</p>
     <div class="charts">
       <div class="box"><h4>הכנסות 2025</h4><div class="u">₪ מיליון, דוחות שנתיים</div><div id="rev"></div><div class="cap">פוקס = סכום ארבעת הרבעונים של 2025 וכוללת חו"ל ובית. 🟢</div></div>
-      <div class="box"><h4>חנויות לפי רשת</h4><div class="u">בדיווח האחרון</div><div id="posBars"></div><div class="cap">דוחות החברות, 09.2025–09.2026. אפור = ריטיילורס, שכבר בתוך פוקס. 🟢</div></div>
+      <div class="box"><h4>חנויות לפי רשת</h4><div class="u">בדיווח האחרון</div><div id="posBars"></div><div class="cap">דוחות החברות, 09.2025–09.2026. צבע לכל קבוצה: פוקס בגווני שחור (אופנה, ספורט, ללין), קסטרו-הודיס כחול, גולף סגול, דלתא ירוק. אפור בהיר = ריטיילורס, שכבר בתוך פוקס. 🟢</div></div>
     </div></section>
   <section id="m-abroad"><h3><span class="no">5</span>קנייה בחו"ל מול קנייה בישראל</h3>
     <p class="sub">אין נתון רשמי לנתח הקנייה מחו"ל. הנתונים מחברות האשראי, והאומדן לכלל השוק הוא חישוב שלי.</p>
@@ -727,7 +825,7 @@ tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:var(
     <div class="note">אין כאן ייעוץ השקעות.</div></section>
 </div>
 <footer class="foot"><div class="fcontact"><span class="cmade" lang="en" dir="ltr">Made for Assaf Shachar<sup>™</sup></span><span class="csep"></span><a class="cl" aria-label="טלפון" href="tel:+972547700732"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><bdi dir="ltr">054-7700732</bdi></a><a class="cl" aria-label="אימייל" href="mailto:ashachar17@gmail.com"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><bdi dir="ltr">ashachar17@gmail.com</bdi></a><a class="cl" aria-label="לינקדאין" id="fLinked" href="" target="_blank" rel="noopener" hidden><svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg><bdi dir="ltr">linkedin.com/in/assaf-shachar</bdi></a></div><span class="fmeta">שוק האופנה בישראל · מקורות פומביים · נכון ל-02.12.2026</span></footer>
-<!--xc-start--><div class="panel" id="panel-xc" role="tabpanel" aria-labelledby="tab-xc" hidden>
+<!--xc-start--><!--ora-done--><div class="panel" id="panel-xc" role="tabpanel" aria-labelledby="tab-xc" hidden>
 <div class="lead"><h2>האופנה תמשיך לגדול בכמות ולא במחיר, והמאבק האמיתי הוא מול האתרים הזרים</h2><p>מסקנות מהדשבורד, זוויות נסתרות, קשרים לשווקים אחרים, תחזית בשלושה תרחישים ל-2027–2029, מרשם סיכונים וסיכויים ותוכנית עבודה ל-3 שנים. התחזית והתוכנית הן אומדן ופרשנות (🟠).</p><div class="eyebrow" style="margin-top:8px">מסקנות ותחזית · 05.12.2026</div><div class="conf"><span>🟢 נתון רשמי מדווח</span><span>🟡 משני, מעוגל או מומר</span><span>🟠 אומדן או מודל</span><span>🔴 ניחוש</span></div></div>
 <nav class="xcnav" aria-label="ניווט במסקנות"><a href="#x-concl">מסקנות</a><a href="#x-hidden">זוויות נסתרות</a><a href="#x-links">קשרים לשווקים אחרים</a><a href="#x-fc">תחזית 2027–2029</a><a href="#x-risk">סיכונים וסיכויים</a><a href="#x-plan">תוכנית עבודה ל-3 שנים</a><a href="#x-gaps">פערי נתונים</a><a href="#x-audit">בדיקת נאותות</a></nav>
 <section id="x-concl"><h3>מסקנות</h3><p class="sub">עובדה עם מקור, פרשנות וסיכון.</p><div id="xc-concl"></div></section>
@@ -935,11 +1033,18 @@ const fmt=n=>Math.round(n).toLocaleString('he-IL');
 const bn=v=>{const x=v/1e9;return x>=10&&Math.abs(x-Math.round(x))<.05?x.toFixed(0):x.toFixed(1)};
 const sum=a=>a.reduce((t,x)=>t+x,0);
 const bar=(l,v,max,txt,cls)=>`<div class="row"><span>${esc(l)}</span><div class="trk"><div class="fl ${cls||''}" style="width:${(Math.max(0,v)/max*100).toFixed(1)}%"></div></div><span class="bv">${txt}</span></div>`;
+const barC=(l,v,max,txt,c)=>`<div class="row"><span><i class="cdot" style="background:${c}"></i>${esc(l)}</span><div class="trk"><div class="fl" style="width:${(Math.max(0,v)/max*100).toFixed(1)}%;background:${c}"></div></div><span class="bv">${txt}</span></div>`;
+const CO_FOX='#111110',CO_CASTRO='#306CB5',CO_DELTA='#33BF46',CO_GOLF='#AE32BC';
+const CO_REV=[CO_FOX,CO_CASTRO,CO_DELTA,CO_GOLF];
+const CO_POS=[CO_FOX,'#4A4843','#7E7B74',CO_CASTRO,CO_GOLF,CO_DELTA,'#C9C5BC'];
+const CATPAL=['#2F67B2','#E0457B','#2BA59A','#7A4FD1','#E37B12','#3FA34D','#C93A2E','#0FA3C7','#B5338A','#5B6B2F','#D4A017','#1F3F8F','#8C5A2B','#4D8F2C','#A43FBF','#0B7A75','#E06A4F','#6C7FD8'];const CATC={};const catCol=n=>CATC[n]||(CATC[n]=CATPAL[Object.keys(CATC).length%CATPAL.length]);
+const tagOf=t=>t==='mut'?' (נגזר/ישן)':t==='info'?' (מחוץ לשוק)':'';
+const PGC=[['פוקס','#111110'],['קסטרו','#306CB5'],['דלתא','#33BF46'],['גולף','#AE32BC']];const coC=n=>{n=String(n);const h=PGC.find(p=>n.indexOf(p[0])===0||n.indexOf('קבוצת '+p[0])===0);return h?h[1]:null};const coDot=n=>coC(n)?`<i class="cdot" style="background:${coC(n)}"></i>`:'';
 const tot=(l,txt,note)=>`<div class="row tot"><span>${esc(l)}</span><div></div><span class="bv"><bdi>${txt}</bdi></span></div>${note?`<div class="note" style="margin:-4px 0 6px">${note}</div>`:''}`;
 const kvRows=a=>a.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('');
 const kpiHtml=a=>a.map(k=>`<div class="kpi ${k.c}"><div class="kl">${esc(k.l)}</div><div class="kv"><bdi>${esc(k.v)}</bdi></div><div class="kn">${esc(k.n)}</div></div>`).join('');
 const divBars=(a,max)=>a.map(c=>{const w=(Math.abs(c[1])/max*100).toFixed(1);const f=`<div class="fl ${c[1]<0?'bad':'ok'}" style="width:${w}%"></div>`;
- return `<div class="row"><span>${esc(c[0])}</span><div class="dv"><div>${c[1]<0?'':f}</div><div>${c[1]<0?f:''}</div></div><span class="bv ${c[1]<0?'dn':'up'}"><bdi>${c[1]>0?'+':'−'}${Math.abs(c[1])}%</bdi></span></div>`}).join('');
+ return `<div class="row"><span><i class="cdot" style="background:${catCol(c[0])}"></i>${esc(c[0])}</span><div class="dv"><div>${c[1]<0?'':f}</div><div>${c[1]<0?f:''}</div></div><span class="bv ${c[1]<0?'dn':'up'}"><bdi>${c[1]>0?'+':'−'}${Math.abs(c[1])}%</bdi></span></div>`}).join('');
 const cls=t=>/^\+/.test(t)?'up':/^−/.test(t)?'dn':'na';
 const H5=['חברה','Q1','Q2','Q3','חנויות זהות'];
 function q26Html(){const pv=t=>{const m=String(t).replace('−','-').match(/-?[\d.]+/);return t==='—'||!m?null:+m[0]};
@@ -955,12 +1060,12 @@ function posTHtml(){return POS.map(r=>`<tr><td data-l="${HP[0]}"><b>${esc(r[0])}
 $('kpis').innerHTML=kpiHtml(KPI);
 $('share').innerHTML=SHARE.map(s=>bar(s[0],s[1],25,`<bdi class="n">${s[1]}%</bdi>`,s[2])).join('')+tot('סה"כ',sum(SHARE.map(s=>s[1]))+'%','100% = כ-₪25 מיליארד בשנה');
 $('chan').innerHTML=CHAN.map(c=>bar(c[0],c[1],70,`<bdi class="n">${c[1]}%</bdi>`,c[2])).join('')+tot('סה"כ',sum(CHAN.map(c=>c[1]))+'%','= כ-₪25 מיליארד בשנה');
-$('sizeIls').innerHTML=SIZE_ILS.map(c=>bar(c[0],c[1],13.31,`<bdi class="n">${c[1].toFixed(2)}</bdi>`,c[2])).join('')+tot('סכום השורות',sum(SIZE_ILS.map(c=>c[1])).toFixed(2),'זה לא גודל השוק: מקורות ושנים שונים, והשורות חופפות. השוק = ₪25 מיליארד 🔴')+'<div class="note">אפור = נגזר או ישן · כחול = מחוץ לשוק ה-₪25 מיליארד</div>';
-$('sizeUsd').innerHTML=SIZE_USD.map(c=>bar(c[0],c[1],500,`<bdi class="n">${c[1]}</bdi>`,c[2])).join('')+tot('סכום השורות',fmt(sum(SIZE_USD.map(c=>c[1]))),'מקורות ושנים שונים, ושורות חופפות. לא לשימוש כגודל שוק 🔴')+'<div class="note">אפור = אונליין בלבד · כחול = אקססוריז</div>';
+$('sizeIls').innerHTML=SIZE_ILS.map(c=>barC(c[0]+tagOf(c[2]),c[1],13.31,`<bdi class="n">${c[1].toFixed(2)}</bdi>`,catCol(c[0]))).join('')+tot('סכום השורות',sum(SIZE_ILS.map(c=>c[1])).toFixed(2),'זה לא גודל השוק: מקורות ושנים שונים, והשורות חופפות. השוק = ₪25 מיליארד 🔴')+'<div class="note">צבע לכל קטגוריה · (נגזר/ישן) = אומדן נגזר או נתון ישן · (מחוץ לשוק) = לא חלק מהשוק של ₪25 מיליארד</div>';
+$('sizeUsd').innerHTML=SIZE_USD.map(c=>barC(c[0]+(c[2]==='mut'?' (אונליין בלבד)':c[2]==='info'?' (אקססוריז)':''),c[1],500,`<bdi class="n">${c[1]}</bdi>`,catCol(c[0]))).join('')+tot('סכום השורות',fmt(sum(SIZE_USD.map(c=>c[1]))),'מקורות ושנים שונים, ושורות חופפות. לא לשימוש כגודל שוק 🔴')+'<div class="note">צבע לכל קטגוריה</div>';
 $('catg').innerHTML=divBars(CATG,8)+tot('כלל הענף','+3%','אחוזי צמיחה לא מתחברים לסכום. זה ממוצע הענף 🟡')+'<div class="note">ימין = צמיחה · שמאל = ירידה</div>';
-$('cato').innerHTML=CATO.map(c=>bar(c[0],c[1],30,`<bdi class="n">${c[1]}%</bdi>`,'info')+`<div class="note dnote">פרמיית סל אונליין: <bdi>${c[2]>0?'+':'−'}${Math.abs(c[2])}%</bdi></div>`).join('')+tot('כלל השוק','30%','נתח אונליין לא מתחבר לסכום. זה הנתח בכלל ההוצאה (גלובס) 🟡');
-$('rev').innerHTML=REV.map(r=>bar(r[0],r[1],7079,`<bdi class="n">${fmt(r[1])}</bdi>`)).join('')+tot('סה"כ 4 הרשתות',fmt(sum(REV.map(r=>r[1]))),'≈46% מ-₪25 מיליארד. בפועל פחות, כי פוקס כוללת חו"ל ובית 🟠');
-$('posBars').innerHTML=POS.map((r,i)=>bar(r[0],r[1],450,`<bdi class="n">${r[1]}</bdi>`,i===6?'mut':'')).join('')+tot('סה"כ 4 הקבוצות',fmt(sum(POS.slice(0,6).map(r=>r[1]))),'כולל חו"ל, ללין ודוכנים. ריטיילורס (289) כבר בתוך פוקס ולא נספרה פעמיים');
+$('cato').innerHTML=CATO.map(c=>barC(c[0],c[1],30,`<bdi class="n">${c[1]}%</bdi>`,catCol(c[0]))+`<div class="note dnote">פרמיית סל אונליין: <bdi>${c[2]>0?'+':'−'}${Math.abs(c[2])}%</bdi></div>`).join('')+tot('כלל השוק','30%','נתח אונליין לא מתחבר לסכום. זה הנתח בכלל ההוצאה (גלובס) 🟡');
+$('rev').innerHTML=REV.map((r,i)=>barC(r[0],r[1],7079,`<bdi class="n">${fmt(r[1])}</bdi>`,CO_REV[i])).join('')+tot('סה"כ 4 הרשתות',fmt(sum(REV.map(r=>r[1]))),'≈46% מ-₪25 מיליארד. בפועל פחות, כי פוקס כוללת חו"ל ובית 🟠');
+$('posBars').innerHTML=POS.map((r,i)=>barC(r[0],r[1],450,`<bdi class="n">${r[1]}</bdi>`,CO_POS[i])).join('')+tot('סה"כ 4 הקבוצות',fmt(sum(POS.slice(0,6).map(r=>r[1]))),'כולל חו"ל, ללין ודוכנים. ריטיילורס (289) כבר בתוך פוקס ולא נספרה פעמיים');
 $('abBars').innerHTML=AB.map(r=>`<div class="row"><span>${esc(r[0])}</span><div class="trk"><div class="fl" style="width:${r[1]}%"></div></div><span class="bv"><bdi class="n">${r[1]}%</bdi></span></div><div class="note dnote">חו"ל: <bdi>${100-r[1]}%</bdi></div>`).join('')+tot('סכום','לא חל','שלוש מדידות מתקופות שונות. בכל שורה ישראל + חו"ל = 100%');
 {const on=0.30,fx=0.30,v=Math.round(on*fx*100),b=Math.round(on*(1-fx)*100),c=Math.round((1-on)*100);
  $('abEst').innerHTML=bar('אתרי חו"ל',v,100,`<bdi class="n">${v}%</bdi>`,'bad')+bar('אונליין בישראל',b,100,`<bdi class="n">${b}%</bdi>`,'info')+bar('חנויות בישראל',c,100,`<bdi class="n">${c}%</bdi>`)+tot('סה"כ',(v+b+c)+'%','= כל ההוצאה על אופנה');}
@@ -1024,8 +1129,8 @@ const fm=x=>x==null?NA:fmt(x);
 const f1=x=>x==null?NA:(Math.round(x*10)/10).toLocaleString('he-IL',{minimumFractionDigits:1,maximumFractionDigits:1});
 const naRow=l=>`<div class="row"><span>${esc(l)}</span><div class="trk"></div><span class="bv na"><bdi>${NA}</bdi></span></div>`;
 const signed=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(1)+'%';
-function sBars(rows,max,fmtv,cls){return rows.map(r=>r[1]==null?naRow(r[0]):`<div class="row"><span>${esc(r[0])}</span><div class="dv"><div>${r[1]<0?'':`<div class="fl ${cls?cls(r[1]):'ok'}" style="width:${(Math.abs(r[1])/max*100).toFixed(1)}%"></div>`}</div><div>${r[1]<0?`<div class="fl bad" style="width:${(Math.abs(r[1])/max*100).toFixed(1)}%"></div>`:''}</div></div><span class="bv ${r[1]<0?'dn':'up'}"><bdi>${fmtv(r[1])}</bdi></span></div>`).join('')}
-function vBars(rows,fmtv,unitMax){const mx=unitMax||Math.max(1,...rows.map(r=>r[1]||0));return rows.map(r=>r[1]==null?naRow(r[0]):bar(r[0],r[1],mx,`<bdi class="n">${fmtv(r[1])}</bdi>`,r[2])).join('')}
+function sBars(rows,max,fmtv,cls){return rows.map(r=>r[1]==null?naRow(r[0]):`<div class="row"><span>${coDot(r[0])}${esc(r[0])}</span><div class="dv"><div>${r[1]<0?'':`<div class="fl" style="width:${(Math.abs(r[1])/max*100).toFixed(1)}%;background:${coC(r[0])||'var(--ok)'}"></div>`}</div><div>${r[1]<0?`<div class="fl bad" style="width:${(Math.abs(r[1])/max*100).toFixed(1)}%"></div>`:''}</div></div><span class="bv ${r[1]<0?'dn':'up'}"><bdi>${fmtv(r[1])}</bdi></span></div>`).join('')}
+function vBars(rows,fmtv,unitMax){const mx=unitMax||Math.max(1,...rows.map(r=>r[1]||0));return rows.map(r=>r[1]==null?naRow(r[0]):(coC(r[0])?barC(r[0],r[1],mx,`<bdi class="n">${fmtv(r[1])}</bdi>`,coC(r[0])):bar(r[0],r[1],mx,`<bdi class="n">${fmtv(r[1])}</bdi>`,r[2]))).join('')}
 const totOrNA=(l,v,fmtv,note)=>tot(l,v==null?NA:fmtv(v),v==null?'חסר נתון לפחות לקבוצה אחת בתקופה זו, ולכן אין סכום':note);
 const derMark=f=>PG.some(g=>PD.der(g.k,f))?' · * חלק מהרבעונים נגזר מסכום מצטבר מדווח':'';
 
@@ -1471,11 +1576,11 @@ function lineChart(host,cfg){
  var bg=document.createElementNS(ns,'svg'),fg=document.createElementNS(ns,'svg');
  bg.setAttribute('viewBox','0 0 '+W+' '+H);fg.setAttribute('viewBox','0 0 '+W+' '+H);bg.setAttribute('aria-hidden','true');fg.setAttribute('aria-hidden','true');
  var gp=document.createElementNS(ns,'g');gp.setAttribute('class','plot');fg.appendChild(gp);
- var ticks=Math.round((top-bot)/stp);for(var t=0;t<=ticks;t++){var v=bot+stp*t,y=Y(v);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',pl);ln.setAttribute('x2',W-pr);ln.setAttribute('y1',y);ln.setAttribute('y2',y);ln.setAttribute('stroke',Math.abs(v)<1e-9&&bot<0?'#919daf':'rgba(255,255,255,.08)');ln.setAttribute('stroke-width',Math.abs(v)<1e-9&&bot<0?1.4:1);bg.appendChild(ln);
+ var ticks=Math.round((top-bot)/stp);for(var t=0;t<=ticks;t++){var v=bot+stp*t,y=Y(v);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',pl);ln.setAttribute('x2',W-pr);ln.setAttribute('y1',y);ln.setAttribute('y2',y);ln.setAttribute('stroke',Math.abs(v)<1e-9&&bot<0?'#5E5B55':'rgba(19,18,17,.08)');ln.setAttribute('stroke-width',Math.abs(v)<1e-9&&bot<0?1.4:1);bg.appendChild(ln);
   var yl=el('div',{cls:'yl',style:'left:0;width:'+(pl-6)+'px;top:'+y+'px'},(cfg.fmt||f0)(v));host.appendChild(yl);}
  var step=Math.max(1,Math.ceil(n/(W<500?6:12)));
  cfg.labels.forEach(function(l,i){if(i%step&&i!==n-1)return;if(i===n-1&&i%step&&(n-1)%step<step*0.6)return;host.appendChild(el('div',{cls:'xl',style:'left:'+X(i)+'px'},esc(l)));});
- (cfg.events||[]).forEach(function(ev){var x=X(ev.i);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.setAttribute('y1',pt);ln.setAttribute('y2',pt+ih);ln.setAttribute('stroke','#e0b060');ln.setAttribute('stroke-dasharray','3 3');ln.setAttribute('stroke-width','1');bg.appendChild(ln);host.appendChild(el('div',{cls:'ev',style:'left:'+x+'px;top:'+(pt-2)+'px'},esc(ev.t)));});
+ (cfg.events||[]).forEach(function(ev){var x=X(ev.i);var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.setAttribute('y1',pt);ln.setAttribute('y2',pt+ih);ln.setAttribute('stroke','#D09129');ln.setAttribute('stroke-dasharray','3 3');ln.setAttribute('stroke-width','1');bg.appendChild(ln);host.appendChild(el('div',{cls:'ev',style:'left:'+x+'px;top:'+(pt-2)+'px'},esc(ev.t)));});
  var base=new Array(n).fill(0);
  cfg.series.forEach(function(s,si){if(!vis[si])return;
   var pts=[],lo=[];for(var i=0;i<n;i++){if(s.v[i]==null){pts.push(null);lo.push(null);continue;}var b=cfg.stacked?base[i]:0,v=s.v[i]+b;pts.push([X(i),Y(v)]);lo.push([X(i),Y(b)]);if(cfg.stacked)base[i]=v;}
@@ -1486,9 +1591,9 @@ function lineChart(host,cfg){
    if(sg.length===1||n<=14)sg.forEach(function(i){var c=document.createElementNS(ns,'circle');c.setAttribute('cx',pts[i][0]);c.setAttribute('cy',pts[i][1]);c.setAttribute('r','3');c.setAttribute('fill',s.c);gp.appendChild(c);});});
   if(cfg.trend&&!cfg.stacked){var tv=s.v.slice();if(cfg.trendSkipLast)tv[tv.length-1]=null;var fit=trendFit(tv);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke',s.c);tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');tl.setAttribute('stroke-opacity','.8');gp.appendChild(tl);}}
  });
- if(cfg.stacked&&cfg.trend){var tot=[];for(var i=0;i<n;i++){var s0=null;cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null)s0=(s0||0)+s.v[i];});tot.push(s0);}var fit=trendFit(tot);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke','#f1ede4');tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');gp.appendChild(tl);}}
+ if(cfg.stacked&&cfg.trend){var tot=[];for(var i=0;i<n;i++){var s0=null;cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null)s0=(s0||0)+s.v[i];});tot.push(s0);}var fit=trendFit(tot);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke','#201F1D');tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');gp.appendChild(tl);}}
  host.insertBefore(bg,host.firstChild);host.appendChild(fg);
- var cur=document.createElementNS(ns,'line');cur.setAttribute('stroke','#d2af7c');cur.setAttribute('y1',pt);cur.setAttribute('y2',pt+ih);cur.style.display='none';fg.appendChild(cur);
+ var cur=document.createElementNS(ns,'line');cur.setAttribute('stroke','#111111');cur.setAttribute('y1',pt);cur.setAttribute('y2',pt+ih);cur.style.display='none';fg.appendChild(cur);
  var hit=el('div',{cls:'hit',tabindex:'0','aria-label':'גרף: העבירו עכבר או חיצים לקריאת ערכים'}),tip=el('div',{cls:'tip'});tip.style.display='none';host.appendChild(hit);host.appendChild(tip);
  function show(i){cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.style.display='';var tot=0,h='<b>'+esc(cfg.labels[i])+'</b>',any=false;
   cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null){tot+=s.v[i];any=true;}});
@@ -1576,8 +1681,8 @@ function treemap(host,items,opts){/* treemap v2: a label shows only when it fits
  if(row.length)lay(row,x,y,w,h);
  function dark(c){var m=/^#([0-9a-f]{6})$/i.exec(String(c||'').trim());if(!m)return false;var n=parseInt(m[1],16),L=function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};return 0.2126*L(n>>16&255)+0.7152*L(n>>8&255)+0.0722*L(n&255)<0.22;}
  var rank=arr.slice();
- out.forEach(function(o,i){var k=rank.indexOf(o.it)+1;var d=el('div',{cls:'c',style:'left:'+o.x+'%;top:'+o.y+'%;width:'+o.w+'%;height:'+o.h+'%;background:'+o.it.c+';--i:'+i+(dark(o.it.c)?';color:#fff':''),title:o.it.n+': '+fmt(o.it.v)+' · '+pc(o.it.v,tot)+(o.it.tip?' · '+o.it.tip:''),'data-k':k});
-  d.innerHTML='<b>'+esc(o.it.n)+'</b><span>'+fmt(o.it.v)+' · '+pc(o.it.v,tot)+'</span><i>'+k+'</i>';host.appendChild(d);});
+ out.forEach(function(o,i){var k=rank.indexOf(o.it)+1;var d=el('div',{cls:'c',style:'left:'+o.x+'%;top:'+o.y+'%;width:'+o.w+'%;height:'+o.h+'%;background:'+o.it.c+';--i:'+i+(dark(o.it.c)?'':';color:#131211'),title:o.it.n+': '+fmt(o.it.v)+' · '+pc(o.it.v,tot)+(o.it.tip?' · '+o.it.tip:''),'data-k':k});
+  d.innerHTML='<b>'+esc(o.it.n)+'</b><span><bdi>'+fmt(o.it.v)+'</bdi> · <bdi>'+pc(o.it.v,tot)+'</bdi></span><i>'+k+'</i>';host.appendChild(d);});
  var lg=host.nextElementSibling;if(!lg||!lg.classList.contains('tm-leg')){lg=el('div',{cls:'tm-leg'});host.parentNode.insertBefore(lg,host.nextSibling);}
  function fits(e){return e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1;}
  function fit(){if(!host.clientWidth)return;var small=[];
@@ -1595,7 +1700,7 @@ function treemap(host,items,opts){/* treemap v2: a label shows only when it fits
  MV.arm(host);}
 
 /* ===================== MARKET TAB ===================== */
-function kpis(host,list){host.innerHTML='';list.forEach(function(k){host.appendChild(el('div',{cls:'kpi '+(k.cls||'')},'<div class="kl">'+k.l+'</div><div class="kv">'+k.v+'</div><div class="kn">'+k.n+'</div>'));});MV.rows(host);}
+function kpis(host,list){host.innerHTML='';list.forEach(function(k){host.appendChild(el('div',{cls:'kpi '+(k.cls||'')},'<div class="kl">'+k.l+'</div><div class="kv">'+String(k.v).replace(/^([^\d]*[\d.,]+[%×]?)\s+(\D.*)$/,'$1 <small>$2</small>')+'</div><div class="kn">'+k.n+'</div>'));});MV.rows(host);}
 
 
 var X={"lead": {"h": "האופנה תמשיך לגדול בכמות ולא במחיר, והמאבק האמיתי הוא מול האתרים הזרים", "p": "מסקנות מהדשבורד, זוויות נסתרות, קשרים לשווקים אחרים, תחזית בשלושה תרחישים ל-2027–2029, מרשם סיכונים וסיכויים ותוכנית עבודה ל-3 שנים. התחזית והתוכנית הן אומדן ופרשנות (🟠)."}, "con": [{"h": "שוק של כמות, לא של מחיר", "f": ["מדד הלבשה והנעלה ‎−38.3% מ-2015, מול מדד כללי +18% (בנק ישראל) 🟢", "הוצאה בכרטיסים על הלבשה והנעלה ₪25.9 מיליארד ב-2025, +39% מ-2019 (חישוב) 🟢"], "i": "הצרכן קונה הרבה יותר פריטים במחיר נמוך יותר. ההכנסות של הרשתות עולות רק כשהן מוסיפות שטח.", "r": "כל עלייה בעלויות (שכר דירה, שכר, שילוח) נשחקת מהמרווח, כי אי אפשר להעלות מחיר."}, {"h": "הצמיחה נקנית בחנויות חדשות", "f": ["ארבע הקבוצות הציבוריות: ₪11.4 מיליארד הכנסות ב-2025 🟢", "הצמיחה באה מחנויות חדשות ולא מחנויות זהות (הדשבורד) 🟢"], "i": "פוקס, קסטרו, דלתא וגולף גדלות בפתיחת סניפים ורכישת מותגים, לא בהגדלת מכירות לחנות.", "r": "שטח מסחר עודף כשהביקוש מאט; התחייבויות שכירות ארוכות."}, {"h": "האתר הזר הוא המתחרה", "f": ["נתח אונליין ~30% מההוצאה (גלובס) 🟡", "פטור מע\"מ ביבוא אישי חזר ל-$75 ב-01.06.2026, אחרי שתי הצעות להעלותו בוטלו 🟢"], "i": "Shein, Temu ו-ASOS מוכרים בלי מע\"מ עד $75. הרשתות המקומיות מתחרות במחיר שלא כולל מס.", "r": "החלטה פוליטית אחת על הפטור מזיזה מיליארדים בין הרשתות לאתרים."}, {"h": "ריכוזיות בינונית", "f": ["חמש הקבוצות המובילות ~58% מהשוק (גלובס) 🟡"], "i": "יש מקום לשחקנים בינוניים, אבל קנה המידה בקנייה ובלוגיסטיקה מעדיף את הגדולות.", "r": "מיזוגים נוספים יעוררו את רשות התחרות."}], "hidden": [{"h": "המחיר יורד בגלל היבוא, לא בגלל יעילות", "f": "מדד ההלבשה ‎−38% מ-2015 🟢", "i": "הוזלת המכס, השקל החזק והאתרים הזרים הורידו את המחיר. הרשתות לא בחרו בזה; הן הגיבו.", "r": "היחלשות השקל או מכס חדש יעלו מחירים מהר."}, {"h": "הקניונים הם השותף השקט", "f": "הצמיחה של הרשתות באה משטח חדש (הדשבורד) 🟢", "i": "בעלי הקניונים גובים שכר דירה ואחוז מהמחזור. הם מרוויחים מהתרחבות הרשתות גם כשהמכירות לחנות לא עולות.", "r": "ירידה בתנועה בקניונים פוגעת בשניהם."}, {"h": "האשראי של הספקים", "f": "מימון חוץ-בנקאי של ספקי אופנה (גמא של הפניקס, בדשבורד) 🟡", "i": "ספקים ויבואנים קטנים ממומנים בניכיון ובאשראי חוץ-בנקאי. רשת שמאריכה ימי תשלום מממנת את עצמה על חשבונם.", "r": "פשיטת רגל של ספק או רשת קטנה מתגלגלת בשרשרת."}, {"h": "הפער בין העשירונים", "f": "העשירון העליון מוציא פי 1.9 מהתחתון על הלבשה (חישוב, למ\"ס 2021) 🟡", "i": "הפער נמוך יחסית: אופנה היא הוצאה שכולם מוציאים. לכן מותגי מחיר (מקס, טרמינל, H&M) גדלים.", "r": "האטה בצריכה פוגעת קודם במותגים היקרים."}, {"h": "החנות היא מחסן", "f": "~70% מההוצאה עדיין בחנויות (גלובס) 🟡", "i": "הרשתות משתמשות בחנות גם כנקודת איסוף והחזרה לאונליין. זה הופך את השטח לנכס לוגיסטי.", "r": "עלויות החזרות גבוהות שוחקות את רווחיות האונליין."}, {"h": "עונה חמה, עונה קרה", "f": "מכירות ההלבשה תלויות במזג אוויר ובחגים (הדשבורד) 🟠", "i": "חורף חם או חג שזז מרבעון לרבעון משנים את הדוחות יותר מאסטרטגיה.", "r": "מלאי עונתי שלא נמכר נמכר בהנחה ומוחק את הרווח."}], "links": [{"s": "לוגיסטיקה ויבוא", "href": "logistics-imports.html", "t": "אספקה", "d": "רוב הבגדים מיובאים במכולות 🟢", "w": "עלות השילוח במחיר"}, {"s": "אלקטרוניקה ובית", "href": "home-electronics.html", "t": "רגולציה", "d": "אותו פטור יבוא אישי 🟡", "w": "אותה תחרות מחו\"ל"}, {"s": "נדל״ן", "href": "realestate.html", "t": "עלות", "d": "שכר דירה בקניונים 🟠", "w": "העלות הקבועה הגדולה"}, {"s": "תשלומים", "href": "payments.html", "t": "ביקוש", "d": "₪25.9 מיליארד בכרטיסים, 2025 🟢", "w": "מדד הביקוש החודשי"}, {"s": "אשראי חוץ-בנקאי", "href": "nonbank-credit.html", "t": "מימון", "d": "ניכיון ומימון ספקים 🟡", "w": "מי מממן את המלאי"}], "fcsub": "הוצאה בכרטיסים על הלבשה והנעלה (מיליארדי ₪) ומדד מחירי ההלבשה (2015 = 100). עד 2025 בפועל, 2026 אומדן שנתי, 2027–2029 תחזית.", "fccap": "בנק ישראל (כרטיסים, מדד המחירים)", "fc": [{"n": "הוצאה בכרטיסים על הלבשה והנעלה", "short": "הוצאה", "labels": ["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"], "v": [18.541, 15.437, 19.584, 20.9, 21.142, 24.539, 25.851, 26.885], "fy": ["2027", "2028", "2029"], "g": {"bull": [6, 5, 5], "base": [3.5, 3.5, 3.5], "bear": [-2, 1, 1]}, "histFrom": 0, "histTo": 7, "unit": "מיליארד ₪", "dec": 1, "note": "2026 (I–XI): +9.9% מול I–XI 2025, בחלקו מעבר לכרטיס. 2026 אומדן שנתי לפי הנתונים עד כה (🟡); 2027–2029 תחזית (🟠)."}, {"n": "מדד מחירי ההלבשה וההנעלה", "short": "מחיר", "labels": ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"], "v": [100.0, 99.8, 96.3, 92.5, 91.1, 85.9, 81.7, 77.8, 71.5, 69.1, 65.8, 62.51], "fy": ["2027", "2028", "2029"], "g": {"bull": [-4, -3, -3], "base": [-3, -2, -2], "bear": [0, 2, 2]}, "histFrom": 0, "histTo": 11, "unit": "נק׳", "dec": 1, "note": "2026 (ינואר–אוקטובר): 89.4 על בסיס 2024, ‎−6% מ-2025. \"חיובי\" = מחיר יורד לצרכן. 2026 אומדן שנתי לפי הנתונים עד כה (🟡); 2027–2029 תחזית (🟠)."}], "fca": [{"s": "חיובי", "a": "צריכה חזקה, שקל יציב, פטור יבוא אישי נשאר $75 בלי הרחבה", "m": "הוצאה +5–6% בשנה; הרשתות הגדולות ממשיכות לפתוח סניפים"}, {"s": "בסיס", "a": "צמיחה 3–4%; האונליין ממשיך לגדול לאט", "m": "הוצאה +3.5% בשנה; מחירים יורדים 2–3%"}, {"s": "שלילי", "a": "הרחבת הפטור או האטה בצריכה; עודף שטח מסחר", "m": "הוצאה ‎−2% ב-2027; סגירות של רשתות קטנות"}], "probs": "הסתברות (אומדן): חיובי 25% · בסיס 50% · שלילי 25% 🟠", "risk": [{"k": "סיכון", "n": "הרחבת פטור היבוא האישי", "p": 30, "i": 4, "d": "מעבר קניות לאתרים זרים", "w": "צו המע\"מ, הצבעות בכנסת"}, {"k": "סיכון", "n": "עודף שטח מסחר", "p": 40, "i": 3, "d": "הכנסה לחנות יורדת", "w": "מכירות בחנויות זהות"}, {"k": "סיכון", "n": "היחלשות השקל", "p": 30, "i": 3, "d": "מלאי יקר", "w": "שער הדולר"}, {"k": "סיכון", "n": "עונה חלשה", "p": 40, "i": 2, "d": "מלאי בהנחה", "w": "מזג אוויר, מלאי"}, {"k": "סיכון", "n": "שיבוש שילוח", "p": 25, "i": 3, "d": "עיכוב קולקציות", "w": "תעריפי מכולות"}, {"k": "סיכוי", "n": "רכישות מותגים", "p": 50, "i": 3, "d": "צמיחה ונתח", "w": "עסקאות של הקבוצות"}, {"k": "סיכוי", "n": "אונליין מקומי מהיר", "p": 55, "i": 3, "d": "משלוח באותו יום מנצח את חו\"ל", "w": "נתח אונליין של הרשתות"}, {"k": "סיכוי", "n": "מותגי מחיר", "p": 50, "i": 2, "d": "ביקוש לבגד זול", "w": "מכירות מותגי מחיר"}], "plan": [{"y": "2027", "w": "לרשתות", "a": "לעצור פתיחת סניפים חלשים ולהעביר השקעה לאונליין עם איסוף מהחנות.", "k": "מכירות לחנות זהה"}, {"y": "2027", "w": "למשקיע", "a": "להעדיף קבוצות עם מרווח גולמי יציב ונתח אונליין גדל; להיזהר מצמיחה שנשענת רק על שטח.", "k": "מרווח גולמי"}, {"y": "2028", "w": "לרשתות", "a": "לגדר שער ולקצר שרשרת אספקה (ספקים קרובים) כדי להוריד מלאי עונתי.", "k": "ימי מלאי"}, {"y": "2029", "w": "לכל המשתתפים", "a": "לבחון מחדש לפי מדיניות היבוא האישי.", "k": "נתח אונליין זר"}, {"y": "שוטף", "w": "מעקב", "a": "כל חודש: הוצאה בכרטיסים ומדד ההלבשה; כל רבעון: 4 הקבוצות.", "k": "עדכון הדשבורד"}], "gaps": [{"g": "יבוא אישי של בגדים", "w": "כמה עובר לאתרים זרים", "s": "רשות המסים, דואר ישראל"}, {"g": "מכירות לחנות זהה לכל רשת", "w": "הצמיחה האמיתית", "s": "דוחות החברות"}, {"g": "רשתות פרטיות (H&M, זארה)", "w": "נתח לא שקוף", "s": "DUNS 100"}, {"g": "מלאי והנחות", "w": "איכות הרווח", "s": "דוחות החברות"}], "audit": [{"w": "מדד ההלבשה וההוצאה בכרטיסים", "t": "נתון מדווח", "h": "בנק ישראל, דרך התמונה המחוברת", "r": "מאומת 🟢"}, {"w": "נתונים מגלובס ו-Euromonitor", "t": "משני", "h": "כפי שמופיעים בדשבורד", "r": "משני 🟡"}, {"w": "מסקנות ותוכנית", "t": "פרשנות / אומדן", "h": "מבוססות על נתוני הדשבורד ועל סדרות בנק ישראל", "r": "🟠"}]};
@@ -1616,7 +1721,7 @@ var fcK=0,selFC=new Sel(4,drawFCX);
 function projx(base,g){var o=[],v=base;g.forEach(function(x){v=v*(1+x/100);o.push(Math.round(v*10)/10);});return o;}
 function drawFCX(){var m=X.fc[fcK],n=m.labels.length,last=m.v[n-1],fy=m.fy||['2027','2028','2029'];
  var pad=function(arr){var o=[];for(var i=0;i<n-1;i++)o.push(null);o.push(last);return o.concat(arr);};
- var S=[{n:'בפועל',c:'#d9dee6',v:m.v.concat(fy.map(function(){return null;}))},{n:'תרחיש חיובי',c:'#9bd65f',v:pad(projx(last,m.g.bull))},{n:'תרחיש בסיס',c:'#9fd6f0',v:pad(projx(last,m.g.base))},{n:'תרחיש שלילי',c:'#e5566a',v:pad(projx(last,m.g.bear))}];
+ var S=[{n:'בפועל',c:'#292825',v:m.v.concat(fy.map(function(){return null;}))},{n:'תרחיש חיובי',c:'#7FC933',v:pad(projx(last,m.g.bull))},{n:'תרחיש בסיס',c:'#1E8EC3',v:pad(projx(last,m.g.base))},{n:'תרחיש שלילי',c:'#D9213B',v:pad(projx(last,m.g.bear))}];
  legend(q('xc-lgfc'),S,selFC);lineChart(q('xc-chfc'),{labels:m.labels.concat(fy),series:S,sel:selFC,noTot:true,fmt:Fx(m.axdec||0)});
  var d=m.dec==null?0:m.dec,rows=['bull','base','bear'].map(function(k,i){var p=projx(last,m.g[k]);return {n:['חיובי','בסיס','שלילי'][i],a:p[0],b:p[1],c:p[2],g:cagrx(last,p[2],3)};});
  var hist=m.histFrom!=null?cagrx(m.v[m.histFrom],m.v[m.histTo],m.histTo-m.histFrom):null;
@@ -1650,11 +1755,11 @@ function drawAllX(){if(!drawnX){drawnX=true;onResize(function(){if(!P.hidden)dra
  window.__XC={open:open,close:close};})();
 
 })();</script>
-<!--uni-start--><div class="amr-legal" role="note"><b>הבהרה משפטית.</b> האתר מציג מידע כללי בלבד ואינו נותן ייעוץ השקעות, שיווק השקעות, ייעוץ פיננסי, משפטי או מס, ואינו ממליץ לקנות, למכור או להחזיק נכס כלשהו. כל החלטה שתתקבל בעקבות עיון בנתונים היא על אחריות המשתמש בלבד. <a href="index.html#d-legal">תנאי שימוש</a></div><style id="uni-css">table.stk-h thead th{position:sticky;top:var(--stk,0);z-index:4;background:linear-gradient(var(--wash-th,rgba(255,255,255,.05)),var(--wash-th,rgba(255,255,255,.05))),var(--card,#3a4553)}
+<!--uni-start--><!--ora-done--><div class="amr-legal" role="note"><b>הבהרה משפטית.</b> האתר מציג מידע כללי בלבד ואינו נותן ייעוץ השקעות, שיווק השקעות, ייעוץ פיננסי, משפטי או מס, ואינו ממליץ לקנות, למכור או להחזיק נכס כלשהו. כל החלטה שתתקבל בעקבות עיון בנתונים היא על אחריות המשתמש בלבד. <a href="index.html#d-legal">תנאי שימוש</a></div><style id="uni-css">table.stk-h thead th{position:sticky;top:var(--stk,0);z-index:4;background:linear-gradient(var(--wash-th,rgba(19,18,17,.05)),var(--wash-th,rgba(19,18,17,.05))),var(--card,#F2F0EB)}
 @media(max-width:1000px){.mapwrap{grid-template-columns:minmax(0,1fr)!important}}
 .top.xc-tight .pill{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top.xc-tight .tab{padding-inline:8px!important}
-.sl-pub{font-size:11px;color:var(--mut,#a8b2bd);text-decoration:none;white-space:nowrap;border-bottom:1px dotted currentColor}.sl-pub:hover{color:var(--br2,#e2c692)}.cf-e{font-weight:400}
-.amr-legal{direction:rtl;text-align:right;max-width:1240px;margin:28px auto 22px;padding:12px 18px 0;border-top:1px solid var(--line,rgba(255,255,255,.14));font-size:12.5px;line-height:1.7;color:var(--mut,#a8b2bd)}.amr-legal b{color:var(--ink,#e8ecf1);font-weight:600}.amr-legal a{color:var(--br2,#e2c692)}
+.sl-pub{font-size:11px;color:var(--mut,#4E4C47);text-decoration:none;white-space:nowrap;border-bottom:1px dotted currentColor}.sl-pub:hover{color:var(--br2,#111111)}.cf-e{font-weight:400}
+.amr-legal{direction:rtl;text-align:right;max-width:1240px;margin:28px auto 22px;padding:12px 18px 0;border-top:1px solid var(--line,rgba(19,18,17,.14));font-size:12.5px;line-height:1.7;color:var(--mut,#4E4C47)}.amr-legal b{color:var(--ink,#1E1D1B);font-weight:600}.amr-legal a{color:var(--br2,#111111)}
 .top h1{font-size:16px!important;line-height:1.2!important}
 main section h3{line-height:1.3!important}
 .tab{font-size:13px!important;line-height:1.55!important}
@@ -1694,5 +1799,88 @@ const run=()=>{document.querySelectorAll(SEL).forEach(c=>{let it=[...c.querySele
 let q=0;const sched=()=>{clearTimeout(q);q=setTimeout(run,250)};
 (document.readyState==='loading'?addEventListener('DOMContentLoaded',()=>setTimeout(run,600)):setTimeout(run,600));
 try{new MutationObserver(sched).observe(document.body,{childList:true,subtree:true})}catch(e){}})();
-</script><!--uni-end--></body>
+</script><!--uni-end--><!--ora-js--><script>(()=>{const H=document.documentElement,B=document.getElementById('amrDark');
+const RX=/(\p{Extended_Pictographic}️?)/u,SKIP=/^(SCRIPT|STYLE|TEXTAREA|TITLE|NOSCRIPT)$/;let mo=null;
+function wrap(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||SKIP.test(p.nodeName)||p.closest&&(p.closest('.emo')||p.closest('svg')))return 2;return RX.test(n.nodeValue)?1:2}});const L=[];while(w.nextNode())L.push(w.currentNode);
+L.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(RX).forEach((t,i)=>{if(!t)return;if(i%2){const s=document.createElement('span');s.className='emo';s.textContent=t;f.appendChild(s)}else f.appendChild(document.createTextNode(t))});n.parentNode.replaceChild(f,n)})}
+function on(){wrap(document.body);if(!mo){mo=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)wrap(n);else if(n.nodeType===3&&n.parentNode)wrap(n.parentNode)})));mo.observe(document.body,{childList:true,subtree:true})}}
+H.classList.remove('dark');
+function units(){document.querySelectorAll('.kv:not([data-u])').forEach(k=>{k.dataset.u=1;if(k.querySelector('small'))return;const t=k.lastChild;if(!t||t.nodeType!==3)return;const m=t.nodeValue.match(/^(.*?)(\s+)([^\d]+)$/);if(!m||!/\d/.test(k.textContent.slice(0,k.textContent.length-m[3].length)))return;t.nodeValue=m[1]+m[2];const s=document.createElement('small');s.textContent=m[3].trim();k.appendChild(s)})}
+units();let ut=0;new MutationObserver(()=>{clearTimeout(ut);ut=setTimeout(units,60)}).observe(document.body,{childList:true,subtree:true});
+const hp=document.querySelector('.hb-page');if(hp){const f=()=>H.style.setProperty('--hbh',hp.offsetHeight+'px');f();addEventListener('resize',f)}
+})();</script><!--/ora-js--><script id="sector-board-js">(()=>{const D=[...document.querySelectorAll('nav.sector.sbd details')];if(!D.length)return;D.forEach(d=>{d.open=false});document.querySelectorAll('nav.sector.sbd a[href]').forEach(x=>x.addEventListener('click',()=>{D.forEach(d=>d.open=false)}));const b=document.querySelector('nav.sector.sbd .tg');const lab=()=>{if(b)b.textContent=D.every(d=>d.open)?'סגור הכול':'פתח הכול'};lab();D.forEach(d=>d.addEventListener('toggle',lab));if(b)b.addEventListener('click',()=>{const o=!D.every(d=>d.open);D.forEach(d=>d.open=o);lab()})})();</script><script id="row-colors">(()=>{const PAL=['#2F67B2','#E0457B','#2BA59A','#7A4FD1','#E37B12','#3FA34D','#C93A2E','#0FA3C7','#B5338A','#5B6B2F','#D4A017','#1F3F8F','#8C5A2B','#4D8F2C','#A43FBF','#0B7A75','#E06A4F','#6C7FD8'];const M=new Map();const col=n=>{if(!M.has(n))M.set(n,PAL[M.size%PAL.length]);return M.get(n)};
+const run=()=>{document.querySelectorAll('.row>span>.cdot:not([data-rc])').forEach(d=>{const n=(d.parentElement.textContent||'').replace(/\(.*?\)/g,'').trim();const c=d.style.background;if(n&&c&&!M.has(n))M.set(n,c)});const groups=new Map();document.querySelectorAll('.row').forEach(r=>{if(r.classList.contains('tot'))return;const f=r.querySelector(':scope>.trk>.fl');if(!f||r.querySelector('.dv')||f.children.length||f.classList.contains('stk')||r.classList.contains('mrow'))return;const p=r.parentElement;if(!groups.has(p))groups.set(p,[]);groups.get(p).push([r,f])});
+groups.forEach(list=>{if(list.length<2)return;if(list.some(([r,f])=>f.dataset.rc==='1'))return;if(list.some(([r,f])=>/\b(ok|bad)\b/.test(f.className)))return;const K=([r,f])=>getComputedStyle(f).backgroundColor;const cnt={};list.forEach(x=>{const k=K(x);cnt[k]=(cnt[k]||0)+1});const top=Object.keys(cnt).sort((p,q)=>cnt[q]-cnt[p])[0];if(cnt[top]<2)return;list=list.filter(x=>K(x)===top);
+list.forEach(([r,f])=>{const s=r.querySelector(':scope>span');const n=(s&&s.textContent||'').replace(/\(.*?\)/g,'').trim();if(!n)return;const c=col(n);f.style.background=c;f.dataset.rc='1';if(s&&!s.querySelector('.cdot')){const i=document.createElement('i');i.className='cdot';i.dataset.rc='1';i.style.cssText='display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:middle;background:'+c;s.prepend(i)}})})};
+let t=0;const sched=()=>{clearTimeout(t);t=setTimeout(run,120)};if(document.readyState!=='loading')sched();else addEventListener('DOMContentLoaded',sched);addEventListener('load',sched);try{new MutationObserver(sched).observe(document.body,{childList:true,subtree:true})}catch(e){}})();</script><style id="perbar-pin">.perstatic-b{display:inline-block;margin-inline-start:10px;padding:1px 8px;border:1px solid #DAD7CE;border-radius:999px;font:11px 'IBM Plex Mono','Heebo',monospace;color:#4E4C47;vertical-align:middle}.pertoast{position:fixed;left:12px;bottom:76px;z-index:8;padding:6px 10px;background:#111110;color:#F7F6F2;border-radius:8px;font-size:12.5px;opacity:0;transition:opacity .25s;pointer-events:none}.pertoast.on{opacity:1}.perbar.pin{background:#F7F6F2!important;position:sticky!important;top:var(--hdrH,60px)!important;z-index:4;box-shadow:0 6px 14px -10px rgba(17,17,16,.35)}.perbar.cmp{padding:4px 8px!important;gap:4px!important;margin-top:8px!important}.perbar.cmp .chip{padding:2px 8px!important;font-size:12px!important;min-height:0!important}.perbar.cmp .lgh,.perbar.pin .lgh,.perbar.cmp .mlab,.perbar.cmp .plab,.perbar.cmp .psep{display:none!important}
+.perbar{position:static!important}.perflt{position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:14px;top:auto;z-index:7;display:none;flex-wrap:nowrap;gap:4px;align-items:center;max-width:calc(100vw - 24px);overflow:hidden;padding:5px 8px;background:#F7F6F2;border:1px solid #111110;border-radius:999px;box-shadow:0 8px 24px -10px rgba(17,17,16,.35)}.perflt.on{display:flex}.perflt .pflab{font-size:11.5px;color:#4E4C47;padding-inline:2px 4px}.perflt button{padding:2px 9px!important;font-size:12px!important;min-height:0!important;white-space:nowrap}@media(max-width:560px){.perflt{left:12px;right:12px;transform:none;flex-wrap:wrap;border-radius:12px;justify-content:center}}</style><script id="perbar-pin-js">(()=>{const RX=/^\s*(20\d\d|Q[1-4]|H[12]|מתחילת|YTD)/;const isPer=b=>RX.test(b.textContent);
+const PS=[...document.querySelectorAll('.perbar')].filter(p=>[...p.querySelectorAll('button')].some(isPer));if(!PS.length)return;const T=document.querySelector('.top');
+const toast=m=>{let t=document.querySelector('.pertoast');if(!t){t=document.createElement('div');t.className='pertoast';t.setAttribute('aria-live','polite');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)};
+document.querySelectorAll('section').forEach(sec=>{if(/לא משתנה עם בורר התקופה/.test(sec.textContent)){const h=sec.querySelector('h3');if(h&&!h.querySelector('.perstatic-b')){const b=document.createElement('span');b.className='perstatic-b';b.textContent='לא תלוי בתקופה';h.appendChild(b)}}});
+const tb=()=>T&&/sticky|fixed/.test(getComputedStyle(T).position)?T.getBoundingClientRect().bottom:0;
+const fh=()=>0;
+const setSM=()=>document.documentElement.style.setProperty('--dockSM',Math.round(tb()+fh()+8)+'px');
+if(!document.getElementById('dock-sm-css')){const st=document.createElement('style');st.id='dock-sm-css';st.textContent='section[id],[id^=s-],[id^=p-]{scroll-margin-top:var(--dockSM,0px)}';document.head.appendChild(st)}
+const all=PS.map(P=>{P.classList.remove('pin','cmp');const F=document.createElement('div');F.className='perflt';F.setAttribute('role','group');F.setAttribute('aria-label','תקופה');document.body.appendChild(F);
+ const sync=()=>{F.innerHTML='<span class="pflab">תקופה</span>';[...P.querySelectorAll('button')].filter(isPer).forEach((b,i)=>{const c=b.cloneNode(true);c.removeAttribute('id');c.dataset.pfi=i;F.appendChild(c)})};
+ F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=[...P.querySelectorAll('button')].filter(isPer)[+b.dataset.pfi];if(o)o.click();setTimeout(()=>toast('עודכן: '+b.textContent.trim()),120)});
+ sync();new MutationObserver(()=>{clearTimeout(F._t);F._t=setTimeout(sync,30)}).observe(P,{childList:true,subtree:true,attributes:true,attributeFilter:['class','aria-pressed','aria-selected']});
+ const vis=()=>{const on=P.offsetParent!==null&&P.getBoundingClientRect().bottom<tb()+4;F.classList.toggle('on',on)};
+ return vis});
+const vis=()=>{all.forEach(v=>v());setSM()};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('nav.lk a[href^="#"],nav a[href^="#"]');if(!a)return;const el=document.querySelector(a.getAttribute('href'));if(!el)return;let last=-1,n=0;const chk=()=>{n++;if(scrollY!==last&&n<30){last=scrollY;setTimeout(chk,120);return}vis();const want=tb()+8+fh();const d=el.getBoundingClientRect().top-want;if(Math.abs(d)>12){const mx=document.documentElement.scrollHeight-innerHeight;scrollTo({top:Math.min(mx,Math.max(0,scrollY+d)),behavior:'auto'})}};setTimeout(chk,150)});
+addEventListener('resize',vis);addEventListener('scroll',vis,{passive:true});document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[role=tab],.tab'))setTimeout(vis,60)});
+if(document.readyState!=='loading')setTimeout(vis,50);else addEventListener('DOMContentLoaded',()=>setTimeout(vis,50));addEventListener('load',vis)})();
+</script><script id="mvr-guard">(()=>{if(!('IntersectionObserver' in window))return;const seen=new WeakSet();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;setTimeout(()=>{if(!el.classList.contains('in')){el.classList.add('in');el.style.opacity='';}},1200);io.unobserve(el)}}),{rootMargin:'0px 0px -5% 0px'});
+const scan=()=>document.querySelectorAll('.mvr:not(.in),.mvb:not(.in),.mvt:not(.in),.mvm:not(.in),.mvp:not(.in),.mvs:not(.in),.mvw:not(.in),.mvd:not(.in)').forEach(el=>{if(!seen.has(el)){seen.add(el);io.observe(el)}});let t=0;const sch=()=>{clearTimeout(t);t=setTimeout(scan,250)};
+if(document.readyState!=='loading')sch();else addEventListener('DOMContentLoaded',sch);addEventListener('load',sch);try{new MutationObserver(sch).observe(document.body,{childList:true,subtree:true})}catch(e){}})();</script><style id="num-colors">table td,table th,.dnl li,.dnl li .dll,.dnl li b,.skf li,.skf li b{color:#111110!important}table td small,table td .sub,.dnl li small{color:#4E4C47!important}table td.pc-neg,table td.pc-neg *,.pc-neg{color:#C44024!important}table td.pc-pos,table td.pc-pos *,.pc-pos{color:#23803A!important}</style>
+<script id="num-colors-js">(()=>{const NEG=/^\s*[−\-–]\s?\d[\d.,]*\s?%\s*$/,POS=/^\s*\+\s?\d[\d.,]*\s?%\s*$/;const run=()=>{document.querySelectorAll('table td').forEach(td=>{const t=td.textContent;td.classList.toggle('pc-neg',NEG.test(t));td.classList.toggle('pc-pos',POS.test(t))});document.querySelectorAll('table td bdi,table td span').forEach(e=>{if(e.children.length)return;const t=e.textContent;if(NEG.test(t))e.classList.add('pc-neg');else if(POS.test(t))e.classList.add('pc-pos')})};let h=0;const s=()=>{clearTimeout(h);h=setTimeout(run,300)};if(document.readyState!=='loading')s();else addEventListener('DOMContentLoaded',s);addEventListener('load',s);try{new MutationObserver(m=>{if(m.some(x=>x.type==='childList'))s()}).observe(document.body,{childList:true,subtree:true})}catch(e){}})();</script><style id="lk-on">nav.lk a.on{background:#111110!important;border-color:#111110!important;color:#FFFFFF!important}nav.lk a.on *{color:#FFFFFF!important}nav.lk a.on i{background:#FFFFFF!important;color:#111110!important;border-radius:999px!important;min-width:18px;height:18px;display:inline-grid!important;place-items:center;padding:0 4px!important;font-style:normal;line-height:1}</style><style id="tmleg-fix">.tm-leg button{grid-template-columns:12px 24px minmax(0,1fr)!important;grid-template-areas:"i n b" "i n s";align-items:start!important;row-gap:1px!important;height:auto!important}.tm-leg button i{grid-area:i;margin-top:3px}.tm-leg button em{grid-area:n}.tm-leg button b{grid-area:b;min-width:0;overflow-wrap:anywhere}.tm-leg button span{grid-area:s;white-space:normal!important;min-width:0;overflow-wrap:anywhere;font-size:12px}</style><style id="fnref-css">sup.fn{color:#2F5FD0!important;background:#E9EFFC;border-radius:4px;padding:0 4px;margin-inline-start:4px;font-size:10px!important;font-weight:600;line-height:1.4;vertical-align:super;font-variant-numeric:lining-nums}.fnl li::marker{color:#2F5FD0;font-weight:600}</style><style id="locper-css">.locflt{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:7;display:none;gap:4px;align-items:center;max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center;padding:5px 8px;background:#F7F6F2;border:1px solid #111110;border-radius:999px;box-shadow:0 8px 24px -10px rgba(17,17,16,.35);direction:rtl}.locflt.on{display:flex}.locflt .lflab{font-size:11.5px;color:#4E4C47;padding-inline:2px 6px;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.locflt button{font:inherit;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #DAD7CE;background:#fff;color:#111110;cursor:pointer;white-space:nowrap}.locflt button.act{background:#111110;color:#fff;border-color:#111110}@media(max-width:560px){.locflt{border-radius:12px;left:12px;right:12px;transform:none}}</style><script id="locper-flt">(()=>{const RX=/^\s*(20\d\d|Q[1-4]\s*20\d\d|Q[1-4]|H[12]|כל השנים|הכול)\s*$/;const PR=/^\s*(20\d\d|Q[1-4])/;
+const T=document.querySelector('.top');const F=document.createElement('div');F.className='locflt';F.setAttribute('role','group');F.setAttribute('aria-label','תקופה לגרף');document.body.appendChild(F);let cur=null;
+const groups=()=>{const s=new Set();document.querySelectorAll('button').forEach(b=>{const p=b.parentElement;if(!p||s.has(p))return;if(p.closest('.perbar,.perflt,.segflt,.locflt,#seg-per,nav,.sbd,#top,header'))return;const bs=[...p.querySelectorAll(':scope>button')];if(bs.filter(x=>PR.test(x.textContent)).length>=2&&bs.filter(x=>PR.test(x.textContent)||/^\s*(כל השנים|הכול|הכל)/.test(x.textContent)).length>=bs.length*0.8)s.add(p)});return [...s]};
+let G=[];const on=b=>b.getAttribute('aria-pressed')==='true'||b.getAttribute('aria-selected')==='true'||/(^|\s)(on|act|active|sel|is-on)(\s|$)/.test(b.className);
+const title=g=>{const sec=g.closest('section,.box');const h=sec&&sec.querySelector('h3,h4');return h?h.textContent.trim().replace(/^\d+\s*/,''):''};
+const draw=g=>{F.innerHTML='<span class="lflab">'+title(g).replace(/[<>&]/g,'')+'</span>';[...g.querySelectorAll(':scope>button')].forEach((b,i)=>{const c=document.createElement('button');c.type='button';c.textContent=b.textContent.trim();if(on(b))c.className='act';c.dataset.i=i;F.appendChild(c)})};
+F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;const o=cur.querySelectorAll(':scope>button')[+b.dataset.i];if(o){o.click();setTimeout(()=>draw(cur),60)}});
+const tb=()=>T&&/sticky|fixed/.test(getComputedStyle(T).position)?T.getBoundingClientRect().bottom:0;
+const vis=()=>{const t=tb(),H=innerHeight;let pick=null;for(const g of G){if(!g.offsetParent)continue;const r=g.getBoundingClientRect();if(r.bottom>=t+4)continue;const sec=g.closest('section')||g.parentElement;const sr=sec.getBoundingClientRect();if(sr.bottom>H*0.35)pick=g}
+ if(pick!==cur){cur=pick;if(cur)draw(cur)}F.classList.toggle('on',!!cur);const other=document.querySelector('.perflt.on,.segflt.on');F.style.bottom=other?(other.getBoundingClientRect().height+22)+'px':'14px'};
+const init=()=>{G=groups();vis()};addEventListener('scroll',vis,{passive:true});addEventListener('resize',vis);document.addEventListener('click',e=>{if(!F.contains(e.target))setTimeout(()=>{if(cur)draw(cur);vis()},80)});
+if(document.readyState==='complete')setTimeout(init,600);else addEventListener('load',()=>setTimeout(init,600));setTimeout(init,2500)})();</script><script id="amr-fix-1209">(()=>{
+const PAL=['#1F5FBF','#E8590C','#2B9E44','#C92A2A','#7048E8','#C2DD3C','#3CDDDD','#DD3CA7','#571D63','#63571D','#6BBB1B','#3CDD8C','#1D5763','#361BBB','#A11BBB','#1D631D'];
+const parse=c=>{if(!c)return null;let m=c.match(/^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)/);if(m)return [m[1]*255,m[2]*255,m[3]*255,m[4]===undefined?1:+m[4]];m=c.match(/^#([0-9a-f]{6})$/i);if(m){const n=parseInt(m[1],16);return [n>>16&255,n>>8&255,n&255,1]}m=c.match(/[\d.]+/g);if(!m||m.length<3)return null;return [+m[0],+m[1],+m[2],m.length>3?+m[3]:1]};
+const key=a=>a?Math.round(a[0])+','+Math.round(a[1])+','+Math.round(a[2]):'';
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+const L=a=>{const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return 0.2126*f(a[0])+0.7152*f(a[1])+0.0722*f(a[2])};
+const cr=(x,y)=>(Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);
+const grey=a=>Math.max(a[0],a[1],a[2])-Math.min(a[0],a[1],a[2])<18;
+/* 1. distinct series colours: remap a close colour inside the chart's own box */
+const MAPS=new Map();
+function legends(){const gs=new Set();document.querySelectorAll('i,.cdot,.sw').forEach(i=>{const r=i.getBoundingClientRect();if(!i.offsetParent||r.width<5||r.width>20||i.closest('nav.sector,.perflt,.segflt,.locflt'))return;const p=i.parentElement&&i.parentElement.parentElement;if(p)gs.add(p)});return gs}
+function planMaps(){legends().forEach(g=>{const sc=g.closest('.box,.card,section')||g.closest('.panel,[id^=p-],[id^=panel],main');if(!sc)return;const items=[...g.querySelectorAll(':scope>*>i,:scope>*>.cdot,:scope>*>.sw')].filter(i=>i.offsetParent&&!/מגמה/.test(i.parentElement.textContent)).map(i=>parse(getComputedStyle(i).backgroundColor)).filter(a=>a&&a[3]>0.5&&!(a[0]>230&&a[1]>230&&a[2]>230));
+ if(items.length<2)return;if(g.dataset.amrPlan)return;g.dataset.amrPlan='1';const m=MAPS.get(sc)||{};const used=items.map(a=>m[key(a)]?parse(m[key(a)]):a);
+ for(let j=1;j<used.length;j++){for(let k=0;k<j;k++){if(dist(used[j],used[k])<60){let best=null,bd=0;PAL.forEach(h=>{const c=parse(h);const md=Math.min(...used.filter((_,x)=>x!==j).map(u=>dist(u,c)));if(md>bd){bd=md;best=h}});if(best&&bd>=60){m[key(items[j])]=best;used[j]=parse(best)}break}}}
+ if(Object.keys(m).length)MAPS.set(sc,m)})}
+function applyMaps(){MAPS.forEach((m,sc)=>{sc.querySelectorAll('*').forEach(e=>{const cs=getComputedStyle(e);[['backgroundColor','background-color'],['fill','fill'],['stroke','stroke'],['borderLeftColor','border-color']].forEach(([p,css])=>{const v=cs[p];if(!v||v==='none')return;const k=key(parse(v));if(m[k]){if(css==='border-color'&&cs.borderLeftWidth==='0px'&&cs.borderTopWidth==='0px')return;e.style.setProperty(css,m[k],'important')}})})})}
+/* 2. readable text on coloured tiles: dark text on light fills, white on dark */
+function bgOf(e){while(e&&e.nodeType===1){const a=parse(getComputedStyle(e).backgroundColor);if(a&&a[3]>=0.5)return a;e=e.parentElement}return null}
+const SEEN=new WeakMap();function fixText(){document.querySelectorAll('body *').forEach(e=>{if(!e.offsetParent||e.closest('svg,nav.sector'))return;if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim().length>0))return;const bg=bgOf(e);const tx=e.textContent+'|'+key(bg);if(SEEN.get(e)===tx)return;SEEN.set(e,tx);const cs=getComputedStyle(e);const fg=parse(cs.color);if(!fg||fg[3]<0.5)return;if(!bg||grey(bg))return;const lb=L(bg);if(cr(L(fg),lb)>=3)return;e.style.setProperty('color',cr(0.0056,lb)>=cr(1,lb)?'#111110':'#FFFFFF','important')})}
+/* 3. tables without a total: change since the first year, a 100% check, or a one-line reason */
+const num=t=>{t=(t||'').split('\n')[0].replace(/[\u200e\u200f\u2066-\u2069₪,\s]/g,'').replace(/[−–]/g,'-');const m=t.match(/^[+-]?\d+(\.\d+)?%?/);return m?{v:parseFloat(m[0]),p:/%$/.test(m[0])}:null};
+const f1=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1);
+function totals(){document.querySelectorAll('main table, .panel table, section table').forEach(t=>{if(t.dataset.amrTot)return;const rows=[...t.querySelectorAll('tbody tr')].filter(r=>!r.classList.contains('tot'));if(rows.length<3)return;if(t.querySelector('tfoot,tr.tot,tr.amr-tot,tr.total'))return;const last=rows[rows.length-1].innerText;if(/סה.?כ|^סך|ממוצע|יחד/.test(last.trim()))return;
+ const nc=Math.max(...rows.map(r=>r.cells.length));const first=rows.map(r=>(r.cells[0]&&r.cells[0].innerText||'').trim());const isYear=first.filter(x=>/^(סוף\s*)?(19|20)\d\d/.test(x)||/^\d{1,2}\.(19|20)\d\d/.test(x)).length>=rows.length-1;
+ const tf=document.createElement('tfoot');const tr=document.createElement('tr');tr.className='tot amr-tot';tf.appendChild(tr);let why='';
+ if(isYear){const td0=document.createElement('td');td0.innerHTML='שינוי מתחילת התקופה<span class="why">'+first[0]+'→'+first[first.length-1]+'. סכום של שנים אינו נתון בעל משמעות, ולכן מוצג השינוי</span>';tr.appendChild(td0);
+  for(let c=1;c<nc;c++){const td=document.createElement('td');td.className='num';const vals=rows.map(r=>r.cells[c]?num(r.cells[c].innerText):null).filter(Boolean);if(vals.length>=2){const a=vals[0],b=vals[vals.length-1];td.textContent=a.p||b.p?f1(b.v-a.v)+' נק׳':(a.v!==0?f1((b.v/a.v-1)*100)+'%':'—')}else td.textContent='—';tr.appendChild(td)}}
+ else{const pc=[];for(let c=1;c<nc;c++){const vals=rows.map(r=>r.cells[c]?num(r.cells[c].innerText):null);if(vals.every(v=>v&&v.p)){const s=vals.reduce((x,v)=>x+v.v,0);pc.push([c,s])}}
+  if(pc.length&&pc.every(([c,s])=>s>95&&s<105)){const td0=document.createElement('td');td0.textContent='סה"כ';tr.appendChild(td0);for(let c=1;c<nc;c++){const td=document.createElement('td');td.className='num';const h=pc.find(x=>x[0]===c);td.textContent=h?h[1].toFixed(1)+'%':'';tr.appendChild(td)}}
+  else{const td0=document.createElement('td');td0.colSpan=nc;td0.innerHTML='אין שורת סכום<span class="why">כל שורה היא מדד או מחיר נפרד, ולכן חיבור ביניהן אינו נתון בעל משמעות</span>';tr.appendChild(td0)}}
+ t.appendChild(tf);t.dataset.amrTot='1'})}
+let tm=0;const run=()=>{try{totals();planMaps();applyMaps();fixText()}catch(e){}};
+const sched=()=>{clearTimeout(tm);tm=setTimeout(run,350)};
+if(document.readyState==='complete')setTimeout(run,800);else addEventListener('load',()=>setTimeout(run,800));
+setTimeout(run,3000);document.addEventListener('click',()=>setTimeout(run,500));addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(run,600)},{passive:true});
+try{new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&!n.closest?.('tfoot'))))sched()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+})();
+</script><style id="amr-fix-1209-css">tfoot tr.amr-tot td .why{display:block;font-weight:400;font-size:11px;color:#4E4C47}tfoot tr.amr-tot td{font-weight:700;border-top:1px solid #111110}</style><!--ora-add--><style id="ora-add">.hb .hb-fx{font-family:"IBM Plex Mono","Heebo",ui-monospace,monospace;font-size:11.5px;color:var(--mut,#6B6860)!important;white-space:nowrap;margin-inline-start:auto;text-decoration:none}.hb .hb-fx:hover{text-decoration:underline}@media(max-width:700px){.hb .hb-fx{display:none}}@media(max-width:1300px){.hb-in .hb-fx{display:none}}</style><script id="ora-add-js">(()=>{const hb=document.querySelector('.hb');if(hb&&!hb.querySelector('.hb-fx')){const a=document.createElement('a');a.className='hb-fx';a.href='https://www.boi.org.il/roles/markets/exchangerates/usdollar/';a.target='_blank';a.rel='noopener';a.title='שער יציג של בנק ישראל';a.textContent='דולר יציג 3.2690 · 08.12.2026';const br=hb.querySelector('.hb-brand');if(br)br.after(a);else hb.appendChild(a)}const refit=()=>document.querySelectorAll('#tree,.tm').forEach(h=>{if(h.id!=='tree'&&!h.querySelector(':scope>.c'))return;h.style.width='calc(100% - 1px)';requestAnimationFrame(()=>{h.style.width=''})});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(refit,50));const tp=document.querySelector('.top');if(tp&&window.ResizeObserver){let th=tp.offsetHeight,tt=0;new ResizeObserver(()=>{if(tp.offsetHeight!==th){th=tp.offsetHeight;clearTimeout(tt);tt=setTimeout(()=>dispatchEvent(new Event('resize')),30)}}).observe(tp)}})();</script><!--/ora-add--><style id="sbd-swatch">nav.sector.sbd a[href] i{width:9px!important;height:9px!important;min-width:9px;border-radius:50%!important;flex:0 0 9px}nav.sector.sbd a[href="fashion.html"] i{background:rgb(174, 50, 188)!important}nav.sector.sbd a[href="food.html"] i{background:rgb(51, 191, 70)!important}nav.sector.sbd a[href="general-retail.html"] i{background:rgb(245, 179, 13)!important}nav.sector.sbd a[href="restaurants.html"] i{background:rgb(227, 123, 18)!important}nav.sector.sbd a[href="home-electronics.html"] i{background:rgb(10, 55, 232)!important}nav.sector.sbd a[href="entertainment.html"] i{background:rgb(212, 46, 127)!important}nav.sector.sbd a[href="tourism.html"] i{background:rgb(201, 171, 38)!important}nav.sector.sbd a[href="wholesale.html"] i{background:rgb(52, 196, 97)!important}nav.sector.sbd a[href="banks.html"] i{background:rgb(48, 108, 181)!important}nav.sector.sbd a[href="insurance.html"] i{background:rgb(220, 36, 22)!important}nav.sector.sbd a[href="capital-markets.html"] i{background:rgb(46, 134, 171)!important}nav.sector.sbd a[href="nonbank-credit.html"] i{background:rgb(212, 160, 23)!important}nav.sector.sbd a[href="realestate.html"] i{background:rgb(33, 132, 209)!important}nav.sector.sbd a[href="construction.html"] i{background:rgb(220, 105, 39)!important}nav.sector.sbd a[href="manufacturing.html"] i{background:rgb(177, 97, 47)!important}nav.sector.sbd a[href="food-producers.html"] i{background:rgb(128, 185, 24)!important}nav.sector.sbd a[href="defense.html"] i{background:rgb(91, 107, 47)!important}nav.sector.sbd a[href="hitech.html"] i{background:rgb(9, 174, 207)!important}nav.sector.sbd a[href="transport.html"] i{background:rgb(111, 24, 233)!important}nav.sector.sbd a[href="cars.html"] i{background:rgb(54, 202, 182)!important}nav.sector.sbd a[href="logistics-imports.html"] i{background:rgb(202, 97, 55)!important}nav.sector.sbd a[href="energy.html"] i{background:rgb(181, 101, 29)!important}nav.sector.sbd a[href="water.html"] i{background:rgb(9, 211, 159)!important}nav.sector.sbd a[href="telecom.html"] i{background:rgb(131, 195, 46)!important}nav.sector.sbd a[href="media.html"] i{background:rgb(245, 10, 111)!important}nav.sector.sbd a[href="business-services.html"] i{background:rgb(115, 54, 202)!important}nav.sector.sbd a[href="government.html"] i{background:rgb(96, 93, 87)!important}nav.sector.sbd a[href="state-revenue.html"] i{background:rgb(227, 32, 46)!important}nav.sector.sbd a[href="education.html"] i{background:rgb(10, 221, 245)!important}nav.sector.sbd a[href="health.html"] i{background:rgb(116, 58, 203)!important}nav.sector.sbd a[href="payments.html"] i{background:rgb(210, 19, 110)!important}</style></body>
 </html>
