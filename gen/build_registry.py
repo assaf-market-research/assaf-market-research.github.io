@@ -46,6 +46,7 @@ def family(t, cat, dq, url=''):
     if re.search(r'Bizportal', t) and re.search(r'טבלאות הדוחות|capitalmarket/quote/reports', t + ' ' + (url or '')): return 'company'
     # a newspaper writing about a company's results is press, not a filing (lesson 09.12.2026)
     if re.search(PRESS, C.first_seg(t).strip()) and not re.search(r'maya\.tase', url or ''): return 'press'
+    if re.search(r'אין API', t): return {'gov': 'gov', 'res': 'research'}.get(cat, 'gov')
     if dq == 'api' or re.search(r'\bAPI\b|SDMX|data\.gov\.il|CKAN|api\.cbs|apis\.cbs', t): return 'api'
     if cat == 'co': return 'company'
     if re.search(r'/news/|/article/|/articles/', url or '') and not re.search(r'capitalmarket/quote/reports|maya\.tase', url or ''):
@@ -110,7 +111,33 @@ def due(fam, cad, tr, checked):
 CHECKED_TODAY = [r'PS\b', r'NA\b', r'DEBT_AGG', r'\bPRI\b', r'LBM', r'INSINV', r'EXR', r'\bMF\b', r'\bBR\b', r'BOP', r'ZAHAV', r'MASAV',
                  r'CHEQUES', r'CARDS', r'ATM', r'BKN', r'BIR_MRTG', r'api\.cbs\.gov\.il', r'גמל-נט|פנסיה-נט|ביטוח-נט', r'תאונות דרכים',
                  r'דוחות מבוקרים של הרשויות', r'כלי רכב חדשים העולים', r'קרסו']
-BROKEN = {r'apis\.cbs\.gov\.il': 'אין מזהי סדרה שמורים', r'BFR_99': 'קריאת CSV חלקית', r'HNP': 'אינו זרם בבנק ישראל (404)', r'ECON_IND': 'הסדרה נעצרה במקור (03.2026)'}
+# fixed in phase 2 (09.12.2026): BFR_99 reads whole with a real CSV parser; CBS series ids saved in gen/api_series.json;
+# HNP is not a BoI flow (label only). Live status of every API source now comes from gen/fetch_compare.json.
+BROKEN = {}
+
+FETCH = {}
+_fc = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fetch_compare.json')
+_fs = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'api_series.json')
+if os.path.exists(_fc) and os.path.exists(_fs):
+    _reg = {s['id']: s.get('registry', []) for s in json.load(open(_fs, encoding='utf8'))['series']}
+    _run = json.load(open(_fc, encoding='utf8'))
+    _day = (_run.get('ran_at') or '')[:10]
+    _day = '.'.join(reversed(_day.split('-'))) if _day else ''
+    _rank = {'fail': 0, 'stopped': 1, 'new': 2, 'changed': 3, 'unknown': 4, 'current': 5}
+    for _r in _run['rows']:
+        for _rid in _reg.get(_r['id'], []):
+            _o = FETCH.get(_rid)
+            if not _o or _rank[_r['status']] < _rank[_o['fetch_status']]:
+                FETCH[_rid] = {'fetch_status': _r['status'], 'fetch_id': _r['id'], 'day': _day, 'why': _r.get('why')}
+
+def apply_fetch(rec):
+    f = FETCH.get(rec['id'])
+    if not f: return rec
+    rec['last_checked'], rec['check_kind'], rec['fetch_status'] = f['day'], 'מול המקור', f['fetch_status']
+    if f['fetch_status'] == 'fail': rec['status'], rec['broken_why'] = 'broken', f['why']
+    elif f['fetch_status'] in ('new', 'stopped'): rec['status'] = 'stale'
+    elif rec['status'] == 'broken': rec['status'] = 'current'; rec.pop('broken_why', None)
+    return rec
 
 def apply_manual(rec):
     """Manual fields win over the heuristics. Published press is never rescanned (rule of 09.12.2026):
@@ -179,7 +206,7 @@ def main():
         o = old.get(un, {})
         for k in ('manual', 'note', 'fetch'):  # never overwrite manual fields
             if k in o: rec[k] = o[k]
-        out.append(apply_manual(rec))
+        out.append(apply_fetch(apply_manual(rec)))
     meta = {'built': TODAY.strftime('%d.%m.%Y'), 'cycle_day': CYCLE_DAY, 'count': len(out),
             'doc': 'One entry per unique source (census unit). family: api/gov/company/research/press. tier 1=BoI+CBS, 2=other official, 3=company filings, 4=research, 5=press. importance 3 headline (hub or ≥2 dashboards), 2 body, 1 context. check_kind: מול המקור / מלוח הפרסומים / לא נבדק.'}
     json.dump({'meta': meta, 'sources': out}, open(p, 'w', encoding='utf8'), ensure_ascii=False, indent=1)

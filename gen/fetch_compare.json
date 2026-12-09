@@ -1,0 +1,542 @@
+{
+ "ran_at": "2026-12-09T15:35:53.881Z",
+ "runtime": "browser",
+ "rows": [
+  {
+   "id": "boi_ps_tax_m",
+   "site_last": "2026-11",
+   "source_last": "2026-11",
+   "pages": [
+    "state-revenue.html",
+    "connected.html"
+   ],
+   "registry": [
+    "4754669e"
+   ],
+   "status": "current",
+   "expect": "I_TAX_TOT_M 49127 מול 49127: עבר"
+  },
+  {
+   "id": "boi_ps_q",
+   "site_last": "2026-Q2",
+   "source_last": "2026-Q3",
+   "pages": [
+    "state-revenue.html"
+   ],
+   "registry": [
+    "4754669e"
+   ],
+   "status": "new"
+  },
+  {
+   "id": "boi_na",
+   "site_last": "2026-Q3",
+   "source_last": "2026-Q3",
+   "pages": [
+    "connected.html",
+    "home-electronics.html",
+    "defense.html",
+    "hitech.html",
+    "logistics-imports.html",
+    "government.html"
+   ],
+   "registry": [
+    "3c0648b5"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_debt_agg",
+   "site_last": "2026-Q2",
+   "source_last": "2026-Q2",
+   "pages": [
+    "connected.html",
+    "nonbank-credit.html",
+    "food-producers.html",
+    "logistics-imports.html",
+    "energy.html"
+   ],
+   "registry": [
+    "b93baea4"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_pri_cpi",
+   "site_last": "2026-10",
+   "source_last": "2026-10",
+   "pages": [
+    "connected.html",
+    "home-electronics.html",
+    "general-retail.html",
+    "food-producers.html",
+    "energy.html",
+    "health.html"
+   ],
+   "registry": [
+    "f6378014"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_lbm",
+   "site_last": "2026-10",
+   "source_last": "2026-10",
+   "pages": [
+    "connected.html",
+    "general-retail.html",
+    "hitech.html",
+    "logistics-imports.html",
+    "health.html"
+   ],
+   "registry": [
+    "41d0af03"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_insinv",
+   "site_last": "2026-12",
+   "source_last": "2026-12",
+   "pages": [
+    "connected.html",
+    "capital-markets.html"
+   ],
+   "registry": [
+    "5b14707d",
+    "765a0dab"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_exr",
+   "site_last": "2026-12",
+   "source_last": "2026-12-09",
+   "pages": [
+    "connected.html",
+    "payments.html",
+    "hitech.html"
+   ],
+   "registry": [
+    "5b14707d",
+    "765a0dab"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_mf",
+   "site_last": "2026-10",
+   "source_last": "2026-10",
+   "pages": [
+    "capital-markets.html"
+   ],
+   "registry": [
+    "27381dc4"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_br",
+   "site_last": "2026-12",
+   "source_last": "2026-12-09",
+   "pages": [
+    "capital-markets.html",
+    "realestate.html"
+   ],
+   "registry": [
+    "15757dee"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_bop",
+   "site_last": "2026-08",
+   "source_last": "2026-08",
+   "pages": [
+    "hitech.html"
+   ],
+   "registry": [
+    "75f79a02"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_payments",
+   "site_last": "2026-Q3",
+   "source_last": "2026-11",
+   "pages": [
+    "payments.html"
+   ],
+   "registry": [
+    "94b9b470",
+    "9ea88e85",
+    "114b54c2",
+    "7ece9e56",
+    "1d21265c",
+    "3b1d269e"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_masav",
+   "site_last": "2026-Q3",
+   "source_last": "2026-11",
+   "pages": [
+    "payments.html"
+   ],
+   "registry": [
+    "94b9b470",
+    "9ea88e85",
+    "114b54c2",
+    "7ece9e56",
+    "1d21265c",
+    "3b1d269e"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_cheques",
+   "site_last": "2026-Q3",
+   "source_last": "2026-11",
+   "pages": [
+    "payments.html"
+   ],
+   "registry": [
+    "94b9b470",
+    "9ea88e85",
+    "114b54c2",
+    "7ece9e56",
+    "1d21265c",
+    "3b1d269e"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_cards",
+   "site_last": "2026-Q3",
+   "source_last": "2026-11",
+   "pages": [
+    "payments.html"
+   ],
+   "registry": [
+    "94b9b470",
+    "9ea88e85",
+    "114b54c2",
+    "7ece9e56",
+    "1d21265c",
+    "3b1d269e"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_atm",
+   "site_last": "2026-Q3",
+   "source_last": "2026-11",
+   "pages": [
+    "payments.html"
+   ],
+   "registry": [
+    "94b9b470",
+    "9ea88e85",
+    "114b54c2",
+    "7ece9e56",
+    "1d21265c",
+    "3b1d269e"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_bkn",
+   "site_last": "2026-Q3",
+   "source_last": "2026-11",
+   "pages": [
+    "payments.html"
+   ],
+   "registry": [
+    "94b9b470",
+    "9ea88e85",
+    "114b54c2",
+    "7ece9e56",
+    "1d21265c",
+    "3b1d269e"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_mortgage_rates",
+   "site_last": "2026-10",
+   "source_last": "2026-10",
+   "pages": [
+    "realestate.html"
+   ],
+   "registry": [
+    "90f8b844",
+    "d67ae7bb"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_credit_by_industry",
+   "site_last": "2026-Q2",
+   "source_last": "2026-Q2",
+   "pages": [
+    "realestate.html"
+   ],
+   "registry": [
+    "90f8b844",
+    "d67ae7bb"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "boi_econ_ind_retail",
+   "site_last": null,
+   "source_last": "2026-05",
+   "pages": [
+    "general-retail.html"
+   ],
+   "registry": [
+    "19706ee9"
+   ],
+   "status": "stopped",
+   "why": "סדרות MDD13 בזרם נעצרו במקור (פדיון מסחר ב-03.2026, יבוא מוצרי צריכה ב-05.2026); שאר הזרם ממשיך עד 11.2026"
+  },
+  {
+   "id": "cbs_price",
+   "site_last": "2026-10",
+   "source_last": "2026-10",
+   "pages": [
+    "realestate.html"
+   ],
+   "registry": [
+    "440d7e60"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "cbs_gov_ops",
+   "site_last": "2026-Q2",
+   "source_last": "2026-Q2",
+   "pages": [
+    "state-revenue.html"
+   ],
+   "registry": [
+    "f7bb653a"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "cbs_construction",
+   "site_last": "2026-Q2",
+   "source_last": "2026-Q2",
+   "pages": [
+    "realestate.html"
+   ],
+   "registry": [
+    "cb68ab66"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "cbs_retail_sales",
+   "site_last": null,
+   "source_last": "2026-09",
+   "pages": [
+    "general-retail.html"
+   ],
+   "registry": [
+    "19706ee9"
+   ],
+   "status": "unknown"
+  },
+  {
+   "id": "ckan_la_reports",
+   "site_last": "2025",
+   "source_last": "2025",
+   "pages": [
+    "state-revenue.html",
+    "connected.html"
+   ],
+   "registry": [
+    "fd8aa7cd"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "ckan_la_tax_2025_sum",
+   "site_last": "2025",
+   "source_last": "2025",
+   "pages": [
+    "state-revenue.html"
+   ],
+   "registry": [
+    "fd8aa7cd"
+   ],
+   "status": "current",
+   "expect": "44960210.8 מול 44960210.8: עבר"
+  },
+  {
+   "id": "ckan_accidents_municipal",
+   "site_last": "2026-09",
+   "source_last": "2026-09",
+   "pages": [
+    "cars.html",
+    "insurance.html"
+   ],
+   "registry": [
+    "52b6f8bc",
+    "2318af62"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "ckan_new_cars_monthly",
+   "site_last": "2026-11",
+   "source_last": "2026-11",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "f697353b"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "ckan_gemel",
+   "site_last": "2026-10",
+   "source_last": "2026-10",
+   "pages": [
+    "insurance.html",
+    "capital-markets.html"
+   ],
+   "registry": [
+    "5ee4dbb9",
+    "d63c7183"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "ckan_pensia",
+   "site_last": "2026-10",
+   "source_last": "2026-10",
+   "pages": [
+    "insurance.html",
+    "capital-markets.html"
+   ],
+   "registry": [
+    "abfecd5a",
+    "d63c7183"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "ckan_bituah",
+   "site_last": "2026-10",
+   "source_last": "2026-10",
+   "pages": [
+    "insurance.html",
+    "capital-markets.html"
+   ],
+   "registry": [
+    "8bbaa013",
+    "d63c7183"
+   ],
+   "status": "current"
+  },
+  {
+   "id": "ckan_vehicles_registry",
+   "site_last": "נמשך 2026-12-03",
+   "source_last": "2026-12-09",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "53b161d2",
+    "d2915d9c",
+    "fee5e43c"
+   ],
+   "status": "changed"
+  },
+  {
+   "id": "ckan_motorcycle",
+   "site_last": "נמשך 2026-12-03",
+   "source_last": "2026-12-09",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "37123c9e"
+   ],
+   "status": "changed"
+  },
+  {
+   "id": "ckan_vehicle_history",
+   "site_last": "נמשך 2026-12-03",
+   "source_last": "2026-12-09",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "daa4a54e"
+   ],
+   "status": "changed"
+  },
+  {
+   "id": "ckan_importer_prices",
+   "site_last": "נמשך 2026-12-03",
+   "source_last": "2026-12-09",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "311a5a8a"
+   ],
+   "status": "changed"
+  },
+  {
+   "id": "ckan_scrapped",
+   "site_last": "נמשך 2026-12-03",
+   "source_last": "2026-12-09",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "33e02fcc"
+   ],
+   "status": "changed"
+  },
+  {
+   "id": "ckan_ev",
+   "site_last": "נמשך 2026-12-03",
+   "source_last": "2026-12-09",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "e280dd47"
+   ],
+   "status": "changed"
+  },
+  {
+   "id": "ckan_wltp",
+   "site_last": "נמשך 2026-12-03",
+   "source_last": "2026-12-09",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "78608e40"
+   ],
+   "status": "changed"
+  }
+ ],
+ "counts": {
+  "new": 1,
+  "current": 28,
+  "changed": 7,
+  "unknown": 1,
+  "stopped": 1,
+  "fail": 0
+ },
+ "expect_failed": 0
+}

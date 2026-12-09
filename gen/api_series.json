@@ -1,0 +1,647 @@
+{
+ "meta": {
+  "built": "09.12.2026",
+  "doc": "One entry per fetch. kind: boi (SDMX flow, filter by series/prefix/freq), cbs_price, cbs_series (apis.cbs.gov.il ids), ckan (dataset files, a period field, or a sum check). site_last = latest period the site shows (null = not recorded on the page). site_pulled = date of the last pull, for datasets without a period. expect = reproduction values that must match. registry = ids in gen/registry.json.",
+  "row_codes_local_authorities": {
+   "1330": "מסים (ארנונה) שנה נוכחית",
+   "1331": "שנה קודמת",
+   "40796": "סך התקבולים",
+   "694": "חיוב ארנונה למגורים",
+   "4226": "חיוב ארנונה לעסקים",
+   "4160": "הנחות",
+   "4162": "גבייה",
+   "4138": "גבייה מגורים",
+   "4146": "גבייה עסקים",
+   "38521": "מענקים",
+   "1405": "שירותים ממלכתיים",
+   "1381": "שירותים מקומיים",
+   "1432": "מפעלים",
+   "1333": "אגרות",
+   "40799": "תשלומים"
+  },
+  "accidents_district_map_note": "שורה בלי מחוז במקור לא משויכת ידנית: חוף השרון = M (מרכז). רשות בלי מחוז עוצרת את הסבב (lessons.json)."
+ },
+ "series": [
+  {
+   "id": "boi_ps_tax_m",
+   "kind": "boi",
+   "flow": "PS",
+   "series": [
+    "I_TAX_TOT_M",
+    "I_TAX_TOT_M_CSYTD"
+   ],
+   "site_last": "2026-11",
+   "expect": {
+    "I_TAX_TOT_M": 49127
+   },
+   "pages": [
+    "state-revenue.html",
+    "connected.html"
+   ],
+   "registry": [
+    "4754669e"
+   ]
+  },
+  {
+   "id": "boi_ps_q",
+   "kind": "boi",
+   "flow": "PS",
+   "freq": "Q",
+   "site_last": "2026-Q2",
+   "pages": [
+    "state-revenue.html"
+   ],
+   "registry": [
+    "4754669e"
+   ],
+   "site_note": "הדף מציג פעולות רבעוניות עד 2026-06 🟡"
+  },
+  {
+   "id": "boi_na",
+   "kind": "boi",
+   "flow": "NA",
+   "freq": "Q",
+   "site_last": "2026-Q3",
+   "pages": [
+    "connected.html",
+    "home-electronics.html",
+    "defense.html",
+    "hitech.html",
+    "logistics-imports.html",
+    "government.html"
+   ],
+   "registry": [
+    "3c0648b5"
+   ]
+  },
+  {
+   "id": "boi_debt_agg",
+   "kind": "boi",
+   "flow": "DEBT_AGG",
+   "freq": "Q",
+   "site_last": "2026-Q2",
+   "pages": [
+    "connected.html",
+    "nonbank-credit.html",
+    "food-producers.html",
+    "logistics-imports.html",
+    "energy.html"
+   ],
+   "registry": [
+    "b93baea4"
+   ]
+  },
+  {
+   "id": "boi_pri_cpi",
+   "kind": "boi",
+   "flow": "PRI",
+   "prefix": "CP",
+   "freq": "M",
+   "site_last": "2026-10",
+   "pages": [
+    "connected.html",
+    "home-electronics.html",
+    "general-retail.html",
+    "food-producers.html",
+    "energy.html",
+    "health.html"
+   ],
+   "registry": [
+    "f6378014"
+   ],
+   "note": "סדרות MP*_M מגיעות ל-2026-12 (משקלות), לכן הסינון לקידומת CP"
+  },
+  {
+   "id": "boi_lbm",
+   "kind": "boi",
+   "flow": "LBM",
+   "freq": "M",
+   "site_last": "2026-10",
+   "pages": [
+    "connected.html",
+    "general-retail.html",
+    "hitech.html",
+    "logistics-imports.html",
+    "health.html"
+   ],
+   "registry": [
+    "41d0af03"
+   ]
+  },
+  {
+   "id": "boi_insinv",
+   "kind": "boi",
+   "flow": "INSINV",
+   "freq": "M",
+   "site_last": "2026-12",
+   "pages": [
+    "connected.html",
+    "capital-markets.html"
+   ],
+   "registry": [
+    "5b14707d",
+    "765a0dab"
+   ]
+  },
+  {
+   "id": "boi_exr",
+   "kind": "boi",
+   "flow": "EXR",
+   "freq": "D",
+   "site_last": "2026-12",
+   "pages": [
+    "connected.html",
+    "payments.html",
+    "hitech.html"
+   ],
+   "registry": [
+    "5b14707d",
+    "765a0dab"
+   ]
+  },
+  {
+   "id": "boi_mf",
+   "kind": "boi",
+   "flow": "MF",
+   "freq": "M",
+   "site_last": "2026-10",
+   "pages": [
+    "capital-markets.html"
+   ],
+   "registry": [
+    "27381dc4"
+   ]
+  },
+  {
+   "id": "boi_br",
+   "kind": "boi",
+   "flow": "BR",
+   "freq": "D",
+   "site_last": "2026-12",
+   "pages": [
+    "capital-markets.html",
+    "realestate.html"
+   ],
+   "registry": [
+    "15757dee"
+   ]
+  },
+  {
+   "id": "boi_bop",
+   "kind": "boi",
+   "flow": "BOP",
+   "freq": "M",
+   "site_last": "2026-08",
+   "pages": [
+    "hitech.html"
+   ],
+   "registry": [
+    "75f79a02"
+   ]
+  },
+  {
+   "id": "boi_payments",
+   "kind": "boi",
+   "flow": "ZAHAV",
+   "freq": "M",
+   "site_last": "2026-Q3",
+   "pages": [
+    "payments.html"
+   ],
+   "registry": [
+    "94b9b470",
+    "9ea88e85",
+    "114b54c2",
+    "7ece9e56",
+    "1d21265c",
+    "3b1d269e"
+   ],
+   "site_note": "הדף מסכם לרבעונים; חודש מקור מושווה לרבעון השלם האחרון"
+  },
+  {
+   "id": "boi_masav",
+   "kind": "boi",
+   "flow": "MASAV",
+   "freq": "M",
+   "site_last": "2026-Q3",
+   "pages": [
+    "payments.html"
+   ],
+   "registry": [
+    "94b9b470",
+    "9ea88e85",
+    "114b54c2",
+    "7ece9e56",
+    "1d21265c",
+    "3b1d269e"
+   ],
+   "site_note": "הדף מסכם לרבעונים; חודש מקור מושווה לרבעון השלם האחרון"
+  },
+  {
+   "id": "boi_cheques",
+   "kind": "boi",
+   "flow": "CHEQUES",
+   "freq": "M",
+   "site_last": "2026-Q3",
+   "pages": [
+    "payments.html"
+   ],
+   "registry": [
+    "94b9b470",
+    "9ea88e85",
+    "114b54c2",
+    "7ece9e56",
+    "1d21265c",
+    "3b1d269e"
+   ],
+   "site_note": "הדף מסכם לרבעונים; חודש מקור מושווה לרבעון השלם האחרון"
+  },
+  {
+   "id": "boi_cards",
+   "kind": "boi",
+   "flow": "CARDS",
+   "freq": "M",
+   "site_last": "2026-Q3",
+   "pages": [
+    "payments.html"
+   ],
+   "registry": [
+    "94b9b470",
+    "9ea88e85",
+    "114b54c2",
+    "7ece9e56",
+    "1d21265c",
+    "3b1d269e"
+   ],
+   "site_note": "הדף מסכם לרבעונים; חודש מקור מושווה לרבעון השלם האחרון"
+  },
+  {
+   "id": "boi_atm",
+   "kind": "boi",
+   "flow": "ATM",
+   "freq": "M",
+   "site_last": "2026-Q3",
+   "pages": [
+    "payments.html"
+   ],
+   "registry": [
+    "94b9b470",
+    "9ea88e85",
+    "114b54c2",
+    "7ece9e56",
+    "1d21265c",
+    "3b1d269e"
+   ],
+   "site_note": "הדף מסכם לרבעונים; חודש מקור מושווה לרבעון השלם האחרון"
+  },
+  {
+   "id": "boi_bkn",
+   "kind": "boi",
+   "flow": "BKN",
+   "freq": "M",
+   "site_last": "2026-Q3",
+   "pages": [
+    "payments.html"
+   ],
+   "registry": [
+    "94b9b470",
+    "9ea88e85",
+    "114b54c2",
+    "7ece9e56",
+    "1d21265c",
+    "3b1d269e"
+   ],
+   "site_note": "הדף מסכם לרבעונים; חודש מקור מושווה לרבעון השלם האחרון"
+  },
+  {
+   "id": "boi_mortgage_rates",
+   "kind": "boi",
+   "flow": "BIR_MRTG_99",
+   "freq": "M",
+   "site_last": "2026-10",
+   "pages": [
+    "realestate.html"
+   ],
+   "registry": [
+    "90f8b844",
+    "d67ae7bb"
+   ],
+   "site_note": "תקופה אחרונה בדף, הוסקה מהנתונים 🟡"
+  },
+  {
+   "id": "boi_credit_by_industry",
+   "kind": "boi",
+   "flow": "BFR_99",
+   "freq": "Q",
+   "site_last": "2026-Q2",
+   "pages": [
+    "realestate.html"
+   ],
+   "registry": [
+    "90f8b844",
+    "d67ae7bb"
+   ],
+   "fixed": "09.12.2026: קורא CSV אמיתי; 1,402 שורות, 0 תקופות לא חוקיות"
+  },
+  {
+   "id": "boi_econ_ind_retail",
+   "kind": "boi",
+   "flow": "ECON_IND",
+   "series": [
+    "MDD13_REV_MISHAR_M",
+    "MDD13_IMP_C_M"
+   ],
+   "site_last": null,
+   "status": "source_stopped",
+   "pages": [
+    "general-retail.html"
+   ],
+   "registry": [
+    "19706ee9"
+   ],
+   "replacement": "cbs_retail_sales",
+   "note": "סדרות MDD13 בזרם נעצרו במקור (פדיון מסחר ב-03.2026, יבוא מוצרי צריכה ב-05.2026); שאר הזרם ממשיך עד 11.2026"
+  },
+  {
+   "id": "cbs_price",
+   "kind": "cbs_price",
+   "ids": [
+    120010,
+    120460,
+    200010,
+    40010,
+    800010,
+    240010
+   ],
+   "site_last": "2026-10",
+   "pages": [
+    "realestate.html"
+   ],
+   "registry": [
+    "440d7e60"
+   ]
+  },
+  {
+   "id": "cbs_gov_ops",
+   "kind": "cbs_series",
+   "ids": [
+    58957,
+    58958,
+    58962
+   ],
+   "site_last": "2026-Q2",
+   "pages": [
+    "state-revenue.html"
+   ],
+   "registry": [
+    "f7bb653a"
+   ],
+   "names": {
+    "58957": "פעולות המגזר הממשלתי · הכנסות · רבעוני",
+    "58958": "· מסים",
+    "58962": "· הוצאות"
+   },
+   "fixed": "09.12.2026: מזהי סדרה נשמרו (נתיב 47,2,3)"
+  },
+  {
+   "id": "cbs_construction",
+   "kind": "cbs_series",
+   "ids": [
+    552073,
+    552070,
+    553828
+   ],
+   "site_last": "2026-Q2",
+   "pages": [
+    "realestate.html"
+   ],
+   "registry": [
+    "cb68ab66"
+   ],
+   "names": {
+    "552073": "התחלות בנייה · שטח · סך כולל · רבעוני",
+    "552070": "גמר בנייה · שטח · רבעוני",
+    "553828": "היתרי בנייה · רבעוני"
+   },
+   "fixed": "09.12.2026: מזהי סדרה נשמרו (נתיב 44)"
+  },
+  {
+   "id": "cbs_retail_sales",
+   "kind": "cbs_series",
+   "ids": [
+    3979,
+    3972,
+    3973
+   ],
+   "site_last": null,
+   "pages": [
+    "general-retail.html"
+   ],
+   "registry": [
+    "19706ee9"
+   ],
+   "names": {
+    "3979": "ערך המכירות ברשתות שיווק · סך מוצרי צריכה פרט לדלק · מנוכה עונתיות",
+    "3972": "· מזון · מקורי",
+    "3973": "· טקסטיל והלבשה · מקורי"
+   },
+   "note": "מחליף את MDD13_REV_MISHAR_M שנעצר; דורש אישור לפני שינוי בדף"
+  },
+  {
+   "id": "ckan_la_reports",
+   "kind": "ckan",
+   "dataset": "local-authorities",
+   "period_from_names": true,
+   "site_last": "2025",
+   "pages": [
+    "state-revenue.html",
+    "connected.html"
+   ],
+   "registry": [
+    "fd8aa7cd"
+   ]
+  },
+  {
+   "id": "ckan_la_tax_2025_sum",
+   "kind": "ckan",
+   "resource": "8cf35c58-1df5-44c6-82b4-1b171d29299a",
+   "filters": {
+    "קוד": 1330,
+    "שנת_נתונים": 2025
+   },
+   "sum_field": "ערך",
+   "period": "2025",
+   "site_last": "2025",
+   "expect": {
+    "value": 44960210.8,
+    "tolerance": 0.005
+   },
+   "pages": [
+    "state-revenue.html"
+   ],
+   "registry": [
+    "fd8aa7cd"
+   ],
+   "note": "אלפי ש\"ח; ₪45.0 מיליארד בדף"
+  },
+  {
+   "id": "ckan_accidents_municipal",
+   "kind": "ckan",
+   "resource": "b17b1634-c001-4d37-96c6-a661b2ecd98c",
+   "period_field": "YEARMONTH",
+   "site_last": "2026-09",
+   "pages": [
+    "cars.html",
+    "insurance.html"
+   ],
+   "registry": [
+    "52b6f8bc",
+    "2318af62"
+   ]
+  },
+  {
+   "id": "ckan_new_cars_monthly",
+   "kind": "ckan",
+   "resource": "602ac32d-19c0-4b41-88e0-e3ce8a7e80b7",
+   "period_field": "sgira_month",
+   "site_last": "2026-11",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "f697353b"
+   ]
+  },
+  {
+   "id": "ckan_gemel",
+   "kind": "ckan",
+   "resource": "a30dcbea-a1d2-482c-ae29-8f781f5025fb",
+   "period_field": "REPORT_PERIOD",
+   "site_last": "2026-10",
+   "pages": [
+    "insurance.html",
+    "capital-markets.html"
+   ],
+   "registry": [
+    "5ee4dbb9",
+    "d63c7183"
+   ]
+  },
+  {
+   "id": "ckan_pensia",
+   "kind": "ckan",
+   "resource": "6d47d6b5-cb08-488b-b333-f1e717b1e1bd",
+   "period_field": "REPORT_PERIOD",
+   "site_last": "2026-10",
+   "pages": [
+    "insurance.html",
+    "capital-markets.html"
+   ],
+   "registry": [
+    "abfecd5a",
+    "d63c7183"
+   ]
+  },
+  {
+   "id": "ckan_bituah",
+   "kind": "ckan",
+   "resource": "c6c62cc7-fe02-4b18-8f3e-813abfbb4647",
+   "period_field": "REPORT_PERIOD",
+   "site_last": "2026-10",
+   "pages": [
+    "insurance.html",
+    "capital-markets.html"
+   ],
+   "registry": [
+    "8bbaa013",
+    "d63c7183"
+   ]
+  },
+  {
+   "id": "ckan_vehicles_registry",
+   "kind": "ckan",
+   "dataset": "private-and-commercial-vehicles",
+   "site_pulled": "2026-12-03",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "53b161d2",
+    "d2915d9c",
+    "fee5e43c"
+   ]
+  },
+  {
+   "id": "ckan_motorcycle",
+   "kind": "ckan",
+   "dataset": "motorcycle",
+   "site_pulled": "2026-12-03",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "37123c9e"
+   ]
+  },
+  {
+   "id": "ckan_vehicle_history",
+   "kind": "ckan",
+   "dataset": "shinui_mivne",
+   "site_pulled": "2026-12-03",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "daa4a54e"
+   ]
+  },
+  {
+   "id": "ckan_importer_prices",
+   "kind": "ckan",
+   "dataset": "mehir_yevuan",
+   "site_pulled": "2026-12-03",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "311a5a8a"
+   ]
+  },
+  {
+   "id": "ckan_scrapped",
+   "kind": "ckan",
+   "dataset": "reshev_bitul_sofi",
+   "site_pulled": "2026-12-03",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "33e02fcc"
+   ]
+  },
+  {
+   "id": "ckan_ev",
+   "kind": "ckan",
+   "dataset": "rechavim_hashmalim",
+   "site_pulled": "2026-12-03",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "e280dd47"
+   ]
+  },
+  {
+   "id": "ckan_wltp",
+   "kind": "ckan",
+   "dataset": "degem-rechev-wltp",
+   "site_pulled": "2026-12-03",
+   "pages": [
+    "cars.html"
+   ],
+   "registry": [
+    "78608e40"
+   ]
+  }
+ ]
+}

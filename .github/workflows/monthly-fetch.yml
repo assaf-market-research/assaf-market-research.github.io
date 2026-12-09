@@ -1,0 +1,31 @@
+# Monthly read-only fetch of the government APIs (phase 2, prepared 09.12.2026 — NOT pushed until Assaf approves).
+# Runs on the 17th, 06:00 UTC. It fetches, compares and uploads a report as a build artifact.
+# It does not edit pages, does not commit and does not push. Changes to the site wait for approval in the monthly report.
+name: monthly-fetch
+on:
+  schedule:
+    - cron: '0 6 17 * *'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Unit tests of the fetch core
+        run: node scripts/fetch/test_core.cjs
+      - name: Fetch (read-only)
+        run: node scripts/fetch/run.cjs
+      - name: Compare with the site
+        run: python3 scripts/fetch/compare.py
+        continue-on-error: true   # a blocked host abroad shows as "fail" in the report, not as a red build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fetch-report-${{ github.run_id }}
+          path: |
+            gen/fetch_result.json
+            gen/fetch_compare.json

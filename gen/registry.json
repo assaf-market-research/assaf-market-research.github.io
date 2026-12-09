@@ -4254,7 +4254,8 @@
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=c6c62cc7-fe02-4b18-8f3e-813abfbb4647&limit=1",
-   "label": "data.gov.il · ביטוח-נט, 2024 ואילך (resource c6c62cc7), נמשך 03.12.2026"
+   "label": "data.gov.il · ביטוח-נט, 2024 ואילך (resource c6c62cc7), נמשך 03.12.2026",
+   "fetch_status": "current"
   },
   {
    "id": "3f612d76",
@@ -4267,16 +4268,21 @@
    ],
    "importance": 2,
    "importance_basis": "family default",
-   "cadence": "monthly",
+   "cadence": "once",
    "pub_date": "2022",
    "pub_date_quality": "year",
    "last_period": "2022",
    "last_checked": "09.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
-   "status": "current",
+   "status": "closed",
    "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=91c849ed-ddc4-472b-bd09-0f5486cea35c&limit=1",
-   "label": "data.gov.il · גמל-נט 1999–2022 (resource 91c849ed)"
+   "label": "data.gov.il · גמל-נט 1999–2022 (resource 91c849ed)",
+   "manual": {
+    "status": "closed",
+    "cadence": "once"
+   },
+   "note": "קובץ ארכיון 1999–2022, לא מתעדכן. הנתונים השוטפים במשאב 2024 ואילך."
   },
   {
    "id": "5ee4dbb9",
@@ -4298,7 +4304,8 @@
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=a30dcbea-a1d2-482c-ae29-8f781f5025fb&limit=1",
-   "label": "data.gov.il · גמל-נט, 2024 ואילך (resource a30dcbea), נמשך 03.12.2026"
+   "label": "data.gov.il · גמל-נט, 2024 ואילך (resource a30dcbea), נמשך 03.12.2026",
+   "fetch_status": "current"
   },
   {
    "id": "37123c9e",
@@ -4315,12 +4322,13 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "09.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/dataset/motorcycle",
-   "label": "data.gov.il · דו-גלגליים · מעל 3.5 טון · רכב ציבורי · יבוא אישי"
+   "label": "data.gov.il · דו-גלגליים · מעל 3.5 טון · רכב ציבורי · יבוא אישי",
+   "fetch_status": "changed"
   },
   {
    "id": "daa4a54e",
@@ -4337,12 +4345,13 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "09.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/dataset/shinui_mivne",
-   "label": "data.gov.il · היסטוריית כלי רכב פרטיים"
+   "label": "data.gov.il · היסטוריית כלי רכב פרטיים",
+   "fetch_status": "changed"
   },
   {
    "id": "311a5a8a",
@@ -4359,12 +4368,13 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "09.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/dataset/mehir_yevuan",
-   "label": "data.gov.il · יבואנים ומחירוני רכב חדש"
+   "label": "data.gov.il · יבואנים ומחירוני רכב חדש",
+   "fetch_status": "changed"
   },
   {
    "id": "33e02fcc",
@@ -4381,12 +4391,13 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "09.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/dataset/reshev_bitul_sofi",
-   "label": "data.gov.il · כלי רכב שירדו מהכביש (ביטול סופי)"
+   "label": "data.gov.il · כלי רכב שירדו מהכביש (ביטול סופי)",
+   "fetch_status": "changed"
   },
   {
    "id": "f697353b",
@@ -4408,7 +4419,8 @@
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/dataset/amount_monthly_closures_vehicles",
-   "label": "data.gov.il · כמות כלי רכב חדשים העולים לכביש בכל חודש (עם ובלי קוד דגם), עדכון 03.11.2026"
+   "label": "data.gov.il · כמות כלי רכב חדשים העולים לכביש בכל חודש (עם ובלי קוד דגם), עדכון 03.11.2026",
+   "fetch_status": "current"
   },
   {
    "id": "53b161d2",
@@ -4425,12 +4437,13 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "03.12.2026",
+   "last_checked": "09.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/dataset/private-and-commercial-vehicles",
-   "label": "data.gov.il · משרד התחבורה: בעלויות לרכבים פרטיים (5,644,544 רשומות), נמשך 03.12.2026"
+   "label": "data.gov.il · משרד התחבורה: בעלויות לרכבים פרטיים (5,644,544 רשומות), נמשך 03.12.2026",
+   "fetch_status": "changed"
   },
   {
    "id": "d2915d9c",
@@ -4447,12 +4460,13 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "03.12.2026",
+   "last_checked": "09.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/dataset/private-and-commercial-vehicles",
-   "label": "data.gov.il · משרד התחבורה: בעלויות לרכבים פרטיים, נמשך 03.12.2026"
+   "label": "data.gov.il · משרד התחבורה: בעלויות לרכבים פרטיים, נמשך 03.12.2026",
+   "fetch_status": "changed"
   },
   {
    "id": "fee5e43c",
@@ -4469,12 +4483,13 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "02.12.2026",
+   "last_checked": "09.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/dataset/private-and-commercial-vehicles",
-   "label": "data.gov.il · משרד התחבורה: מאגר מספרי רישוי (פרטי ומסחרי), נמשך 02.12.2026"
+   "label": "data.gov.il · משרד התחבורה: מאגר מספרי רישוי (פרטי ומסחרי), נמשך 02.12.2026",
+   "fetch_status": "changed"
   },
   {
    "id": "f8b6c5a0",
@@ -4487,16 +4502,21 @@
    ],
    "importance": 2,
    "importance_basis": "family default",
-   "cadence": "monthly",
+   "cadence": "once",
    "pub_date": "2022",
    "pub_date_quality": "year",
    "last_period": "2022",
    "last_checked": "09.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
-   "status": "current",
+   "status": "closed",
    "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=a66926f3-e396-4984-a4db-75486751c2f7&limit=1",
-   "label": "data.gov.il · פנסיה-נט 1999–2022 (resource a66926f3)"
+   "label": "data.gov.il · פנסיה-נט 1999–2022 (resource a66926f3)",
+   "manual": {
+    "status": "closed",
+    "cadence": "once"
+   },
+   "note": "קובץ ארכיון 1999–2022, לא מתעדכן. הנתונים השוטפים במשאב 2024 ואילך."
   },
   {
    "id": "abfecd5a",
@@ -4518,7 +4538,8 @@
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=6d47d6b5-cb08-488b-b333-f1e717b1e1bd&limit=1",
-   "label": "data.gov.il · פנסיה-נט, 2024 ואילך (resource 6d47d6b5), נמשך 03.12.2026"
+   "label": "data.gov.il · פנסיה-נט, 2024 ואילך (resource 6d47d6b5), נמשך 03.12.2026",
+   "fetch_status": "current"
   },
   {
    "id": "e280dd47",
@@ -4535,12 +4556,13 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "09.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/dataset/rechavim_hashmalim",
-   "label": "data.gov.il · רכב חשמלי לפי נפה · עמדות טעינה · מוסכים · סוחרים · תחנות דלק"
+   "label": "data.gov.il · רכב חשמלי לפי נפה · עמדות טעינה · מוסכים · סוחרים · תחנות דלק",
+   "fetch_status": "changed"
   },
   {
    "id": "2318af62",
@@ -4562,7 +4584,8 @@
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/dataset",
-   "label": "data.gov.il · תאונות דרכים לפי מחוז (הרשות לבטיחות בדרכים, 5 שנים עד 09.2026, נמשך 09.12.2026) ומרשם האוכלוסין, 01.12.2026"
+   "label": "data.gov.il · תאונות דרכים לפי מחוז (הרשות לבטיחות בדרכים, 5 שנים עד 09.2026, נמשך 09.12.2026) ומרשם האוכלוסין, 01.12.2026",
+   "fetch_status": "current"
   },
   {
    "id": "52b6f8bc",
@@ -4584,7 +4607,8 @@
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/dataset/accidents_municipal",
-   "label": "data.gov.il · תאונות דרכים לפי רשות מוניציפלית (5 שנים עד 09.2026), עודכן במאגר 07.12.2026, נמשך 09.12.2026"
+   "label": "data.gov.il · תאונות דרכים לפי רשות מוניציפלית (5 שנים עד 09.2026), עודכן במאגר 07.12.2026, נמשך 09.12.2026",
+   "fetch_status": "current"
   },
   {
    "id": "78608e40",
@@ -4601,12 +4625,13 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "09.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/dataset/degem-rechev-wltp",
-   "label": "data.gov.il · תוצרים ודגמים (WLTP)"
+   "label": "data.gov.il · תוצרים ודגמים (WLTP)",
+   "fetch_status": "changed"
   },
   {
    "id": "fd8aa7cd",
@@ -4628,7 +4653,8 @@
    "next_due": "17.12.2026",
    "status": "current",
    "url": "",
-   "label": "data.gov.il, CKAN API: \"דוחות מבוקרים של הרשויות המקומיות לפי שנים\", קובץ 2025 (משרד הפנים, פורסם 09.12.2026; 259 רשויות, בית שאן טרם הגישה), ו\"רשימת הרשויות המוניציפאליות\" לשיוך מחוז. 🟢"
+   "label": "data.gov.il, CKAN API: \"דוחות מבוקרים של הרשויות המקומיות לפי שנים\", קובץ 2025 (משרד הפנים, פורסם 09.12.2026; 259 רשויות, בית שאן טרם הגישה), ו\"רשימת הרשויות המוניציפאליות\" לשיוך מחוז. 🟢",
+   "fetch_status": "current"
   },
   {
    "id": "569be45e",
@@ -6381,7 +6407,7 @@
   {
    "id": "129f2a12",
    "unit": "אגף הכלכלן הראשי::אגף הכלכלן הראשי: הכנסות המדינה ממסים, דצמבר 2025 . pdf, אין api.",
-   "family": "api",
+   "family": "gov",
    "tier": 2,
    "publisher": "אגף הכלכלן הראשי",
    "dashboards": [
@@ -6389,7 +6415,7 @@
    ],
    "importance": 2,
    "importance_basis": "family default",
-   "cadence": "monthly",
+   "cadence": "annual",
    "pub_date": "13.01.2026",
    "pub_date_quality": "day",
    "last_period": "",
@@ -6841,7 +6867,8 @@
    "label": "בנק ישראל, API סדרות סטטיסטיות (edge.boi.gov.il): ZAHAV, MASAV, CHEQUES, CARDS, ATM, BKN, EXR, נמשך 04.12.2026",
    "kpis": [
     "payments.html: זרם התשלומים 2025 ₪12.8 טריליון 6 אמצעים, סכום (חישוב) על נתוני בנק ישראל 🟢"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "90f8b844",
@@ -6861,16 +6888,16 @@
    "last_checked": "09.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
-   "status": "broken",
+   "status": "current",
    "url": "",
    "label": "בנק ישראל · ממשק SDMX · BR (ריבית), BIR_MRTG_99 (משכנתאות), BFR_99 (אשראי לפי ענף ולפי בנק) · נשלף 02.12.2026",
-   "broken_why": "קריאת CSV חלקית",
    "kpis": [
     "realestate.html: ריבית בנק ישראל 3.25% 🟢 לפני שנה: 4.25% דצמ׳ 2026",
     "realestate.html: אשראי לבינוי (F), כל הבנקים 261.3 מיליארד ₪ 🟢 בנק ישראל · FINREP Q2/2026",
     "realestate.html: אשראי לנדל״ן (L), כל הבנקים 136.5 מיליארד ₪ 🟢 בנק ישראל Q2/2026",
     "realestate.html: חלק מהאשראי העסקי 37.8% 🟢 חישוב · בנק ישראל מדווח על כ-39% בהגדרה מאזנית Q2/2026"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "d67ae7bb",
@@ -6890,16 +6917,16 @@
    "last_checked": "09.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
-   "status": "broken",
+   "status": "current",
    "url": "",
    "label": "בנק ישראל · ממשק SDMX · BR (ריבית), BIR_MRTG_99 (משכנתאות), BFR_99 (אשראי לפי ענף ולפי בנק) · נשלף 02.12.2026",
-   "broken_why": "קריאת CSV חלקית",
    "kpis": [
     "realestate.html: ריבית בנק ישראל 3.25% 🟢 לפני שנה: 4.25% דצמ׳ 2026",
     "realestate.html: אשראי לבינוי (F), כל הבנקים 261.3 מיליארד ₪ 🟢 בנק ישראל · FINREP Q2/2026",
     "realestate.html: אשראי לנדל״ן (L), כל הבנקים 136.5 מיליארד ₪ 🟢 בנק ישראל Q2/2026",
     "realestate.html: חלק מהאשראי העסקי 37.8% 🟢 חישוב · בנק ישראל מדווח על כ-39% בהגדרה מאזנית Q2/2026"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "9ea88e85",
@@ -6924,7 +6951,8 @@
    "label": "בנק ישראל, API סדרות סטטיסטיות (edge.boi.gov.il): ZAHAV, MASAV, CHEQUES, CARDS, ATM, BKN, EXR, נמשך 04.12.2026",
    "kpis": [
     "payments.html: זרם התשלומים 2025 ₪12.8 טריליון 6 אמצעים, סכום (חישוב) על נתוני בנק ישראל 🟢"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "75f79a02",
@@ -6946,7 +6974,8 @@
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://edge.boi.gov.il/",
-   "label": "בנק ישראל API · BOP | יצוא ענפי הייטק, שירותים, נתח מהיצוא | 2015–08.2026 | נמשך 05.12.2026 · API"
+   "label": "בנק ישראל API · BOP | יצוא ענפי הייטק, שירותים, נתח מהיצוא | 2015–08.2026 | נמשך 05.12.2026 · API",
+   "fetch_status": "current"
   },
   {
    "id": "15757dee",
@@ -6975,7 +7004,8 @@
     "capital-markets.html: צבירה נטו בקרנות, 2025 +₪64.4 מיליארד מזה כספיות +24.4 · בנק ישראל 🟢",
     "realestate.html: ריבית בנק ישראל 3.25% 🟢 לפני שנה: 4.25% דצמ׳ 2026",
     "realestate.html: אשראי לבינוי (F), כל הבנקים 261.3 מיליארד ₪ 🟢 בנק ישראל · FINREP Q2/2026"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "114b54c2",
@@ -7000,7 +7030,8 @@
    "label": "בנק ישראל, API סדרות סטטיסטיות (edge.boi.gov.il): ZAHAV, MASAV, CHEQUES, CARDS, ATM, BKN, EXR, נמשך 04.12.2026",
    "kpis": [
     "payments.html: זרם התשלומים 2025 ₪12.8 טריליון 6 אמצעים, סכום (חישוב) על נתוני בנק ישראל 🟢"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "7ece9e56",
@@ -7025,7 +7056,8 @@
    "label": "בנק ישראל, API סדרות סטטיסטיות (edge.boi.gov.il): ZAHAV, MASAV, CHEQUES, CARDS, ATM, BKN, EXR, נמשך 04.12.2026",
    "kpis": [
     "payments.html: זרם התשלומים 2025 ₪12.8 טריליון 6 אמצעים, סכום (חישוב) על נתוני בנק ישראל 🟢"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "b93baea4",
@@ -7057,7 +7089,8 @@
     "logistics-imports.html: עוגן כספי: יבוא סחורות ושירותים 2025 ₪543.4 מיליארד חשבונאות לאומית (בנק ישראל). זה ערך הסחורות שעוברות, לא הכנסות הענף 🟢",
     "energy.html: גודל השוק: הוצאה על דלק, חשמל וגז ₪37.8 מיליארד בכרטיסים, 2025 (בנק ישראל) 🟡",
     "energy.html: מחיר החשמל לצרכן +16.5% 10.2026 מול 2015 (בנק ישראל) 🟢"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "19706ee9",
@@ -7077,14 +7110,14 @@
    "last_checked": "09.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
-   "status": "broken",
+   "status": "stale",
    "url": "",
    "label": "בנק ישראל API · LBM, ECON_IND | מועסקים ושכר במסחר, מדד פדיון הקמעונאות, יבוא מוצרי צריכה | 2015–2026 | נמשך 04.12.2026",
-   "broken_why": "הסדרה נעצרה במקור (03.2026)",
    "kpis": [
     "general-retail.html: מסחר: מועסקים ושכר 429 אלף 2025; שכר ₪11,258 = 81% מהממוצע במשק (בנק ישראל) 🟢",
     "general-retail.html: עסקה ממוצעת בכרטיס, 2025 ₪216 2.58 מיליארד עסקאות בשנה, כל הענפים (בנק ישראל) 🟢"
-   ]
+   ],
+   "fetch_status": "stopped"
   },
   {
    "id": "5b14707d",
@@ -7112,7 +7145,8 @@
    "kpis": [
     "connected.html: הוצאה בכרטיסים 2025 ₪555.6 מיליארד 16 ענפים, בנק ישראל 🟡",
     "payments.html: זרם התשלומים 2025 ₪12.8 טריליון 6 אמצעים, סכום (חישוב) על נתוני בנק ישראל 🟢"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "765a0dab",
@@ -7140,7 +7174,8 @@
     "connected.html: הוצאה בכרטיסים 2025 ₪555.6 מיליארד 16 ענפים, בנק ישראל 🟡",
     "capital-markets.html: קרנות נאמנות, סוף 2025 ₪540.4 מיליארד +25.8% מול שנה קודמת · בנק ישראל 🟢",
     "capital-markets.html: צבירה נטו בקרנות, 2025 +₪64.4 מיליארד מזה כספיות +24.4 · בנק ישראל 🟢"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "41d0af03",
@@ -7172,7 +7207,8 @@
     "general-retail.html: מסחר: מועסקים ושכר 429 אלף 2025; שכר ₪11,258 = 81% מהממוצע במשק (בנק ישראל) 🟢",
     "general-retail.html: עסקה ממוצעת בכרטיס, 2025 ₪216 2.58 מיליארד עסקאות בשנה, כל הענפים (בנק ישראל) 🟢",
     "logistics-imports.html: עוגן כספי: יבוא סחורות ושירותים 2025 ₪543.4 מיליארד חשבונאות לאומית (בנק ישראל). זה ערך הסחורות שעוברות, לא הכנסות הענף 🟢"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "1d21265c",
@@ -7197,7 +7233,8 @@
    "label": "בנק ישראל, API סדרות סטטיסטיות (edge.boi.gov.il): ZAHAV, MASAV, CHEQUES, CARDS, ATM, BKN, EXR, נמשך 04.12.2026",
    "kpis": [
     "payments.html: זרם התשלומים 2025 ₪12.8 טריליון 6 אמצעים, סכום (חישוב) על נתוני בנק ישראל 🟢"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "27381dc4",
@@ -7223,7 +7260,8 @@
    "kpis": [
     "capital-markets.html: קרנות נאמנות, סוף 2025 ₪540.4 מיליארד +25.8% מול שנה קודמת · בנק ישראל 🟢",
     "capital-markets.html: צבירה נטו בקרנות, 2025 +₪64.4 מיליארד מזה כספיות +24.4 · בנק ישראל 🟢"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "3c0648b5",
@@ -7256,7 +7294,8 @@
     "home-electronics.html: מחירי ריהוט וציוד לבית -11.6% 10.2026 מול 2015 (בנק ישראל) 🟢",
     "defense.html: גודל השוק: צריכה ביטחונית 2025 ₪158.0 מיליארד פי 2.34 מ-2019 (בנק ישראל) 🟢",
     "logistics-imports.html: עוגן כספי: יבוא סחורות ושירותים 2025 ₪543.4 מיליארד חשבונאות לאומית (בנק ישראל). זה ערך הסחורות שעוברות, לא הכנסות הענף 🟢"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "f6378014",
@@ -7289,7 +7328,8 @@
     "home-electronics.html: מחירי ריהוט וציוד לבית -11.6% 10.2026 מול 2015 (בנק ישראל) 🟢",
     "general-retail.html: מסחר: מועסקים ושכר 429 אלף 2025; שכר ₪11,258 = 81% מהממוצע במשק (בנק ישראל) 🟢",
     "general-retail.html: עסקה ממוצעת בכרטיס, 2025 ₪216 2.58 מיליארד עסקאות בשנה, כל הענפים (בנק ישראל) 🟢"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "4754669e",
@@ -7309,7 +7349,7 @@
    "last_checked": "09.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
-   "status": "current",
+   "status": "stale",
    "url": "",
    "label": "בנק ישראל, API SDMX (edge.boi.gov.il, זרם PS): מסים חודשיים, נטל מס, גירעון, הוצאות. נמשך 09.12.2026; מסים חודשיים עד נובמבר 2026. 🟢",
    "kpis": [
@@ -7317,7 +7357,8 @@
     "state-revenue.html: מסי המדינה ינואר–נובמבר 2026 (מיליארד ₪) 537.3 +13.0% מול אותה תקופה ב-2025 · בנק ישראל 🟢",
     "state-revenue.html: גירעון המגזר הממשלתי, 2025 (% תוצר) −6.5% 2024: −8.9% · הממשלה הרחבה, בנק ישראל 🟢. הגירעון התקציבי של משרד האוצר, הגדרה אחרת: 4.7%",
     "state-revenue.html: מסי המדינה, Q2 2026 (מיליארד ₪) 140.1 +18.6% מול התקופה המקבילה · רשות המסים דרך בנק ישראל 🟢"
-   ]
+   ],
+   "fetch_status": "new"
   },
   {
    "id": "3b1d269e",
@@ -7342,7 +7383,8 @@
    "label": "בנק ישראל, API סדרות סטטיסטיות (edge.boi.gov.il): ZAHAV, MASAV, CHEQUES, CARDS, ATM, BKN, EXR, נמשך 04.12.2026",
    "kpis": [
     "payments.html: זרם התשלומים 2025 ₪12.8 טריליון 6 אמצעים, סכום (חישוב) על נתוני בנק ישראל 🟢"
-   ]
+   ],
+   "fetch_status": "current"
   },
   {
    "id": "00fe3824",
@@ -9262,13 +9304,13 @@
    "pub_date": "02.11.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "09.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
-   "status": "broken",
+   "status": "current",
    "url": "",
    "label": "הלמ״ס · מאגר הסדרות (apis.cbs.gov.il) · בינוי ונדל״ן · התחלות, גמר, בבנייה פעילה, היתרים, שטח לפי ייעוד, עסקאות, מלאי · עודכן 10.09.2026–02.11.2026",
-   "broken_why": "אין מזהי סדרה שמורים"
+   "fetch_status": "current"
   },
   {
    "id": "440d7e60",
@@ -9290,7 +9332,8 @@
    "next_due": "17.12.2026",
    "status": "current",
    "url": "",
-   "label": "הלמ״ס · ממשק מדדי המחירים (api.cbs.gov.il) · מדדים 40010, 60000–60500, 120010, 120460, 200010, 800010, 240010 · נשלף 02.12.2026"
+   "label": "הלמ״ס · ממשק מדדי המחירים (api.cbs.gov.il) · מדדים 40010, 60000–60500, 120010, 120460, 200010, 800010, 240010 · נשלף 02.12.2026",
+   "fetch_status": "current"
   },
   {
    "id": "d2f4087e",
@@ -9359,13 +9402,13 @@
    "pub_date": "2026",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "09.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
-   "status": "broken",
+   "status": "current",
    "url": "",
    "label": "הלמ\"ס, API סדרות (apis.cbs.gov.il): פעולות המגזר הממשלתי, שנתי ורבעוני, עד רבעון 2 2026. 🟢",
-   "broken_why": "אין מזהי סדרה שמורים"
+   "fetch_status": "current"
   },
   {
    "id": "f2f166a6",
@@ -9995,7 +10038,7 @@
   {
    "id": "f9615eab",
    "unit": "המוסד לביטוח לאומי::המוסד לביטוח לאומי: סקירה שנתית 2025, פרק 4 גבייה . pdf, אין api.",
-   "family": "api",
+   "family": "gov",
    "tier": 2,
    "publisher": "המוסד לביטוח לאומי",
    "dashboards": [
@@ -10010,7 +10053,7 @@
    "last_checked": "",
    "check_kind": "לא נבדק",
    "next_due": "17.12.2026",
-   "status": "current",
+   "status": "needs_date",
    "url": "",
    "label": "המוסד לביטוח לאומי: סקירה שנתית 2025, פרק 4 \"גבייה\". PDF, אין API. 🟢",
    "kpis": [
@@ -12424,7 +12467,8 @@
    "next_due": "17.12.2026",
    "status": "current",
    "url": "",
-   "label": "מפעל הפיס: דוח שנתי מדווח, דרך מפתח התקציב (obudget) | מחזור מדווח | 2023 | נמשך 05.12.2026"
+   "label": "מפעל הפיס: דוח שנתי מדווח, דרך מפתח התקציב (obudget) | מחזור מדווח | 2023 | נמשך 05.12.2026",
+   "note": "דוח שנתי דרך מפתח התקציב; אין שולף. נדרש: מקור ישיר (דוח מפעל הפיס 2025) בסבב."
   },
   {
    "id": "9c5411bd",
@@ -13503,7 +13547,8 @@
    "next_due": "17.12.2026",
    "status": "current",
    "url": "",
-   "label": "רשות שוק ההון · גמל-נט, פנסיה-נט, ביטוח-נט (data.gov.il) | נכסים, תשואות ודמי ניהול לכל מסלול חיסכון ולכל גוף מנהל | 01.2024–10.2026 | עודכן במאגר 06.12.2026 · נמשך 06.12.2026"
+   "label": "רשות שוק ההון · גמל-נט, פנסיה-נט, ביטוח-נט (data.gov.il) | נכסים, תשואות ודמי ניהול לכל מסלול חיסכון ולכל גוף מנהל | 01.2024–10.2026 | עודכן במאגר 06.12.2026 · נמשך 06.12.2026",
+   "fetch_status": "current"
   },
   {
    "id": "18bcf010",
