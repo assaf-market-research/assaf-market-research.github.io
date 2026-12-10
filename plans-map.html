@@ -185,7 +185,30 @@ body:has(.hb-page) .fbar{top:var(--hbh,45px)!important}
 @media(max-width:1300px){.contact:has(.hb-in){gap:6px 10px!important;font-size:12px!important;padding-inline:12px!important}.contact:has(.hb-in) .cl,.contact:has(.hb-in) .cmade{font-size:12px!important}.hb-in{font-size:12px}.hb-in .hb-sep{display:none}.hb-in{padding-inline-end:10px;margin-inline-end:2px}}
 @media(max-width:560px){.hb{font-size:12px;gap:6px;margin-bottom:2px}.top .made{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.top{padding-top:5px!important}}
 
-</style><!--/ora-css--><style id="band-frame">.band{gap:10px!important;border:0!important;background:none!important;overflow:visible}.band>.kpi,.band>.kpi:first-child{background:#F7F6F2!important;border:1px solid #DAD7CE!important;border-radius:12px!important;margin:0!important;transition:border-color .2s}.band>.kpi:hover{border-color:#111110!important}.band>.kpi .kv{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}</style><style id="band-span">/* L11: a band child that is not a KPI tile spans the whole band grid */.band>:not(.kpi){grid-column:1/-1!important;min-width:0}</style></head>
+</style><!--/ora-css--><style id="band-frame">.band{gap:10px!important;border:0!important;background:none!important;overflow:visible}.band>.kpi,.band>.kpi:first-child{background:#F7F6F2!important;border:1px solid #DAD7CE!important;border-radius:12px!important;margin:0!important;transition:border-color .2s}.band>.kpi:hover{border-color:#111110!important}.band>.kpi .kv{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}</style><style id="map-compact">#dealBtn{display:none!important}
+html,body{height:auto!important}
+.top{padding:4px 16px!important;gap:8px!important;row-gap:4px!important}
+.top .sub,.top .back{display:none!important}
+.top h1{font-size:16px!important;line-height:1.3}
+.hb{margin-bottom:0!important}
+.live{padding:2px 16px!important;font-size:11.5px!important}
+section.band{margin:6px 16px 8px!important;padding:0!important}
+.bgroups{gap:12px!important}
+.bcap{margin-bottom:4px!important;font-size:12px!important}
+.bgrid{gap:8px!important}
+section.band .bgrid{row-gap:8px!important}
+section.band .kpi{padding:8px 12px!important;display:grid!important;grid-row:span 2;grid-template-rows:subgrid;row-gap:4px!important;align-content:start}
+section.band .kpi .l{flex-wrap:nowrap!important;align-items:flex-start!important;min-width:0}
+section.band .kpi .l span:first-child{min-width:0}
+section.band .kpi .v{align-self:end}
+section.band .kpi .tag{flex:none}
+section.band .kpi .v{margin-top:0!important;font-size:22px!important;line-height:1.15;flex-wrap:nowrap!important;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+section.band .kpi .n{display:none!important}
+.bfoot{font-size:11px!important;margin-top:4px}
+.wrap{flex:none!important;height:calc(100vh - 48px);min-height:520px}
+.mapbox{height:100%;min-height:0!important}
+@media(max-width:900px){.wrap{height:auto;min-height:0}.mapbox{height:70vh!important}}
+</style><style id="band-span">/* L11: a band child that is not a KPI tile spans the whole band grid */.band>:not(.kpi){grid-column:1/-1!important;min-width:0}</style></head>
 <body>
 <header class="top"><!--ora-hb--><div class="hb"><a class="hb-home" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span>דף הבית</span></a><span class="hb-sep" aria-hidden="true">·</span><a class="hb-brand" href="index.html" lang="en" dir="ltr">Assaf Market Research</a></div><!--/ora-hb-->
   <div style="flex:1 1 240px;min-width:0"><a class="back" href="realestate.html">→ Assaf Market Research · נדל״ן</a><h1>מפת תכניות בנייה — ישראל</h1><div class="sub" id="sub"></div></div>
@@ -711,7 +734,7 @@ function render(){
   // band – six tiles per use; every value carries unit, stage word and derivation
   const V=S.view,P=[1,2,3,4,5],N=[3,4,5],tOpen=RMI.filter(t=>t[3]==='2').length;
   const hasI=S.rows.length>0,hasR=S.res.length>0,dash='—';
-  const T=(label,tag,cls,val,unit,note)=>'<div class="kpi '+cls+'"><div class="l"><span>'+label+'</span><span class="tag">'+tag+'</span></div><div class="v">'+val+(unit&&val!==dash?'<span class="unit">'+unit+'</span>':'')+'</div><div class="n" title="'+esc(note)+'">'+esc(note)+'</div></div>';
+  const T=(label,tag,cls,val,unit,note)=>'<div class="kpi '+cls+'" title="'+esc(note)+'"><div class="l"><span>'+label+'</span><span class="tag">'+tag+'</span></div><div class="v">'+val+(unit&&val!==dash?'<span class="unit">'+unit+'</span>':'')+'</div><div class="n" title="'+esc(note)+'">'+esc(note)+'</div></div>';
   const pct=(a,b)=>b>0?Math.round(100*a/b)+'%':dash;
   const netV=f=>hasI&&S.netOk?fmt(f):dash,wait=S.netOk?'':'שכבת יעודי הקרקע בטעינה';
   const mot=MOT.reduce((t,z)=>t+ +z[2],0);
