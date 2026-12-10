@@ -49,9 +49,12 @@ def main():
     open(P('index.html'), 'w', encoding='utf8').write(ix)
 
     en = open(P('enter.html'), encoding='utf8').read()
-    en = re.sub(r'(href="index\.html#h-dir"[^>]*><b data-to=")\d+(">)\d+', lambda m: f'{m.group(1)}{n}{m.group(2)}{n}', en)
-    en = re.sub(r'(class="nl f" href="index\.html#sources"[^>]*><b data-to=")\d+(">)\d+', lambda m: f'{m.group(1)}{c["unique"]}{m.group(2)}{c["unique"]}', en)
-    en = re.sub(r'(<a class="nl" href="index\.html#sources"[^>]*><b data-to=")\d+(">)\d+', lambda m: f'{m.group(1)}{c["publishers"]}{m.group(2)}{c["publishers"]}', en)
+    # the three big numbers; the approved entry design (09.12.2026) wraps each in <span class="big"> and adds class fly.
+    # Each must match exactly once, so a markup change fails here instead of silently leaving a stale number (10.12.2026).
+    BIG = r'[^>]*>(?:<span class="big">)?<b data-to=")\d+(">)\d+'
+    for rx, v in ((r'(href="index\.html#h-dir"' + BIG, n), (r'(<a class="nl f(?: fly)?" href="index\.html#sources"' + BIG, c["unique"]), (r'(<a class="nl(?: fly)?" href="index\.html#sources"' + BIG, c["publishers"])):
+        en, hit = re.subn(rx, lambda m, v=v: f'{m.group(1)}{v}{m.group(2)}{v}', en, count=1)
+        assert hit == 1, f'entry big number not found: {rx[:40]}'
     en = re.sub(r'<b>\d+ שווקים, תמונה אחת\.</b>', f'<b>{n} שווקים, תמונה אחת.</b>', en)
     # group tiles of the approved entry design (09.12.2026): width (flex) and number follow the directory, markup is kept
     for g, k in c['groups'].items():
