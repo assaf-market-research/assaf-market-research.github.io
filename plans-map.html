@@ -464,9 +464,9 @@ function initMap(){
   const dark=L.layerGroup([esri('Canvas/World_Dark_Gray_Base',16),esri('Canvas/World_Dark_Gray_Reference',16)]);
   const bases={'כהה':dark,'רחובות':esri('World_Street_Map',19),'תצלום אוויר':esri('World_Imagery',19),
     'OpenStreetMap (עברית)':new DT('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'+at})};
-  let pick='כהה';try{const s=localStorage.getItem('izmap.base');if(s&&bases[s])pick=s}catch(e){}
+  let pick='רחובות';try{const s=localStorage.getItem('izmap.base2');if(s&&bases[s])pick=s}catch(e){}
   bases[pick].addTo(map);window.__bases=bases;L.control.layers(bases,null,{position:'topleft',collapsed:true}).addTo(map);
-  map.on('baselayerchange',e=>{try{localStorage.setItem('izmap.base',e.name)}catch(x){}});
+  map.on('baselayerchange',e=>{try{localStorage.setItem('izmap.base2',e.name)}catch(x){}});
   map.createPane('geo').style.zIndex=150;
   window.gGeo=L.layerGroup();
   GEO.forEach(([n,polys])=>{const own=n==='Israel'||n==='Palestine';polys.forEach(pl=>L.polygon(pl.map(r=>r.map(p=>[p[1],p[0]])),{pane:'geo',interactive:false,color:own?'#63615A':'#EDEAE3',weight:own?1.2:.8,fillColor:own?'#1B3E67':'#F6F4F1',fillOpacity:own?.9:.6}).addTo(gGeo))});
