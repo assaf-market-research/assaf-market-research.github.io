@@ -1,5 +1,7 @@
 # Assaf Market Research
 
+כתובת האתר: https://assaf-market-research.github.io
+
 מחקר שוק · ישראל · אופנה, מזון, מסעדנות, נדל״ן, רכב, בנקאות, ביטוח, תקשורת, תיירות ותשלומים
 
 חמישה דשבורדים של שווקים בישראל, באותה שיטה ובאתר אחד:
@@ -66,7 +68,7 @@
 ## פרסום ב-GitHub Pages
 1. מעלים את כל הקבצים בתיקייה הזו לשורש ה-repo, כולל `.nojekyll`.
 2. Settings → Pages → Source: Deploy from a branch → `main` / root.
-3. הכתובת: `https://<user>.github.io/<repo>/`
+3. הכתובת: `https://assaf-market-research.github.io/` (ריפו האתר של הארגון assaf-market-research; הכתובת הישנה ב-7zhfqfjw4j-commits מפנה לכאן מ-10.12.2026)
 
 כל קובץ עומד בפני עצמו (HTML אחד, בלי build). גופנים נטענים מ-Google Fonts.
 
