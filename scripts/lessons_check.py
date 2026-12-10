@@ -33,4 +33,10 @@ en = open(os.path.join(ROOT, 'enter.html'), encoding='utf8').read()
 order = re.findall(r'<a class="c nl fly" data-g="([a-z]+)"', en)
 need = ['עושים', 'סדר', 'במספרים', 'רוחב = מספר הדשבורדים', 'כל ישראל, מקצה לקצה', 'תוכנית ל-3 שנים', 'הפעל שוב']
 check('L10', order == ['retail', 'fin', 'infra', 'ind', 'state', 'svc', 're'] and all(x in en for x in need) and os.path.exists(os.path.join(ROOT, 'design', 'enter-approved-2026-12-09.html')), 'סדר אריחים ' + ','.join(order))
+import glob
+bad11 = []
+for f in glob.glob(os.path.join(ROOT, '*.html')):
+    t = open(f, encoding='utf8').read()
+    if re.search(r'class="band"[^>]*>\s*<(?!div class="kpi)\w+', t) and 'id="band-span"' not in t: bad11.append(os.path.basename(f))
+check('L11', not bad11, ','.join(bad11) or 'פס המדדים פרוש בכל הדפים')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
