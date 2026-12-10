@@ -39,6 +39,11 @@ for f in glob.glob(os.path.join(ROOT, '*.html')):
     t = open(f, encoding='utf8').read()
     if re.search(r'class="band"[^>]*>\s*<(?!div class="kpi)\w+', t) and 'id="band-span"' not in t: bad11.append(os.path.basename(f))
 check('L11', not bad11, ','.join(bad11) or 'פס המדדים פרוש בכל הדפים')
+bad13 = []
+for f in glob.glob(os.path.join(ROOT, '*.html')):
+    t = open(f, encoding='utf8').read()
+    if re.search(r'\.tm ?\{ ?position: ?absolute', t) and re.search(r'class="tm[ "][^>]*id="tm-|id="tm-[^"]*"[^>]*class="tm[ "]', t) and 'id="tm-box"' not in t: bad13.append(os.path.basename(f))
+check('L13', not bad13, ','.join(bad13) or 'מכלי מפות השטח בזרימה')
 r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'sort_picker.py'), '--check'], capture_output=True, text=True)
 check('L12', r.returncode == 0, r.stdout.strip()[:80])
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
