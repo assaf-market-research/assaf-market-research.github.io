@@ -1,4 +1,4 @@
-const VERSION = 'amr-2026.12.10b';
+const VERSION = 'amr-2026.12.10c';
 const CORE = ['./', './index.html', './enter.html', './fashion.html', './food.html', './restaurants.html', './realestate.html', './cars.html', './banks.html', './insurance.html', './telecom.html', './tourism.html', './payments.html', './connected.html', './defense.html', './entertainment.html', './food-producers.html', './logistics-imports.html', './home-electronics.html', './general-retail.html', './government.html', './health.html', './hitech.html', './energy.html', './nonbank-credit.html', './capital-markets.html', './education.html', './state-revenue.html', './manufacturing.html', './construction.html', './wholesale.html', './business-services.html', './media.html', './transport.html', './water.html', './plans-map.html',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png',
   './apple-touch-icon.png', './favicon-32.png'];
