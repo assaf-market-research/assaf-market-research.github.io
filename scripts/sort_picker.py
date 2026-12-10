@@ -14,7 +14,7 @@ def fix_group(g):
     head, body, tail = m.groups()
     links = re.findall(r'<a class="sx[^"]*"[^>]*>.*?</a>', body, re.S)
     assert ''.join(links) == body, 'unexpected markup inside a domain'
-    links.sort(key=key)
+    links.sort(key=lambda l: ('sx-tool' in l, key(l)))  # tools (maps) always last in their domain
     return head + ''.join(links) + tail
 def title(g): return key(re.search(r'<span class="t">(.*?)</span>', g).group(1))
 def fix(s):

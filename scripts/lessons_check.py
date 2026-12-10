@@ -46,4 +46,24 @@ for f in glob.glob(os.path.join(ROOT, '*.html')):
 check('L13', not bad13, ','.join(bad13) or 'מכלי מפות השטח בזרימה')
 r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'sort_picker.py'), '--check'], capture_output=True, text=True)
 check('L12', r.returncode == 0, r.stdout.strip()[:80])
+r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'picker_tools.py'), '--check'], capture_output=True, text=True)
+check('L14', r.returncode == 0, r.stdout.strip()[:80])
+bad15 = []  # no published chart whose data ends in 2022 or earlier
+for f in glob.glob(os.path.join(ROOT, '*.html')):
+    t = open(f, encoding='utf8').read(); i = t.find('var G=')
+    if i < 0: continue
+    try: G, _ = json.JSONDecoder().raw_decode(t[i + 6:])
+    except Exception: continue
+    for sct in G.get('sections', []):
+        if sct.get('type') != 'chart': continue
+        yrs = [int(y) for y in re.findall(r'(20\d\d)', ' '.join(map(str, sct.get('labels') or [])))]
+        if yrs and max(yrs) <= 2022: bad15.append(os.path.basename(f) + '#' + str(sct.get('id')))
+        for se in sct.get('series', []):
+            v = se.get('v') or []; lab = sct.get('labels') or []
+            last = max((k for k, x in enumerate(v) if x is not None), default=None)
+            m = re.findall(r'(20\d\d)', str(lab[last])) if last is not None and last < len(lab) else []
+            if m and int(m[-1]) <= 2022 and yrs and max(yrs) > 2022: bad15.append(os.path.basename(f) + '#' + str(sct.get('id')) + ':' + se.get('n', '')[:20])
+KNOWN15 = {'media.html#spend'}  # 2016–2022 ad spend; source of the media card's ₪ figure; awaiting Assaf's decision (10.12.2026)
+new15 = [b for b in bad15 if b not in KNOWN15]
+check('L15', not new15, ','.join(new15[:6]) or ('ממתין להחלטה: ' + ','.join(sorted(KNOWN15 & set(bad15))) if bad15 else 'אין גרף שנגמר ב-2022 או לפני'))
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
