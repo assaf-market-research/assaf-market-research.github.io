@@ -32,7 +32,7 @@ h1{margin:16px 0 0;font-size:84px;line-height:1.05;font-weight:400;letter-spacin
 .rows{display:flex;flex-direction:column;gap:4px}.row{display:flex;gap:4px;height:118px}
 .tile{min-width:0;position:relative;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;box-sizing:border-box}
 .tno{position:absolute;top:7px;left:9px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B675F}
-.tn{font-weight:300;line-height:1}.tl{margin-top:6px;font-weight:600;line-height:1.25}
+.tn{font-weight:300;line-height:1;direction:ltr;unicode-bidi:isolate}.tl{margin-top:6px;font-weight:600;line-height:1.25}
 .nums{margin-top:22px;border-top:2px solid #141414;display:flex}
 .num{flex:1 1 0;padding:12px 18px;border-left:1px solid #CFC9BD}.num:last-child{border-left:0}
 .num b{display:block;text-align:left;direction:ltr;font-size:56px;font-weight:300;line-height:1;letter-spacing:-1px}.num b small{font-size:24px}
@@ -97,12 +97,12 @@ html.flow .row{flex-wrap:wrap;height:auto}html.flow .tile{min-height:84px;flex-b
 <div class="mid">
 <div class="pts">
 <div class="fly pt" style="--dx:560px;--d:1.2s"><b>מהמסירה ועד הגריטה.</b><div>כל שלב בחיי הרכב: מסירה, צי, יד שנייה, גריטה, מחירים ועלות אחזקה.</div></div>
-<div class="fly pt" style="--dx:560px;--d:1.35s"><b>השוק כולו, ואז השחקנים.</b><div>יבואנים, מותגים, ליסינג ומימון, ונתח השוק של כל אחד מהם.</div></div>
-<div class="fly pt" style="--dx:560px;--d:1.5s"><b>המעבר לסין ולחשמל.</b><div>ב-{{CN_Y}} {{CN}} מהמסירות ממותגים סיניים, ו-{{EV}} מהרכב הפרטי החדש מחושמל.</div></div>
+<div class="fly pt" style="--dx:560px;--d:1.35s"><b>השוק כולו, ואז השחקנים.</b><div>יבואנים, מותגים, ליסינג, מימון ו-{{PUBCO}} חברות ציבוריות, כל אחד במקומו בשרשרת.</div></div>
+<div class="fly pt" style="--dx:560px;--d:1.5s"><b>מה שלא רואים בכותרות.</b><div>לאן זורם הכסף, מי באמת מוכר, ומה צפוי בשלוש השנים הבאות. התשובות בפנים.</div></div>
 </div>
 <div class="fly cats" style="--s:.85;--dy:40px;--d:1.25s">
-<h2>מי מוכר את הרכבים: נתח היבואנים במסירות {{IYR}}</h2>
-<div class="cap">רוחב = נתח מהמסירות · כלמוביל מאוחדת ליבואן אחד · משרד התחבורה</div>
+<h2>מה נכנס לבדיקה</h2>
+<div class="cap">נתונים גולמיים שנאספו, נספרו ואוחדו ממאגרים רשמיים · מה הם מגלים, בתוך הדשבורד</div>
 <div class="rows"><div class="row">{{ROW1}}</div><div class="row">{{ROW2}}</div></div>
 </div>
 </div>

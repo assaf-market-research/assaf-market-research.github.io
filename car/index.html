@@ -32,7 +32,7 @@ h1{margin:16px 0 0;font-size:84px;line-height:1.05;font-weight:400;letter-spacin
 .rows{display:flex;flex-direction:column;gap:4px}.row{display:flex;gap:4px;height:118px}
 .tile{min-width:0;position:relative;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;box-sizing:border-box}
 .tno{position:absolute;top:7px;left:9px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B675F}
-.tn{font-weight:300;line-height:1}.tl{margin-top:6px;font-weight:600;line-height:1.25}
+.tn{font-weight:300;line-height:1;direction:ltr;unicode-bidi:isolate}.tl{margin-top:6px;font-weight:600;line-height:1.25}
 .nums{margin-top:22px;border-top:2px solid #141414;display:flex}
 .num{flex:1 1 0;padding:12px 18px;border-left:1px solid #CFC9BD}.num:last-child{border-left:0}
 .num b{display:block;text-align:left;direction:ltr;font-size:56px;font-weight:300;line-height:1;letter-spacing:-1px}.num b small{font-size:24px}
@@ -97,20 +97,20 @@ html.flow .row{flex-wrap:wrap;height:auto}html.flow .tile{min-height:84px;flex-b
 <div class="mid">
 <div class="pts">
 <div class="fly pt" style="--dx:560px;--d:1.2s"><b>מהמסירה ועד הגריטה.</b><div>כל שלב בחיי הרכב: מסירה, צי, יד שנייה, גריטה, מחירים ועלות אחזקה.</div></div>
-<div class="fly pt" style="--dx:560px;--d:1.35s"><b>השוק כולו, ואז השחקנים.</b><div>יבואנים, מותגים, ליסינג ומימון, ונתח השוק של כל אחד מהם.</div></div>
-<div class="fly pt" style="--dx:560px;--d:1.5s"><b>המעבר לסין ולחשמל.</b><div>ב-2026 48.3% מהמסירות ממותגים סיניים, ו-72.9% מהרכב הפרטי החדש מחושמל.</div></div>
+<div class="fly pt" style="--dx:560px;--d:1.35s"><b>השוק כולו, ואז השחקנים.</b><div>יבואנים, מותגים, ליסינג, מימון ו-4 חברות ציבוריות, כל אחד במקומו בשרשרת.</div></div>
+<div class="fly pt" style="--dx:560px;--d:1.5s"><b>מה שלא רואים בכותרות.</b><div>לאן זורם הכסף, מי באמת מוכר, ומה צפוי בשלוש השנים הבאות. התשובות בפנים.</div></div>
 </div>
 <div class="fly cats" style="--s:.85;--dy:40px;--d:1.25s">
-<h2>מי מוכר את הרכבים: נתח היבואנים במסירות 2025</h2>
-<div class="cap">רוחב = נתח מהמסירות · כלמוביל מאוחדת ליבואן אחד · משרד התחבורה</div>
-<div class="rows"><div class="row"><div class="fly tile" style="--dx:-520px;--dy:380px;--r:-28deg;--d:2.2s;flex:18.9 1 0;background:#D6E2EE"><span class="tno">01</span><span class="tn" style="font-size:56px">19%</span><span class="tl" style="font-size:13px">כלמוביל</span></div><div class="fly tile" style="--dx:-260px;--dy:420px;--r:35deg;--d:1.6s;flex:15.7 1 0;background:#E3DCEF"><span class="tno">02</span><span class="tn" style="font-size:56px">16%</span><span class="tl" style="font-size:13px">קרסו מוטורס</span></div><div class="fly tile" style="--dx:560px;--dy:360px;--r:-40deg;--d:2.4s;flex:12.6 1 0;background:#D7EAE4"><span class="tno">03</span><span class="tn" style="font-size:44px">13%</span><span class="tl" style="font-size:13px">יוניון מוטורס</span></div></div><div class="row"><div class="fly tile" style="--dx:-540px;--dy:-400px;--r:30deg;--d:1.75s;flex:11.5 1 0;background:#EDE1D0"><span class="tno">04</span><span class="tn" style="font-size:44px">12%</span><span class="tl" style="font-size:13px">צ'מפיון מוטורס</span></div><div class="fly tile" style="--dx:-320px;--dy:-460px;--r:-45deg;--d:2.05s;flex:9.3 1 0;background:#E6E3DC"><span class="tno">05</span><span class="tn" style="font-size:32px">9%</span><span class="tl" style="font-size:13px">טלקאר</span></div><div class="fly tile" style="--dx:380px;--dy:-440px;--r:38deg;--d:1.9s;flex:4.4 1 0;background:#DCE6F0"><span class="tno">06</span><span class="tn" style="font-size:32px">4%</span><span class="tl" style="font-size:13px">דלק מוטורס</span></div><div class="fly tile" style="--dx:600px;--dy:-380px;--r:-32deg;--d:2.5s;flex:27.6 1 0;background:#EFDCDC"><span class="tno">07</span><span class="tn" style="font-size:56px">28%</span><span class="tl" style="font-size:13px">כל השאר</span></div></div></div>
+<h2>מה נכנס לבדיקה</h2>
+<div class="cap">נתונים גולמיים שנאספו, נספרו ואוחדו ממאגרים רשמיים · מה הם מגלים, בתוך הדשבורד</div>
+<div class="rows"><div class="row"><div class="fly tile" style="--dx:-520px;--dy:380px;--r:-28deg;--d:2.2s;flex:5 1 0;background:#D6E2EE"><span class="tno">01</span><span class="tn" style="font-size:40px">4,208,002</span><span class="tl" style="font-size:13px">רשומות רישוי, נספרו אחת-אחת</span></div><div class="fly tile" style="--dx:-260px;--dy:420px;--r:35deg;--d:1.6s;flex:3 1 0;background:#E3DCEF"><span class="tno">02</span><span class="tn" style="font-size:40px"><span style="direction:rtl;unicode-bidi:isolate">3.6<small style="font-size:18px"> מיליון</small></span></span><span class="tl" style="font-size:13px">מסירות של רכב חדש מאז 2014</span></div><div class="fly tile" style="--dx:560px;--dy:360px;--r:-40deg;--d:2.4s;flex:3 1 0;background:#D7EAE4"><span class="tno">03</span><span class="tn" style="font-size:40px"><span style="direction:rtl;unicode-bidi:isolate">1.3<small style="font-size:18px"> מיליון</small></span></span><span class="tl" style="font-size:13px">העברות בעלות ביד שנייה ב-2025</span></div></div><div class="row"><div class="fly tile" style="--dx:-540px;--dy:-400px;--r:30deg;--d:1.75s;flex:3 1 0;background:#EDE1D0"><span class="tno">04</span><span class="tn" style="font-size:40px">484</span><span class="tl" style="font-size:13px">יבואנים, מהגדולים ועד יבוא אישי</span></div><div class="fly tile" style="--dx:-320px;--dy:-460px;--r:-45deg;--d:2.05s;flex:2 1 0;background:#E6E3DC"><span class="tno">05</span><span class="tn" style="font-size:40px">49</span><span class="tl" style="font-size:13px">מותגים</span></div><div class="fly tile" style="--dx:380px;--dy:-440px;--r:38deg;--d:1.9s;flex:3 1 0;background:#DCE6F0"><span class="tno">06</span><span class="tn" style="font-size:40px">9</span><span class="tl" style="font-size:13px">סוגי כלי רכב, מאופנוע ועד משאית</span></div><div class="fly tile" style="--dx:600px;--dy:-380px;--r:-32deg;--d:2.5s;flex:2 1 0;background:#EFDCDC"><span class="tno">07</span><span class="tn" style="font-size:40px">5</span><span class="tl" style="font-size:13px">סוגי הנעה</span></div></div></div>
 </div>
 </div>
 <div class="nums">
-<div class="fly num" style="--dy:220px;--d:2.6s"><b style="direction:rtl"><i data-to="4.2" data-dp="1">4.2</i><small> מיליון</small></b><span>כלי רכב בצי הפעיל, פרטי ומסחרי</span></div>
-<div class="fly num" style="--dy:220px;--d:2.72s"><b data-to="310869">310,869</b><span>מסירות 2026 עד נובמבר</span></div>
-<div class="fly num" style="--dy:220px;--d:2.84s"><b style="direction:rtl"><bdi dir="ltr"><small>₪</small><i data-to="62.2" data-dp="1">62.2</i></bdi><small> מיליארד</small></b><span>גודל שוק הרכב החדש ב-2025, במחיר מחירון</span></div>
-<div class="fly num" style="--dy:220px;--d:2.96s"><b><i data-to="48.3" data-dp="1">48.3</i><small>%</small></b><span>מהמסירות ממותגים סיניים, 2026</span></div>
+<div class="fly num" style="--dy:220px;--d:2.6s"><b data-to="19">19</b><span>נושאים בדשבורד, מהפילוח ועד התחזית</span></div>
+<div class="fly num" style="--dy:220px;--d:2.72s"><b style="direction:rtl"><bdi dir="ltr"><small>₪</small><i data-to="62.2" data-dp="1">62.2</i></bdi><small> מיליארד</small></b><span>גודל שוק הרכב החדש ב-2025, במחיר מחירון</span></div>
+<div class="fly num" style="--dy:220px;--d:2.84s"><b data-to="13">13</b><span>שנות נתונים, 2014–2026</span></div>
+<div class="fly num" style="--dy:220px;--d:2.96s"><b data-to="30">30</b><span>מקורות, לכל מספר מקור ותאריך</span></div>
 </div>
 <div class="chips">
 <span class="fly lab" style="--dx:300px;--d:3.05s">מעבר לנתונים עצמם, בדשבורד יש גם:</span>

@@ -64,13 +64,21 @@ def build_dashboard():
 
 
 def car_facts():
-    """Headline numbers read from the rendered car dashboard, so the entry page always matches it."""
+    """Scope counts read from the rendered car dashboard (what was collected, not what it shows),
+    so the entry page always matches it and reveals no finding."""
     from playwright.async_api import async_playwright
     chrome = '/usr/bin/google-chrome'
     JS = r"""()=>{const k={};document.querySelectorAll('#kpis .kpi').forEach(e=>{k[e.querySelector('.kl').textContent.trim()]={v:e.querySelector('.kv').textContent.trim(),n:e.querySelector('.kn').textContent.trim()}});
-      const t=document.body.innerText;const d=(t.match(/נכון ל-(\d{2}\.\d{2}\.\d{4})/)||[])[1];const y=t.match(/שוק הרכב בישראל · (\d{4})[–-](\d{4})/);
-      const i=Y.indexOf(String(new Date().getFullYear()-1));const g={};IMP.names.forEach((n,x)=>{const m=n.startsWith('כלמוביל (')?'כלמוביל':n;g[m]=(g[m]||0)+IMP.units[x][i]});
-      return {k,d,y:y?y[1]+'–'+y[2]:null,iy:Y[i],tot:TOTD[i],imp:Object.entries(g).sort((a,b)=>b[1]-a[1])}}"""
+      const t=document.body.innerText,html=document.documentElement.innerHTML;
+      const d=(t.match(/נכון ל-(\d{2}\.\d{2}\.\d{4})/)||[])[1];const yy=t.match(/שוק הרכב בישראל · (\d{4})[–-](\d{4})/);
+      const imp=new Set(IMP.names.map(n=>n.startsWith('כלמוביל (')?'כלמוביל':n)).size;const small=+((html.match(/(\d+) יבואנים קטנים/)||[])[1]||0);
+      const lead=(document.querySelector('.lead p')||{}).textContent||'';const lt=(lead.split('גלגלים:')[1]||'').split('.')[0];
+      const types=lt.split(/,| ו(?=[א-ת])/).map(x=>x.trim()).filter(Boolean);
+      const prop=Object.keys(TECH).flatMap(x=>x.split('/'));
+      const pub=[...document.querySelectorAll('#t-qrev tbody tr')].filter(r=>r.cells.length&&!/^סה|^סך/.test(r.cells[0].textContent.trim())).length;  // companies in the quarterly-report table (p5)
+      const s19=document.getElementById('s19');const srcs=s19?new Set([...s19.querySelectorAll('a[href^="http"]')].map(a=>a.href.split('#')[0])).size:0;
+      return {k,d,y:yy?yy[1]+'–'+yy[2]:null,years:Y.length,deliv:TOTD.reduce((a,b)=>a+b,0),y0:Y[0],brands:BRAND.names.length,imp,small,
+        types:types.length,typesList:types,prop:prop.length,propList:prop,sections:document.querySelectorAll('main section[id^="s"]').length,pub,srcs}}"""
     async def run():
         async with async_playwright() as p:
             b = await p.chromium.launch(**({'executable_path': chrome} if os.path.exists(chrome) else {}))
@@ -83,45 +91,48 @@ def car_facts():
 
 def build_entry():
     f = car_facts(); k = f['k']
-    for n in ['צי פעיל (פרטי+מסחרי)', 'גודל שוק הרכב החדש', 'נתח סין במסירות', 'רכב פרטי חדש מחושמל']:
+    for n in ['צי פעיל (פרטי+מסחרי)', 'גודל שוק הרכב החדש', 'העברות בעלות ביד שנייה']:
         assert n in k, f'KPI missing on cars.html: {n}'
-    deliv = max((l for l in k if l.startswith('מסירות ') and re.search(r'\d{4}', l)), key=lambda l: re.search(r'\d{4}', l).group(0), default=None)  # latest year
-    assert deliv and f['d'] and f['y'] and f['tot'] and f['iy'], f'facts missing: {deliv} {f["d"]} {f["y"]} {f["iy"]}'
+    for n in ['d', 'y', 'deliv', 'brands', 'imp', 'small', 'types', 'prop', 'sections', 'pub', 'srcs']:
+        assert f.get(n), f'scope fact missing: {n} = {f.get(n)}'
     num = lambda t: float(re.sub(r'[^0-9.]', '', t))
     yr = lambda note: (re.match(r'(\d{4})', note) or [None, ''])[1]
-    fleet = num(k['צי פעיל (פרטי+מסחרי)']['v']); mkt = num(k['גודל שוק הרכב החדש']['v']); dv = int(num(k[deliv]['v']))
-    cn = k['נתח סין במסירות']['v'].strip(); ev = k['רכב פרטי חדש מחושמל']['v'].strip()
-    cn_y = yr(k['נתח סין במסירות']['n']) or f['y'][-4:]; ev_y = yr(k['רכב פרטי חדש מחושמל']['n'])
-    mkt_y = yr(k['גודל שוק הרכב החדש']['n'])
-    tot = f['tot']; top = f['imp'][:6]; rest = tot - sum(v for _, v in top)
+    recs = int(num(k['צי פעיל (פרטי+מסחרי)']['v'])); mkt = num(k['גודל שוק הרכב החדש']['v']); mkt_y = yr(k['גודל שוק הרכב החדש']['n'])
+    used = int(num(k['העברות בעלות ביד שנייה']['v'])); used_y = yr(k['העברות בעלות ביד שנייה']['n'])
+    imps = f['imp'] + f['small']
     cols = ['#D6E2EE', '#E3DCEF', '#D7EAE4', '#EDE1D0', '#E6E3DC', '#DCE6F0', '#EFDCDC']
     fl = [('-520px', '380px', '-28deg', '2.2s'), ('-260px', '420px', '35deg', '1.6s'), ('560px', '360px', '-40deg', '2.4s'),
           ('-540px', '-400px', '30deg', '1.75s'), ('-320px', '-460px', '-45deg', '2.05s'), ('380px', '-440px', '38deg', '1.9s'), ('600px', '-380px', '-32deg', '2.5s')]
-    def tile(x, name, v):
-        sh = v / tot * 100; dx, dy, r, d = fl[x]; fs = 56 if sh >= 15 else 44 if sh >= 10 else 32
-        return (f'<div class="fly tile" style="--dx:{dx};--dy:{dy};--r:{r};--d:{d};flex:{sh:.1f} 1 0;background:{cols[x]}">'
-                f'<span class="tno">{x+1:02d}</span><span class="tn" style="font-size:{fs}px">{sh:.0f}%</span>'
-                f'<span class="tl" style="font-size:13px">{name}</span></div>')
-    row1 = ''.join(tile(x, n, v) for x, (n, v) in enumerate(top[:3]))
-    row2 = ''.join(tile(x + 3, n, v) for x, (n, v) in enumerate(top[3:6])) + tile(6, 'כל השאר', rest)
+    def tile(x, val, label, w, fs):
+        dx, dy, r, d = fl[x]
+        return (f'<div class="fly tile" style="--dx:{dx};--dy:{dy};--r:{r};--d:{d};flex:{w} 1 0;background:{cols[x]}">'
+                f'<span class="tno">{x+1:02d}</span><span class="tn" style="font-size:{fs}px">{val}</span>'
+                f'<span class="tl" style="font-size:13px">{label}</span></div>')
+    M = lambda n: f'<span style="direction:rtl;unicode-bidi:isolate">{n/1e6:.1f}<small style="font-size:18px"> מיליון</small></span>'
+    row1 = (tile(0, f'{recs:,}', 'רשומות רישוי, נספרו אחת-אחת', 5, 40) + tile(1, M(f['deliv']), f'מסירות של רכב חדש מאז {f["y0"]}', 3, 40)
+            + tile(2, M(used), f'העברות בעלות ביד שנייה ב-{used_y}', 3, 40))
+    row2 = (tile(3, str(imps), 'יבואנים, מהגדולים ועד יבוא אישי', 3, 40) + tile(4, str(f['brands']), 'מותגים', 2, 40)
+            + tile(5, str(f['types']), 'סוגי כלי רכב, מאופנוע ועד משאית', 3, 40) + tile(6, str(f['prop']), 'סוגי הנעה', 2, 40))
     stat = lambda d, inner, label: f'<div class="fly num" style="--dy:220px;--d:{d}">{inner}<span>{label}</span></div>'
     nums = '\n'.join([
-        stat('2.6s', f'<b style="direction:rtl"><i data-to="{fleet/1e6:.1f}" data-dp="1">{fleet/1e6:.1f}</i><small> מיליון</small></b>', 'כלי רכב בצי הפעיל, פרטי ומסחרי'),
-        stat('2.72s', f'<b data-to="{dv}">{dv:,}</b>', deliv),
-        stat('2.84s', f'<b style="direction:rtl"><bdi dir="ltr"><small>₪</small><i data-to="{mkt}" data-dp="1">{mkt}</i></bdi><small> מיליארד</small></b>',
+        stat('2.6s', f'<b data-to="{f["sections"]}">{f["sections"]}</b>', 'נושאים בדשבורד, מהפילוח ועד התחזית'),
+        stat('2.72s', f'<b style="direction:rtl"><bdi dir="ltr"><small>₪</small><i data-to="{mkt}" data-dp="1">{mkt}</i></bdi><small> מיליארד</small></b>',
              f'גודל שוק הרכב החדש{" ב-" + mkt_y if mkt_y else ""}, במחיר מחירון'),
-        stat('2.96s', f'<b><i data-to="{num(cn)}" data-dp="1">{num(cn)}</i><small>%</small></b>', f'מהמסירות ממותגים סיניים, {cn_y}'),
+        stat('2.84s', f'<b data-to="{f["years"]}">{f["years"]}</b>', f'שנות נתונים, {f["y"]}'),
+        stat('2.96s', f'<b data-to="{f["srcs"]}">{f["srcs"]}</b>', 'מקורות, לכל מספר מקור ותאריך'),
     ])
     t = open(os.path.join(ROOT, 'scripts', 'templates', 'car_entry.html'), encoding='utf8').read()
-    rep = {'{{DATE}}': f['d'], '{{YEARS}}': f['y'], '{{FLEET_M}}': f'{fleet/1e6:.1f}', '{{CN_Y}}': cn_y, '{{CN}}': cn,
-           '{{EV}}': ev, '{{IYR}}': str(f['iy']), '{{ROW1}}': row1, '{{ROW2}}': row2, '{{NUMS}}': nums}
+    rep = {'{{DATE}}': f['d'], '{{YEARS}}': f['y'], '{{FLEET_M}}': f'{recs/1e6:.1f}', '{{PUBCO}}': str(f['pub']),
+           '{{ROW1}}': row1, '{{ROW2}}': row2, '{{NUMS}}': nums}
     for a, b in rep.items(): t = t.replace(a, b)
     t = re.sub(r'(<div class="terms" id="terms" hidden>\s*)<ol>.*?</ol>', lambda m: m.group(1) + TERMS, t, count=1, flags=re.S)
     assert '{{' not in t, 'template placeholder left'
+    assert '%' not in re.sub(r'<style.*?</style>|<script.*?</script>', '', t, flags=re.S).replace('100%', ''), 'a share (%) leaked into the entry page'
     assert not re.search(r'href="(?!https://|#|dashboard\.html)[^"]+"', t), 'entry links outside the car folder'
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf8').write(t)
-    print(f'car/index.html built · fleet {fleet:,.0f} · {deliv} {dv:,} · market ₪{mkt}B · China {cn} ({cn_y}) · EV {ev} ({ev_y}) · '
-          f'importers {f["iy"]}: ' + ', '.join(f'{n} {v/tot*100:.1f}%' for n, v in top))
+    print(f'car/index.html built · records {recs:,} · deliveries {f["deliv"]:,} since {f["y0"]} · used {used:,} · importers {f["imp"]}+{f["small"]} · '
+          f'brands {f["brands"]} · vehicle types {f["types"]} {f["typesList"]} · propulsion {f["prop"]} {f["propList"]} · sections {f["sections"]} · '
+          f'years {f["years"]} · sources {f["srcs"]} · public cos {f["pub"]} · market ₪{mkt}B')
 
 
 os.makedirs(OUT, exist_ok=True)
