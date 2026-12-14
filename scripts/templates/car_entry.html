@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שוק הרכב בישראל · Assaf Market Research</title>
+
+<meta name="description" content="שוק הרכב בישראל: מסירות, יבואנים, מחירים, צי, יד שנייה ותאונות, עם מקור ותאריך לכל מספר.">
+<link rel="icon" href="https://assaf-market-research.github.io/favicon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#EDEAE3;color:#141414;font-family:'IBM Plex Sans Hebrew',Arial,sans-serif}
+body{overflow:hidden}
+a{color:#2E4A6B}a:hover{color:#141414}
+.stage{position:relative;width:100%;height:100vh;overflow:hidden;background:#EDEAE3}
+.cv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--sc,1));transform-origin:center center;width:1440px;height:960px;box-sizing:border-box;overflow:hidden;background:#EDEAE3}
+.hd{height:76px;box-sizing:border-box;padding:20px 40px 0;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:22px}
+.brand .bn{font-size:22px;font-weight:700;letter-spacing:-.3px}.brand .bn i{font-style:normal;font-weight:400;color:#6B675F}
+.brand .by{font-size:13px;color:#55514A}
+.meta{display:flex;gap:22px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B675F}.meta b{color:#141414;font-weight:600}
+.rule{height:1px;background:#CFC9BD;margin:0 40px;transform-origin:right center}
+.mn{display:flex;gap:40px;padding:28px 40px 0}
+.sec{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.pill{align-self:flex-start;padding:7px 14px;border:1px solid #B9CBE0;background:#DCE6F2;border-radius:999px;font-size:14px;color:#2E4A6B}
+h1{margin:16px 0 0;font-size:84px;line-height:1.05;font-weight:400;letter-spacing:-1.5px}h1 span{display:inline-block}
+.sub{margin:14px 0 0;font-size:24px;line-height:1.3;color:#2A2722}.sub span{display:block}
+.src{margin:10px 0 0;font-size:15px;line-height:1.5;color:#6B675F}
+.mid{display:flex;gap:32px;align-items:flex-start;margin-top:24px}
+.pts{width:400px;flex:none;border-top:1px solid #CFC9BD}
+.pt{padding:16px 0;border-bottom:1px solid #CFC9BD}.pt b{display:block;font-size:17px;font-weight:700}.pt div{margin-top:4px;font-size:15px;line-height:1.55;color:#3A3630}
+.cats{flex:1 1 0;min-width:0;box-sizing:border-box;background:#F7F5F0;border:1px solid #DDD8CE;border-radius:16px;padding:20px 22px}
+.cats h2{margin:0;font-size:18px;font-weight:700}.cats .cap{margin:6px 0 14px;font-size:12px;color:#6B675F}
+.rows{display:flex;flex-direction:column;gap:4px}.row{display:flex;gap:4px;height:118px}
+.tile{min-width:0;position:relative;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;box-sizing:border-box}
+.tno{position:absolute;top:7px;left:9px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B675F}
+.tn{font-weight:300;line-height:1}.tl{margin-top:6px;font-weight:600;line-height:1.25}
+.nums{margin-top:22px;border-top:2px solid #141414;display:flex}
+.num{flex:1 1 0;padding:12px 18px;border-left:1px solid #CFC9BD}.num:last-child{border-left:0}
+.num b{display:block;text-align:left;direction:ltr;font-size:56px;font-weight:300;line-height:1;letter-spacing:-1px}.num b small{font-size:24px}
+.num span{display:block;margin-top:8px;font-size:13px;line-height:1.4;color:#3A3630}
+.chips{margin-top:16px;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap}
+.chips .lab{font-size:14px;font-weight:700;flex:none;margin-left:4px}
+.chip{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:6px 11px;flex:none;border:1px solid #BDB7AA;border-radius:999px;background:#F7F5F0}.chip i{font-style:normal;color:#6B675F}
+.chip.hl{border-color:#B9CBE0;background:#DCE6F2;color:#2E4A6B}.chip.hl i{color:inherit}
+.side{width:360px;flex:none;display:flex;flex-direction:column}
+.mapc{box-sizing:border-box;height:360px;background:#F7F5F0;border:1px solid #DDD8CE;border-radius:16px;padding:18px 20px 14px;display:flex;flex-direction:column;align-items:center}
+.mapc svg{height:236px;width:auto;flex:none;transform-origin:50% 50%}
+.mapc .t1{margin-top:14px;font-size:16px;font-weight:600}.mapc .t2{margin-top:4px;font-size:12px;color:#6B675F}
+.mapc .ft{margin-top:auto;align-self:stretch;display:flex;justify-content:space-between;padding-top:10px;border-top:1px dashed #CFC9BD;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675F}
+.legal{margin-top:14px;background:#F7F5F0;border:1px solid #DDD8CE;border-radius:16px;padding:16px 18px}
+.legal b{font-size:15px;font-weight:700}.legal p{margin:6px 0 0;font-size:13px;line-height:1.6;color:#3A3630}
+.tlink{display:inline-block;margin-top:8px;font:inherit;font-size:13px;font-weight:700;color:#141414;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.acc{margin-top:14px;background:#E3DFD6;border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.5;color:#2A2722;cursor:pointer}
+.acc input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#141414}
+.acc.flash{animation:fl .9s ease 2}@keyframes fl{50%{background:#F2D9C9}}
+.go{margin-top:14px;height:56px;border:0;border-radius:12px;font-family:inherit;font-size:20px;font-weight:600;background:#141414;color:#fff;cursor:pointer}
+.go:disabled{background:#B5B0A6;color:#F4F1EA;cursor:not-allowed}
+.hint{margin-top:10px;text-align:center;font-size:12px;color:#6B675F;min-height:1em}
+.rp{margin-top:14px;align-self:center;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:1px solid #CFC9BD;border-radius:999px;background:transparent;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#55514A;cursor:pointer}
+.terms[hidden]{display:none}
+.terms{position:absolute;z-index:5;top:90px;right:40px;left:420px;max-height:calc(100% - 120px);overflow:auto;background:#fff;border:1px solid #CFC9BD;border-radius:18px;padding:22px 26px;box-shadow:0 20px 50px rgba(0,0,0,.12);font-size:13px;line-height:1.6;color:#3A3630}
+.terms ol{margin:0;padding-inline-start:22px;columns:2;column-gap:32px}.terms li{break-inside:avoid;margin-bottom:10px}.terms b{color:#141414;font-weight:600}
+/* phones and narrow windows: the same page in one column, scrolling */
+html.flow body{overflow:auto;height:auto}
+html.flow .stage{height:auto;overflow:visible}
+html.flow .cv{position:static;transform:none;width:auto;height:auto;overflow:visible}
+html.flow .hd{height:auto;padding:16px 18px 10px;flex-direction:column;align-items:flex-start;gap:8px}
+html.flow .brand{flex-direction:column;gap:2px}
+html.flow .meta{gap:12px;flex-wrap:wrap;font-size:11px}
+html.flow .rule{margin:0 18px}
+html.flow .mn{flex-direction:column;gap:22px;padding:18px 18px 28px}
+html.flow h1{font-size:44px}html.flow .sub{font-size:18px}
+html.flow .mid{flex-direction:column;gap:18px}html.flow .pts{width:auto}
+html.flow .row{height:96px}
+html.flow .nums{flex-wrap:wrap}html.flow .num{flex:1 1 45%;border-left:0;border-bottom:1px solid #CFC9BD}html.flow .num b{font-size:40px}
+html.flow .chips{flex-wrap:wrap;white-space:normal}
+html.flow .side{width:auto}
+html.flow .terms{position:static;max-height:none;margin-top:10px}html.flow .terms ol{columns:1}
+body>.amr-legal,.stage~.amr-legal{display:none!important}
+.num b{white-space:nowrap}.num b i{font-style:normal}.num b small{font-size:22px;margin-inline:4px}
+html.flow .row{flex-wrap:wrap;height:auto}html.flow .tile{min-height:84px;flex-basis:30%!important}html.flow .tn{font-size:30px!important}
+@media (prefers-reduced-motion: reduce){.fly,.rule{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="stage"><div class="cv" id="cv" dir="rtl">
+<header class="hd">
+<div class="fly brand" style="--dy:-90px;--d:0s"><span class="bn" dir="ltr">Assaf <i>Market Research</i></span><span class="by">שוק הרכב בישראל · <bdi dir="ltr">Made for Assaf Shachar™</bdi></span></div>
+<div class="fly meta" style="--dx:-260px;--dy:-60px;--d:.15s"><span>נתונים נכון ל-<b>{{DATE}}</b></span><span>שנים <b>{{YEARS}}</b></span><span>מקור עיקרי <b>data.gov.il</b></span></div>
+</header>
+<div class="rule grow" style="--d:.1s"></div>
+<main class="mn">
+<section class="sec">
+<div class="fly pill" style="--dx:420px;--d:.25s">דשבורד ייעודי: שוק הרכב בישראל, מנתוני משרד התחבורה</div>
+<h1><span class="fly" style="--dy:-240px;--r:-7deg;--d:.4s">עושים</span> <span class="fly" style="--dy:280px;--r:9deg;--d:.58s">סדר</span> <span class="fly" style="--dx:-640px;--r:-4deg;--d:.76s">בשוק הרכב</span></h1>
+<p class="fly sub" style="--dx:520px;--d:.95s"><span>{{FLEET_M}} מיליון כלי רכב במבט אחד: מי מוכר, מה נמכר ולאן השוק נוסע.</span><span>מסירות, יבואנים, מחירים, צי, יד שנייה ותאונות.</span></p>
+<p class="fly src" style="--dy:60px;--d:1.1s">ממקורות פתוחים בלבד, עם מקור, תאריך פרסום ודרגת ביטחון לכל מספר.</p>
+<div class="mid">
+<div class="pts">
+<div class="fly pt" style="--dx:560px;--d:1.2s"><b>מהמסירה ועד הגריטה.</b><div>כל שלב בחיי הרכב: מסירה, צי, יד שנייה, גריטה, מחירים ועלות אחזקה.</div></div>
+<div class="fly pt" style="--dx:560px;--d:1.35s"><b>השוק כולו, ואז השחקנים.</b><div>יבואנים, מותגים, ליסינג ומימון, ונתח השוק של כל אחד מהם.</div></div>
+<div class="fly pt" style="--dx:560px;--d:1.5s"><b>המעבר לסין ולחשמל.</b><div>ב-{{CN_Y}} {{CN}} מהמסירות ממותגים סיניים, ו-{{EV}} מהרכב הפרטי החדש מחושמל.</div></div>
+</div>
+<div class="fly cats" style="--s:.85;--dy:40px;--d:1.25s">
+<h2>מי מוכר את הרכבים: נתח היבואנים במסירות {{IYR}}</h2>
+<div class="cap">רוחב = נתח מהמסירות · כלמוביל מאוחדת ליבואן אחד · משרד התחבורה</div>
+<div class="rows"><div class="row">{{ROW1}}</div><div class="row">{{ROW2}}</div></div>
+</div>
+</div>
+<div class="nums">
+{{NUMS}}
+</div>
+<div class="chips">
+<span class="fly lab" style="--dx:300px;--d:3.05s">מעבר לנתונים עצמם, בדשבורד יש גם:</span>
+<span class="fly chip" style="--dy:120px;--r:-10deg;--d:3.15s"><i>01</i> מסקנות</span>
+<span class="fly chip" style="--dy:-120px;--r:10deg;--d:3.25s"><i>02</i> זוויות נסתרות</span>
+<span class="fly chip" style="--dy:120px;--r:-10deg;--d:3.35s"><i>03</i> תחזית ב-3 תרחישים</span>
+<span class="fly chip" style="--dy:-120px;--r:10deg;--d:3.45s"><i>04</i> סיכונים וסיכויים</span>
+<span class="fly chip hl" style="--dx:-400px;--r:-6deg;--d:3.55s"><i>05</i> תוכנית ל-3 שנים</span>
+</div>
+</section>
+<aside class="side">
+<div class="fly mapc" style="--dx:-480px;--r:-5deg;--d:.35s">
+<svg class="spin" viewBox="0 0 150 390" role="img" aria-label="מפת ישראל"><path class="draw" d="M76.5 26 L116.5 7 L136 5 L143.7 25 L123.3 65 L116.5 71 L114.8 95 L112.2 125 L114.8 150 L108.8 160 L102 185 L103.7 225 L93.5 255 L80.8 295 L72.3 335 L64.6 380 L59.5 386 L46.8 345 L28 295 L6 213 L24.7 175 L46.8 130 L57 95 L63.8 53 L72.3 50 L74.8 35 Z" fill="#141414" stroke="#141414" stroke-width="2" stroke-linejoin="round" stroke-dasharray="1300"></path></svg>
+<div class="fly t1" style="--dy:40px;--d:2.4s">כל ישראל, מחוז אחר מחוז</div>
+<div class="fly t2" style="--dy:40px;--d:2.5s">מפה לפי מחוז, כולל יהודה ושומרון</div>
+<div class="fly ft" style="--d:2.6s"><span dir="ltr">31.5°N 34.9°E</span><span dir="ltr">Israel</span></div>
+</div>
+<div class="fly legal" style="--dx:-360px;--dy:260px;--r:6deg;--d:1s"><b>הבהרה משפטית.</b><p>האתר מציג מידע כללי בלבד ואינו נותן ייעוץ השקעות, שיווק השקעות, ייעוץ פיננסי, משפטי או מס, ואינו ממליץ לקנות, למכור או להחזיק נכס כלשהו. כל החלטה שתתקבל בעקבות עיון בנתונים היא על אחריות המשתמש בלבד.</p><button type="button" class="tlink" id="tl" aria-expanded="false" aria-controls="terms">תנאי שימוש</button></div>
+<label class="fly acc" style="--dx:-420px;--d:1.2s"><input type="checkbox" id="agree"><span>קראתי את ההבהרה המשפטית ואת תנאי השימוש, ואני מאשר/ת אותם.</span></label>
+<button type="button" class="fly go" id="go" disabled style="--dy:160px;--s:.6;--d:1.4s">כניסה לדשבורד ←</button>
+<div class="fly hint" id="hint" style="--dy:40px;--d:1.6s">כדי להמשיך יש לאשר את תנאי השימוש.</div>
+<button type="button" class="rp" id="rp" aria-label="הפעל את האנימציה שוב"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>הפעל שוב</button>
+</aside>
+</main>
+<div class="terms" id="terms" hidden>
+        <ol>
+          <li><b>מידע כללי בלבד.</b> התוכן באתר נועד למחקר ולמידע כללי. אין בו ייעוץ השקעות, שיווק השקעות, ייעוץ פיננסי, משפטי או מס, ואין בו המלצה לקנות, למכור או להחזיק נייר ערך כלשהו. אין הוא מהווה תחליף לייעוץ המתחשב בנתונים ובצרכים של כל אדם.</li>
+          <li><b>אין אחריות לדיוק.</b> הנתונים נאספו ממקורות פומביים ונבדקו ככל האפשר, אך ייתכנו טעויות, השמטות, עיכובים או שינויים בדיווחים. האתר מוצג "כמות שהוא" (AS IS), ללא כל מצג או התחייבות לדיוק, לשלמות או לעדכניות. המקור המחייב הוא הדוח המקורי של החברה.</li>
+          <li><b>אומדנים ופרשנות.</b> אומדנים, מודלים ופרשנות מסומנים ככאלה. הם הערכה של המחבר בלבד, ותוצאות בפועל עשויות להיות שונות מהותית.</li>
+          <li><b>הגבלת אחריות.</b> השימוש במידע הוא באחריות המשתמש בלבד. המחבר לא יישא באחריות לכל נזק, הפסד או החלטה שנעשו בהסתמך על התוכן.</li>
+          <li><b>זכויות וסימני מסחר.</b> שמות החברות, המותגים וסימני המסחר שייכים לבעליהם. אין לאתר קשר, חסות או אישור מאף אחת מהחברות המוזכרות. הנתונים המדווחים שייכים למפרסמיהם. העיבוד, העיצוב והטקסט © 2026 Assaf Shachar. מותר לצטט בציון המקור וקישור לאתר.</li>
+          <li><b>פרטיות.</b> האתר אינו אוסף מידע אישי, אינו משתמש בעוגיות ואינו מפעיל כלי מעקב. האישור של תנאי השימוש נשמר רק בדפדפן שלך ורק עד סגירתו, ובכל כניסה חדשה לאתר יש לאשר אותם מחדש. הגופנים נטענים מ-Google Fonts, שעשויה לקבל את כתובת ה-IP של הדפדפן.</li>
+          <li><b>עדכונים.</b> התוכן עשוי להשתנות או להימחק בכל עת וללא הודעה מוקדמת. תאריך העדכון האחרון מופיע בראש העמוד.</li>
+          <li><b>דין וסמכות.</b> על השימוש באתר יחולו דיני מדינת ישראל. סמכות השיפוט הבלעדית נתונה לבתי המשפט המוסמכים בתל אביב-יפו.</li>
+        </ol></div>
+</div></div>
+<script>
+(()=>{const H=document.documentElement,cv=document.getElementById('cv');
+const fit=()=>{const vw=H.clientWidth||innerWidth,vh=H.clientHeight||innerHeight;const sc=Math.min(vw/1440,vh/960);const flow=vw<760||sc<0.5||(!document.getElementById('terms').hidden&&false);H.classList.toggle('flow',flow);cv.style.setProperty('--sc',flow?1:sc)};
+fit();addEventListener('resize',fit);
+let anims=[];const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const v=(cs,n,d)=>(cs.getPropertyValue(n)||'').trim()||d;
+const add=(el,fr,o)=>{if(!el.animate)return;const a=el.animate(fr,Object.assign({fill:'both'},o));a.onfinish=()=>a.cancel();anims.push(a)};
+const fmt=(x,dp)=>x.toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const count=()=>document.querySelectorAll('[data-to]').forEach(n=>{const to=+n.dataset.to,dp=+(n.dataset.dp||0);if(reduced){n.textContent=fmt(to,dp);return}const t0=performance.now()+2700;n.textContent=fmt(0,dp);const tick=now=>{const p=Math.max(0,Math.min(1,(now-t0)/1600));n.textContent=fmt(to*(1-Math.pow(1-p,3)),dp);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+const run=()=>{anims.forEach(a=>a.cancel());anims=[];count();if(reduced)return;
+ document.querySelectorAll('.fly').forEach(el=>{const cs=getComputedStyle(el);const from='translate('+v(cs,'--dx','0px')+', '+v(cs,'--dy','0px')+') rotate('+v(cs,'--r','0deg')+') scale('+v(cs,'--s','1')+')';add(el,[{opacity:0,transform:from,filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:1150,delay:parseFloat(v(cs,'--d','0'))*1000,easing:'cubic-bezier(.16,1,.3,1)'})});
+ document.querySelectorAll('.grow').forEach(el=>{const cs=getComputedStyle(el);add(el,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:1400,delay:parseFloat(v(cs,'--d','0'))*1000,easing:'cubic-bezier(.65,0,.35,1)'})});
+ document.querySelectorAll('.spin').forEach(el=>add(el,[{transform:'rotate(-900deg) scale(-0.35,0.35)',filter:'blur(3px)',offset:0},{transform:'rotate(-200deg) scale(-0.6,0.6)',filter:'blur(1.5px)',offset:.55},{transform:'rotate(0deg) scale(1,1)',filter:'blur(0px)',offset:1}],{duration:2300,delay:500,easing:'cubic-bezier(.3,.6,.2,1)'}));
+ document.querySelectorAll('.draw').forEach(el=>{add(el,[{strokeDashoffset:1300},{strokeDashoffset:0}],{duration:1800,delay:700,easing:'cubic-bezier(.65,0,.35,1)'});add(el,[{fillOpacity:0},{fillOpacity:1}],{duration:900,delay:2300,easing:'ease'})});};
+setTimeout(run,30);let iv=setInterval(run,12000);
+document.getElementById('rp').addEventListener('click',run);
+document.getElementById('agree').addEventListener('change',e=>{if(e.target.checked){clearInterval(iv)}});
+})();
+</script>
+<script>
+(function(){var ok=false;try{ok=sessionStorage.getItem('amr-terms')==='v2'}catch(e){}if(!ok)ok=(window.name||'').indexOf('amr-terms-v2')>-1;
+var a=document.getElementById('agree'),g=document.getElementById('go'),h=document.getElementById('hint'),tl=document.getElementById('tl'),t=document.getElementById('terms');
+if(ok){a.checked=true;g.disabled=false;h.textContent='';}
+a.addEventListener('change',function(){g.disabled=!a.checked;h.textContent=a.checked?'':'כדי להמשיך יש לאשר את תנאי השימוש.'});
+tl.addEventListener('click',function(){t.hidden=!t.hidden;tl.setAttribute('aria-expanded',String(!t.hidden))});
+t.addEventListener('click',function(e){if(e.target===t){t.hidden=true;tl.setAttribute('aria-expanded','false')}});
+g.addEventListener('click',function(){if(!a.checked)return;try{sessionStorage.setItem('amr-terms','v2')}catch(e){}
+if((window.name||'').indexOf('amr-terms-v2')<0)window.name=(window.name?window.name+' ':'')+'amr-terms-v2';location.href='dashboard.html'});})();
+</script>
+</body></html>
