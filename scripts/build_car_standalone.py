@@ -135,6 +135,29 @@ def build_entry():
           f'years {f["years"]} · sources {f["srcs"]} · public cos {f["pub"]} · market ₪{mkt}B')
 
 
+def check_entry():
+    """Fails the build if a number or label spills out of its box, at phone and desktop widths."""
+    from playwright.async_api import async_playwright
+    chrome = '/usr/bin/google-chrome'
+    JS = """()=>({over:[...document.querySelectorAll('.tn,.num b,.tl,.num span')].filter(e=>{const p=e.closest('.tile,.num');const a=e.getBoundingClientRect(),c=p.getBoundingClientRect();
+      return e.scrollWidth>e.clientWidth+1||a.left<c.left-1||a.right>c.right+1}).map(e=>e.textContent.trim().slice(0,24)),hs:document.documentElement.scrollWidth>innerWidth+1})"""
+    async def run():
+        bad = []
+        async with async_playwright() as p:
+            b = await p.chromium.launch(**({'executable_path': chrome} if os.path.exists(chrome) else {}))
+            for w, h in ((360, 780), (390, 844), (430, 932), (768, 1024), (1440, 900), (1920, 1080)):
+                pg = await b.new_page(viewport={'width': w, 'height': h})
+                await pg.goto('file://' + os.path.join(OUT, 'index.html')); await pg.wait_for_timeout(5000)
+                r = await pg.evaluate(JS); await pg.close()
+                if r['over'] or r['hs']: bad.append((w, r))
+            await b.close()
+        return bad
+    bad = asyncio.run(run())
+    assert not bad, f'entry page overflow: {bad}'
+    print('car/index.html layout check: no overflow at 360/390/430/768/1440/1920')
+
+
 os.makedirs(OUT, exist_ok=True)
 build_dashboard()
 build_entry()
+check_entry()
