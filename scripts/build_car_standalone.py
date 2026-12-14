@@ -34,16 +34,22 @@ s, k = re.subn(r'<link rel="manifest" href="manifest.webmanifest">', '', s); n +
 s, k = re.subn(r"<script>if\('serviceWorker' in navigator\)\{.*?</script>", '', s, count=1, flags=re.S); n += k
 assert k == 1, 'service worker script not found'
 
-# 3. links to other pages of the site go to the full site
-def fix(m):
-    href = m.group(1)
-    return f'href="{SITE}{href}"'
-s = re.sub(r'href="((?:index|[a-z0-9-]+)\.html(?:#[^"]*)?)"', fix, s)
+# 3. the client sees the car market only: no market picker, no link to any other page of the site
+i = s.find('<nav class="sector sbd"'); j = s.find('</nav>', i) + len('</nav>')
+assert i > 0 and j > i, 'market picker not found'
+s = s[:i] + s[j:]
+def unwrap(m):
+    return '<span class="' + (m.group(1) or '') + '">' + m.group(3) + '</span>'
+s, k = re.subn(r'<a(?: class="([^"]*)")? href="((?:index|[a-z0-9-]+)\.html(?:#[^"]*)?)"[^>]*>(.*?)</a>',
+               lambda m: unwrap(m) if m.group(2) != 'cars.html' else m.group(0), s, flags=re.S)
+s = s.replace(",[/^\\d+ הדשבורדים|^דשבורד /,'index.html']", '')
+s = re.sub(r'<span class="hb-home">.*?<span>דף הבית</span></span>(<span class="hb-sep"[^>]*>[^<]*</span>)?', '', s, count=1, flags=re.S)  # no home link
+s = re.sub(r'nav\.sector\.sbd a\[href="[^"]+"\] i\{[^}]*\}', '', s)  # picker swatch colours, picker is gone
 for asset in ('favicon-32.png', 'apple-touch-icon.png', 'icon-192.png'):
     s = s.replace(f'href="{asset}"', f'href="{SITE}{asset}"')
 
 # 4. hide the market picker; add the terms dialog
-CSS = ('<style id="car-sa">nav.sector.sbd{display:none!important}'
+CSS = ('<style id="car-sa">.hb-home{pointer-events:none}'
        '#ctg{position:fixed;inset:0;z-index:9999;background:rgba(20,20,20,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"IBM Plex Sans Hebrew",Heebo,Arial,sans-serif}'
        '#ctg[hidden]{display:none}#ctg .bx{background:#F7F5F0;color:#141414;max-width:720px;width:100%;max-height:92vh;overflow:auto;border-radius:16px;padding:24px 26px;box-shadow:0 20px 60px rgba(0,0,0,.3);text-align:right}'
        '#ctg h2{margin:0 0 6px;font-size:22px;font-weight:600}#ctg .lg{font-size:14px;line-height:1.65;color:#3A3630;margin:0 0 10px}'
@@ -60,7 +66,7 @@ DLG = ('<div id="ctg" role="dialog" aria-modal="true" aria-labelledby="ctg-h" hi
        f'<details><summary>תנאי שימוש</summary>{TERMS}</details>'
        '<label><input type="checkbox" id="ctg-ok"><span>קראתי את ההבהרה המשפטית ואת תנאי השימוש, ואני מאשר/ת אותם.</span></label>'
        '<button type="button" id="ctg-go" disabled>כניסה לדשבורד</button>'
-       f'<div class="ft">הדשבורד הוא חלק מ-<a href="{SITE}">Assaf Market Research</a> · 31 שווקים בישראל</div>'
+       '<div class="ft">Assaf Market Research · שוק הרכב בישראל</div>'
        '</div></div>'
        '<script>(function(){var d=document.getElementById("ctg"),ok=false;try{ok=sessionStorage.getItem("amr-terms")==="v2"}catch(e){}'
        'if(!ok)ok=(window.name||"").indexOf("amr-terms-v2")>-1;if(ok)return;d.hidden=false;document.documentElement.style.overflow="hidden";'
@@ -70,10 +76,11 @@ DLG = ('<div id="ctg" role="dialog" aria-modal="true" aria-labelledby="ctg-h" hi
        'd.hidden=true;document.documentElement.style.overflow="";});})()</script>')
 s = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + DLG, s, count=1)
 
-# 5. title and canonical pointer to the source page
-s = re.sub(r'<title>(.*?)</title>', r'<title>\1</title><link rel="canonical" href="' + SITE + 'cars.html">', s, count=1)
 
 assert 'enter.html?next' not in s and 'manifest.webmanifest' not in s
+left = sorted(set(re.findall(r'href="((?:https://assaf-market-research\.github\.io/)?[a-z0-9-]+\.html[^"]*)"', s)))
+assert not left, f'links to other pages remain: {left}'
+assert "'index.html'" not in s, 'script-built link to the index remains'
 os.makedirs(os.path.join(ROOT, 'car'), exist_ok=True)
 open(os.path.join(ROOT, 'car', 'index.html'), 'w', encoding='utf8').write(s)
 print(f'car/index.html built from cars.html · {len(s):,} bytes')
