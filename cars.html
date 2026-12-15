@@ -2384,7 +2384,7 @@ const pts=x=>'\u2066'+sg0(x,1)+Math.abs(x).toFixed(1)+'\u2069';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const HEM=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 let D=null,DIMS,M,V,loaded=false,loading=false;
-const S={unit:'imp',me:null,comp:[],autoC:true,kind:new Set([0,1]),ch:new Set(),imp:new Set(),tx:'all',sg:new Set(),fu:new Set(),bd:new Set(),co:new Set(),br:new Set(),md:new Set(),pr:null,hp:null,mode:'ytd',a:0,trm:'u',trr:24,trg:'m',dim:'imp',drill:[],sort:{k:'a',d:-1},more:false,pf:'all',pmore:false,iso:null,qbr:'',qmd:'',qimp:'',qt:'',qp:''};
+const S={unit:'imp',me:null,comp:[],autoC:true,kind:new Set(),ch:new Set(),imp:new Set(),tx:'all',sg:new Set(),fu:new Set(),bd:new Set(),co:new Set(),br:new Set(),md:new Set(),pr:null,hp:null,mode:'ytd',a:0,trm:'u',trr:24,trg:'m',dim:'imp',drill:[],sort:{k:'a',d:-1},more:false,pf:'all',pmore:false,iso:null,qbr:'',qmd:'',qimp:'',qt:'',qp:''};
 const PRB=[['עד 120 אלף',0,120000],['120–180 אלף',120000,180000],['180–250 אלף',180000,250000],['250–400 אלף',250000,400000],['מעל 400 אלף',400000,1e12]];
 const HPB=[['עד 150 כ״ס',0,150],['150 עד 250 כ״ס',150,250],['250 עד 400 כ״ס',250,400],['מעל 400 כ״ס',400,1e9]];
 const MODES=[['mom','חודש מול חודש קודם'],['yom','חודש מול אותו חודש אשתקד'],['ytd','מתחילת השנה מול אשתקד'],['yr','שנה מול שנה'],['r12','12 חודשים נעים']];
@@ -2451,9 +2451,9 @@ let per,rows;
 function compute(){per=periods();
  rows=[];const yl=+M[M.length-1].slice(0,4);for(const v of V){if(v._p===undefined)v._p=price(v,yl);v._A=units(v,per.A);v._B=units(v,per.B);v._a=v._A;v._b=v._B;if(!pass(v,'imp'))continue;if(v._a||v._b)rows.push(v)}}
 function render(){if(!loaded)return;compute();
- if(S.me==null){const t={};rows.forEach(v=>{const k=keyOf(v);t[k]=(t[k]||0)+v._a});const top=Object.entries(t).sort((x,y)=>y[1]-x[1])[0];if(top)S.me=+top[0]}
- if(S.unit==='imp'&&S.imp.size){S.comp=[...S.imp].filter(k=>k!==S.me).slice(0,6);S.autoC=false;S._sync=1}else if(S._sync&&!S.imp.size){S._sync=0;S.autoC=true}
- if(S.autoC||(!S.comp.length&&!S._sync))S.comp=autoComp(per,rows);
+ if(S.me==null){const t={};rows.forEach(v=>{const k=keyOf(v);t[k]=(t[k]||0)+v._a});const top=Object.entries(t).filter(([k])=>!(S.unit==='imp'&&/^(יבוא אישי|לא זמין במאגר|לא ידוע)$/.test(DIMS.imp[k]))).sort((x,y)=>y[1]-x[1])[0];if(top)S.me=+top[0]}
+ if(S.unit==='imp'&&S.imp.size){S.comp=[...S.imp].filter(k=>k!==S.me).slice(0,6);S.autoC=false;S._sync=1}else if(S._sync&&!S.imp.size){S._sync=0;S.autoC=!S.manual}
+ if(S.autoC)S.comp=autoComp(per,rows);
  renderWho();renderFilters();renderKpis();renderTrend();renderTm();renderTable();renderPrices();renderPer();
  $('ir-meta').textContent='נכון ל-'+ml(M.length-1)+' · '+fmt(V.reduce((s,v)=>{let u=0;for(let i=1;i<v[12].length;i+=2)u+=v[12][i];return s+u},0))+' כלים מ-'+ml(0)+' · נבנה '+D.built.split('-').reverse().join('.')}
 
@@ -2461,12 +2461,12 @@ function totals(){const t={};rows.forEach(v=>{const k=keyOf(v);(t[k]=t[k]||{a:0,
  const pa=priceExact(v,per.yA)||price(v,per.yA),pb=priceExact(v,per.yB);if(pa&&v._a){r.pa+=pa*v._a;r.ua+=v._a}if(pa&&pb&&v._a){r.pb+=pb*v._a;r.p2+=pa*v._a;r.ub+=v._a}});return t}
 
 function renderWho(){
- radio($('ir-unit'),[['imp','יבואן'],['br','מותג']],S.unit,id=>{if(S.unit===id)return;S.unit=id;S.me=null;S.comp=[];S.autoC=true;S.dim=id;S.drill=[];render()});
+ radio($('ir-unit'),[['imp','יבואן'],['br','מותג']],S.unit,id=>{if(S.unit===id)return;S.unit=id;S.me=null;S.comp=[];S.autoC=true;S.manual=false;S.dim=id;S.drill=[];render()});
  const t={};V.forEach(v=>{if(!pass(v,['imp',S.unit==='imp'?'imp':'br']))return;const k=keyOf(v);t[k]=(t[k]||0)+v._A});
  const list=Object.entries(t).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
  if(S.me==null&&list.length)S.me=+list[0][0];
  const sel=$('ir-me');sel.innerHTML=list.map(([k,u])=>'<option value="'+k+'"'+(+k===S.me?' selected':'')+'>'+esc(nameOf(+k))+'</option>').join('');
- sel.onchange=()=>{S.me=+sel.value;S.autoC=true;render()};
+ sel.onchange=()=>{S.me=+sel.value;S.autoC=true;S.manual=false;render()};
  const sub={};if(S.unit==='br'){const m={};V.forEach(v=>{if(!v._A)return;const b=v[3];(m[b]=m[b]||{})[v[1]]=(m[b][v[1]]||0)+v._A});for(const b in m)sub[b]=Object.entries(m[b]).sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>DIMS.imp[x[0]]).join(' · ')}
  const cand=list.filter(([k])=>+k!==S.me&&!S.comp.includes(+k)).map(([k,u])=>({k:+k,n:String(nameOf(+k)||''),u,s:sub[k]||''}));
  const add=$('ir-add'),al=$('ir-add-l');let hi=0,cur=[];
@@ -2475,13 +2475,13 @@ function renderWho(){
  const draw=kb=>{const q=nz(add.value);cur=q?cand.filter(c=>nz(c.n+' '+c.s).includes(q)).sort((a,b)=>(nz(b.n).startsWith(q)-nz(a.n).startsWith(q))||b.u-a.u):cand.slice();const L=Math.min(cur.length,50);hi=Math.max(0,Math.min(hi,L-1));
   al.innerHTML=S.comp.length>=6?'<span class="u">אפשר עד 6 מתחרים. הסר אחד כדי להוסיף.</span>':L?cur.slice(0,L).map((c,i)=>'<span class="ir-ao'+(i===hi?' hi':'')+'" role="option" data-i="'+i+'" aria-selected="'+(i===hi)+'"><bdi>'+esc(c.n)+(c.s?'<span class="im">'+esc(c.s)+'</span>':'')+'</bdi><span class="n">'+fmt(c.u)+'</span></span>').join('')+(cur.length>L?'<span class="u">ועוד '+fmt(cur.length-L)+'. המשך להקליד כדי לצמצם.</span>':''):'<span class="u">אין התאמה ל"'+esc(add.value)+'"</span>';
   al.hidden=false;add.setAttribute('aria-expanded','true');if(kb){const h=al.querySelector('.hi');if(h)h.scrollIntoView({block:'nearest'})}};
- const pick=c=>{if(!c||S.comp.length>=6)return;S.comp.push(c.k);S.autoC=false;add.value='';close();render()};
+ const pick=c=>{if(!c||S.comp.length>=6)return;S.comp.push(c.k);S.autoC=false;S.manual=true;add.value='';close();render()};
  add.oninput=()=>{hi=0;draw()};add.onfocus=()=>{hi=0;draw()};add.onblur=()=>setTimeout(close,150);
  add.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();hi++;draw(1)}else if(e.key==='ArrowUp'){e.preventDefault();hi=Math.max(0,hi-1);draw(1)}else if(e.key==='Enter'){e.preventDefault();pick(cur[hi])}else if(e.key==='Escape'){close()}};
  al.onmousedown=e=>{const o=e.target.closest('.ir-ao');if(!o)return;e.preventDefault();pick(cur[+o.dataset.i])};
- const c=$('ir-comp');c.innerHTML='';S.comp.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','true');b.style.setProperty('--c',PAL[(i+1)%PAL.length]);b.innerHTML='<i class="dot"></i>'+esc(nameOf(k))+' ✕';b.title='הסר מתחרה';b.onclick=()=>{S.comp=S.comp.filter(x=>x!==k);S.autoC=false;render()};c.appendChild(b)});
- if(!S.comp.length)c.innerHTML='<span class="u">אין מתחרים בחיתוך הזה</span>';
- $('ir-auto').onclick=()=>{S.autoC=true;render()};
+ const c=$('ir-comp');c.innerHTML='';S.comp.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','true');b.style.setProperty('--c',PAL[(i+1)%PAL.length]);b.innerHTML='<i class="dot"></i>'+esc(nameOf(k))+' ✕';b.title='הסר מתחרה';b.onclick=()=>{S.comp=S.comp.filter(x=>x!==k);S.autoC=false;S.manual=true;render()};c.appendChild(b)});
+ if(!S.comp.length)c.innerHTML='<span class="u">אין מתחרים: מוצג רק היבואן שבחרת. אפשר להוסיף מתחרה או ללחוץ על "הצע מתחרים מחדש"</span>';
+ $('ir-auto').onclick=()=>{S.autoC=true;S.manual=false;render()};
  $('ir-me-note').textContent=S._sync?'המתחרים = היבואנים שסימנת בפילטר "יבואן"':S.autoC?'המתחרים נבחרו לפי חפיפה לתמהיל האפיונים שלך בתקופה':'רשימת מתחרים ידנית';}
 
 function cbx(el,items,set,go){el.innerHTML=items.length?items.map(([id,lab,n,sub])=>'<label class="ir-cb'+(n===0&&!set.has(id)?' z':'')+'"><input type="checkbox"'+(set.has(id)?' checked':'')+'><bdi>'+esc(lab)+(sub?'<span class="im">'+esc(sub)+'</span>':'')+'</bdi>'+(n!=null?'<span class="n">'+fmt(n)+'</span>':'')+'</label>').join(''):'<span class="u">אין פריטים בחיתוך הזה</span>';
@@ -2489,7 +2489,7 @@ function cbx(el,items,set,go){el.innerHTML=items.length?items.map(([id,lab,n,sub
 function rad(el,nm,items,cur,on,tot,none){el.innerHTML=items.map(([id,lab,n])=>{const sh=tot&&n!=null&&id!==-1?n/tot*100:null;return '<label class="ir-cb'+(tot?' ir-rb':'')+(n===0&&cur!==id?' z':'')+'"><input type="radio" name="'+nm+'"'+(cur===id?' checked':'')+'><bdi>'+esc(lab)+'</bdi>'+(tot?'<span class="ir-bar">'+(sh!=null?'<i style="width:'+sh.toFixed(1)+'%"></i>':'')+'</span>':'')+(n!=null?'<span class="n">'+fmt(n)+(tot?'<small>'+(sh!=null?sh.toFixed(1)+'%':'100%')+'</small>':'')+'</span>':'')+'</label>'}).join('')+(tot&&none?'<div class="ir-cb ir-rb ir-none"><span class="ir-dash"></span><bdi>בלי נתון במאגר</bdi><span class="ir-bar"><i style="width:'+(none/tot*100).toFixed(1)+'%"></i></span><span class="n">'+fmt(none)+'<small>'+(none/tot*100).toFixed(1)+'%</small></span></div>':'');el.querySelectorAll('input').forEach((c,i)=>c.onchange=()=>on(items[i][0]))}
 function cnt(field,skip){const c={};V.forEach(v=>{if(!pass(v,skip))return;c[v[field]]=(c[v[field]]||0)+v._A});return c}
 function renderFilters(){
- const go=()=>{S.autoC=true;S.more=false;S.pmore=false;render()};
+ const go=()=>{S.autoC=!S.manual;S.more=false;S.pmore=false;render()};
  const ord=(field,skip,dim,lim,q)=>{const c=cnt(field,skip);let it=Object.keys(c).map(k=>[+k,DIMS[dim][k],c[k]]).filter(x=>x[2]>0||(S[skip]&&S[skip].has&&S[skip].has(x[0])));if(q)it=it.filter(x=>x[1].toLowerCase().includes(q.toLowerCase()));it.sort((a,b)=>b[2]-a[2]);return lim?it.slice(0,lim):it};
  const ck=cnt(0,'kind');cbx($('ir-f-kind'),DIMS.kind.map((n,i)=>[i,n,ck[i]||0]),S.kind,go);
  const cc=cnt(2,'ch');cbx($('ir-f-ch'),DIMS.ch.map((n,i)=>[i,n,cc[i]||0]).filter(x=>x[2]||S.ch.has(x[0])),S.ch,go);
@@ -2590,7 +2590,7 @@ function renderTm(){const seg={};rows.forEach(v=>{const g=v[6];(seg[g]=seg[g]||{
  const box=$('ir-tm'),W=box.clientWidth||700,H=box.clientHeight||340;const cells=squarify(items,0,0,W,H);
  box.innerHTML=cells.map((c,i)=>{const sa=c.r.a?c.r.ma/c.r.a*100:0,sb=c.r.b?c.r.mb/c.r.b*100:0;const small=c.w<96||c.h<54;
   return '<div class="c'+(small?' sm':'')+(S.sg.has(c.g)?' on':'')+'" data-g="'+c.g+'" data-k="'+(i+1)+'" style="right:'+(c.x/W*100).toFixed(3)+'%;top:'+c.y.toFixed(1)+'px;width:'+(c.w/W*100).toFixed(3)+'%;height:'+c.h.toFixed(1)+'px;background:'+SEGPAL[c.g%SEGPAL.length]+'" title="'+esc(DIMS.sg[c.g])+': '+fmt(c.r.a)+' כלים, '+(c.r.a/T*100).toFixed(1)+'% מהחיתוך · '+esc(nameOf(S.me))+' '+sa.toFixed(1)+'%"><b>'+esc(DIMS.sg[c.g])+'</b><span>'+fmt(c.r.a)+' · '+(c.r.a/T*100).toFixed(1)+'%</span><span>'+esc(nameOf(S.me))+': '+sa.toFixed(1)+'% '+(c.r.b?'('+pts(sa-sb)+' נק׳)':'')+'</span></div>'}).join('');
- box.querySelectorAll('.c').forEach(c=>c.onclick=()=>{const g=+c.dataset.g;if(S.sg.has(g))S.sg.delete(g);else S.sg.add(g);S.autoC=true;render()});
+ box.querySelectorAll('.c').forEach(c=>c.onclick=()=>{const g=+c.dataset.g;if(S.sg.has(g))S.sg.delete(g);else S.sg.add(g);S.autoC=!S.manual;render()});
  $('ir-tmleg').innerHTML=cells.map((c,i)=>'<div style="--c:'+SEGPAL[c.g%SEGPAL.length]+'"><i></i><em>'+(i+1)+'</em><span>'+esc(DIMS.sg[c.g])+'</span><span class="n">'+fmt(c.r.a)+' · '+(c.r.a/T*100).toFixed(1)+'%</span></div>').join('')+'<div><i style="background:#111"></i><em></em><span>סה"כ</span><span class="n">'+fmt(T)+' · 100%</span></div>';
  box.querySelectorAll('.c').forEach(c=>{const m=getComputedStyle(c).backgroundColor.match(/\d+/g);if(m){const L=(0.299*m[0]+0.587*m[1]+0.114*m[2]);c.style.color=L>150?'#111110':'#fff'}});
  if(!box.dataset.seen&&'IntersectionObserver' in window){box.classList.add('arm');const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){box.dataset.seen=1;requestAnimationFrame(()=>box.classList.remove('arm'));io.disconnect()}},{threshold:.2});io.observe(box)}}
@@ -2621,7 +2621,7 @@ function renderTable(){radio($('ir-dim'),DIML,S.dim,id=>{S.dim=id;S.drill=[];S.m
  h+='</tbody><tfoot><tr class="amr-tot"><td>סה"כ ('+fmt(L.length)+' שורות)</td><td class="hm'+(H[1][2].includes('ir-x')?' ir-x':'')+'"></td><td class="num">'+fmt(L.reduce((s,r)=>s+r.a,0))+'</td><td class="num hm">'+fmt(L.reduce((s,r)=>s+r.b,0))+'</td><td class="num">'+(TB?pct((TA/TB-1)*100):'—')+'</td><td class="num">'+(TA?(L.reduce((s,r)=>s+r.a,0)/TA*100).toFixed(1):'0')+'%</td><td class="hm"></td><td class="num">'+(()=>{const u=L.reduce((s,r)=>s+r.ua,0);return u?'₪'+fmt(L.reduce((s,r)=>s+r.pa,0)/u):'—'})()+'<span class="sm">ממוצע משוקלל</span></td><td class="hm"></td></tr></tfoot>';
  const t=$('ir-tab');t.innerHTML=h;
  t.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:(k==='n'||k==='p')?1:-1};renderTable()});
- t.querySelectorAll('tr.dr').forEach(tr=>tr.onclick=()=>{const k=+tr.dataset.k;if(d==='imp'){S.focus=new Set([k]);S.dim='br';S.qt='';$('ir-q-t').value=''}else if(d==='br'){S.br=new Set([k]);S.dim='md'}else if(d==='md'){S.md=new Set([k]);S.dim='ver'}S.more=false;S.autoC=true;render()});
+ t.querySelectorAll('tr.dr').forEach(tr=>tr.onclick=()=>{const k=+tr.dataset.k;if(d==='imp'){S.focus=new Set([k]);S.dim='br';S.qt='';$('ir-q-t').value=''}else if(d==='br'){S.br=new Set([k]);S.dim='md'}else if(d==='md'){S.md=new Set([k]);S.dim='ver'}S.more=false;S.autoC=!S.manual;render()});
  const mb=$('ir-more');mb.style.display=L.length>30?'':'none';mb.textContent=S.more?'הצג רק 30 הראשונים':'הצג את כל '+fmt(L.length)+' השורות';mb.onclick=()=>{S.more=!S.more;renderTable()};
  {const fn=[...(S.focus||[])].map(x=>DIMS.imp[x]).concat(S.unit==='br'?[...S.imp].map(x=>DIMS.imp[x]):[]);const tn=$('ir-tnote');tn.textContent=fn.length?'מוצגים רק כלים של: '+fn.join(', ')+'. עמודת הנתח מחושבת מתוך כל השוק בחיתוך. ':'';if(S.focus&&S.focus.size){const bt=document.createElement('button');bt.type='button';bt.className='chip rst';bt.textContent='הצג את כל היבואנים';bt.style.marginInlineEnd='6px';bt.onclick=()=>{S.focus=null;S.dim='imp';render()};tn.appendChild(bt)}tn.appendChild(document.createTextNode('לחיצה על שורה של יבואן, מותג או דגם יורדת רמה אחת (יבואן ← מותגים ← דגמים ← גרסאות). המחיר הוא מחיר המחירון שהיבואן דיווח למשרד התחבורה לשנת הדגם, ממוצע משוקלל לפי הכלים שנרשמו בתקופה. מכירה בפועל יכולה להיות נמוכה מהמחירון.'))}}
 
@@ -2643,9 +2643,9 @@ function renderPrices(){radio($('ir-pf'),[['all','כל הגרסאות'],['mine',
  $('ir-pnote').textContent=sameYear?'שתי התקופות באותה שנת דגם ('+per.yA+'), ולכן אין שינוי מחירון ביניהן. המאגר הממשלתי מחזיק מחיר אחד לכל גרסה ושנת דגם.':'מחיר המחירון שהיבואן דיווח למשרד התחבורה לכל גרסה, בשנת הדגם '+per.yA+' מול '+per.yB+'. "ירד מחיר" = אותה גרסה במחיר נמוך יותר בשנת הדגם החדשה. מחיר מחירון, לא מחיר עסקה.'}
 
 /* ---------- period bar ---------- */
-function renderPer(){radio($('ir-mode'),MODES,S.mode,id=>{S.mode=id;S.autoC=true;render()});
- const ms=$('ir-mode-s');if(!ms.options.length){ms.innerHTML=MODES.map(m=>'<option value="'+m[0]+'">'+m[1]+'</option>').join('');ms.onchange=()=>{S.mode=ms.value;S.autoC=true;render()}}ms.value=S.mode;
- const a=$('ir-anchor');if(!a.options.length){a.innerHTML=M.map((m,i)=>'<option value="'+i+'">'+ml(i)+'</option>').reverse().join('');a.onchange=()=>{S.a=+a.value;S.autoC=true;render()}}a.value=String(S.a);
+function renderPer(){radio($('ir-mode'),MODES,S.mode,id=>{S.mode=id;S.autoC=!S.manual;render()});
+ const ms=$('ir-mode-s');if(!ms.options.length){ms.innerHTML=MODES.map(m=>'<option value="'+m[0]+'">'+m[1]+'</option>').join('');ms.onchange=()=>{S.mode=ms.value;S.autoC=!S.manual;render()}}ms.value=S.mode;
+ const a=$('ir-anchor');if(!a.options.length){a.innerHTML=M.map((m,i)=>'<option value="'+i+'">'+ml(i)+'</option>').reverse().join('');a.onchange=()=>{S.a=+a.value;S.autoC=!S.manual;render()}}a.value=String(S.a);
  $('ir-perlab').textContent=per.la+' מול '+per.lb}
 function perVis(){$('ir-per').classList.toggle('on',!P.hidden)}
 
