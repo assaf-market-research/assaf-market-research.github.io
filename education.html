@@ -1002,7 +1002,7 @@ lineChart('lnPriv',{x:D.privYears,series:S.map(function(s){return {k:s.k,n:s.n,c
 table('tbPrivTr',{streams:true,cols:[{n:'שנה'}].concat(S.map(function(s){return {n:s.n,num:1};})).concat([{n:'כלל התלמידים',num:1},{n:'ודאות'}]),
  rows:function(){return D.privYears.map(function(y,i){var v=[y];S.forEach(function(s){v.push(isOn(s.k)?D.privTr[s.k][i]:'—');});v.push(D.privTrAll[i]==null?'—':D.privTrAll[i]);v.push(i<2?'🟡 לפני שבר':'🟢');return {v:v};});},
  total:function(){var r=['שינוי 2020→2022'];S.forEach(function(s){var a=D.privTr[s.k][2],b=D.privTr[s.k][3];r.push(isOn(s.k)?'+'+fmt((b/a-1)*100,0)+'%':'—');});r.push('+'+fmt((480/341-1)*100,0)+'%','');return r;},
- note:'2020 היא שנת קורונה: ההוצאה ירדה ב-15% לעומת 2019 (למ"ס), ולכן הקפיצה ל-2022 מנופחת בחלקה.'});
+ note:'2020 היא שנת קורונה: ההוצאה ירדה ב-15% לעומת 2019 (למ"ס), ולכן חלק מהקפיצה ל-2022 הוא חזרה לרמה שלפני הקורונה.'});
 var QC=['#377ECA','#196CD2','#32BB38','#C6952A','#E25D12'];
 stacked('stQ',{streams:true,colors:QC,labels:['תחתון','שני','שלישי','רביעי','עליון'],rows:function(){return S.map(function(s){return {k:s.k,n:s.n,v:D.qDist[s.k]};}).concat([{n:'כלל התלמידים',v:D.qDist.all}]);}});
 table('tbQ',{streams:true,cols:[{n:'זרם'},{n:'תחתון',num:1,dec:1,suf:'%'},{n:'שני',num:1,dec:1,suf:'%'},{n:'שלישי',num:1,dec:1,suf:'%'},{n:'רביעי',num:1,dec:1,suf:'%'},{n:'עליון',num:1,dec:1,suf:'%'},{n:'סה"כ',num:1,dec:0,suf:'%'}],
