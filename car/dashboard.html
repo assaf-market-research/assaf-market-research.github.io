@@ -780,7 +780,7 @@ nav.sector.sbd .sx[aria-current=page]{background:#111110!important;color:#F7F6F2
 .ir-chart .tip .r.hd{padding:0 0 4px;margin-bottom:2px;border-bottom:1px solid var(--bd)}.ir-chart .tip .r.hd>span{font-size:10.5px!important;font-weight:500!important;color:var(--mut)!important;font-family:"IBM Plex Mono","Heebo",ui-monospace,monospace;white-space:nowrap;direction:rtl!important;text-align:left}.ir-chart .tip .r.hd .nm{text-align:right}
 .ir-chart .tip .r{display:grid;grid-template-columns:9px minmax(0,1fr) 5.4em 5em 5em 4.6em 4.8em;gap:8px;align-items:center;padding:3px 0;font-variant-numeric:tabular-nums}.ir-chart .tip .r i{width:9px;height:9px;border-radius:50%}.ir-chart .tip .r .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ir-chart .tip .r .v{font-weight:600;direction:ltr;text-align:left}.ir-chart .tip .r .s,.ir-chart .tip .r .w,.ir-chart .tip .r .d,.ir-chart .tip .r .g{font-size:11.5px;direction:ltr;text-align:left;color:var(--mut)}.ir-chart .tip .r .d.pc-up,.ir-chart .tip .r .g.pc-up{color:#1E7A35}.ir-chart .tip .r .d.pc-dn,.ir-chart .tip .r .g.pc-dn{color:#B23A1E}.ir-chart .tip .r .g{border-inline-start:1px dashed var(--bd);padding-inline-start:6px}
 .ir-chart .tip .r.me{background:rgba(47,103,178,.08);margin:0 -6px;padding:3px 6px;border-radius:6px}.ir-chart .tip .r.me .nm{font-weight:700}.ir-chart .tip .ft{font-size:11px;color:var(--mut);margin-top:4px}
-.ir-chart .ir-ll{position:absolute;transform:translateX(-100%);display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;line-height:18px;white-space:nowrap;pointer-events:none;color:var(--ink);background:rgba(252,251,248,.88);padding:0 5px;border-radius:4px}.ir-chart .ir-ll i{width:8px;height:8px;border-radius:50%;flex:none}
+.ir-chart .ir-ll{position:absolute;overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;line-height:18px;white-space:nowrap;pointer-events:none;color:var(--ink);background:rgba(252,251,248,.88);padding:0 5px;border-radius:4px}.ir-chart .ir-ll i{width:8px;height:8px;border-radius:50%;flex:none}
 .ir-chart .tip .r.tot{border-top:1px solid var(--bd);margin-top:4px;padding-top:5px;font-weight:600}
 .ir-chart path.ln{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 .ir-chart path.tr{fill:none;stroke-width:1.2;stroke-dasharray:5 4;opacity:.8}
@@ -826,7 +826,7 @@ table.ir-t .ir-x{display:none}
 .ir-tm .c u.ir-tb em{font-style:normal;font-weight:600;text-align:left;font-variant-numeric:tabular-nums}
 .ir-tm .c u.ir-tb>span.me{font-weight:700}
 .ir-tm .c u.ir-tb>span.mr{display:block;color:#4E4C47;font-size:10.5px}
-#ir-tmkey{margin:0 0 8px;font-size:12.5px;line-height:1.55;color:var(--ink2)}#ir-tmkey b{color:var(--ink)}</style><script>document.addEventListener('toggle',function(e){var d=e.target;if(!d||!d.classList||!d.classList.contains('ir-dd')||!d.open)return;var p=d.querySelector('.ir-pop');if(!p)return;p.classList.remove('flip');var r=p.getBoundingClientRect();if(r.left<8||r.right>innerWidth-8)p.classList.add('flip');var r2=p.getBoundingClientRect();if(r2.left<8||r2.right>innerWidth-8)p.classList.remove('flip')},true);</script>
+#ir-tmkey{margin:0 0 8px;font-size:12.5px;line-height:1.55;color:var(--ink2)}#ir-tmkey b{color:var(--ink)}#panel-ir p.sub,#panel-ir .ir-trh>span,#ir-tmkey{font-family:"IBM Plex Sans Hebrew","Heebo",Arial,sans-serif;font-size:13.5px;line-height:1.6;color:var(--ink2,#3d3b37)}.ir-trc dt{white-space:nowrap}</style><script>document.addEventListener('toggle',function(e){var d=e.target;if(!d||!d.classList||!d.classList.contains('ir-dd')||!d.open)return;var p=d.querySelector('.ir-pop');if(!p)return;p.classList.remove('flip');var r=p.getBoundingClientRect();if(r.left<8||r.right>innerWidth-8)p.classList.add('flip');var r2=p.getBoundingClientRect();if(r2.left<8||r2.right>innerWidth-8)p.classList.remove('flip')},true);</script>
 <style id="car-sa">.hb-home{pointer-events:none}</style></head><body>
 
 <header class="top" id="top">
@@ -2560,7 +2560,7 @@ function renderShare(){const el=$('ir-sh');if(!el)return;
  const svg='<svg viewBox="0 0 220 220" class="ir-dn" aria-hidden="true"><g transform="rotate(-90 110 110)">'+parts.map(p=>{const len=T?p.a/T*C:0;const o=off;off+=len;return '<circle cx="110" cy="110" r="'+R0+'" fill="none" stroke="'+p.c+'" stroke-width="'+(p.me?34:p.pick?30:26)+'" stroke-dasharray="'+(seen?len:0).toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-o).toFixed(2)+'" data-l="'+len.toFixed(2)+'"><title>'+esc(p.n)+': '+fmt(p.a)+' · '+(T?(p.a/T*100).toFixed(1):'0')+'%</title></circle>'}).join('')+'</g></svg>';
  const all=S.shAll,show=all?L:L.slice(0,20);
  const leg='<div class="ir-shl" role="list">'+show.map(r=>'<button type="button" role="listitem" class="ir-shr'+(r.k===S.me?' me':r.pick?' pk':'')+'" data-k="'+r.k+'" title="'+(r.k===S.me?'זה אתה':r.pick?'לחץ כדי להסיר מהמתחרים':'לחץ כדי להוסיף למתחרים')+'"><i style="background:'+r.c+'"></i><em>'+r.rk+'</em><bdi>'+esc(nameOf(r.k))+'</bdi><span class="u1">'+fmt(r.a)+'</span><span class="s1">'+r.s.toFixed(r.s<1?2:1)+'%</span><span class="d1 '+(r.s-r.sb>0?'pc-up':r.s-r.sb<0?'pc-dn':'')+'">'+(per.nB?pts(r.s-r.sb):'')+'</span></button>').join('')+
-  '<div class="ir-shr tot"><i></i><em></em><span>סה"כ בחיתוך · '+fmt(L.length)+' '+(S.unit==='imp'?'יבואנים':'מותגים')+'</span><span class="u1">'+fmt(T)+'</span><span class="s1">100%</span><span class="d1">'+(TB?pct((T/TB-1)*100):'')+'</span></div></div>';
+  '<div class="ir-shr tot"><i></i><em></em><span>סה"כ ('+fmt(L.length)+')</span><span class="u1">'+fmt(T)+'</span><span class="s1">100%</span><span class="d1">'+(TB?pct((T/TB-1)*100):'')+'</span></div></div>';
  el.innerHTML='<div class="ir-shw"><div class="ir-dnw">'+svg+'<div class="ir-dnc"><b>'+fmt(T)+'</b><span>כלל השוק בחיתוך</span><span>'+esc(per.la)+'</span></div></div><div class="ir-shh"><div class="ir-shr hd"><i></i><em>#</em><span>'+(S.unit==='imp'?'יבואן':'מותג')+'</span><span class="u1">כלים</span><span class="s1">נתח</span><span class="d1">שינוי (נק׳)</span></div>'+leg+'</div></div>';
  el.querySelectorAll('button.ir-shr').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===S.me)return;if(S.comp.includes(k))S.comp=S.comp.filter(x=>x!==k);else{if(S.comp.length>=6)return;S.comp.push(k)}S.autoC=false;S._ov=1;S.manual=true;render()});
  const mb=$('ir-shmore');mb.style.display=L.length>20?'':'none';mb.textContent=all?'הצג רק 20 הראשונים':'הצג את כל '+fmt(L.length)+' '+(S.unit==='imp'?'היבואנים':'המותגים');mb.onclick=()=>{S.shAll=!S.shAll;renderShare()};
@@ -2584,7 +2584,7 @@ function renderTrend(){const ids=[S.me,...S.comp].filter(x=>x!=null);
  const HID=S.hid||(S.hid=new Set());[...HID].forEach(k=>{if(!ids.includes(k))HID.delete(k)});const lg=$('ir-leg');lg.innerHTML=ids.map((k,i)=>'<button type="button" style="--c:'+PAL[i%PAL.length]+'" aria-pressed="'+!HID.has(k)+'" data-k="'+k+'"><i></i>'+esc(nameOf(k))+'</button>').join('')+'<button type="button" class="rst" id="ir-leg-all"'+(HID.size?'':' disabled')+'>הצג את כולם</button>';
  lg.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(HID.has(k))HID.delete(k);else HID.add(k);renderTrend()});
  $('ir-leg-all').onclick=()=>{HID.clear();renderTrend()};
- const box=$('ir-chart'),W=box.clientWidth||700,H=box.clientHeight||300,pl=8,pr=58,pt=10,pb=26;const n=bk.length;
+ const box=$('ir-chart'),W=box.clientWidth||700,H=box.clientHeight||300,pl=52,pr=(W<520?96:150),pt=10,pb=26;const n=bk.length;
  const vis=ids.map(k=>!HID.has(k));const TRS=[];
  let mx=0;val.forEach((a,i)=>{if(vis[i])a.forEach(x=>{if(x>mx)mx=x})});mx=mx||1;const step=Math.pow(10,Math.floor(Math.log10(mx)));mx=Math.ceil(mx/step)*step;
  const X=j=>n<2?W/2:pl+(W-pl-pr)*(j/(n-1)),Yv=y=>pt+(H-pt-pb)*(1-y/mx);
@@ -2595,10 +2595,10 @@ function renderTrend(){const ids=[S.me,...S.comp].filter(x=>x!=null);
   // dashed least-squares trend
   if(n>2){let sx=0,sy=0,sxy=0,sxx=0;a.forEach((y,j)=>{sx+=j;sy+=y;sxy+=j*y;sxx+=j*j});const b=(n*sxy-sx*sy)/(n*sxx-sx*sx||1),c0=(sy-b*sx)/n;TRS.push({i,b,c0,s0:Math.max(0,c0),e:Math.max(0,c0+b*(n-1))});svg+='<path class="tr" d="M'+X(0)+' '+Yv(Math.max(0,c0))+'L'+X(n-1)+' '+Yv(Math.max(0,c0+b*(n-1)))+'" stroke="'+c+'"/>'}});
  svg+='<line id="ir-hl" x1="0" x2="0" y1="'+pt+'" y2="'+(H-pb)+'" stroke="#111" stroke-width="1" style="display:none"/></svg>';
- let ax='';for(let g=0;g<=4;g++){const y=Yv(mx*g/4);ax+='<div class="ax" style="left:'+(W-pr+6)+'px;top:'+(y-8)+'px">'+(S.trm==='u'?fmt(mx*g/4):(mx*g/4).toFixed(mx<10?1:0)+'%')+'</div>'}
+ let ax='';for(let g=0;g<=4;g++){const y=Yv(mx*g/4);ax+='<div class="ax" style="left:0;width:'+(pl-6)+'px;text-align:right;top:'+(y-8)+'px">'+(S.trm==='u'?fmt(mx*g/4):(mx*g/4).toFixed(mx<10?1:0)+'%')+'</div>'}
  const every=Math.max(1,Math.ceil(n/(W<500?5:10)));bk.forEach((b,j)=>{if(j%every===0||j===n-1)ax+='<div class="ax" style="left:'+(X(j)-18)+'px;top:'+(H-pb+6)+'px">'+b.l+'</div>'});
- const lb=[];val.forEach((a,i)=>{if(vis[i]&&n)lb.push({i,y:Yv(a[n-1])})});lb.sort((p,q)=>p.y-q.y);for(let j=1;j<lb.length;j++)if(lb[j].y-lb[j-1].y<16)lb[j].y=lb[j-1].y+16;
- ax+=lb.map(o=>'<div class="ir-ll" style="left:'+(X(n-1)-6)+'px;top:'+(o.y-9)+'px"><i style="background:'+PAL[o.i%PAL.length]+'"></i>'+esc(nameOf(ids[o.i]))+'</div>').join('');
+ const lb=[];val.forEach((a,i)=>{if(vis[i]&&n)lb.push({i,y:Yv(a[n-1])})});lb.sort((p,q)=>p.y-q.y);for(let j=1;j<lb.length;j++)if(lb[j].y-lb[j-1].y<18)lb[j].y=lb[j-1].y+18;{const lim=H-pb-9;const over=lb.length?lb[lb.length-1].y-lim:0;if(over>0)lb.forEach(o=>o.y-=over);for(let j=lb.length-2;j>=0;j--)if(lb[j+1].y-lb[j].y<18)lb[j].y=lb[j+1].y-18}
+ ax+=lb.map(o=>'<div class="ir-ll" style="left:'+(X(n-1)+10)+'px;max-width:'+(pr-14)+'px;top:'+(o.y-9)+'px"><i style="background:'+PAL[o.i%PAL.length]+'"></i>'+esc(nameOf(ids[o.i]))+'</div>').join('');
  box.innerHTML=svg+ax+'<div class="ir-dots" id="ir-dots"></div><div class="tip" id="ir-tip"></div>';
  {let tb=$('ir-trs');if(!tb){tb=document.createElement('div');tb.id='ir-trs';tb.className='ir-trs';box.after(tb)}
   const u1=S.trg==='m'?'לחודש':S.trg==='q'?'לרבעון':'לחצי שנה',sh=S.trm!=='u';
@@ -2616,8 +2616,8 @@ function renderTrend(){const ids=[S.me,...S.comp].filter(x=>x!=null);
    const pl=a.map((y,j)=>xs(j).toFixed(1)+','+ys(y).toFixed(1)).join(' ');
    return '<div class="ir-trc '+dir+'" style="--c:'+c+'"><div class="t1"><i></i><bdi>'+esc(nameOf(ids[t.i]))+'</bdi><span class="vd">'+(dir==='up'?'▲ ':dir==='dn'?'▼ ':'● ')+verd+'</span></div>'+
     '<svg viewBox="0 0 '+W2+' '+H2+'" aria-hidden="true"><polyline points="'+pl+'" fill="none" stroke="'+c+'" stroke-width="1.8" stroke-linejoin="round"/><line x1="'+xs(0)+'" y1="'+ys(t.s0).toFixed(1)+'" x2="'+xs(a.length-1)+'" y2="'+ys(t.e).toFixed(1)+'" stroke="'+c+'" stroke-width="1.4" stroke-dasharray="4 3"/><circle cx="'+xs(0)+'" cy="'+ys(a0).toFixed(1)+'" r="2.6" fill="'+c+'"/><circle cx="'+xs(a.length-1)+'" cy="'+ys(a1).toFixed(1)+'" r="3.2" fill="'+c+'"/></svg>'+
-    '<dl><dt>ממוצע ל'+per1+'</dt><dd>'+vf(m0)+' ← '+vf(m1)+(dA==null?'':' <b class="'+(dA>0?'pc-up':dA<0?'pc-dn':'')+'">('+(sh?pts(dA)+' נק׳':pct(dA))+')</b>')+'<span class="sm2">החצי הראשון של הטווח מול החצי השני</span></dd>'+
-    '<dt>קו המגמה</dt><dd>'+(dir==='eq'?'שטוח':(dir==='up'?'עולה':'יורד')+' בממוצע '+sl+' בכל '+per1)+'</dd></dl></div>'}).join('')+'</div>':''}
+    '<dl><dt>ממוצע ל'+per1+'</dt><dd>'+vf(m0)+' ← '+vf(m1)+(dA==null?'':' <b class="'+(dA>0?'pc-up':dA<0?'pc-dn':'')+'">('+(sh?pts(dA)+' נק׳':pct(dA))+')</b>')+'<span class="sm2">חצי ראשון ← חצי שני</span></dd>'+
+    '<dt>קו המגמה</dt><dd>'+(dir==='eq'?'שטוח':(dir==='up'?'+':'−')+sl+' ל'+per1)+'</dd></dl></div>'}).join('')+'</div>':''}
  const tip=$('ir-tip'),hl=box.querySelector('#ir-hl'),dots=$('ir-dots');const sm=S.trm!=='u';
  box.onpointermove=e=>{const r=box.getBoundingClientRect();const x=e.clientX-r.left,cy=e.clientY-r.top;let j=n<2?0:Math.round((x-pl)/((W-pl-pr)/(n-1)));j=Math.max(0,Math.min(n-1,j));
   hl.style.display='';hl.setAttribute('x1',X(j));hl.setAttribute('x2',X(j));const pv=j>0?j-1:null;const TRm=new Map(TRS.map(t=>[t.i,t]));
