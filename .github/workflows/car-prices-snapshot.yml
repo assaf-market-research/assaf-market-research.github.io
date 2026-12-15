@@ -1,0 +1,27 @@
+# Monthly snapshot of the importers' new-car price list (approved by Assaf 15.12.2026).
+# data.gov.il keeps one price per model code and model year and overwrites it, so the site keeps its own
+# dated copy. This job writes only gen/car_prices/YYYY-MM.json.gz and commits that one file. It does not
+# change any page; the importers tab starts comparing snapshots once two exist.
+name: car-prices-snapshot
+on:
+  schedule:
+    - cron: '30 6 17 * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take the snapshot
+        run: python3 scripts/fetch/cars_price_snapshot.py
+      - name: Commit the snapshot only
+        run: |
+          git config user.name "amr-bot"
+          git config user.email "amr-bot@users.noreply.github.com"
+          git add gen/car_prices/*.json.gz
+          git diff --cached --quiet && { echo "no new snapshot"; exit 0; }
+          git commit -m "car prices snapshot $(date +%Y-%m)"
+          git push

@@ -60,6 +60,9 @@ def build_dashboard():
     assert not left, f'links to other pages remain: {left}'
     assert "'index.html']" not in s, 'script-built link to the index remains'
     open(os.path.join(OUT, 'dashboard.html'), 'w', encoding='utf8').write(s)
+    # the importers tab loads its data file next to the page
+    import shutil
+    shutil.copyfile(os.path.join(ROOT, 'cars-ir.json'), os.path.join(OUT, 'cars-ir.json'))
     print(f'car/dashboard.html built from cars.html · {len(s):,} bytes')
 
 
