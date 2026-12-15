@@ -700,7 +700,7 @@ nav.sector.sbd .sx[aria-current=page]{background:#111110!important;color:#F7F6F2
       <button type="button" class="tab" role="tab" id="tab-used" aria-controls="panel-used" aria-selected="false" tabindex="-1" data-tab="used">יד שנייה <span class="cnt">1.3 מיליון העברות</span></button>
     </div>
   </div>
-  <nav class="lk" data-for="market" aria-label="ניווט: כלל השוק"><a href="#s1"><i>1</i>פילוח</a><a href="#s2"><i>2</i>מסירות</a><a href="#s3"><i>3</i>הנעה</a><a href="#s4"><i>4</i>מותגים</a><a href="#s5"><i>5</i>יבואנים</a><a href="#s6"><i>6</i>מחירים</a><a href="#s7"><i>7</i>ערוצים</a><a href="#s8"><i>8</i>צי</a><a href="#s9"><i>9</i>יד שנייה</a><a href="#s10"><i>10</i>גריטה</a><a href="#s11"><i>11</i>כבד וציבורי</a><a href="#s12"><i>12</i>דו-גלגלי</a><a href="#s13"><i>13</i>מפה</a><a href="#s14"><i>14</i>עלות</a><a href="#s15"><i>15</i>תאונות</a><a href="#s16"><i>16</i>שירות</a><a href="#s17"><i>17</i>הקשרים</a><a href="#s18"><i>18</i>אפיון</a><a href="#s19"><i>19</i>מקורות</a></nav>
+  <nav class="lk" data-for="market" aria-label="ניווט: כלל השוק"><a href="#s4"><i>1</i>מותגים</a><a href="#s1"><i>2</i>פילוח</a><a href="#s2"><i>3</i>מסירות</a><a href="#s3"><i>4</i>הנעה</a><a href="#s5"><i>5</i>יבואנים</a><a href="#s6"><i>6</i>מחירים</a><a href="#s7"><i>7</i>ערוצים</a><a href="#s8"><i>8</i>צי</a><a href="#s9"><i>9</i>יד שנייה</a><a href="#s10"><i>10</i>גריטה</a><a href="#s11"><i>11</i>כבד וציבורי</a><a href="#s12"><i>12</i>דו-גלגלי</a><a href="#s13"><i>13</i>מפה</a><a href="#s14"><i>14</i>עלות</a><a href="#s15"><i>15</i>תאונות</a><a href="#s16"><i>16</i>שירות</a><a href="#s17"><i>17</i>הקשרים</a><a href="#s18"><i>18</i>אפיון</a><a href="#s19"><i>19</i>מקורות</a></nav>
   <nav class="lk" data-for="public" aria-label="ניווט: חברות" hidden><a href="#p1"><i>1</i>יבואנים</a><a href="#p2"><i>2</i>ליסינג</a><a href="#p3"><i>3</i>מימון ושירותים</a><a href="#p4"><i>4</i>יד שנייה</a><a href="#p5"><i>5</i>דוחות</a></nav>
   <nav class="lk" data-for="ties" aria-label="ניווט: קשרים עסקיים" hidden><a href="#q1"><i>1</i>מטריצה</a><a href="#q2"><i>2</i>מפה</a><a href="#q3"><i>3</i>מותגים</a><a href="#q4"><i>4</i>ציים</a><a href="#q5"><i>5</i>מבטחים</a><a href="#q6"><i>6</i>מקורות</a></nav>
   <nav class="lk" data-for="used" aria-label="ניווט: יד שנייה" hidden><a href="#u1"><i>1</i>לאורך זמן</a><a href="#u2"><i>2</i>מי למי</a><a href="#u3"><i>3</i>גיל</a><a href="#u4"><i>4</i>ידיים</a><a href="#u5"><i>5</i>מותגים</a><a href="#u6"><i>6</i>מקורות</a></nav>
@@ -846,34 +846,7 @@ th.sth{cursor:pointer;user-select:none}th.sth::after{content:" ⇅";opacity:.4}t
 <div class="band" id="kpis"></div>
 
 <div class="part"><b>חלק א</b><span>פילוח ומבנה השוק</span></div>
-<div class="ctl" id="per-ctl" style="margin:14px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="lab" style="font-size:12.5px;color:#4E4C47">שנה לכל הגרפים בדף</span><span class="seg chips" id="seg-per"><button type="button" class="chip" aria-pressed="false" data-y="2016">2016</button><button type="button" class="chip" aria-pressed="false" data-y="2017">2017</button><button type="button" class="chip" aria-pressed="false" data-y="2018">2018</button><button type="button" class="chip" aria-pressed="false" data-y="2019">2019</button><button type="button" class="chip" aria-pressed="false" data-y="2020">2020</button><button type="button" class="chip" aria-pressed="false" data-y="2021">2021</button><button type="button" class="chip" aria-pressed="false" data-y="2022">2022</button><button type="button" class="chip" aria-pressed="false" data-y="2023">2023</button><button type="button" class="chip" aria-pressed="false" data-y="2024">2024</button><button type="button" class="chip" aria-pressed="true" data-y="2025">2025</button><button type="button" class="chip" aria-pressed="false" data-y="2026">2026 (עד נוב׳)</button><button type="button" class="chip" aria-pressed="false" data-y="all">כל השנים</button></span><span style="flex-basis:100%;font-size:11.5px;color:#4E4C47">בורר אחד לכל הגרפים השנתיים בדף. ב"כל השנים" גרפי המותגים והיבואנים מציגים את 2025, השנה המלאה האחרונה.</span></div><section id="s1"><h3><span class="no">1</span>מפת הפילוח: כל מה שמתגלגל</h3>
-<p class="sub">הצי לפי קבוצת כלי רכב, כפי שנספר במאגרי משרד התחבורה (כלי רכב פעילים, 02.12.2026). גודל כל משבצת יחסי למספר כלי הרכב. אופניים וקורקינטים אינם חייבים ברישוי ולכן מוצגים לפי יבוא שנתי.</p>
-<div class="tree" id="tree"></div><div class="treelg" id="tree-lg"></div>
-<div class="seg-grid" id="segs" style="margin-top:14px"></div>
-</section>
-
-<section id="s2"><h3><span class="no">2</span>מסירות רכב חדש: 13 שנה, חודש אחר חודש</h3>
-<p class="sub">רכב חדש שעלה לכביש (סגירת רישוי) לפי מאגר "כמות כלי רכב חדשים העולים לכביש בכל חודש". כולל יבוא מקביל ואישי, ולכן גבוה מעט מנתוני איגוד יבואני הרכב. 2026 עד נובמבר.</p>
-<div class="charts">
- <div class="box"><h4>מסירות שנתיות לפי סוג</h4><div class="u">כלי רכב · 2026 = ינואר–נובמבר</div><div id="c-del"></div><div class="cap">מקור: data.gov.il, מאגרי מסירות עם קוד דגם ובלי קוד דגם 🟢. דו-גלגלי עם קוד דגם נרשם במאגר מ-2018.</div></div>
- <div class="box"><h4>מסירות חודשיות: פרטי</h4><div class="u">כלי רכב בחודש · ינואר 2014 – נובמבר 2026</div><div id="c-mon"></div><div class="cap">השיאים בינואר הם הקדמת רישוי לשנת דגם חדשה; השפל של אפריל 2020 הוא הסגר הראשון 🟢.</div></div>
- <div class="box"><h4>עונתיות: ממוצע לפי חודש, 2014–2025</h4><div class="u">כלי רכב פרטיים · ממוצע 12 שנים</div><div id="c-seas"></div><div class="cap">חישוב מתוך המאגר החודשי 🟢</div></div>
-</div>
-<div class="ins" id="ins-del"></div>
-</section>
-
-<section id="s3"><h3><span class="no">3</span>סוגי הנעה ומנועים</h3>
-<p class="sub">הנעה של כל רכב פרטי חדש, לפי צירוף קוד היצרן, קוד הדגם ושנת הייצור למאגר הדגמים (WLTP). בצי הפעיל: סוג הדלק מתוך רשומת הרכב.</p>
-<div class="charts">
- <div class="box"><h4>רכב פרטי חדש לפי סוג הנעה</h4><div class="u">% מהמסירות בכל שנה</div><div id="c-tech"></div><div class="cap">היברידי = היברידי רגיל; פלאג-אין = היברידי נטען 🟢</div></div>
- <div class="box"><h4>הצי הפרטי הפעיל לפי הנעה</h4><div class="u">כלי רכב · 02.12.2026</div><div id="c-ftech"></div><div class="cap">מאגר הרישוי + מאגר הדגמים 🟢</div></div>
- <div class="box"><h4>דיזל ברכב פרטי חדש</h4><div class="u">כלי רכב בשנה</div><div id="c-diesel"></div><div class="cap">🟢</div></div>
- <div class="box"><h4>דלק לפי סוג רכב בצי הפעיל</h4><div class="u">כלי רכב</div><div id="c-ffuel"></div><div class="cap">רכב מסחרי עד 3.5 טון כמעט כולו דיזל 🟢</div></div>
-</div>
-<div class="ins" id="ins-tech"></div>
-</section>
-
-<section id="s4"><h3><span class="no">4</span>יצרנים, מותגים וארצות ייצור</h3>
+<div class="ctl" id="per-ctl" style="margin:14px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="lab" style="font-size:12.5px;color:#4E4C47">שנה לכל הגרפים בדף</span><span class="seg chips" id="seg-per"><button type="button" class="chip" aria-pressed="false" data-y="2016">2016</button><button type="button" class="chip" aria-pressed="false" data-y="2017">2017</button><button type="button" class="chip" aria-pressed="false" data-y="2018">2018</button><button type="button" class="chip" aria-pressed="false" data-y="2019">2019</button><button type="button" class="chip" aria-pressed="false" data-y="2020">2020</button><button type="button" class="chip" aria-pressed="false" data-y="2021">2021</button><button type="button" class="chip" aria-pressed="false" data-y="2022">2022</button><button type="button" class="chip" aria-pressed="false" data-y="2023">2023</button><button type="button" class="chip" aria-pressed="false" data-y="2024">2024</button><button type="button" class="chip" aria-pressed="false" data-y="2025">2025</button><button type="button" class="chip" aria-pressed="true" data-y="2026">2026 (עד נוב׳)</button><button type="button" class="chip" aria-pressed="false" data-y="all">כל השנים</button></span><span style="flex-basis:100%;font-size:11.5px;color:#4E4C47">בורר אחד לכל הגרפים השנתיים בדף. ב"כל השנים" גרפי המותגים והיבואנים מציגים את 2025, השנה המלאה האחרונה.</span></div><section id="s4"><h3><span class="no">1</span>יצרנים, מותגים וארצות ייצור</h3>
 <p class="sub">מסירות רכב פרטי לפי מותג, ומעבר הייצור לסין. בחרו שנה.</p>
 <div class="yrc chips" id="yr-brand"></div>
 <div class="fltimp" id="flt-imp"><span class="fiL">מקור יבוא:</span><span class="chips" id="fi-src"></span><span class="fiL">מוניות:</span><span class="chips" id="fi-tx"></span><span class="fn" id="fi-note"></span></div>
@@ -889,12 +862,40 @@ th.sth{cursor:pointer;user-select:none}th.sth::after{content:" ⇅";opacity:.4}t
 <div class="ins" id="ins-brand"></div>
 </section>
 
+<section id="s1"><h3><span class="no">2</span>מפת הפילוח: כל מה שמתגלגל</h3>
+<p class="sub">הצי לפי קבוצת כלי רכב, כפי שנספר במאגרי משרד התחבורה (כלי רכב פעילים, 02.12.2026). גודל כל משבצת יחסי למספר כלי הרכב. אופניים וקורקינטים אינם חייבים ברישוי ולכן מוצגים לפי יבוא שנתי.</p>
+<div class="tree" id="tree"></div><div class="treelg" id="tree-lg"></div>
+<div class="seg-grid" id="segs" style="margin-top:14px"></div>
+</section>
+
+<section id="s2"><h3><span class="no">3</span>מסירות רכב חדש: 13 שנה, חודש אחר חודש</h3>
+<p class="sub">רכב חדש שעלה לכביש (סגירת רישוי) לפי מאגר "כמות כלי רכב חדשים העולים לכביש בכל חודש". כולל יבוא מקביל ואישי, ולכן גבוה מעט מנתוני איגוד יבואני הרכב. 2026 עד נובמבר.</p>
+<div class="charts">
+ <div class="box"><h4>מסירות שנתיות לפי סוג</h4><div class="u">כלי רכב · 2026 = ינואר–נובמבר</div><div id="c-del"></div><div class="cap">מקור: data.gov.il, מאגרי מסירות עם קוד דגם ובלי קוד דגם 🟢. דו-גלגלי עם קוד דגם נרשם במאגר מ-2018.</div></div>
+ <div class="box"><h4>מסירות חודשיות: פרטי</h4><div class="u">כלי רכב בחודש · ינואר 2014 – נובמבר 2026</div><div id="c-mon"></div><div class="cap">השיאים בינואר הם הקדמת רישוי לשנת דגם חדשה; השפל של אפריל 2020 הוא הסגר הראשון 🟢.</div></div>
+ <div class="box"><h4>עונתיות: ממוצע לפי חודש, 2014–2025</h4><div class="u">כלי רכב פרטיים · ממוצע 12 שנים</div><div id="c-seas"></div><div class="cap">חישוב מתוך המאגר החודשי 🟢</div></div>
+</div>
+<div class="ins" id="ins-del"></div>
+</section>
+
+<section id="s3"><h3><span class="no">4</span>סוגי הנעה ומנועים</h3>
+<p class="sub">הנעה של כל רכב פרטי חדש, לפי צירוף קוד היצרן, קוד הדגם ושנת הייצור למאגר הדגמים (WLTP). בצי הפעיל: סוג הדלק מתוך רשומת הרכב.</p>
+<div class="charts">
+ <div class="box"><h4>רכב פרטי חדש לפי סוג הנעה</h4><div class="u">% מהמסירות בכל שנה</div><div id="c-tech"></div><div class="cap">היברידי = היברידי רגיל; פלאג-אין = היברידי נטען 🟢</div></div>
+ <div class="box"><h4>הצי הפרטי הפעיל לפי הנעה</h4><div class="u">כלי רכב · 02.12.2026</div><div id="c-ftech"></div><div class="cap">מאגר הרישוי + מאגר הדגמים 🟢</div></div>
+ <div class="box"><h4>דיזל ברכב פרטי חדש</h4><div class="u">כלי רכב בשנה</div><div id="c-diesel"></div><div class="cap">🟢</div></div>
+ <div class="box"><h4>דלק לפי סוג רכב בצי הפעיל</h4><div class="u">כלי רכב</div><div id="c-ffuel"></div><div class="cap">רכב מסחרי עד 3.5 טון כמעט כולו דיזל 🟢</div></div>
+</div>
+<div class="ins" id="ins-tech"></div>
+</section>
+
 <section id="s5"><h3><span class="no">5</span>יבואנים: מי מביא, כמה, ובכמה כסף</h3>
 <p class="sub">יבואן לפי מאגר "יבואנים ומחירוני רכב חדש", מצורף לכל מסירה לפי יצרן-דגם-שנה. ערך = מחיר מחירון × כמות, לפני הנחות ולפני "אפס קילומטר".</p>
 <div class="yrc chips" id="yr-imp"></div>
 <div class="charts">
  <div class="box"><h4 id="h-imp">יבואנים לפי יחידות</h4><div class="u">נתח מהמסירות בשנה</div><div id="c-imp"></div><div class="cap">🟢 יחידות · כלמוביל מאוחדת ליבואן אחד (יונדאי, מיצובישי, צ'רי, ג'אקו אומודה, מרצדס), אף שבמאגר היא רשומה בכמה ישויות</div></div>
  <div class="box"><h4 id="h-impv">יבואנים לפי ערך מחירון</h4><div class="u">מיליוני ₪ במחירי מחירון</div><div id="c-impv"></div><div class="cap">🟡 מחירון ≠ מחיר עסקה. הנחות לציים ו"אפס קילומטר" מורידות את הערך בפועל · נבדק 15.12.2026: יבוא מקביל ואישי לא נספר אצל היבואן הרשמי. כל מסירה משויכת ליבואן שרשום על קוד הדגם שלה, ולכן יוניון מוטורס, למשל, מציגה רק את מה שהיא עצמה ייבאה (חישוב חוזר: 38,268 כלים ב-2025, מול 38,263 בגרף). היבוא המקביל ממוצע במחירון יקר מהשוק: ב-2025 היו 10,890 כלים (3.6% מהיחידות) בשווי ₪4.0 מיליארד (6.5% מערך המחירון), וב-2026 עד נובמבר 7.9% מהערך. הוא נמצא בשורת "יבואנים קטנים ויבוא מקביל".</div></div>
+ <div class="box"><h4>יבוא מקביל ואישי: חלק מהיחידות וחלק מהכסף</h4><div class="u">% מכלל המסירות (פרטי + מסחרי) ומערך המחירון בכל שנה · בטבלה גם מספר הכלים ושווי במיליוני ₪</div><div id="c-parv"></div><div class="cap">🟡 חישוב, 15.12.2026: כל מסירה חוברה ליבואן לפי קוד הדגם במאגר "יבואנים ומחירוני רכב חדש", ותומחרה במחיר המחירון שלו. היבואן הגדול של המותג בכל שנה נחשב לרשמי, וכל השאר ליבוא מקביל ואישי. הקו של הכסף גבוה מהקו של היחידות, כי היבוא המקביל מביא בעיקר רכב יקר מהממוצע. 2026 עד נובמבר. מחירון ≠ מחיר עסקה.</div></div>
  <div class="box"><h4>שווי שוק הרכב החדש במחירון</h4><div class="u">מיליארד ₪ בשנה</div><div id="c-mval"></div><div class="cap">🟡 סכום מחירי מחירון של כל מסירה. 2026 עד נובמבר</div></div>
  <div class="box"><h4>ריכוזיות: נתח 3 ו-5 היבואנים הגדולים</h4><div class="u">% מסך המסירות בכל שנה · קו לכל קבוצה</div><div id="c-conc"></div><div class="cap">חישוב 🟢 · כלמוביל מאוחדת לישות אחת</div></div>
 </div>
@@ -1398,6 +1399,8 @@ const tbB=$('t-brand'),wB=tbB.parentElement;const drawBrandT=()=>{const W=wB.cli
 drawBrandT();let rbT;new ResizeObserver(()=>{clearTimeout(rbT);rbT=setTimeout(()=>{const k=wB.clientWidth<420?4:wB.clientWidth<640?6:wB.clientWidth<900?8:99;if(k!==wB._k){wB._k=k;drawBrandT()}},150)}).observe(wB);
 ins('ins-brand',`<b>סין עברה מפחות מ-0.1% ב-2014 ל-${pc(COUNTRY.data[cnIdx][LAST]/TOTD[LAST])} מהמסירות ב-2026</b>, ב-2026 ג'אקו אומודה מובילה עם 37.2 אלף, לפני טויוטה (32.9 אלף) וצ'רי (28.9 אלף). ג'אקו אומודה וצ'רי שייכות שתיהן לקבוצת Chery, ויחד הן פי 2 מטויוטה. טורקיה נפלה מ-41 אלף ב-2019 לפחות מאלף, אחרי הפסקת הסחר עם ישראל ב-2024; טויוטה ויונדאי מספקות כעת מיפן, מצ'כיה ומהודו. המותגים הסיניים צריכים 3–4 שנים כדי להראות שמירת ערך ביד שנייה: זה הסיכון המרכזי לקונה ולליסינג.`);
 
+{const PY=["2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"],PU=[0.57, 0.59, 0.15, 0.44, 0.52, 2.0, 2.72, 3.43, 3.37, 2.86, 2.59, 3.6, 3.31],PV=[0.88, 1.09, 0.32, 0.6, 0.89, 2.98, 4.29, 5.68, 6.4, 4.88, 4.64, 6.51, 7.87],UN=[1395, 1520, 426, 1251, 1393, 5236, 6035, 10341, 9375, 7954, 7221, 10890, 10282],VB=[297, 401, 137, 256, 368, 1222, 1552, 2921, 3282, 2577, 2548, 4044, 5103];chart($('c-parv'),PY,[['% מהיחידות',PU,'var(--s1)'],['% מערך המחירון',PV,'var(--s7)']],{noarea:true,min:0,nosum:true,sumRows:false,partial:true,tf:v=>f1(v),step:'שנה (נ"א)',yf:v=>f0(v)+'%',vf:v=>f1(v)+'%'});
+ const tb=$('c-parv').parentElement.querySelector('.ytab');if(tb){const r=PY.map((y,i)=>[y,f0(UN[i]),f1(PU[i])+'%',f0(VB[i]),f1(PV[i])+'%']);tb.innerHTML='<table class="sortable"><thead><tr><th>שנה</th><th class="num">כלי רכב</th><th class="num">% מהיחידות</th><th class="num">מיליוני ₪</th><th class="num">% מהערך</th></tr></thead><tbody>'+r.map(x=>'<tr>'+x.map((c,j)=>'<td'+(j?' class="num"':'')+'>'+c+'</td>').join('')+'</tr>').join('')+'</tbody><tfoot><tr class="tot"><td>סה"כ</td><td class="num">'+f0(sum(UN))+'</td><td class="num">—</td><td class="num">'+f0(sum(VB))+'</td><td class="num">—</td></tr></tfoot></table><div class="note" style="margin:6px 8px">באחוזים אין סכום: כל שנה מחושבת מול השוק של אותה שנה.</div>';sortable(tb)}}
 /* ---------- 5 importers ---------- */
 const clm=[0,7,12];
 const clmM=a=>{const o=[];let c=null;a.forEach(r=>{if(/^כלמוביל \(/.test(r[0])){if(!c){c=['כלמוביל',0,r[2]];o.push(c)}c[1]+=r[1]}else o.push(r)});return o};
@@ -1817,7 +1820,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[h
 (document.readyState==='complete'?sched():addEventListener('load',()=>setTimeout(run,1200)))})();
 </script>
 <script id="amr-polish-js">
-(function(){var TK={"s1": "רכב פרטי הוא 84% מכלי הרכב: 4.03 מיליון מתוך 4.8 מיליון.", "s2": "כ-300 אלף מסירות בשנה, ו-2026 עד נובמבר כבר עקפה את כל 2025.", "s3": "ב-2026 רק 27% מהרכב החדש בנזין או דיזל, מול 96% ב-2014. היברידי (34%) ופלאג-אין (25%) מובילים.", "s4": "ב-2026 מותג סיני מוביל: ג'אקו אומודה 12.0% מהמסירות, לפני טויוטה 10.6% וצ'רי 9.3% (חישוב).", "s5": "חמשת היבואנים הגדולים מביאים כ-60% מהרכב החדש (חישוב).", "s6": "מחיר רכב פרטי חדש ממוצע עלה מ-137 ל-206 אלף ₪ מ-2014: +51%, כ-6 אלף ₪ בכל שנה.", "s7": "כשליש מהרכב החדש נרשם בליסינג ובהשכרה, כשני שלישים בפרטי.", "s8": "הצי צעיר: כרבע מהרכב הפרטי והמסחרי בן 3 שנים ומטה (חישוב).", "s9": "רכב ליסינג מגיע ליד שנייה עם כ-36% יותר קילומטרים מרכב פרטי באותו גיל (2017: 174 מול 128 אלף).", "s10": "כשלושה רבעים מהרכב שיורד מהכביש הוא רכב פרטי.", "s11": "גרורים ומשאיות הם כ-64% מהכלים הכבדים, ורוב המשאיות (63%) קלות, 3.5–12 טון.", "s12": "מסירות הדו-גלגלי החדש גדלו פי 6 מ-2014: מ-4.2 ל-25.6 אלף.", "s13": "המרכז לבדו מחזיק 38% מהרכב החשמלי, פי 2.4 מתל אביב.", "s14": "ירידת הערך היא 43% מעלות ההחזקה; רכב ב-150 אלף ₪ עולה כ-2,700 ₪ בחודש (אומדן).", "s15": "ביהודה ושומרון שיעור ההרוגים והפצועים קשה לתושב גבוה ב-38% מהממוצע.", "s16": "רק 6% מכ-14 אלף המוסכים מתמחים בחשמלי או היברידי, בזמן ש-73% מהרכב הפרטי החדש מחושמל."};
+(function(){var TK={"s1": "רכב פרטי הוא 84% מכלי הרכב: 4.03 מיליון מתוך 4.8 מיליון.", "s2": "כ-300 אלף מסירות בשנה, ו-2026 עד נובמבר כבר עקפה את כל 2025.", "s3": "ב-2026 רק 27% מהרכב החדש בנזין או דיזל, מול 96% ב-2014. היברידי (34%) ופלאג-אין (25%) מובילים.", "s4": "ב-2026 מותג סיני מוביל: ג'אקו אומודה 12.4% מהרכב הפרטי החדש, לפני טויוטה 10.9% וצ'רי 9.6% (חישוב).", "s5": "חמשת היבואנים הגדולים מביאים כ-60% מהרכב החדש (חישוב).", "s6": "מחיר רכב פרטי חדש ממוצע עלה מ-137 ל-206 אלף ₪ מ-2014: +51%, כ-6 אלף ₪ בכל שנה.", "s7": "כשליש מהרכב החדש נרשם בליסינג ובהשכרה, כשני שלישים בפרטי.", "s8": "הצי צעיר: כרבע מהרכב הפרטי והמסחרי בן 3 שנים ומטה (חישוב).", "s9": "רכב ליסינג מגיע ליד שנייה עם כ-36% יותר קילומטרים מרכב פרטי באותו גיל (2017: 174 מול 128 אלף).", "s10": "כשלושה רבעים מהרכב שיורד מהכביש הוא רכב פרטי.", "s11": "גרורים ומשאיות הם כ-64% מהכלים הכבדים, ורוב המשאיות (63%) קלות, 3.5–12 טון.", "s12": "מסירות הדו-גלגלי החדש גדלו פי 6 מ-2014: מ-4.2 ל-25.6 אלף.", "s13": "המרכז לבדו מחזיק 38% מהרכב החשמלי, פי 2.4 מתל אביב.", "s14": "ירידת הערך היא 43% מעלות ההחזקה; רכב ב-150 אלף ₪ עולה כ-2,700 ₪ בחודש (אומדן).", "s15": "ביהודה ושומרון שיעור ההרוגים והפצועים קשה לתושב גבוה ב-38% מהממוצע.", "s16": "רק 6% מכ-14 אלף המוסכים מתמחים בחשמלי או היברידי, בזמן ש-73% מהרכב הפרטי החדש מחושמל."};
 function tk(){Object.keys(TK).forEach(function(id){var s=document.getElementById(id);if(!s||s.querySelector(':scope .tk'))return;var a=s.querySelector('.sub')||s.querySelector('h2,h3');if(!a)return;var p=document.createElement('p');p.className='tk';p.innerHTML='<b>בשורה אחת (פרשנות):</b> '+TK[id];a.insertAdjacentElement('afterend',p);});}
 var NO=/%|ממוצע|מחיר|שיעור|יחס|ריבית|דמי|תשואה|גיל|לנקודה|למנה|לחודש|לשנה|R²|מדד|שנה|דירוג|#|ק"מ|נתח|שינוי|צמיחה|תאריך|שעה|נכון/;
 function num(t){if(/\d{1,2}[.\/]\d{4}|\d{4}[-–]\d/.test(t))return null;t=t.replace(/[\s,₪⁦⁩‎]/g,'').replace('−','-');return /^-?\d+(\.\d+)?$/.test(t)?parseFloat(t):null;}
