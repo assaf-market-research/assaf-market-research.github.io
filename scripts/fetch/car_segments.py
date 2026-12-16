@@ -10,7 +10,7 @@ Source of truth, in order: the curated map below (🟡, size by the family's len
 its usual market positioning), then a rule on the family's dominant body, brand class and
 median list price (🟠). check() fails if any family ends up in more than one segment.
 """
-import collections, statistics
+import collections, statistics, sys
 
 # code, label (dashboard), group
 SEGMENTS = [
@@ -173,8 +173,22 @@ def apply_to(data):
     return {'families': fams, 'units_curated': how['curated'], 'units_rule': how['rule']}
 
 
+def check_page(path):
+    """The importer room's group columns (const GRP in cars.html) must name every segment label,
+    or units fall into the "other" column. Fails on the old labels too."""
+    import re
+    html = open(path, encoding='utf-8').read()
+    m = re.search(r"const GRP=\[\['.*?\]\]\];", html)
+    if not m: raise SystemExit('SEGMENT PAGE CHECK: const GRP not found in ' + path)
+    missing = [l for l in ORDER if "'" + l + "'" not in m.group(0)]
+    if missing: raise SystemExit(f'SEGMENT PAGE CHECK FAILED: {path} GRP lacks {missing}')
+    return 'page groups cover all %d segments' % len(ORDER)
+
+
 if __name__ == '__main__':
-    import json, sys
+    if sys.argv[1:2] == ['--page']:
+        print(check_page(sys.argv[2])); sys.exit(0)
+    import json
     for path in sys.argv[1:]:
         d = json.load(open(path, encoding='utf-8'))
         print(path, apply_to(d))

@@ -3,6 +3,7 @@
 set -e
 SITE=${1:-/home/claude/site}  # build_uni.py and gate_all.py work on /home/claude/site
 python3 scripts/build_uni.py
+python3 scripts/fetch/car_segments.py --page cars.html   # importer-room group columns cover every segment label
 python3 scripts/build_car_standalone.py   # car/index.html is derived from cars.html, never edited by hand
 missing=$(grep -L "data-goatcounter" *.html car/*.html); if [ -n "$missing" ]; then echo "visit counter missing in: $missing"; exit 1; fi
 python3 gen/sources_census.py "$SITE"
