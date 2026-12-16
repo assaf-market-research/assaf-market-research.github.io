@@ -8,14 +8,11 @@ Inputs (raw/*.json, pulled by pull.py from data.gov.il):
   pimp   personal import vehicles, month of first registration
   moto   two-wheeler registry with month of first registration
   heavy  vehicles over 3.5 t with month of first registration (trucks, buses)
-Usage: for k in deliv price wltp pub pimp moto heavy; do python3 scripts/fetch/cars_ir_pull.py $k; done; python3 scripts/fetch/cars_ir_build.py
-Output: cars-ir.json at the repo root (the importers tab of cars.html loads it on first open)
+Output: ir.json
 """
 import json, collections, re, sys, math
 
-import os
-RAW = os.environ.get('IR_RAW', '/tmp/cars_ir_raw')
-R = lambda n: json.load(open(os.path.join(RAW, n + '.json')))
+R = lambda n: json.load(open(f'raw/{n}.json'))
 D, P, W, PUB, PI, MO, HV = R('deliv'), R('price'), R('wltp'), R('pub'), R('pimp'), R('moto'), R('heavy')
 
 Y0 = 2019
@@ -38,9 +35,9 @@ class Dim:
 DIM = {k: Dim() for k in ('kind', 'imp', 'ch', 'br', 'md', 'fu', 'sg', 'co', 'bd')}
 for k in ('רכב פרטי', 'מסחרי עד 3.5 טון', 'דו-גלגלי', 'תלת-אופנוע ורכב זעיר', 'משאית', 'אוטובוס ומיניבוס'):
     DIM['kind'](k)
-for k in ('יבואן רשמי', 'יבוא מקביל', 'יבוא אישי', 'לא מסווג'):
+for k in ('יבואן רשמי', 'יבוא מקביל', 'יבוא אישי', 'יבוא מסחרי (רשמי ומקביל יחד)'):
     DIM['ch'](k)
-for k in ('בנזין', 'דיזל', 'היברידי', 'פלאג-אין', 'חשמלי', 'אחר'):
+for k in ('בנזין', 'דיזל', 'היברידי', 'פלאג-אין', 'חשמלי', 'גז טבעי (CNG)', 'גפ"מ', 'לא ידוע במאגר'):
     DIM['fu'](k)
 
 # importer display names and groups. Colmobil entities are one group (rule 13 of the dashboard skill).
@@ -97,6 +94,15 @@ def country(c):
 PREMIUM = {'מרצדס', 'ב מ וו', 'אאודי', 'לקסוס', 'וולבו', 'פורשה', 'לנד רובר', 'יגואר', 'קאדילאק', 'פולסטאר', 'אלפא רומיאו',
            'מזארטי', 'די אס', 'ג\'נסיס', 'בנטלי', 'פרארי', 'למבורגיני', 'רולס רויס', 'אסטון מרטין', 'מקלארן', 'לוטוס',
            'זיקר', 'לינקולן', 'אינפיניטי', 'סמארט', 'קופרה', 'טסלה', 'מורגן', 'אינאוס', 'מיני'}
+def rfuel(d):
+    d = (d or '').strip()
+    if d == 'חשמל': return 'חשמלי'
+    if 'גז טבעי' in d or 'גטד' in d: return 'גז טבעי (CNG)'
+    if 'גפמ' in d or 'גפ"מ' in d: return 'גפ"מ'
+    if '/' in d and 'חשמל' in d: return 'היברידי'
+    if 'דיזל' in d: return 'דיזל'
+    if 'בנזין' in d: return 'בנזין'
+    return 'לא ידוע במאגר'
 def fuel(tech, delek):
     t, d = tech or '', delek or ''
     if 'חשמלי' in t or d == 'חשמל': return 'חשמלי'
@@ -104,7 +110,8 @@ def fuel(tech, delek):
     if 'היברידי' in t or '/' in d: return 'היברידי'
     if 'דיזל' in d: return 'דיזל'
     if 'בנזין' in d: return 'בנזין'
-    return 'אחר'
+    if 'גפמ' in d: return 'גפ"מ'
+    return 'לא ידוע במאגר'
 def segment(kind, body, price, hp, br):
     """Site classification (🟠): body from the registry, size and class from list price and power."""
     if kind == 'M' or body in ('תא כפול', 'תא בודד', 'משא אחוד', 'סגור/משלוח', 'קומבי', 'שדה'):
@@ -124,6 +131,18 @@ for s in SEGORDER: DIM['sg'](s)
 
 STRIP = {'HYBRID', 'HSD', 'HEV', 'PHEV', 'EV', 'SDN', 'SEDAN', 'TS', 'HB', 'HATCHBACK', 'SW', 'PLUG-IN', 'PLUGIN', 'E-HYBRID',
          'SPORTBACK', 'TOURER', 'AWD', '4X4', '4WD', 'AUTO', 'AT', 'MT', 'NEW', 'THE', 'ALL'}
+def spaced(x):
+    # 'JAECOO7' and 'JAECOO 7' are the same model: one spelling, a space between a word and its number
+    return re.sub(r'\b([A-Z]{3,})(\d+)\b', r'\1 \2', re.sub(r'\s+', ' ', (x or '').upper().strip()))
+COMFORT = [('halon_bagg_ind', 'חלון גג'), ('galgaley_sagsoget_kala_ind', 'חישוקי סגסוגת'), ('matzlemat_reverse_ind', 'מצלמת רוורס'),
+           ('bakarat_shyut_adaptivit_ind', 'בקרת שיוט אדפטיבית'), ('mispar_halonot_hashmal', '4 חלונות חשמל'), ('mispar_kariot_avir', '7 כריות אוויר ומעלה')]
+def comfort(cat):
+    m = 0
+    for i, (f, _) in enumerate(COMFORT):
+        x = cat.get(f) or 0
+        ok = x >= 4 if f == 'mispar_halonot_hashmal' else (x >= 7 if f == 'mispar_kariot_avir' else x == 1)
+        if ok: m |= 1 << i
+    return m
 def model(br, kinuy):
     k = re.sub(r'\s+', ' ', (kinuy or '').upper().strip())
     for p in ('TOYOTA ', 'HYUNDAI ', 'KIA ', 'SKODA ', 'MAZDA ', 'BYD ', 'MG ', 'CHERY ', 'GEELY ', 'NISSAN ', 'RENAULT ', 'PEUGEOT ', 'CITROEN ', 'SUZUKI ', 'VW ', 'VOLKSWAGEN ', 'FORD ', 'HONDA ', 'SUBARU ', 'MITSUBISHI ', 'OPEL ', 'SEAT ', 'DACIA ', 'LEXUS ', 'TESLA '):
@@ -201,6 +220,7 @@ for k, v in VER.items():
     br = TZ.get(tcd) or brand_from_nm(v['nm'])
     kin = v['kinuy'].most_common(1)[0][0]
     md = model(br, kin)
+    md = spaced(md)
     mk = re.sub(r'[\s\-]', '', md); MDISP.setdefault((br, mk), collections.Counter())[md] += sum(v['s'].values()); md = (br, mk)
     prices = [x for y, p in sorted(PR.get(k, {}).items()) if y >= Y0 - 1 for x in (y, p)]
     plast = near(PR.get(k, {}), ys[-1])
@@ -242,19 +262,46 @@ for k, v in VER.items():
             if chs[mi] != ch: continue
             s += [mi, c]
             if tx[mi]: t += [mi, tx[mi]]
-        name = re.sub(r'\s+', ' ', (kin or v['dg'] or '').strip())
+        name = spaced(kin or v['dg'] or '')
+        trim = re.sub(r'\s+', ' ', (cat.get('ramat_gimur') or '').strip())
+        saf = cat.get('ramat_eivzur_betihuty')
+        cm = comfort(cat) if cat else -1
         V.append([DIM['kind']('רכב פרטי' if sug == 'P' else 'מסחרי עד 3.5 טון'), DIM['imp'](im), ch, DIM['br'](br),
                   ['MD', md], DIM['fu'](fu), DIM['sg'](sg), DIM['co'](co), DIM['bd'](body or 'לא ידוע'),
-                  hp, name, prices, s, t])
+                  hp, name, prices, s, t, trim, -1 if saf is None else saf, cm, cat.get('nefah_manoa') or 0, (cat.get('hanaa_nm') or '').strip(), 1 if cat.get('automatic_ind') else 0,
+                  -1 if not cat.get('kvutzat_zihum') else int(cat.get('kvutzat_zihum')), ['PL', prices[-1] if prices else 0, prices[-2] if prices else 0]])
 
 # resolve canonical model names
 for rec in V:
     if isinstance(rec[4], list) and rec[4][0] == 'MD':
         br, mk = rec[4][1]; rec[4] = DIM['md'](br + '|' + MDISP[(br, mk)].most_common(1)[0][0])
+# trim tier inside each importer's model, drive type and price-list year: the versions are ranked by their list price
+# (equipment score when there is no price) and split into three: basic, plus, premium
+FAM = collections.defaultdict(dict)
+for idx, rec in enumerate(V):
+    if len(rec) > 21 and isinstance(rec[21], list) and rec[21][0] == 'PL':
+        cm = rec[16] if rec[16] is not None and rec[16] >= 0 else 0
+        score = rec[21][1] or (bin(cm).count('1') * 1000 + max(rec[15], 0) * 100 + rec[9])
+        vk = (rec[10], rec[14], rec[9], rec[17], rec[18], rec[19])
+        FAM[(rec[1], rec[4], rec[5], rec[21][2])].setdefault(vk, []).append((idx, score, bool(rec[21][1])))
+TIERN = {}
+for fam, vers in FAM.items():
+    sc = {vk: max(x[1] for x in lst) for vk, lst in vers.items()}
+    lv = sorted(set(sc.values())); n = len(lv)   # versions at the same price share a tier
+    for vk, lst in vers.items():
+        r = lv.index(sc[vk])
+        t = 0 if n == 1 else (0 if r == 0 else 2) if n == 2 else min(2, r * 3 // n)
+        for idx, _, _ in lst: TIERN[idx] = t
+for idx, rec in enumerate(V):
+    if len(rec) > 21 and isinstance(rec[21], list): rec[21] = TIERN.get(idx, -1)
 # personal import, new vehicles only (used personal imports are not new-vehicle sales)
+PIPLATE = {r['mispar_rechev']: r['sug_yevu'] for r in PI}
+HPLATE = {r['mispar_rechev'] for r in HV}
+MPLATE = {r['mispar_rechev'] for r in MO}
 PIA = collections.defaultdict(collections.Counter)
 for r in PI:
     if r['sug_yevu'] != 'יבוא אישי-חדש': continue
+    if r['mispar_rechev'] in HPLATE or r['mispar_rechev'] in MPLATE: continue   # counted in the heavy or two-wheeler registry
     mm = str(r['moed_aliya_lakvish'] or '').split('-')
     if len(mm) != 2 or not mm[0].isdigit(): continue
     mi = midx(mm[0], mm[1])
@@ -262,8 +309,7 @@ for r in PI:
     st = r['sug_rechev_nm'] or ''
     kind = 'דו-גלגלי' if 'אופנוע' in st else ('מסחרי עד 3.5 טון' if 'משא' in st else 'רכב פרטי')
     br = brand_from_nm(r['tozeret_nm'], r['tozeret_eretz_nm'])
-    d = (r['sug_delek_nm'] or '')
-    fu = 'חשמלי' if d == 'חשמל' else ('היברידי' if '/' in d else ('דיזל' if 'דיזל' in d else ('בנזין' if 'בנזין' in d else 'אחר')))
+    fu = rfuel(r['sug_delek_nm'])
     PIA[(kind, br, re.sub(r'\s+', ' ', r['degem_nm'] or '').strip(), fu, country(r['tozeret_eretz_nm']))][mi] += 1
 for (kind, br, nm, fu, co), c in PIA.items():
     s = []
@@ -278,12 +324,12 @@ for r in MO:
     if len(mm) != 2 or not mm[0].isdigit(): continue
     mi = midx(mm[0], mm[1])
     if mi is None: continue
-    if 'משומש' in (r['mkoriut_nm'] or ''): continue
+    pi = PIPLATE.get(r['mispar_rechev'])
+    if 'משומש' in (r['mkoriut_nm'] or '') or (pi and 'משומש' in pi): continue   # used imports are not new-vehicle sales
     st = r['sug_rechev_nm'] or ''
     kind = 'דו-גלגלי' if st.startswith('אופנוע') else 'תלת-אופנוע ורכב זעיר'
-    ch = 2 if 'יבוא אישי' in (r['mkoriut_nm'] or '') else 3
-    d = (r['sug_delek_nm'] or '')
-    fu = 'חשמלי' if 'חשמל' in d and '/' not in d else ('בנזין' if 'בנזין' in d else ('דיזל' if 'דיזל' in d else 'אחר'))
+    ch = 2 if ('יבוא אישי' in (r['mkoriut_nm'] or '') or pi) else 3
+    fu = rfuel(r['sug_delek_nm'])
     br = brand_from_nm(r['tozeret_nm'], r['tozeret_eretz_nm'])
     cc = r['nefach_manoa'] or 0
     cls = 'חשמלי' if fu == 'חשמלי' else ('עד 125 סמ"ק' if cc <= 125 else ('126 עד 500 סמ"ק' if cc <= 500 else 'מעל 500 סמ"ק'))
@@ -292,7 +338,7 @@ for r in MO:
 for (kind, ch, br, nm, fu, co, cls), c in MA.items():
     s = []
     for mi, x in sorted(c.items()): s += [mi, x]
-    V.append([DIM['kind'](kind), DIM['imp']('יבוא אישי' if ch == 2 else 'לא זמין במאגר'), ch, DIM['br'](br), DIM['md'](br + '|' + (nm or 'ללא שם')),
+    V.append([DIM['kind'](kind), DIM['imp']('יבוא אישי' if ch == 2 else 'ללא יבואן במאגר (דו-גלגלי וכבד)'), ch, DIM['br'](br), DIM['md'](br + '|' + (nm or 'ללא שם')),
               DIM['fu'](fu), DIM['sg']('לא מסווג'), DIM['co'](co), DIM['bd'](cls), 0, nm, [], s, []])
 
 # trucks and buses over 3.5 t from the heavy registry
@@ -306,17 +352,20 @@ for r in HV:
     if len(mm) != 2 or not mm[0].isdigit(): continue
     mi = midx(mm[0], mm[1])
     if mi is None: continue
-    d = (r['sug_delek_nm'] or '')
-    fu = 'חשמלי' if d == 'חשמל' else ('היברידי' if '/' in d else ('דיזל' if 'דיזל' in d else ('בנזין' if 'בנזין' in d else 'אחר')))
+    pi = PIPLATE.get(r['mispar_rechev'])
+    if pi and 'משומש' in pi: continue
+    ch = 2 if pi else 3
+    fu = rfuel(r['sug_delek_nm'])
     br = brand_from_nm(r['tozeret_nm'], r['tozeret_eretz_nm'])
     w = r['mishkal_kolel'] or 0
     cls = (('עד 12 טון' if w <= 12000 else ('12 עד 26 טון' if w <= 26000 else 'מעל 26 טון')) if kind == 'משאית'
            else ('מיניבוס (M2)' if eu == 'M2' else 'אוטובוס (M3)'))
-    HA[(kind, br, cls, fu, country(r['tozeret_eretz_nm']), cls)][mi] += 1
-for (kind, br, nm, fu, co, cls), c in HA.items():
+    HA[(kind, ch, br, cls, fu, country(r['tozeret_eretz_nm']))][mi] += 1
+for (kind, ch, br, nm, fu, co), c in HA.items():
+    cls = nm
     s = []
     for mi, x in sorted(c.items()): s += [mi, x]
-    V.append([DIM['kind'](kind), DIM['imp']('לא זמין במאגר'), 3, DIM['br'](br), DIM['md'](br + '|' + (nm or 'ללא שם')),
+    V.append([DIM['kind'](kind), DIM['imp']('יבוא אישי' if ch == 2 else 'ללא יבואן במאגר (דו-גלגלי וכבד)'), ch, DIM['br'](br), DIM['md'](br + '|' + (nm or 'ללא שם')),
               DIM['fu'](fu), DIM['sg']('לא מסווג'), DIM['co'](co), DIM['bd'](cls), 0, nm, [], s, []])
 
 out = {'v': 1, 'built': None, 'months': MONTHS, 'dims': {k: d.l for k, d in DIM.items()}, 'V': V,
@@ -328,9 +377,9 @@ out = {'v': 1, 'built': None, 'months': MONTHS, 'dims': {k: d.l for k, d in DIM.
            'pimp': 'https://data.gov.il/dataset/personal_import_vehicles',
            'moto': 'https://data.gov.il/dataset/motorcycle',
            'heavy': 'https://data.gov.il/dataset/heavy-truck'},
-       'taxi': {'wanted': tot_taxi_wanted, 'placed': tot_taxi_put}}
+       'taxi': {'wanted': tot_taxi_wanted, 'placed': tot_taxi_put}, 'comfort': [n for _, n in COMFORT]}
 import datetime
 out['built'] = datetime.date.today().isoformat()
-json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cars-ir.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(out, open('cars-ir.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('months', MONTHS[0], MONTHS[-1], 'records', len(V), 'taxi', tot_taxi_wanted, tot_taxi_put)
 for k, d in DIM.items(): print(k, len(d.l))
