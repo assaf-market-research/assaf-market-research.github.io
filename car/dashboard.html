@@ -2522,13 +2522,18 @@ function compute(){per=periods();
 function render(){if(!loaded)return;compute();
  /* "me" and the competitors must sit inside the current cut: a filter that drops them (a segment, a body, a brand)
     moves "me" to the largest player in the cut and re-suggests competitors, so the cards never show a 0 for a player the list no longer offers */
- {const t={},ta={};rows.forEach(v=>{const k=keyOf(v);t[k]=(t[k]||0)+v._a+v._b;ta[k]=(ta[k]||0)+v._a});const has=k=>(t[k]||0)>0;
-  const top=Object.entries(ta).filter(([k,u])=>u>0&&!(S.unit==='imp'&&/^(יבוא אישי|ללא יבואן במאגר \(דו-גלגלי וכבד\)|לא זמין במאגר|לא ידוע)$/.test(DIMS.imp[k]))).sort((x,y)=>y[1]-x[1])[0];
+ {const t={},ta={};rows.forEach(v=>{const k=keyOf(v);t[k]=(t[k]||0)+v._a+v._b;ta[k]=(ta[k]||0)+v._a});
+  /* "me" must have vehicles in the period shown (the picker lists only those); a competitor may also be one that had vehicles only in the comparison period */
+  const has=k=>(ta[k]||0)>0,hasC=k=>(t[k]||0)>0;
+  const pseudo=k=>S.unit==='imp'&&/^(יבוא אישי|ללא יבואן במאגר|לא זמין במאגר|לא ידוע)/.test(DIMS.imp[k]);
+  const byU=Object.entries(ta).filter(([k,u])=>u>0).sort((x,y)=>y[1]-x[1]);
+  /* a cut that holds only the no-importer bucket or personal import (buses, two-wheelers) takes that bucket as "me" rather than a player with no vehicles */
+  const top=byU.find(([k])=>!pseudo(k))||byU[0];
   S._meMoved=null;
   /* the player the user chose comes back as soon as a filter lets it back into the cut */
   if(S.mePick!=null&&S.me!==S.mePick&&has(S.mePick)){S.me=S.mePick;S.autoC=true}
   if(S.me==null||!has(S.me)){if(S.me!=null&&top)S._meMoved=nameOf(S.me);if(top){if(S.mePick==null)S.mePick=S.me;S.me=+top[0];if(S._meMoved)S.autoC=true}}
-  const kept=S.comp.filter(k=>has(k)&&k!==S.me);if(kept.length!==S.comp.length){S.comp=kept;if(!kept.length)S.autoC=true}}
+  const kept=S.comp.filter(k=>hasC(k)&&k!==S.me);if(kept.length!==S.comp.length){S.comp=kept;if(!kept.length)S.autoC=true}}
  const ik=S.unit==='imp'?[...S.imp].sort().join(','):'';
  if(ik!==S._ik){S._ik=ik;S._ov=0;if(!ik&&S._sync)S.autoC=true;S._sync=ik?1:0}
  if(S._sync&&!S._ov){S.comp=[...S.imp].filter(k=>k!==S.me).slice(0,6);S.autoC=false}
