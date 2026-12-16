@@ -112,22 +112,12 @@ def fuel(tech, delek):
     if 'בנזין' in d: return 'בנזין'
     if 'גפמ' in d: return 'גפ"מ'
     return 'לא ידוע במאגר'
-def segment(kind, body, price, hp, br):
-    """Site classification (🟠): body from the registry, size and class from list price and power."""
-    if kind == 'M' or body in ('תא כפול', 'תא בודד', 'משא אחוד', 'סגור/משלוח', 'קומבי', 'שדה'):
-        return 'טנדר' if body in ('תא כפול', 'תא בודד') else 'מסחרי קל'
-    if body in ('קופה', 'קבריולט') or (hp or 0) >= 450: return 'ספורט'
-    if price and price >= 450000: return 'יוקרה'
-    if br in PREMIUM or (price and price >= 280000): return 'פרימיום'
-    if body in ('MPV', 'ואן/נוסעים'): return 'מיניוואן'
-    if body == 'פנאי-שטח':
-        if not price: return 'פנאי-שטח משפחתי'
-        return 'פנאי-שטח קטן' if price < 150000 else ('פנאי-שטח משפחתי' if price < 230000 else 'פנאי-שטח גדול')
-    if not price: return 'משפחתי'
-    return 'מיני וסופרמיני' if price < 115000 else ('משפחתי' if price < 175000 else 'מנהלים')
-SEGORDER = ['מיני וסופרמיני', 'משפחתי', 'מנהלים', 'פנאי-שטח קטן', 'פנאי-שטח משפחתי', 'פנאי-שטח גדול', 'מיניוואן',
-            'פרימיום', 'יוקרה', 'ספורט', 'טנדר', 'מסחרי קל']
-for s in SEGORDER: DIM['sg'](s)
+# segments: one per model family, from the approved table (scripts/fetch/car_segments.py). Rows get a
+# placeholder here and are re-segmented by family once every row is built (apply_to, just before writing).
+import os as _os
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import car_segments
+for s in car_segments.ORDER: DIM['sg'](s)
 
 STRIP = {'HYBRID', 'HSD', 'HEV', 'PHEV', 'EV', 'SDN', 'SEDAN', 'TS', 'HB', 'HATCHBACK', 'SW', 'PLUG-IN', 'PLUGIN', 'E-HYBRID',
          'SPORTBACK', 'TOURER', 'AWD', '4X4', '4WD', 'AUTO', 'AT', 'MT', 'NEW', 'THE', 'ALL'}
@@ -227,7 +217,7 @@ for k, v in VER.items():
     fu = fuel(cat.get('technologiat_hanaa_nm'), cat.get('delek_nm'))
     hp = cat.get('koah_sus') or 0
     body = cat.get('merkav') or ''
-    sg = segment(sug, body, plast, hp, br)
+    sg = car_segments.UNCLASSIFIED
     co = country(cat.get('tozeret_eretz_nm') or (v['nm'].split()[-1] if v['nm'] else ''))
     imraw = IMPR.get(k); im = impname(imraw)
     # channel per year (official importer can change between years)
@@ -380,6 +370,7 @@ out = {'v': 1, 'built': None, 'months': MONTHS, 'dims': {k: d.l for k, d in DIM.
        'taxi': {'wanted': tot_taxi_wanted, 'placed': tot_taxi_put}, 'comfort': [n for _, n in COMFORT]}
 import datetime
 out['built'] = datetime.date.today().isoformat()
+print('segments', car_segments.apply_to(out))      # fails the build if a family splits across segments
 json.dump(out, open('cars-ir.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('months', MONTHS[0], MONTHS[-1], 'records', len(V), 'taxi', tot_taxi_wanted, tot_taxi_put)
 for k, d in DIM.items(): print(k, len(d.l))
