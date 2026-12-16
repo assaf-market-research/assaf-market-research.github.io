@@ -865,7 +865,7 @@ table.ir-t .ir-x{display:none}
   <nav class="lk" data-for="public" aria-label="ניווט: חברות" hidden><a href="#p1"><i>1</i>יבואנים</a><a href="#p2"><i>2</i>ליסינג</a><a href="#p3"><i>3</i>מימון ושירותים</a><a href="#p4"><i>4</i>יד שנייה</a><a href="#p5"><i>5</i>דוחות</a></nav>
   <nav class="lk" data-for="ties" aria-label="ניווט: קשרים עסקיים" hidden><a href="#q1"><i>1</i>מטריצה</a><a href="#q2"><i>2</i>מפה</a><a href="#q3"><i>3</i>מותגים</a><a href="#q4"><i>4</i>ציים</a><a href="#q5"><i>5</i>מבטחים</a><a href="#q6"><i>6</i>מקורות</a></nav>
   <nav class="lk" data-for="used" aria-label="ניווט: יד שנייה" hidden><a href="#u1"><i>1</i>לאורך זמן</a><a href="#u2"><i>2</i>מי למי</a><a href="#u3"><i>3</i>גיל</a><a href="#u4"><i>4</i>ידיים</a><a href="#u5"><i>5</i>מותגים</a><a href="#u6"><i>6</i>מקורות</a></nav>
-  <nav class="lk" data-for="ir" aria-label="ניווט: חדר יבואנים" hidden><a href="#ir2"><i>1</i>פילטרים</a><a href="#ir1"><i>2</i>מי מול מי</a><a href="#ir8"><i>3</i>נתח שוק</a><a href="#ir3"><i>4</i>מגמה</a><a href="#ir4"><i>5</i>אפיונים</a><a href="#ir5"><i>6</i>טבלה</a><a href="#ir6"><i>7</i>מחירים</a><a href="#ir7"><i>8</i>מקורות</a></nav>
+  <nav class="lk" data-for="ir" aria-label="ניווט: חדר יבואנים" hidden><a href="#ir2"><i>1</i>פילטרים</a><a href="#ir1"><i>2</i>מי מול מי</a><a href="#ir8"><i>3</i>נתח שוק</a><a href="#ir3"><i>4</i>מגמה</a><a href="#ir4"><i>5</i>אפיונים</a><a href="#ir6"><i>6</i>מחירים</a><a href="#ir7"><i>7</i>מקורות</a></nav>
 </header>
 <style>
 .qnet{position:relative;margin-top:10px}.qnet svg{position:absolute;inset:0}
@@ -1271,7 +1271,7 @@ th.sth{cursor:pointer;user-select:none}th.sth::after{content:" ⇅";opacity:.4}t
 <details class="ir-dd"><summary><span class="t">מוניות</span><span class="v" id="ir-v-tx">כולל מוניות</span></summary><div class="ir-pop"><div class="ir-ph"><button type="button" class="ir-clr" data-f="tx">איפוס</button></div><div class="ir-cl" id="ir-f-tx" role="group" aria-label="מוניות"></div></div></details>
 <details class="ir-dd"><summary><span class="t">אפיון</span><span class="v" id="ir-v-sg">הכול</span></summary><div class="ir-pop"><div class="ir-ph"><button type="button" class="ir-clr" data-f="sg">איפוס</button></div><div class="ir-cl" id="ir-f-sg" role="group" aria-label="אפיון"></div></div></details>
 <details class="ir-dd"><summary><span class="t">הנעה</span><span class="v" id="ir-v-fu">הכול</span></summary><div class="ir-pop"><div class="ir-ph"><button type="button" class="ir-clr" data-f="fu">איפוס</button></div><div class="ir-cl" id="ir-f-fu" role="group" aria-label="הנעה"></div></div></details>
-<details class="ir-dd"><summary><span class="t">מרכב ומחלקה</span><span class="v" id="ir-v-bd">הכול</span></summary><div class="ir-pop"><div class="ir-ph"><button type="button" class="ir-clr" data-f="bd">איפוס</button></div><div class="ir-cl" id="ir-f-bd" role="group" aria-label="מרכב"></div></div></details>
+<details class="ir-dd" hidden style="display:none"><summary><span class="t">מרכב ומחלקה</span><span class="v" id="ir-v-bd">הכול</span></summary><div class="ir-pop"><div class="ir-ph"><button type="button" class="ir-clr" data-f="bd">איפוס</button></div><div class="ir-cl" id="ir-f-bd" role="group" aria-label="מרכב"></div></div></details>
 <details class="ir-dd"><summary><span class="t">ארץ ייצור</span><span class="v" id="ir-v-co">הכול</span></summary><div class="ir-pop"><div class="ir-ph"><button type="button" class="ir-clr" data-f="co">איפוס</button></div><div class="ir-cl" id="ir-f-co" role="group" aria-label="ארץ ייצור"></div></div></details>
 <details class="ir-dd"><summary><span class="t">יבואן</span><span class="v" id="ir-v-imp">הכול</span></summary><div class="ir-pop"><div class="ir-ph"><input type="search" class="ir-q" id="ir-q-imp" placeholder="חיפוש יבואן" aria-label="חיפוש יבואן"><button type="button" class="ir-clr" data-f="imp">איפוס</button></div><div class="ir-cl" id="ir-f-imp" role="group" aria-label="יבואן"></div></div></details>
 <details class="ir-dd"><summary><span class="t">מותג</span><span class="v" id="ir-v-br">הכול</span></summary><div class="ir-pop"><div class="ir-ph"><input type="search" class="ir-q" id="ir-q-br" placeholder="חיפוש מותג" aria-label="חיפוש מותג"><button type="button" class="ir-clr" data-f="br">איפוס</button></div><div class="ir-cl" id="ir-f-br" role="group" aria-label="מותג"></div></div></details>
@@ -1311,13 +1311,13 @@ th.sth{cursor:pointer;user-select:none}th.sth::after{content:" ⇅";opacity:.4}t
 <div class="box"><div class="ir-row" id="ir-tmback" style="display:none;margin-bottom:8px;align-items:center;gap:8px;flex-wrap:wrap"></div><div id="ir-tmkey"></div><div class="ir-tm" id="ir-tm"></div><div class="ir-tmleg" id="ir-tmleg"></div></div>
 <div class="scroll" style="margin-top:12px"><table id="ir-tmtab" class="ir-t"></table></div>
 </section>
-<section id="ir5"><h3><span class="no">6</span>טבלת חיתוך</h3>
+<section id="ir5" hidden style="display:none"><h3><span class="no">6</span>טבלת חיתוך</h3>
 <div class="ir-row"><span class="fiL">שורות לפי</span><span class="chips" id="ir-dim" role="group" aria-label="שורות לפי"></span><input type="search" class="ir-q" id="ir-q-t" placeholder="חיפוש בשתי העמודות הראשונות" aria-label="חיפוש בטבלה"></div>
 <p class="sub" id="ir-tnote"></p>
 <table id="ir-tab" class="ir-t"></table>
 <div class="ir-row"><button type="button" class="chip" id="ir-more"></button></div>
 </section>
-<section id="ir6"><h3><span class="no">7</span>מחירי מחירון</h3>
+<section id="ir6"><h3><span class="no">6</span>מחירי מחירון</h3>
 <p class="sub"><b>מצב נוכחי:</b> מוצג רק המחירון האחרון שפורסם לכל גרסה ושנת דגם. מדצמבר 2026 נשמר צילום חודשי של המחירון, וככל שיצטברו נתונים יוצגו גם שינויי המחיר והתפלגות המחירים לאורך זמן.</p>
 <p class="sub" id="ir-pnote"></p>
 <div class="ir-row"><span class="fiL">הצג</span><span class="chips" id="ir-pf" role="group" aria-label="סינון מחירים"></span><input type="search" class="ir-q" id="ir-q-p" placeholder="חיפוש חופשי: גרסה, דגם, מותג או יבואן" aria-label="חיפוש חופשי בגרסאות" style="min-width:min(100%,280px)"></div>
@@ -1325,7 +1325,7 @@ th.sth{cursor:pointer;user-select:none}th.sth::after{content:" ⇅";opacity:.4}t
 <table id="ir-ptab" class="ir-t"></table>
 <div class="ir-row" id="ir-ppg" role="navigation" aria-label="עמודים במחירון"></div>
 </section>
-<section id="ir7"><h3><span class="no">8</span>שיטה ומקורות</h3>
+<section id="ir7"><h3><span class="no">7</span>שיטה ומקורות</h3>
 <div class="ir-src" id="ir-src"></div>
 </section>
 <div class="ir-per" id="ir-per" role="group" aria-label="תקופה"><span class="lab">תקופה</span><span class="chips" id="ir-mode"></span><select id="ir-mode-s" class="ir-sel ir-sm" aria-label="סוג השוואה"></select><select id="ir-anchor" class="ir-sel ir-sm" aria-label="חודש עוגן"></select><span class="lab" id="ir-perlab"></span></div>
