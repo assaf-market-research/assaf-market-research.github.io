@@ -14,4 +14,6 @@ node scripts/fetch/test_core.cjs
 python3 scripts/lessons_check.py "$SITE"
 python3 scripts/test_colour_fixer.py "$SITE"
 for f in "$SITE"/*.html; do n=$(basename "$f" .html); case "$n" in index|enter|_frame_*) continue;; esac; python3 scripts/gate_all.py "$n"; done
+python3 scripts/gate_ir_cut.py "$SITE"   # importer room: a filter that drops "me" moves "me" into the cut
+python3 scripts/gate_ir_filters.py "$SITE"   # every filter, both tabs: all sections count the same, "you" in the cut, reset restores
 echo RELEASE GATES PASSED

@@ -760,7 +760,7 @@ nav.sector.sbd .sx[aria-current=page]{background:#111110!important;color:#F7F6F2
 #panel-ir .chip i.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-inline-end:5px;vertical-align:middle}
 .ir-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin-top:12px}
 .ir-k{background:#FCFBF8;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;border-top:4px solid var(--c)}
-.ir-k h5{margin:0 0 6px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:6px}
+.ir-k h5{margin:0 0 6px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;min-height:2.7em}.ir-k dt{white-space:nowrap}
 .ir-k h5 em{font-style:normal;font-size:11px;color:var(--mut);font-weight:400}
 .ir-k .big{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
 .ir-k dl{display:grid;grid-template-columns:auto auto;gap:2px 10px;margin:6px 0 0;font-size:12.5px}
@@ -2520,7 +2520,15 @@ let per,rows;
 function compute(){per=periods();
  rows=[];const yl=+M[M.length-1].slice(0,4);for(const v of V){if(v._p===undefined)v._p=price(v,yl);v._A=units(v,per.A);v._B=units(v,per.B);v._a=v._A;v._b=v._B;if(!pass(v,'imp'))continue;if(v._a||v._b)rows.push(v)}}
 function render(){if(!loaded)return;compute();
- if(S.me==null){const t={};rows.forEach(v=>{const k=keyOf(v);t[k]=(t[k]||0)+v._a});const top=Object.entries(t).filter(([k])=>!(S.unit==='imp'&&/^(יבוא אישי|ללא יבואן במאגר \(דו-גלגלי וכבד\)|לא זמין במאגר|לא ידוע)$/.test(DIMS.imp[k]))).sort((x,y)=>y[1]-x[1])[0];if(top)S.me=+top[0]}
+ /* "me" and the competitors must sit inside the current cut: a filter that drops them (a segment, a body, a brand)
+    moves "me" to the largest player in the cut and re-suggests competitors, so the cards never show a 0 for a player the list no longer offers */
+ {const t={},ta={};rows.forEach(v=>{const k=keyOf(v);t[k]=(t[k]||0)+v._a+v._b;ta[k]=(ta[k]||0)+v._a});const has=k=>(t[k]||0)>0;
+  const top=Object.entries(ta).filter(([k,u])=>u>0&&!(S.unit==='imp'&&/^(יבוא אישי|ללא יבואן במאגר \(דו-גלגלי וכבד\)|לא זמין במאגר|לא ידוע)$/.test(DIMS.imp[k]))).sort((x,y)=>y[1]-x[1])[0];
+  S._meMoved=null;
+  /* the player the user chose comes back as soon as a filter lets it back into the cut */
+  if(S.mePick!=null&&S.me!==S.mePick&&has(S.mePick)){S.me=S.mePick;S.autoC=true}
+  if(S.me==null||!has(S.me)){if(S.me!=null&&top)S._meMoved=nameOf(S.me);if(top){if(S.mePick==null)S.mePick=S.me;S.me=+top[0];if(S._meMoved)S.autoC=true}}
+  const kept=S.comp.filter(k=>has(k)&&k!==S.me);if(kept.length!==S.comp.length){S.comp=kept;if(!kept.length)S.autoC=true}}
  const ik=S.unit==='imp'?[...S.imp].sort().join(','):'';
  if(ik!==S._ik){S._ik=ik;S._ov=0;if(!ik&&S._sync)S.autoC=true;S._sync=ik?1:0}
  if(S._sync&&!S._ov){S.comp=[...S.imp].filter(k=>k!==S.me).slice(0,6);S.autoC=false}
@@ -2540,7 +2548,7 @@ function renderWho(){
  if(S.me==null&&list.length)S.me=+list[0][0];
  ['','-t'].forEach(X=>{if(!$('ir-me'+X))return;
  const sel=$('ir-me'+X);sel.innerHTML=list.map(([k,u])=>'<option value="'+k+'"'+(+k===S.me?' selected':'')+'>'+esc(nameOf(+k))+'</option>').join('');
- sel.onchange=()=>{S.me=+sel.value;S.autoC=true;render()};
+ sel.onchange=()=>{S.me=+sel.value;S.mePick=S.me;S.autoC=true;render()};
  const sub={};if(S.unit!=='imp'){const m={};V.forEach(v=>{if(!v._A)return;const b=S.unit==='md'?v[4]:v[3];(m[b]=m[b]||{})[v[1]]=(m[b][v[1]]||0)+v._A});for(const b in m)sub[b]=Object.entries(m[b]).sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>DIMS.imp[x[0]]).join(' · ')}
  const cand=list.filter(([k])=>+k!==S.me&&!S.comp.includes(+k)).map(([k,u])=>({k:+k,n:String(nameOf(+k)||''),u,s:sub[k]||''}));
  const add=$('ir-add'+X),al=$('ir-add-l'+X);let hi=0,cur=[];
@@ -2557,7 +2565,7 @@ function renderWho(){
  if(!S.comp.length)c.innerHTML='<span class="u">'+(S.autoC?'אין מתחרים בחיתוך הזה':'בלי מתחרים: מוצג רק היבואן שלך. אפשר להוסיף מתחרה או ללחוץ "הצע מתחרים מחדש".')+'</span>';
  const clc=$('ir-clrc'+X);clc.disabled=!S.comp.length;clc.style.opacity=S.comp.length?'':'.45';clc.onclick=()=>{S.comp=[];S.autoC=false;S._ov=1;render()};
  $('ir-auto'+X).onclick=()=>{S.autoC=true;S._ov=1;render();const cc=$('ir-comp'+X);cc.classList.remove('ir-flash');void cc.offsetWidth;cc.classList.add('ir-flash')};
- $('ir-me-note'+X).textContent=S._sync&&!S._ov?'המתחרים = היבואנים שסימנת בפילטר "יבואן"':S.autoC?'המתחרים נבחרו לפי חפיפה לתמהיל האפיונים שלך בתקופה':'רשימת מתחרים ידנית';});}
+ $('ir-me-note'+X).textContent=(S._meMoved?S._meMoved+' לא נמצא בחיתוך הזה, ולכן נבחר הגדול בחיתוך. ':'')+(S._sync&&!S._ov?'המתחרים = היבואנים שסימנת בפילטר "יבואן"':S.autoC?'המתחרים נבחרו לפי חפיפה לתמהיל האפיונים שלך בתקופה':'רשימת מתחרים ידנית');});}
 
 function cbx(el,items,set,go){el.innerHTML=items.length?items.map(([id,lab,n,sub])=>'<label class="ir-cb'+(n===0&&!set.has(id)?' z':'')+'"><input type="checkbox"'+(set.has(id)?' checked':'')+'><bdi>'+esc(lab)+(sub?'<span class="im">'+esc(sub)+'</span>':'')+'</bdi>'+(n!=null?'<span class="n">'+fmt(n)+'</span>':'')+'</label>').join(''):'<span class="u">אין פריטים בחיתוך הזה</span>';
  el.querySelectorAll('input').forEach((c,i)=>c.onchange=()=>{const id=items[i][0];if(c.checked)set.add(id);else set.delete(id);go()})}
@@ -2765,14 +2773,18 @@ function renderTm(){const tid=[S.me,...(S.comp||[])].filter(x=>x!=null);const se
    const col=o=>o.x<0?'#9A958A':PAL[o.x%PAL.length];
    bars='<u class="ir-tb">'+lst.map(o=>'<span class="'+(o.x===0?'me':o.x<0?'ld':'')+'"'+(o.x<0?' title="מוביל באפיון, לא ברשימת המתחרים שלך"':'')+'><i style="background:'+col(o)+'"></i><bdi>'+esc(nameOf(o.k))+'</bdi><span class="ir-tbt"><span class="ir-tbf" style="width:'+(o.s/mx*100).toFixed(1)+'%;background:'+col(o)+'"></span></span><em>'+o.s.toFixed(1)+'%</em></span>').join('')+(cz?'<span class="mr">'+cz+' מתחרים בלי כלים כאן</span>':more?'<span class="mr">ועוד '+more+' בטבלה מתחת</span>':'')+'</u>'}}
   return '<div class="c'+(small?' sm':'')+(S.sg.has(c.g)?' on':'')+'" data-g="'+c.g+'" data-k="'+(i+1)+'" style="right:'+(c.x/W*100).toFixed(3)+'%;top:'+c.y.toFixed(1)+'px;width:'+(c.w/W*100).toFixed(3)+'%;height:'+c.h.toFixed(1)+'px;background:'+SEGPAL[c.g%SEGPAL.length]+'" title="'+esc(DIMS.sg[c.g])+': '+fmt(c.r.a)+' כלים, '+(c.r.a/T*100).toFixed(1)+'% מהחיתוך'+tid.map((k,x)=>' · '+esc(nameOf(k))+' '+(c.r.a?c.r.ia[x]/c.r.a*100:0).toFixed(1)+'%').join('')+'"><b>'+esc(DIMS.sg[c.g])+'</b><span>'+fmt(c.r.a)+' · '+(c.r.a/T*100).toFixed(1)+'%</span>'+(bars?'':'<span>'+esc(nameOf(S.me))+': '+sa.toFixed(1)+'% '+(c.r.b?'(היה '+sb.toFixed(1)+'%)':'')+'</span>')+bars+'</div>'}).join('');
- $('ir-tmkey').innerHTML='<b>איך לקרוא:</b> גודל המשבצת = כמה כלים נרשמו באפיון. הרשימה הלבנה בתוכה = מכל 100 כלים באפיון, כמה שייכים לכל אחד מכם, מהגדול לקטן (אתה תמיד ראשון ומודגש). הפס הארוך ביותר הוא המוביל באותה משבצת. מתחרה שאין לו כלים באפיון לא מופיע במשבצת; במקומו מוצגים באפור המובילים בפועל באותו אפיון. משבצת קטנה מציגה רק את הנתח שלך, והפירוט המלא ושינוי הנקודות בטבלה מתחת.';
+ $('ir-tmkey').innerHTML='<b>איך לקרוא:</b> גודל המשבצת = כמה כלים נרשמו באפיון. הרשימה הלבנה בתוכה = מכל 100 כלים באפיון, כמה שייכים לכל אחד מכם, מהגדול לקטן (אתה תמיד ראשון ומודגש). הפס הארוך ביותר הוא המוביל באותה משבצת. מתחרה שאין לו כלים באפיון לא מופיע במשבצת; במקומו מוצגים באפור המובילים בפועל באותו אפיון. משבצת קטנה מציגה רק את הנתח שלך, והפירוט המלא ושינוי הנקודות בטבלה מתחת.'+(S.unit==='md'?' כל דגם שייך לאפיון אחד בלבד, ולכן בטאב הדגמים רוב המשבצות ריקות מכם.':'')+' אפיונים בלי כלים שלך או של המתחרים מקובצים בטבלה לשורה אחת.';
  {const bk=$('ir-tmback'),same=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));if(S.sgBack&&!same(S.sgBack,S.sg)){const nm=[...S.sg].map(x=>DIMS.sg[x]).join(', ');bk.style.display='flex';bk.innerHTML='<button type="button" class="chip rst">→ חזרה לחיתוך המקורי</button><span class="u">'+(nm?'מסונן עכשיו לאפיון: '+esc(nm):'')+'</span>';bk.querySelector('button').onclick=()=>{S.sg=new Set(S.sgBack);S.sgBack=null;S.autoC=true;render()}}else{if(S.sgBack&&same(S.sgBack,S.sg))S.sgBack=null;bk.style.display='none';bk.innerHTML=''}}
  box.querySelectorAll('.c').forEach(c=>c.onclick=()=>{const g=+c.dataset.g;if(!S.sgBack)S.sgBack=new Set(S.sg);if(S.sg.has(g))S.sg.delete(g);else S.sg.add(g);S.autoC=true;render()});
  $('ir-tmleg').innerHTML=cells.map((c,i)=>'<div style="--c:'+SEGPAL[c.g%SEGPAL.length]+'"><i></i><em>'+(i+1)+'</em><span>'+esc(DIMS.sg[c.g])+'</span><span class="n">'+fmt(c.r.a)+' · '+(c.r.a/T*100).toFixed(1)+'%</span></div>').join('')+'<div><i style="background:#111"></i><em></em><span>סה"כ</span><span class="n">'+fmt(T)+' · 100%</span></div>';
  {const tt=tid.map((_,x)=>items.reduce((s,i)=>s+i.r.ia[x],0)),tb=tid.map((_,x)=>items.reduce((s,i)=>s+i.r.ib[x],0)),TB=items.reduce((s,i)=>s+i.r.b,0);
   const cell=(a,A,b,B)=>{const s=A?a/A*100:0,sb=B?b/B*100:0;return {s,t:s.toFixed(1)+'%'+(B?'<span class="sm">היה '+sb.toFixed(1)+'%</span>':'')}};
   let h='<thead><tr><th>אפיון</th><th class="num">כלים בחיתוך</th>'+tid.map((k,x)=>'<th class="num"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+PAL[x%PAL.length]+';margin-inline-end:6px"></i>'+esc(nameOf(k))+(x===0?' (אני)':'')+'</th>').join('')+'</tr></thead><tbody>';
-  cells.forEach((c,i)=>{const cs=tid.map((_,x)=>cell(c.r.ia[x],c.r.a,c.r.ib[x],c.r.b)),mx=Math.max(0,...cs.map(o=>o.s));h+='<tr><td>'+(i+1)+'. '+esc(DIMS.sg[c.g])+'</td><td class="num">'+fmt(c.r.a)+'<span class="sm">'+(T?(c.r.a/T*100).toFixed(1):'0')+'%</span></td>'+cs.map(o=>'<td class="num"'+(mx>0&&o.s===mx?' style="font-weight:700"':'')+'>'+o.t+'</td>').join('')+'</tr>'});
+  /* a segment where neither you nor any competitor has a vehicle in either period goes into one "others" row:
+     a model sits in one segment, so in the models tab most rows would be a line of zeros */
+  const live=c=>tid.some((_,x)=>c.r.ia[x]||c.r.ib[x]),rest=cells.filter(c=>!live(c));
+  cells.forEach((c,i)=>{if(!live(c))return;const cs=tid.map((_,x)=>cell(c.r.ia[x],c.r.a,c.r.ib[x],c.r.b)),mx=Math.max(0,...cs.map(o=>o.s));h+='<tr><td>'+(i+1)+'. '+esc(DIMS.sg[c.g])+'</td><td class="num">'+fmt(c.r.a)+'<span class="sm">'+(T?(c.r.a/T*100).toFixed(1):'0')+'%</span></td>'+cs.map(o=>'<td class="num"'+(mx>0&&o.s===mx?' style="font-weight:700"':'')+'>'+o.t+'</td>').join('')+'</tr>'});
+  if(rest.length){const ra=rest.reduce((q,c)=>q+c.r.a,0);h+='<tr class="ir-rest"><td>'+rest.length+' אפיונים בלי כלים שלך או של המתחרים<span class="sm">'+esc(rest.map(c=>DIMS.sg[c.g]).join(' · '))+'</span></td><td class="num">'+fmt(ra)+'<span class="sm">'+(T?(ra/T*100).toFixed(1):'0')+'%</span></td>'+tid.map(()=>'<td class="num">—</td>').join('')+'</tr>'}
   h+='</tbody><tfoot><tr class="amr-tot"><td>כל האפיונים</td><td class="num">'+fmt(T)+'</td>'+tid.map((_,x)=>'<td class="num">'+cell(tt[x],T,tb[x],TB).t+'</td>').join('')+'</tr></tfoot>';
   $('ir-tmtab').innerHTML=h}
  box.querySelectorAll('.c').forEach(c=>{const m=getComputedStyle(c).backgroundColor.match(/\d+/g);if(m){const L=(0.299*m[0]+0.587*m[1]+0.114*m[2]);c.style.color=L>150?'#111110':'#fff'}});
