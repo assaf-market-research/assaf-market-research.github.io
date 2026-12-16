@@ -34,9 +34,31 @@ SEGMENTS = [
     ('PU', 'טנדר', 'מסחרי קל'),
     ('N1', 'מסחרי קל / וואן', 'מסחרי קל'),
 ]
-LABEL = {c: l for c, l, _ in SEGMENTS}
+# vehicles outside private and light commercial (decision 16.12.2026: every vehicle gets a class). The build already
+# writes the class into the body field of these rows: engine volume for two-wheelers, gross weight for trucks, EU
+# category for buses.
+HEAVY = [
+    ('2E', 'דו-גלגלי חשמלי', 'דו-גלגלי ותלת', ('דו-גלגלי', 'חשמלי')),
+    ('2S', 'דו-גלגלי עד 125 סמ"ק', 'דו-גלגלי ותלת', ('דו-גלגלי', 'עד 125 סמ"ק')),
+    ('2M', 'דו-גלגלי 126–500 סמ"ק', 'דו-גלגלי ותלת', ('דו-גלגלי', '126 עד 500 סמ"ק')),
+    ('2L', 'דו-גלגלי מעל 500 סמ"ק', 'דו-גלגלי ותלת', ('דו-גלגלי', 'מעל 500 סמ"ק')),
+    ('2U', 'דו-גלגלי, נפח לא ידוע', 'דו-גלגלי ותלת', ('דו-גלגלי', None)),
+    ('3W', 'תלת-אופנוע ורכב זעיר', 'דו-גלגלי ותלת', ('תלת-אופנוע ורכב זעיר', None)),
+    ('T1', 'משאית 3.5–12 טון', 'משאיות', ('משאית', 'עד 12 טון')),
+    ('T2', 'משאית 12–26 טון', 'משאיות', ('משאית', '12 עד 26 טון')),
+    ('T3', 'משאית מעל 26 טון', 'משאיות', ('משאית', 'מעל 26 טון')),
+    ('BM', 'מיניבוס', 'אוטובוסים', ('אוטובוס ומיניבוס', 'מיניבוס (M2)')),
+    ('BB', 'אוטובוס', 'אוטובוסים', ('אוטובוס ומיניבוס', 'אוטובוס (M3)')),
+]
+SEGMENTS_ALL = SEGMENTS + [(c, l, g) for c, l, g, _ in HEAVY]
+LABEL = {c: l for c, l, _ in SEGMENTS_ALL}
 ORDER = [l for _, l, _ in SEGMENTS]
+ORDER_ALL = [l for _, l, _ in SEGMENTS_ALL]
 UNCLASSIFIED = 'לא מסווג'
+def heavy_label(kind, cls):
+    """kind and class (the row's body field) -> label, for vehicles outside private and light commercial."""
+    exact = next((l for _, l, _, (k, c) in HEAVY if k == kind and c == cls), None)
+    return exact or next((l for _, l, _, (k, c) in HEAVY if k == kind and c is None), UNCLASSIFIED)
 
 LUX = {'מרצדס', 'ב מ וו', 'אאודי', 'לקסוס', 'וולבו', 'לנד רובר', 'פורשה', 'קאדילאק', 'אינפיניטי', 'ג\'נסיס',
        'אלפא רומיאו', 'די אס', 'יגואר', 'מזרטי', 'לינקולן', 'בנטלי', 'רולס רויס', 'פרארי', 'למבורגיני', 'אסטון מרטין', 'מקלארן'}
@@ -185,7 +207,7 @@ def apply_to(data):
     price = lambda v: (v[11][-1] if v[11] else 0)
     pm = [v for v in V if v[0] in (0, 1)]
     seg = assign(pm, D['md'], D['bd'], D['br'], units, price)
-    labels = ORDER + [UNCLASSIFIED]
+    labels = ORDER_ALL + [UNCLASSIFIED]
     idx = {l: i for i, l in enumerate(labels)}
     how = collections.Counter()
     for v in V:
@@ -193,7 +215,7 @@ def apply_to(data):
             lab, h = seg[(v[0], v[4])]
             v[6] = idx[lab]; how[h] += units(v)
         else:
-            v[6] = idx[UNCLASSIFIED]          # two-wheelers, trucks, buses: no size segment
+            v[6] = idx[heavy_label(D['kind'][v[0]], D['bd'][v[8]])]   # two-wheelers, trucks, buses: their own class
     D['sg'] = labels
     fams = check(V, 6, D['md'], labels)
     return {'families': fams, 'units_curated': how['curated'], 'units_model_name': how['model-name'], 'units_rule': how['rule']}
@@ -206,9 +228,9 @@ def check_page(path):
     html = open(path, encoding='utf-8').read()
     m = re.search(r"const GRP=\[\['.*?\]\]\];", html)
     if not m: raise SystemExit('SEGMENT PAGE CHECK: const GRP not found in ' + path)
-    missing = [l for l in ORDER if "'" + l + "'" not in m.group(0)]
+    missing = [l for l in ORDER_ALL if "'" + l.replace('"', '\\"') + "'" not in m.group(0) and "'" + l + "'" not in m.group(0)]
     if missing: raise SystemExit(f'SEGMENT PAGE CHECK FAILED: {path} GRP lacks {missing}')
-    return 'page groups cover all %d segments' % len(ORDER)
+    return 'page groups cover all %d segments' % len(ORDER_ALL)
 
 
 if __name__ == '__main__':
