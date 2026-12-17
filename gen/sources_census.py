@@ -33,8 +33,8 @@ CATS = [  # id, label, colour (distinct, non-bronze)
     ('med', 'משני: תקשורת, פורטלים וממסרים', '#E37B12'),
 ]
 OFFICIAL = r'בנק ישראל|מבקר המדינה|הביטוח הלאומי|עיריית |ה?למ["״]ס|data\.gov\.il|משרד |רשות |הכנסת|מרכז המחקר|ביטוח לאומי|החשב הכללי|הממונה|הרלב["״]ד|רשות שדות|נתב["״]ג|אתר הנדל|מנהל התכנון|מינהל הרכש|הכונס הרשמי|רמ["״]י|רשם |אגף הכלכלן|^אוצר'
-OFFICIAL_ANY = r'פניות הציבור|רפורמה ברישוי|^רת["״]א'
-RESEARCH = r'OECD|התאחדות|^מיתר|מרכז טאוב|Franchise Expo|Simply Wall|מרכז הנדל|Duns|Dun.s|D&B|dunsguide|דנסגייד|Coface|KPMG|Euromonitor|Statista|GlobalData|ECDB|Research and Markets|MarketResearch|מכון|אוניברסיט|IBI|סטורנקסט|StoreNext|איגוד|לשכת|Lloyd.s|שב["״]א|Points|BDO|EY |Deloitte|PwC|מידרוג|S&P|מעלות'
+OFFICIAL_ANY = r'פניות הציבור|רפורמה ברישוי|^רת["״]א|^השנתון הסטטיסטי של משטרת|^מפתח התקציב|^פרקליטות המדינה|^מאגר נתוני הפשיעה|^יחידות משטרה|^תשובות חופש מידע'
+RESEARCH = r'OECD|^המנבר|התאחדות|^מיתר|מרכז טאוב|Franchise Expo|Simply Wall|מרכז הנדל|Duns|Dun.s|D&B|dunsguide|דנסגייד|Coface|KPMG|Euromonitor|Statista|GlobalData|ECDB|Research and Markets|MarketResearch|מכון|אוניברסיט|IBI|סטורנקסט|StoreNext|איגוד|לשכת|Lloyd.s|שב["״]א|Points|BDO|EY |Deloitte|PwC|מידרוג|S&P|מעלות'
 RESULTS = r'Q[1-4]\b|תשקיף|FY ?20\d\d|9M 20\d\d|financialreports|רבעון|דוחות|דו["״]?ח (רווח|שנתי|תקופתי|דירקטוריון|כספי)|טבל(ת|אות) (ה)?(רבעונים|דוחות|רווח)|טבלאות הדוחות|9 חודשים|מחצית|הודעת תוצאות|הודעות התוצאות|הודעות תוצאות|מידע כספי|אתר המשקיעים|^מאיה|הודעה לעיתונות|קשרי משקיעים'
 PORTALS = r'^(bizportal|ביזפורטל|funder|stockanalysis|sponser|news1|ice|אייס|פואנטה|prnewswire)'
 MEDIA = r'JPost|ביזנעס|סרוגים|ויקיפדיה|Wikipedia|Gadgety|גלובס|כלכליסט|TheMarker|דה ?מרקר|\bice\b|אייס|ynet|וואלה|mako|מעריב|ישראל היום|N12|News1|כאן|TV10|Sponser|פואנטה|Moneyplan|אוטו|icar|מלכת הכביש|Times of Israel|Bizportal|ביזפורטל|FUNDER|Funder|PRNewswire|Stockanalysis|דפי זהב|savy|שירות פלוס|יד2|calcalist|globes|walla|bizportal|funder|PORT2PORT|הארץ|דבר|גיקטיים|Geektime|כיפה|בחדרי|JDN|i24|ערוץ|חדשות|Reuters|Bloomberg|CTech|הון|הידברות'
