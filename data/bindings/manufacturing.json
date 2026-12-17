@@ -1,0 +1,54 @@
+{
+ "page": "manufacturing.html",
+ "found": "17.12.2026",
+ "method": "scripts/planb/discover.py: every number on the page compared with Bank of Israel, CBS and data.gov.il series",
+ "bindings": [
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    1,
+    "series",
+    0,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.120084",
+   "transform": "yearavg",
+   "scale": "rebase:2020",
+   "alternates": [],
+   "match": "6/6",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
+   "periods": [
+    "2020",
+    "2025"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "concl",
+    "fc",
+    0,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.120084",
+   "transform": "yearavg",
+   "scale": "rebase:2020",
+   "alternates": [],
+   "match": "6/6",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
+   "periods": [
+    "2020",
+    "2025"
+   ]
+  }
+ ]
+}

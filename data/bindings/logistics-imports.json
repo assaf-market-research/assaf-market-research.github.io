@@ -23,6 +23,8 @@
    ],
    "match": "11/11",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2025"
@@ -45,6 +47,8 @@
    "alternates": [],
    "match": "11/11",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2025"
@@ -66,7 +70,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -89,6 +99,8 @@
    "alternates": [],
    "match": "12/12",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2026-Q1"
@@ -113,6 +125,8 @@
    ],
    "match": "11/11",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2025"
@@ -133,7 +147,12 @@
    "scale": 1,
    "alternates": [],
    "match": "9/11",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016"
+   ],
    "periods": [
     "2015",
     "2025"

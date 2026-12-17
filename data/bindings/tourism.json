@@ -4,6 +4,30 @@
  "method": "scripts/planb/discover.py: every number on the page compared with Bank of Israel, CBS and data.gov.il series",
  "bindings": [
   {
+   "block": "D",
+   "path": [
+    "nIsr"
+   ],
+   "labels_from": null,
+   "format": "js",
+   "series": "cbs.series.731874",
+   "transform": "yearsum",
+   "scale": 1,
+   "alternates": [],
+   "match": "6/8",
+   "confidence": "partial",
+   "differs": [
+    "2025"
+   ],
+   "not_in_source": [
+    "2018"
+   ],
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
    "block": "TT",
    "path": [
     "out"
@@ -16,6 +40,8 @@
    "alternates": [],
    "match": "12/12",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2014",
     "2025"
@@ -34,6 +60,11 @@
    "alternates": [],
    "match": "10/12",
    "confidence": "partial",
+   "differs": [
+    "2024",
+    "2025"
+   ],
+   "not_in_source": [],
    "periods": [
     "2014",
     "2025"
@@ -54,6 +85,12 @@
    "alternates": [],
    "match": "6/8",
    "confidence": "partial",
+   "differs": [
+    "2023"
+   ],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2019",
     "2026"

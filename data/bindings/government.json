@@ -20,6 +20,8 @@
    "alternates": [],
    "match": "11/11",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2025"
@@ -42,6 +44,8 @@
    "alternates": [],
    "match": "11/11",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2025"
@@ -64,6 +68,8 @@
    "alternates": [],
    "match": "11/11",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2025"
@@ -85,10 +91,40 @@
    "scale": 1,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    8,
+    "series",
+    1,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.630388",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [
+    "cbs.series.676275"
+   ],
+   "match": "14/14",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
+   "periods": [
+    "2010",
+    "2023"
    ]
   },
   {
@@ -107,6 +143,8 @@
    "alternates": [],
    "match": "11/11",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2025"
@@ -128,6 +166,8 @@
    "alternates": [],
    "match": "11/11",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2025"

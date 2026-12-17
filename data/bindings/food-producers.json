@@ -20,6 +20,13 @@
    "alternates": [],
    "match": "9/12",
    "confidence": "partial",
+   "differs": [
+    "2021",
+    "2024"
+   ],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -42,6 +49,8 @@
    "alternates": [],
    "match": "12/12",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2026-Q1"
@@ -63,6 +72,12 @@
    "alternates": [],
    "match": "8/11",
    "confidence": "partial",
+   "differs": [
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2025"

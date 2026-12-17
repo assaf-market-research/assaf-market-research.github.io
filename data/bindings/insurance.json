@@ -17,7 +17,11 @@
    "scale": 0.001,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015"
+   ],
    "periods": [
     "2015",
     "2026-10"

@@ -20,6 +20,8 @@
    "alternates": [],
    "match": "11/11",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2025"
@@ -41,6 +43,8 @@
    "alternates": [],
    "match": "11/11",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2025"

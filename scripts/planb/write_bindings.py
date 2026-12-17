@@ -4,7 +4,7 @@ data/bindings/<page>.json (one file per page). Confidence: full = every point eq
 Usage: python3 scripts/planb/write_bindings.py FOUND.json --boi DIR --cbs-price FILE --cbs-series DIR --ckan FILE"""
 import json, os, sys, glob, csv, re, collections, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from series_lib import normp
+from series_lib import normp, variants, page_vector, dp
 ap = argparse.ArgumentParser(); ap.add_argument('found'); ap.add_argument('--boi'); ap.add_argument('--cbs-price'); ap.add_argument('--cbs-series'); ap.add_argument('--ckan')
 ap.add_argument('--vintage', default='17.12.2026'); A = ap.parse_args()
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -68,12 +68,20 @@ for sid in sorted(need):
            'license': 'open', 'param_type': ptype(sid, m), 'overwrites': False, 'vintage': A.vintage, 'status': 'verified-source',
            'points': sorted([p, v] for p, v in PTS[sid].items())}
     json.dump(doc, open(os.path.join(ROOT, 'data', 'series', sid + '.json'), 'w', encoding='utf8'), ensure_ascii=False)
-by = collections.defaultdict(list)
+by = collections.defaultdict(list); PAGES = {}
 for b in found:
+    # full = every page point that the source has is equal; points the source lacks (a partial current year) are listed, not counted against
+    s = PAGES.setdefault(b['page'], open(os.path.join(ROOT, b['page']), encoding='utf8').read())
+    vec = page_vector(s, b['block'], b['path'], b.get('labels_from')) or {}
+    d = dict(variants(PTS.get(b['series'], {})))[b['transform']]; sc = b['scale']
+    base = str(sc).split(':')[1] if str(sc).startswith('rebase:') else None
+    diff = [p for p, v in vec.items() if p in d and (round(d[p] / d[base] * 100, dp(v)) if base else round(d[p] * sc, dp(v))) != v]
+    absent = sorted(p for p in vec if p not in d)
     by[b['page']].append({k: b[k] for k in ('block', 'path', 'labels_from', 'format', 'series', 'transform', 'scale', 'alternates')} |
-                         {'match': f"{b['ok']}/{b['n']}", 'confidence': 'full' if b['ok'] == b['n'] else 'partial', 'periods': b['periods']})
+                         {'match': f"{b['ok']}/{b['n']}", 'confidence': 'full' if not diff else 'partial', 'differs': diff, 'not_in_source': absent, 'periods': b['periods']})
 bd = os.path.join(ROOT, 'data', 'bindings'); os.makedirs(bd, exist_ok=True)
-for f in glob.glob(os.path.join(bd, '*.json')): os.remove(f)
+for f in glob.glob(os.path.join(bd, '*.json')):
+    if not os.path.basename(f).startswith('_'): os.remove(f)
 for page, L in sorted(by.items()):
     json.dump({'page': page, 'found': A.vintage, 'method': 'scripts/planb/discover.py: every number on the page compared with Bank of Israel, CBS and data.gov.il series',
                'bindings': L}, open(os.path.join(bd, page[:-5] + '.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)

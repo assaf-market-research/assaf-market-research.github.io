@@ -16,6 +16,8 @@
    "alternates": [],
    "match": "16/16",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2010",
     "2025"
@@ -34,6 +36,8 @@
    "alternates": [],
    "match": "16/16",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2010",
     "2025"
@@ -52,6 +56,8 @@
    "alternates": [],
    "match": "16/16",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2010",
     "2025"
@@ -70,6 +76,8 @@
    "alternates": [],
    "match": "16/16",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2010",
     "2025"
@@ -88,6 +96,8 @@
    "alternates": [],
    "match": "16/16",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2010",
     "2025"
@@ -106,6 +116,8 @@
    "alternates": [],
    "match": "16/16",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2010",
     "2025"
@@ -124,6 +136,8 @@
    "alternates": [],
    "match": "16/16",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2010",
     "2025"
@@ -142,6 +156,8 @@
    "alternates": [],
    "match": "16/16",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2010",
     "2025"
@@ -160,6 +176,8 @@
    "alternates": [],
    "match": "23/23",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2025-01",
     "2026-11"
@@ -179,7 +197,27 @@
    "scale": 0.001,
    "alternates": [],
    "match": "16/17",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
    "periods": [
     "2010",
     "2026"
@@ -199,7 +237,11 @@
    "scale": 1,
    "alternates": [],
    "match": "16/17",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2010",
     "2026"

@@ -17,7 +17,11 @@
     "boi.na.chained_gdp_a_n"
    ],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -35,7 +39,11 @@
    "scale": 0.001,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -53,7 +61,11 @@
    "scale": 0.001,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -71,7 +83,22 @@
    "scale": 0.001,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -89,7 +116,22 @@
    "scale": 0.001,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -107,7 +149,22 @@
    "scale": 0.001,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -125,7 +182,11 @@
    "scale": 0.001,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -143,7 +204,11 @@
    "scale": 0.001,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -161,7 +226,11 @@
    "scale": 0.001,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -179,7 +248,11 @@
    "scale": 0.001,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -197,7 +270,11 @@
    "scale": 0.001,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -215,7 +292,11 @@
    "scale": 0.001,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -236,7 +317,11 @@
     "cbs.series.63091"
    ],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -255,6 +340,12 @@
    "alternates": [],
    "match": "10/12",
    "confidence": "partial",
+   "differs": [
+    "2022"
+   ],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -274,7 +365,13 @@
     "boi.lbm.cls11_lms_aw_no_frn_m_sa"
    ],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -292,7 +389,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -310,7 +413,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -328,7 +437,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -346,7 +461,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -364,7 +485,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -382,7 +509,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -400,7 +533,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -418,7 +557,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -436,7 +581,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -454,7 +605,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -472,7 +629,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -490,7 +653,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -508,7 +677,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -526,7 +701,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -544,7 +725,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -562,7 +749,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -580,7 +773,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -598,7 +797,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -616,7 +821,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -634,7 +845,12 @@
    "scale": 0.001,
    "alternates": [],
    "match": "10/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -652,7 +868,12 @@
    "scale": 0.001,
    "alternates": [],
    "match": "10/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -670,7 +891,12 @@
    "scale": 0.001,
    "alternates": [],
    "match": "10/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -688,7 +914,12 @@
    "scale": 0.001,
    "alternates": [],
    "match": "10/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -706,7 +937,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -724,7 +961,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -742,7 +985,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -760,7 +1009,11 @@
    "scale": 1,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -778,7 +1031,11 @@
    "scale": 1,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -796,7 +1053,11 @@
    "scale": 1,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -816,7 +1077,11 @@
     "boi.debt_agg.cra_out_0185"
    ],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -834,7 +1099,11 @@
    "scale": 1,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -854,7 +1123,11 @@
     "boi.debt_agg.cra_out_0177"
    ],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -872,7 +1145,11 @@
    "scale": 1,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -890,7 +1167,11 @@
    "scale": 1,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -908,7 +1189,11 @@
    "scale": 1,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -926,7 +1211,11 @@
    "scale": 1,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -946,7 +1235,11 @@
     "boi.debt_agg.cra_out_0200"
    ],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -964,7 +1257,11 @@
    "scale": 1,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -982,7 +1279,11 @@
    "scale": 1,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1000,7 +1301,11 @@
    "scale": 1,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1018,7 +1323,11 @@
    "scale": 1,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1036,7 +1345,12 @@
    "scale": 0.001,
    "alternates": [],
    "match": "10/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1054,7 +1368,11 @@
    "scale": 0.001,
    "alternates": [],
    "match": "8/9",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2018",
     "2026"
@@ -1074,7 +1392,12 @@
     "boi.mf.mf_etf_b_igmm_mss_m"
    ],
    "match": "10/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1092,7 +1415,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1110,7 +1439,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1128,7 +1463,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1146,7 +1487,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1164,7 +1511,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1182,7 +1535,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1201,6 +1560,13 @@
    "alternates": [],
    "match": "9/12",
    "confidence": "partial",
+   "differs": [
+    "2016"
+   ],
+   "not_in_source": [
+    "2015",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1218,7 +1584,11 @@
    "scale": 1,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1236,7 +1606,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1254,7 +1630,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1272,7 +1654,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1290,7 +1678,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1308,7 +1702,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1326,7 +1726,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1344,7 +1750,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1362,7 +1774,13 @@
    "scale": 1,
    "alternates": [],
    "match": "9/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016",
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1380,7 +1798,11 @@
    "scale": 1,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1398,7 +1820,11 @@
    "scale": 0.001,
    "alternates": [],
    "match": "11/12",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1417,6 +1843,12 @@
    "alternates": [],
    "match": "10/12",
    "confidence": "partial",
+   "differs": [
+    "2024"
+   ],
+   "not_in_source": [
+    "2026"
+   ],
    "periods": [
     "2015",
     "2026"
@@ -1434,7 +1866,12 @@
    "scale": 1,
    "alternates": [],
    "match": "9/11",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016"
+   ],
    "periods": [
     "2015",
     "2025"
@@ -1452,7 +1889,12 @@
    "scale": 1,
    "alternates": [],
    "match": "9/11",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016"
+   ],
    "periods": [
     "2015",
     "2025"
@@ -1470,7 +1912,12 @@
    "scale": 1,
    "alternates": [],
    "match": "9/11",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2015",
+    "2016"
+   ],
    "periods": [
     "2015",
     "2025"

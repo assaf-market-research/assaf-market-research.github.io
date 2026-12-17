@@ -19,7 +19,18 @@
    "scale": 0.001,
    "alternates": [],
    "match": "6/8",
-   "confidence": "partial",
+   "confidence": "full",
+   "differs": [],
+   "not_in_source": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
    "periods": [
     "2018",
     "2025"

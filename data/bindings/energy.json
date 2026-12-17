@@ -20,6 +20,10 @@
    "alternates": [],
    "match": "11/12",
    "confidence": "partial",
+   "differs": [
+    "2026-11"
+   ],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2026-11"
@@ -42,6 +46,11 @@
    "alternates": [],
    "match": "10/12",
    "confidence": "partial",
+   "differs": [
+    "2020",
+    "2026-11"
+   ],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2026-11"
@@ -64,6 +73,8 @@
    "alternates": [],
    "match": "12/12",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2026-Q1"
@@ -85,6 +96,8 @@
    "alternates": [],
    "match": "12/12",
    "confidence": "full",
+   "differs": [],
+   "not_in_source": [],
    "periods": [
     "2015",
     "2026-Q1"
