@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from series_lib import variants, page_vector, dp
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 rep = []; broken = 0; cache = {}
-for bf in sorted(glob.glob(os.path.join(ROOT, 'data', 'bindings', '*.json'))):
+for bf in sorted(f for f in glob.glob(os.path.join(ROOT, 'data', 'bindings', '*.json')) if not os.path.basename(f).startswith('_')):
     B = json.load(open(bf, encoding='utf8')); page = B['page']
     s = cache.setdefault(page, open(os.path.join(ROOT, page), encoding='utf8').read())
     for b in B['bindings']:
