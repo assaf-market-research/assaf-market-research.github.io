@@ -7,6 +7,50 @@
    "block": "G",
    "path": [
     "sections",
+    2,
+    "series",
+    0,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.price.120590",
+   "transform": "yearavg",
+   "scale": "rebase:2015",
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026-11"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    2,
+    "series",
+    3,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.price.140243",
+   "transform": "yearavg",
+   "scale": "rebase:2015",
+   "alternates": [],
+   "match": "10/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026-11"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
     3,
     "series",
     0,

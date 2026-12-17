@@ -16,9 +16,10 @@ for bf in sorted(f for f in glob.glob(os.path.join(ROOT, 'data', 'bindings', '*.
         vec = page_vector(s, b['block'], b['path'], b.get('labels_from'))
         if vec is None: rep.append({**b, 'page': page, 'error': 'block or path not found'}); broken += 1; continue
         same, diff = 0, []
+        sc = b['scale']; base = str(sc).split(':')[1] if str(sc).startswith('rebase:') else None
         for p, v in vec.items():
             if p in d:
-                e = round(d[p] * b['scale'], dp(v))
+                e = round(d[p] / d[base] * 100, dp(v)) if base else round(d[p] * sc, dp(v))
                 if e == v: same += 1
                 else: diff.append([p, v, e])
         last = max(vec); newer = sorted(p for p in d if len(p) == len(last) and p > last)

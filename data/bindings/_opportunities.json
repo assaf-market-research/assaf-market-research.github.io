@@ -1,0 +1,7841 @@
+{
+ "banks": [
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי בנק",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140780"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "capital-markets": [
+  {
+   "topic": "SDDS PLUS",
+   "table": "Financial Sector / ניירות ערך החוב ישראל",
+   "freq": "רבע",
+   "from": "2020",
+   "last": "2026-06",
+   "series": 44,
+   "updated": "2026-10-28",
+   "example_ids": [
+    63293,
+    63299,
+    63305,
+    63311,
+    63317
+   ],
+   "score": 2.4,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מאזן התשלומים",
+   "table": "חשבון הכנסות ראשוניות / הכנסות בניירות ערך",
+   "freq": "רבע",
+   "from": "1992",
+   "last": "2026-09",
+   "series": 25,
+   "updated": "2026-12-09",
+   "example_ids": [
+    1960,
+    2430,
+    2440,
+    2448,
+    2526
+   ],
+   "score": 3.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "יריעות ביטומניות וביטומן",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800290"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "יריעות ביטומניות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "240286"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "cars": [
+  {
+   "topic": "מדדי מחירים",
+   "table": "תיקון כלי תחבורה פרט לכלי רכב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181680"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מערכת שחרור עשן כולל הרכבה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800990"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / סך הכל",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71338,
+    71339,
+    71340,
+    71341,
+    71342
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / כלי רכב פרטי",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 57,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71345,
+    71396,
+    71397,
+    71398,
+    71399
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / סה\"כ משאית",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71402,
+    71403,
+    71404,
+    71405,
+    71406
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / אוטובוס זעיר",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71423,
+    71424,
+    71425,
+    71426,
+    71427
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / אוטובוס",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71430,
+    71431,
+    71432,
+    71433,
+    71434
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / אופנוע",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 11,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71451,
+    71452,
+    71453,
+    71454,
+    71455
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "תעבורה / רישום של כלי רכב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-09",
+   "series": 12,
+   "updated": "2026-11-15",
+   "example_ids": [
+    73116,
+    73117,
+    73118,
+    73122,
+    73123
+   ],
+   "score": 3.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "נהגים",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "440090"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תיקוני רכב",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "440220"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "נהגים",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "451040"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "רכב",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "451120"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תיקוני רכב",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "451160"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור כלי רכב מנועיים ונגררים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181460"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מנועים חשמליים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191770"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור חלקי חילוף ואביזרים לכלי רכב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181480"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור כלי רכב, מרכבים ונגררים לכלי רכב מנועיים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181470"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תיקון מוצרי מתכת בהרכבה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181640"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חלקי חילוף לכלי רכב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191920"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "דשנים מורכבים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260200"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שמני מנוע וסיכה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260310"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "רכב וחלפים",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260950"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "רכב וחלפים",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "400100"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "רכב וחלפים",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "400240"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הובלה והרכבה של רכיבים טרומיים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800210"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ציוד להרכבת אלומיניום",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800820"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מערכת ניפוח חדרי מדרגות כולל הרכבה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "801000"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חומרים והרכבה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "801080"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "נהגים",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432110"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "רכב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432170"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מנועים חשמליים",
+   "freq": "רבע",
+   "from": "2007",
+   "last": "2026-Q3",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "193490"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "רכב פרטי ואחזקתו",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121360"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "נסיעה ברכבת",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140680"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תיקונים וחלפים לרכב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140725"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "דלק, הטענה ושמנים לכלי רכב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140690"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "אבזור וטיפוח הרכב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140727"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / משאית עד 3.5 טונות",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71409,
+    71410,
+    71411,
+    71412,
+    71413
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / משאית מעל 3.5 טונות",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71416,
+    71417,
+    71418,
+    71419,
+    71420
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / מונית",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71437,
+    71438,
+    71439,
+    71440,
+    71441
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / כלי רכב מיוחד",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71444,
+    71445,
+    71446,
+    71447,
+    71448
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  }
+ ],
+ "construction": [
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "דירות בעסקאות נדל\"ן / סך דירות שנמכרו- דירות חדשות ודירות יד שנייה)",
+   "freq": "חודש",
+   "from": "2004",
+   "last": "2026-10",
+   "series": 18,
+   "updated": "2026-12-03",
+   "example_ids": [
+    574061,
+    574062,
+    574063,
+    574067,
+    574570
+   ],
+   "score": 4.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "דירות בעסקאות נדל\"ן / דירות יד- שנייה שנמכרו בתקופה, לפי מחוז",
+   "freq": "חודש",
+   "from": "2004",
+   "last": "2026-10",
+   "series": 18,
+   "updated": "2026-12-03",
+   "example_ids": [
+    574064,
+    574065,
+    574066,
+    574069,
+    574070
+   ],
+   "score": 4.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "דירות בעסקאות נדל\"ן / דירות חדשות שנמכרו בתקופה ,לפי מחוז",
+   "freq": "חודש",
+   "from": "2004",
+   "last": "2026-10",
+   "series": 34,
+   "updated": "2026-12-03",
+   "example_ids": [
+    574086,
+    574087,
+    574354,
+    574357,
+    574361
+   ],
+   "score": 4.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "דירות בעסקאות נדל\"ן / דירות חדשות שנותרו למכירה בסוף התקופה",
+   "freq": "חודש",
+   "from": "2019",
+   "last": "2026-10",
+   "series": 3,
+   "updated": "2026-12-03",
+   "example_ids": [
+    574088,
+    574089,
+    574362
+   ],
+   "score": 3.47,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "דירות בעסקאות נדל\"ן / חודשי היצע לדירות חדשות",
+   "freq": "חודש",
+   "from": "2019",
+   "last": "2026-10",
+   "series": 1,
+   "updated": "2026-12-03",
+   "example_ids": [
+    574500
+   ],
+   "score": 3.47,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "התחלות בנייה / דירות לפי מטרת הבנייה, מחוז ותקופה",
+   "freq": "רבע",
+   "from": "2010",
+   "last": "2026-09",
+   "series": 62,
+   "updated": "2026-12-09",
+   "example_ids": [
+    573016,
+    573040,
+    573072,
+    573117,
+    573118
+   ],
+   "score": 3.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "התחלות בנייה / דירות שהוחל בבנייתן לאחר הריסה ובנייה מחדש של בניין,  ותוספת דירות לבניינים קיימים",
+   "freq": "רבע",
+   "from": "2017",
+   "last": "2026-09",
+   "series": 46,
+   "updated": "2026-12-09",
+   "example_ids": [
+    573168,
+    573082,
+    573090,
+    573106,
+    573129
+   ],
+   "score": 2.6,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "היתרי בנייה / דירות לפי מחוז",
+   "freq": "חודש",
+   "from": "1995",
+   "last": "2026-09",
+   "series": 28,
+   "updated": "2026-12-09",
+   "example_ids": [
+    553818,
+    553819,
+    574325,
+    674325,
+    953818
+   ],
+   "score": 4.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "דירות, לפי שלבי בנייה: היתר בנייה, התחלת בנייה וגמר בנייה / מדדים, בסיס ממוצע 2015=100.0",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-09",
+   "series": 9,
+   "updated": "2026-12-09",
+   "example_ids": [
+    574217,
+    574218,
+    574219,
+    574214,
+    574215
+   ],
+   "score": 3.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "התחלות בנייה / שטח בנייה לפי ייעוד בסיווג ישן",
+   "freq": "רבע",
+   "from": "1995",
+   "last": "2026-09",
+   "series": 12,
+   "updated": "2026-12-09",
+   "example_ids": [
+    552020,
+    552021,
+    552022,
+    552073,
+    552074
+   ],
+   "score": 3.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "התחלות בנייה / שטח בנייה לפי ייעוד בסיווג חדש (משנת 2009 ואילך)",
+   "freq": "רבע",
+   "from": "2009",
+   "last": "2026-09",
+   "series": 12,
+   "updated": "2026-12-09",
+   "example_ids": [
+    574001,
+    574002,
+    574004,
+    574005,
+    574006
+   ],
+   "score": 3.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "התחלות בנייה / דירות לפי מחוז",
+   "freq": "חודש",
+   "from": "1995",
+   "last": "2026-05",
+   "series": 17,
+   "updated": "2026-12-09",
+   "example_ids": [
+    574272,
+    574273,
+    574274,
+    574275,
+    574276
+   ],
+   "score": 3.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "בבנייה פעילה / שטח בנייה לפי ייעוד בסיווג חדש (משנת 2009 ואילך)",
+   "freq": "רבע",
+   "from": "2009",
+   "last": "2026-09",
+   "series": 25,
+   "updated": "2026-12-09",
+   "example_ids": [
+    570061,
+    570062,
+    570063,
+    570064,
+    570065
+   ],
+   "score": 3.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "גמר בנייה / שטח בנייה לפי ייעוד בסיווג ישן",
+   "freq": "רבע",
+   "from": "1995",
+   "last": "2026-09",
+   "series": 10,
+   "updated": "2026-12-09",
+   "example_ids": [
+    552019,
+    552070,
+    552071,
+    552072,
+    574304
+   ],
+   "score": 3.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "גמר בנייה / שטח בנייה לפי ייעוד בסיווג חדש (משנת 2009 ואילך)",
+   "freq": "רבע",
+   "from": "2009",
+   "last": "2026-09",
+   "series": 24,
+   "updated": "2026-12-09",
+   "example_ids": [
+    574510,
+    574511,
+    574513,
+    574514,
+    574515
+   ],
+   "score": 3.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "חודשי בנייה לבניין / בבניינים למגורים שבנייתם הסתיימה, לפי שטח הבניין",
+   "freq": "רבע",
+   "from": "1995",
+   "last": "2026-09",
+   "series": 48,
+   "updated": "2026-12-09",
+   "example_ids": [
+    574029,
+    574030,
+    574031,
+    574032,
+    553790
+   ],
+   "score": 3.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "היתרי בנייה / שטח בנייה לפי ייעוד בסיווג חדש (משנת 2009 ואילך)",
+   "freq": "רבע",
+   "from": "2009",
+   "last": "2026-09",
+   "series": 26,
+   "updated": "2026-12-09",
+   "example_ids": [
+    574534,
+    574535,
+    574536,
+    574537,
+    574538
+   ],
+   "score": 3.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "בבנייה פעילה / דירות לפי מחוז",
+   "freq": "שנה",
+   "from": "1995",
+   "last": "2026-09",
+   "series": 15,
+   "updated": "2026-12-09",
+   "example_ids": [
+    574090,
+    574091,
+    574092,
+    574094,
+    574095
+   ],
+   "score": 2.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "בבנייה פעילה / שטח בנייה לפי ייעוד בסיווג ישן",
+   "freq": "שנה",
+   "from": "1995",
+   "last": "2026-09",
+   "series": 14,
+   "updated": "2026-12-09",
+   "example_ids": [
+    552023,
+    552024,
+    552025,
+    553829,
+    553830
+   ],
+   "score": 2.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "היתרי בנייה / שטח בנייה לפי ייעוד בסיווג ישן",
+   "freq": "שנה",
+   "from": "1995",
+   "last": "2026-09",
+   "series": 16,
+   "updated": "2026-12-09",
+   "example_ids": [
+    653814,
+    953814,
+    553828,
+    653828,
+    653812
+   ],
+   "score": 2.0,
+   "values_seen_on_page": true
+  }
+ ],
+ "realestate": [
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "דירות בעסקאות נדל\"ן / חודשי היצע לדירות חדשות",
+   "freq": "חודש",
+   "from": "2019",
+   "last": "2026-10",
+   "series": 1,
+   "updated": "2026-12-03",
+   "example_ids": [
+    574500
+   ],
+   "score": 3.47,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "דירות בעסקאות נדל\"ן / סך דירות שנמכרו- דירות חדשות ודירות יד שנייה)",
+   "freq": "חודש",
+   "from": "2004",
+   "last": "2026-10",
+   "series": 18,
+   "updated": "2026-12-03",
+   "example_ids": [
+    574061,
+    574062,
+    574063,
+    574067,
+    574570
+   ],
+   "score": 4.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "דירות בעסקאות נדל\"ן / דירות יד- שנייה שנמכרו בתקופה, לפי מחוז",
+   "freq": "חודש",
+   "from": "2004",
+   "last": "2026-10",
+   "series": 18,
+   "updated": "2026-12-03",
+   "example_ids": [
+    574064,
+    574065,
+    574066,
+    574069,
+    574070
+   ],
+   "score": 4.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "דירות בעסקאות נדל\"ן / דירות חדשות שנמכרו בתקופה ,לפי מחוז",
+   "freq": "חודש",
+   "from": "2004",
+   "last": "2026-10",
+   "series": 34,
+   "updated": "2026-12-03",
+   "example_ids": [
+    574086,
+    574087,
+    574354,
+    574357,
+    574361
+   ],
+   "score": 4.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "היתרי בנייה / דירות לפי מחוז",
+   "freq": "חודש",
+   "from": "1995",
+   "last": "2026-09",
+   "series": 28,
+   "updated": "2026-12-09",
+   "example_ids": [
+    553818,
+    553819,
+    574325,
+    674325,
+    953818
+   ],
+   "score": 4.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "דירות, לפי שלבי בנייה: היתר בנייה, התחלת בנייה וגמר בנייה / מדדים, בסיס ממוצע 2015=100.0",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-09",
+   "series": 9,
+   "updated": "2026-12-09",
+   "example_ids": [
+    574217,
+    574218,
+    574219,
+    574214,
+    574215
+   ],
+   "score": 3.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "דירות בעסקאות נדל\"ן / דירות חדשות שנותרו למכירה בסוף התקופה",
+   "freq": "חודש",
+   "from": "2019",
+   "last": "2026-10",
+   "series": 3,
+   "updated": "2026-12-03",
+   "example_ids": [
+    574088,
+    574089,
+    574362
+   ],
+   "score": 3.47,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "התחלות בנייה / דירות לפי מטרת הבנייה, מחוז ותקופה",
+   "freq": "רבע",
+   "from": "2010",
+   "last": "2026-09",
+   "series": 62,
+   "updated": "2026-12-09",
+   "example_ids": [
+    573016,
+    573040,
+    573072,
+    573117,
+    573118
+   ],
+   "score": 3.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "התחלות בנייה / דירות לפי מחוז",
+   "freq": "חודש",
+   "from": "1995",
+   "last": "2026-05",
+   "series": 17,
+   "updated": "2026-12-09",
+   "example_ids": [
+    574272,
+    574273,
+    574274,
+    574275,
+    574276
+   ],
+   "score": 3.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "התחלות בנייה / דירות שהוחל בבנייתן לאחר הריסה ובנייה מחדש של בניין,  ותוספת דירות לבניינים קיימים",
+   "freq": "רבע",
+   "from": "2017",
+   "last": "2026-09",
+   "series": 46,
+   "updated": "2026-12-09",
+   "example_ids": [
+    573168,
+    573082,
+    573090,
+    573106,
+    573129
+   ],
+   "score": 2.6,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה באוטובוסים בקווים קבועים  (ללא שירותי דיור)",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "451010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "B,C מדד מחירי תפוקת התעשייה וכרייה וחציבה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "170010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תפוקת התעשייה וכרייה וחציבה (ללא דלקים)",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "170020"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תפוקת התעשייה (ללא דלקים)",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "170050"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "C   מדד מחירי תפוקת התעשייה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "170030"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה בענף החקלאות - כללי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה בבנייה למבני מסחר ומשרדים - כללי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה בסלילה וגישור - כללי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "240010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה באוטובוסים זעירים ציבוריים - כללי (ללא שירותי דיור וללא התמורה למשרות שכיר)",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה באוטובוסים זעירים ציבוריים - ללא דלקים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432030"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה באוטובוסים זעירים ציבוריים - כללי (ללא שירותי דיור)",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432005"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד המחירים לצרכן - כללי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שכר דירה פרטי, ציבורי ושכירות ארוכת טווח בפיקוח ממשלתי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120460"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד המחירים לצרכן - כללי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שכר דירה - בדירות עם זכאות לדמי מפתח",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140235"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בינוי ונדל\"ן",
+   "table": "בבנייה פעילה / דירות לפי מחוז",
+   "freq": "שנה",
+   "from": "1995",
+   "last": "2026-09",
+   "series": 15,
+   "updated": "2026-12-09",
+   "example_ids": [
+    574090,
+    574091,
+    574092,
+    574094,
+    574095
+   ],
+   "score": 2.0,
+   "values_seen_on_page": true
+  }
+ ],
+ "defense": [],
+ "education": [
+  {
+   "topic": "חינוך",
+   "table": "רמת השכלה / רמת השכלה לפי מין",
+   "freq": "שנה",
+   "from": "2008",
+   "last": "2024-01",
+   "series": 30,
+   "updated": "2026-08-10",
+   "example_ids": [
+    97102,
+    97125,
+    97148,
+    97171,
+    97194
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "חינוך",
+   "table": "רמת השכלה / רמת השכלה לפי קבוצת אוכלוסייה ודת",
+   "freq": "שנה",
+   "from": "2008",
+   "last": "2024-01",
+   "series": 69,
+   "updated": "2026-08-10",
+   "example_ids": [
+    97114,
+    97137,
+    97160,
+    97183,
+    97206
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "חינוך",
+   "table": "נבחנים בבחינות לאיתור מחוננים ומצטיינים / חינוך עברי, יסודי",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2024-01",
+   "series": 80,
+   "updated": "2026-07-07",
+   "example_ids": [
+    945542,
+    945543,
+    945544,
+    945548,
+    945549
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "הוצאה לאומית",
+   "table": "הכנסות והוצאות למלכיירים / הכנסות  מלכ\"רים - סך כולל",
+   "freq": "שנה",
+   "from": "2011",
+   "last": "2025-01",
+   "series": 1,
+   "updated": "2026-10-21",
+   "example_ids": [
+    620884
+   ],
+   "score": 0.93,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "הוצאה לאומית",
+   "table": "הכנסות והוצאות למלכיירים / הוצאות מלכ\"רים -סך כולל",
+   "freq": "שנה",
+   "from": "2011",
+   "last": "2025-01",
+   "series": 1,
+   "updated": "2026-10-21",
+   "example_ids": [
+    620940
+   ],
+   "score": 0.93,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "חינוך",
+   "table": "מקבלי תארים / אוניברסיטאות",
+   "freq": "שנה",
+   "from": "2010",
+   "last": "2024-01",
+   "series": 115,
+   "updated": "2026-11-11",
+   "example_ids": [
+    555945,
+    555946,
+    555947,
+    555960,
+    555961
+   ],
+   "score": 0.93,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "חינוך",
+   "table": "מקבלי תארים / מכללות אקדמיות",
+   "freq": "שנה",
+   "from": "2010",
+   "last": "2024-01",
+   "series": 78,
+   "updated": "2026-11-11",
+   "example_ids": [
+    556092,
+    556093,
+    556094,
+    556101,
+    556102
+   ],
+   "score": 0.93,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "חינוך",
+   "table": "מקבלי תארים / סך הכל מקבלי תארים",
+   "freq": "שנה",
+   "from": "2010",
+   "last": "2024-01",
+   "series": 115,
+   "updated": "2026-11-11",
+   "example_ids": [
+    556170,
+    556171,
+    556172,
+    556185,
+    556186
+   ],
+   "score": 0.93,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "חינוך",
+   "table": "נשירת תלמידים בכיתות ז'-י\"ב שנשרו ממערכת החינוך כולל ערבי י-ם / חינוך עברי",
+   "freq": "שנה",
+   "from": "2010",
+   "last": "2024-01",
+   "series": 54,
+   "updated": "2026-07-19",
+   "example_ids": [
+    925432,
+    925433,
+    925434,
+    925435,
+    925436
+   ],
+   "score": 0.93,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "חינוך",
+   "table": "נשירת תלמידים בכיתות ז'-י\"ב שנשרו ממערכת החינוך כולל ערבי י-ם / חינוך ערבי",
+   "freq": "שנה",
+   "from": "2010",
+   "last": "2024-01",
+   "series": 22,
+   "updated": "2026-07-19",
+   "example_ids": [
+    925454,
+    925455,
+    925456,
+    925457,
+    925458
+   ],
+   "score": 0.93,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "חינוך",
+   "table": "נשירת תלמידים בכיתות ז'-י\"ב שנשרו ממערכת החינוך כולל ערבי י-ם / סך הכל",
+   "freq": "שנה",
+   "from": "2017",
+   "last": "2024-01",
+   "series": 1,
+   "updated": "2026-07-19",
+   "example_ids": [
+    925388
+   ],
+   "score": 0.47,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "הוצאה לאומית",
+   "table": "הכנסות והוצאות למלכיירים / סך הכנסות לפי תחומים",
+   "freq": "שנה",
+   "from": "2011",
+   "last": "2025-01",
+   "series": 54,
+   "updated": "2026-10-21",
+   "example_ids": [
+    620885,
+    620890,
+    620895,
+    620900,
+    620905
+   ],
+   "score": 0.93,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "הוצאה לאומית",
+   "table": "הכנסות והוצאות למלכיירים / סך הוצאות לפי תחומים",
+   "freq": "שנה",
+   "from": "2011",
+   "last": "2025-01",
+   "series": 63,
+   "updated": "2026-10-21",
+   "example_ids": [
+    620941,
+    620947,
+    620953,
+    620959,
+    620965
+   ],
+   "score": 0.93,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חינוך",
+   "table": "מקבלי תארים / מכללות אקדמיות לחינוך",
+   "freq": "שנה",
+   "from": "2010",
+   "last": "2024-01",
+   "series": 30,
+   "updated": "2026-11-11",
+   "example_ids": [
+    556062,
+    556063,
+    556064,
+    556074,
+    556075
+   ],
+   "score": 0.93,
+   "values_seen_on_page": true
+  }
+ ],
+ "energy": [
+  {
+   "topic": "אנרגיה  (נתונים משנת 2013  ואילך )",
+   "table": "אינדיקאטורים (ישראל והשוואה בינלאומית) / צריכה סופית של אנרגיה",
+   "freq": "שנה",
+   "from": "2013",
+   "last": "2025-01",
+   "series": 16,
+   "updated": "2026-11-02",
+   "example_ids": [
+    650646,
+    650654,
+    650658,
+    650656,
+    650648
+   ],
+   "score": 0.8,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "אנרגיה  (נתונים משנת 2013  ואילך )",
+   "table": "מאזן אנרגיה של ישראל / נתונים לפי סוגי אנרגיה, ביחידות פיזיות",
+   "freq": "שנה",
+   "from": "2013",
+   "last": "2025-01",
+   "series": 190,
+   "updated": "2026-11-02",
+   "example_ids": [
+    650471,
+    650480,
+    650488,
+    650499,
+    650511
+   ],
+   "score": 0.8,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "אנרגיה  (נתונים משנת 2013  ואילך )",
+   "table": "אינדיקאטורים (ישראל והשוואה בינלאומית) / אספקת אנרגיה ראשונית",
+   "freq": "שנה",
+   "from": "2013",
+   "last": "2025-01",
+   "series": 19,
+   "updated": "2026-11-02",
+   "example_ids": [
+    650606,
+    650607,
+    650608,
+    650617,
+    650609
+   ],
+   "score": 0.8,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "אנרגיה  (נתונים משנת 2013  ואילך )",
+   "table": "אינדיקאטורים (ישראל והשוואה בינלאומית) / התמרת אנרגיה",
+   "freq": "שנה",
+   "from": "2013",
+   "last": "2025-01",
+   "series": 15,
+   "updated": "2026-11-02",
+   "example_ids": [
+    650626,
+    650643,
+    650637,
+    650633,
+    650629
+   ],
+   "score": 0.8,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "אנרגיה  (נתונים משנת 2013  ואילך )",
+   "table": "מאזן אנרגיה של ישראל / נתונים לפי תנועות אנרגיה",
+   "freq": "שנה",
+   "from": "2013",
+   "last": "2025-01",
+   "series": 153,
+   "updated": "2026-11-02",
+   "example_ids": [
+    650193,
+    650202,
+    650203,
+    650179,
+    650180
+   ],
+   "score": 0.8,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "אנרגיה  (נתונים משנת 2013  ואילך )",
+   "table": "מקורות ושימושים של אנרגיה / שימושים",
+   "freq": "שנה",
+   "from": "2013",
+   "last": "2025-01",
+   "series": 40,
+   "updated": "2026-11-04",
+   "example_ids": [
+    650194,
+    650195,
+    650196,
+    650197,
+    650198
+   ],
+   "score": 0.8,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "אנרגיה  (נתונים משנת 2013  ואילך )",
+   "table": "מאזן אנרגיה של ישראל / נתונים לפי סוגי אנרגיה, בשעט\"ן",
+   "freq": "שנה",
+   "from": "2013",
+   "last": "2025-01",
+   "series": 211,
+   "updated": "2026-11-02",
+   "example_ids": [
+    650311,
+    650320,
+    650328,
+    650339,
+    650351
+   ],
+   "score": 0.8,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "אנרגיה  (נתונים משנת 2013  ואילך )",
+   "table": "מקורות ושימושים של אנרגיה / מקורות",
+   "freq": "שנה",
+   "from": "2013",
+   "last": "2025-01",
+   "series": 30,
+   "updated": "2026-11-04",
+   "example_ids": [
+    650182,
+    650183,
+    650184,
+    650185,
+    650186
+   ],
+   "score": 0.8,
+   "values_seen_on_page": true
+  }
+ ],
+ "entertainment": [],
+ "fashion": [
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מוצרי הלבשה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180370"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "גימור טקסטיל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180310"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "אריגת טקסטיל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180300"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור פריטי טקסטיל מוכנים פרט לפריטי לבוש",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180320"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור הלבשה תחתונה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180390"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הלבשה והנעלה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120850"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הלבשה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120860"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הלבשה עליונה  לגברים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120870"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הלבשה תחתונה ובגדי שינה לילדים/ות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120920"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הלבשה עליונה  לנשים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120880"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הלבשה עליונה לילדים,  ילדות ותינוקות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120890"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "צורכי הלבשה שונים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120960"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הנעלה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121000"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הנעלה לנשים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121020"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הנעלה לגברים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הנעלה לילדים, ילדות ותינוקות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121030"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הנעלה ומוצרי עור, גומי ופלסטיקה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130140"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הלבשה ומוצרי טקסטיל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130130"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור  טקסטיל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180280"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "טוויה, סלילה ושזירה של חוטי כותנה וסיבי  טקסטיל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180290"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור סוגים אחרים של טקסטיל, לנמ\"א",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180337"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הלבשה עליונה לנשים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "190473"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הלבשה תחתונה סרוגה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "190440"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הלבשה תחתונה  לגברים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120900"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הלבשה תחתונה  ובגדי שינה לנשים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120910"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "food": [
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור משקאות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180235"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מזון מוכן לבע\"ח",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180195"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מזון מוכן",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180190"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מזון מוכן קפוא",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "190239"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "משקאות קלים לא תוססים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "190350"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מזון, משקאות וטבק",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130060"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "עסקים ומסחר",
+   "table": "מסחר / מדדי ערך המכירות ברשתות שיווק, לפי קבוצות סחורה",
+   "freq": "חודש",
+   "from": "1991",
+   "last": "2026-10",
+   "series": 100,
+   "updated": "2026-12-13",
+   "example_ids": [
+    3463,
+    3464,
+    3465,
+    3466,
+    3467
+   ],
+   "score": 4.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מוצרי מזון",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180070"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור סוכר ומוצרי מזון אחרים, לנמ\"א",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180200"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מכונות לעיצוב מתכות, לכרייה וחציבה לעיבוד מזון ומכונות  אחרות לשימושים מיוחדים לנמ\"א",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181060"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "משקאות קלים תוססים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "190340"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מזון כולל ירקות ופירות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "110050"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "משקאות קלים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120350"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מוצרי מזון שונים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120290"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תבלינים, רטבים, מוצרים לעוגה ומזון לתינוקות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120300"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "משקאות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120340"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "משקאות אלכוהולים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120360"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "יתר מזון וטבק",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130110"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "משקאות קלים תוססים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140195"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "food-producers": [
+  {
+   "topic": "חקלאות",
+   "table": "יצוא חקלאי / פירות",
+   "freq": "חודש",
+   "from": "2000",
+   "last": "2026-08",
+   "series": 33,
+   "updated": "2026-11-29",
+   "example_ids": [
+    90724,
+    90726,
+    90728,
+    90730,
+    90732
+   ],
+   "score": 4.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "חקלאות",
+   "table": "שיווק תוצרת חקלאית מקומית / פירות",
+   "freq": "חודש",
+   "from": "1990",
+   "last": "2026-08",
+   "series": 87,
+   "updated": "2026-11-29",
+   "example_ids": [
+    52595,
+    52633,
+    52634,
+    90596,
+    90600
+   ],
+   "score": 4.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "חקלאות",
+   "table": "שיווק תוצרת חקלאית מקומית / בעלי חיים ותוצרתם",
+   "freq": "חודש",
+   "from": "1990",
+   "last": "2026-08",
+   "series": 85,
+   "updated": "2026-11-29",
+   "example_ids": [
+    52641,
+    52643,
+    52645,
+    52647,
+    52648
+   ],
+   "score": 4.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "חקלאות",
+   "table": "יצוא חקלאי / סיכומים כלליים",
+   "freq": "חודש",
+   "from": "2003",
+   "last": "2025-01",
+   "series": 1,
+   "updated": "2026-10-11",
+   "example_ids": [
+    190680
+   ],
+   "score": 3.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "חקלאות",
+   "table": "יצוא חקלאי / גידולי שדה",
+   "freq": "חודש",
+   "from": "2000",
+   "last": "2025-10",
+   "series": 11,
+   "updated": "2026-10-11",
+   "example_ids": [
+    90682,
+    90684,
+    190682,
+    190684,
+    190686
+   ],
+   "score": 3.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מזון מוכן לבע\"ח",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180195"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "משקאות קלים לא תוססים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "190350"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תערובות לעופות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260050"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מיכון גד\"ש, ירקות ותפוחי אדמה",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260800"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור חומרי הדברה וחיטוי לשימוש ביתי ולחקלאות",
+   "freq": "רבע",
+   "from": "2008",
+   "last": "2026-Q3",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "193250"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מכונות לחקלאות ולייעור",
+   "freq": "רבע",
+   "from": "2009",
+   "last": "2026-Q3",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "193464"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "חקלאות",
+   "table": "שיווק תוצרת חקלאית מקומית / גידולי שדה",
+   "freq": "שנה",
+   "from": "1990",
+   "last": "2026-08",
+   "series": 22,
+   "updated": "2026-11-29",
+   "example_ids": [
+    52629,
+    90510,
+    90512,
+    90514,
+    90516
+   ],
+   "score": 2.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "חקלאות",
+   "table": "שטחי גידולים חקלאיים / גידולי שדה",
+   "freq": "שנה",
+   "from": "1990",
+   "last": "2025-01",
+   "series": 18,
+   "updated": "2026-10-12",
+   "example_ids": [
+    90400,
+    90411,
+    90412,
+    90413,
+    90414
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מוצרי מזון",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180070"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור משקאות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180235"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "עיבוד פירות וירקות ושימורם",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180090"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מוצרי חלב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180120"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מזון מוכן",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180190"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור סוכר ומוצרי מזון אחרים, לנמ\"א",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180200"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מוצרים מפלסטיק לשימושים טכניים,  חקלאיים ותעשייתיים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180777"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מכשירי מדידה, בדיקה, ניווט ובקרה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181225"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור אביזרים לחלוקת חשמל ובקרתו",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180115"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מכונות לעיצוב מתכות, לכרייה וחציבה לעיבוד מזון ומכונות  אחרות לשימושים מיוחדים לנמ\"א",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181060"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מכונות לחקלאות וייעור",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181050"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "בשר בקר",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "190030"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חלב מפוסטר",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "190060"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "סלטי ירקות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "190165"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ירקות מוקפאים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "190170"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מזון מוכן קפוא",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "190239"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "משקאות קלים תוססים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "190340"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "כלי עבודה לתעשייה ולחקלאות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191600"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "בקרים אלקטרוניים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191853"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מערכות לניהול בקרה ופיקוח",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191895"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "המדד ללא שכר של עובדים בחקלאות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260020"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה בענף החקלאות - כללי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תערובות לבקר",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260060"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "בליל מספוא לבקר",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260075"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "בליל למספוא לרפת חלב",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260076"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "זרעים לירקות וגידולי שדה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260120"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חומרי בנייה למבנים חקלאיים וכיסויים פלסטיים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260340"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חומרי בנייה למבנים חקלאיים וכיסויים פלסטיים",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "400070"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חומרי בנייה למבנים חקלאיים",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "400220"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מערכת בקרה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800970"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תאי בקרה ושוחות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "240283"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "המדד ללא ירקות ופירות וללא דיור",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120030"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מזון כולל ירקות ופירות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "110050"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "המדד ללא ירקות ופירות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120020"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ירקות ופירות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120040"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "בשר, עופות, דגים ומוצריהם",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120130"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "בשר בקר",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120140"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "עופות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120160"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "לבן, יוגורט ומעדני חלב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120250"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חלב ומוצרי חלב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120230"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חלב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120240"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "משקאות קלים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120350"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מוצרי מזון שונים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120290"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תבלינים, רטבים, מוצרים לעוגה ומזון לתינוקות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120300"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "משקאות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120340"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "משקאות אלכוהולים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120360"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "פירות יבשים, משומרים וקפואים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120047"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ירקות טריים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120042"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "פירות טריים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120043"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ירקות קפואים, כבושים ומשומרים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120046"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תוצרת חקלאית",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130020"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "המדד ללא תוצרת חקלאית",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130015"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ירקות, פירות וגידולי שדה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130030"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מזון, משקאות וטבק",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130060"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "יתר מזון וטבק",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130110"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חלב ומוצריו",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130070"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "בשר בקר טרי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140090"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "משקאות קלים תוססים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140195"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "פירות אחרים (משמש, אפרסמון, מנגו)",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "150265"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "פירות יבשים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "150370"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חקלאות",
+   "table": "יצוא חקלאי / ירקות, תפוחי אדמה ומקשה",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2026-08",
+   "series": 68,
+   "updated": "2026-11-29",
+   "example_ids": [
+    90688,
+    90690,
+    90694,
+    90700,
+    90702
+   ],
+   "score": 2.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חקלאות",
+   "table": "שיווק תוצרת חקלאית מקומית / סיכומים כלליים",
+   "freq": "שנה",
+   "from": "1995",
+   "last": "2026-08",
+   "series": 12,
+   "updated": "2026-11-29",
+   "example_ids": [
+    52597,
+    52625,
+    52627,
+    52639,
+    90502
+   ],
+   "score": 2.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חקלאות",
+   "table": "שיווק תוצרת חקלאית מקומית / ירקות, תפוחי אדמה ומקשה",
+   "freq": "שנה",
+   "from": "1990",
+   "last": "2026-08",
+   "series": 145,
+   "updated": "2026-11-29",
+   "example_ids": [
+    52631,
+    90522,
+    90524,
+    90526,
+    90528
+   ],
+   "score": 2.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חקלאות",
+   "table": "מדד מחירי תפוקה חקלאית / ירקות, תפוחי אדמה ומקשה",
+   "freq": "שנה",
+   "from": "2001",
+   "last": "2025-01",
+   "series": 38,
+   "updated": "2026-10-12",
+   "example_ids": [
+    90836,
+    90921,
+    90925,
+    90926,
+    90927
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חקלאות",
+   "table": "מדד מחירי תפוקה חקלאית / מדדים לקבוצות ראשיות",
+   "freq": "שנה",
+   "from": "2001",
+   "last": "2025-01",
+   "series": 15,
+   "updated": "2026-10-12",
+   "example_ids": [
+    90901,
+    90902,
+    90903,
+    90942,
+    90971
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חקלאות",
+   "table": "מדד מחירי תפוקה חקלאית / גידולי שדה",
+   "freq": "שנה",
+   "from": "2001",
+   "last": "2025-01",
+   "series": 23,
+   "updated": "2026-10-12",
+   "example_ids": [
+    90905,
+    90906,
+    90907,
+    90908,
+    90909
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חקלאות",
+   "table": "מדד מחירי תפוקה חקלאית / פרי הדר",
+   "freq": "שנה",
+   "from": "2001",
+   "last": "2025-01",
+   "series": 17,
+   "updated": "2026-10-12",
+   "example_ids": [
+    90943,
+    90944,
+    90945,
+    90947,
+    90948
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חקלאות",
+   "table": "מדד מחירי תפוקה חקלאית / מטעים, ללא הדרים",
+   "freq": "שנה",
+   "from": "2001",
+   "last": "2025-01",
+   "series": 36,
+   "updated": "2026-10-12",
+   "example_ids": [
+    90952,
+    90953,
+    90954,
+    90956,
+    90957
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חקלאות",
+   "table": "מדד מחירי תפוקה חקלאית / בעלי חיים ותוצרתם",
+   "freq": "שנה",
+   "from": "2001",
+   "last": "2025-01",
+   "series": 32,
+   "updated": "2026-10-12",
+   "example_ids": [
+    90974,
+    90975,
+    90976,
+    90977,
+    90978
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חקלאות",
+   "table": "שטחי גידולים חקלאיים / סיכומים כלליים",
+   "freq": "שנה",
+   "from": "1990",
+   "last": "2025-01",
+   "series": 13,
+   "updated": "2026-10-12",
+   "example_ids": [
+    90401,
+    90402,
+    90404,
+    90405,
+    90406
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חקלאות",
+   "table": "שטחי גידולים חקלאיים / ירקות, תפוחי אדמה ומקשה",
+   "freq": "שנה",
+   "from": "1990",
+   "last": "2021-01",
+   "series": 24,
+   "updated": "2026-06-22",
+   "example_ids": [
+    90403,
+    90407,
+    90408,
+    90420,
+    90421
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חקלאות",
+   "table": "שטחי גידולים חקלאיים / מטעים",
+   "freq": "שנה",
+   "from": "1993",
+   "last": "2025-01",
+   "series": 23,
+   "updated": "2026-10-12",
+   "example_ids": [
+    90429,
+    90430,
+    90432,
+    90433,
+    90434
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חקלאות",
+   "table": "קבלת ירקות ופירות נבחרים מייצור מקומי במפעלי תעשייה / ירקות",
+   "freq": "שנה",
+   "from": "1980",
+   "last": "2025-01",
+   "series": 13,
+   "updated": "2026-10-12",
+   "example_ids": [
+    98040,
+    98041,
+    98042,
+    98043,
+    98044
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חקלאות",
+   "table": "קבלת ירקות ופירות נבחרים מייצור מקומי במפעלי תעשייה / פרי הדר",
+   "freq": "שנה",
+   "from": "1990",
+   "last": "2025-01",
+   "series": 4,
+   "updated": "2026-10-12",
+   "example_ids": [
+    98055,
+    98056,
+    98057,
+    98058
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "חקלאות",
+   "table": "קבלת ירקות ופירות נבחרים מייצור מקומי במפעלי תעשייה / פירות, ללא פרי הדר",
+   "freq": "שנה",
+   "from": "1990",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-10-12",
+   "example_ids": [
+    98059,
+    98060,
+    98061,
+    98062,
+    98063
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  }
+ ],
+ "general-retail": [
+  {
+   "topic": "מדדי מחירים",
+   "table": "רשתות מחוטי מתכת",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191560"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "עסקים ומסחר",
+   "table": "מסחר / מדדי ערך המכירות ברשתות שיווק, לפי קבוצות סחורה",
+   "freq": "חודש",
+   "from": "1991",
+   "last": "2026-10",
+   "series": 100,
+   "updated": "2026-12-13",
+   "example_ids": [
+    3463,
+    3464,
+    3465,
+    3466,
+    3467
+   ],
+   "score": 4.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "עסקים ומסחר",
+   "table": "עסקים / רכישות בכרטיסי אשראי על ידי צרכנים פרטיים, לפי קבוצת רכישה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-10",
+   "series": 45,
+   "updated": "2026-11-29",
+   "example_ids": [
+    3610,
+    3611,
+    3612,
+    3613,
+    3615
+   ],
+   "score": 3.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "עסקים ומסחר",
+   "table": "עסקים / מדדי פדיון על פי נתוני מס ערך מוסף (לפי סיווג ענפי הכלכלה 2011)",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-09",
+   "series": 87,
+   "updated": "2026-11-24",
+   "example_ids": [
+    3506,
+    3526,
+    3546,
+    3566,
+    3507
+   ],
+   "score": 3.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "סקר אמון הצרכנים",
+   "table": "מדד אמון הצרכנים - CCI (מאזן משוקלל) / ערך המדד",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "2026-12-06",
+   "example_ids": [
+    19850
+   ],
+   "score": 3.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "סקר אמון הצרכנים",
+   "table": "מדד אמון הצרכנים היחסי (ממוצע מרץ 2011 עד פברואר 2012 = 100) / ערך המדד",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "2026-12-06",
+   "example_ids": [
+    19945
+   ],
+   "score": 3.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "סקר אמון הצרכנים",
+   "table": "מדד אמון הצרכנים החדש  (מאזן משוקלל) / ערך המדד",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "2026-12-06",
+   "example_ids": [
+    19946
+   ],
+   "score": 3.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור חבלים, חוטים שזורים ורשתות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180333"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור רשתות כבלים חוטים ותיל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181000"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה בבנייה למבני מסחר ומשרדים - כללי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "רשתות ברזל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800110"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "רשתות ואביזרי עזר שונים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800870"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מוטות ורשתות פלדה ואביזרי מתכת שונים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "240700"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מוטות ורשתות ברזל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "243140"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "government": [
+  {
+   "topic": "SDDS PLUS",
+   "table": "Fiscal Sector / חוב  ממשלתי",
+   "freq": "רבע",
+   "from": "2006",
+   "last": "2026-06",
+   "series": 15,
+   "updated": "2026-10-22",
+   "example_ids": [
+    58998,
+    59001,
+    59016,
+    58999,
+    59002
+   ],
+   "score": 3.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "SDDS PLUS",
+   "table": "Fiscal Sector / נתונים סטטיסטיים של הממשלה המרכזית לסטטיסטיקה בישראל",
+   "freq": "רבע",
+   "from": "2006",
+   "last": "2026-12",
+   "series": 27,
+   "updated": "2026-10-22",
+   "example_ids": [
+    58930,
+    58931,
+    58932,
+    58933,
+    58934
+   ],
+   "score": 3.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "SDDS PLUS",
+   "table": "Fiscal Sector / חוב המגזר הממשלתי",
+   "freq": "רבע",
+   "from": "2006",
+   "last": "2026-06",
+   "series": 14,
+   "updated": "2026-10-22",
+   "example_ids": [
+    58984,
+    58985,
+    58986,
+    58987,
+    58988
+   ],
+   "score": 3.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הוצאה לאור של ספרים וכתבי עת",
+   "freq": "חודש",
+   "from": "2016",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "194700"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הוצאה לאור של עיתונים וכתבי עת",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180570"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "נסיעה בתחבורה ציבורית",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121335"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "SDDS PLUS",
+   "table": "Fiscal Sector / פעולות הממשלה המרכזית (נתוני הסדרה נלקחו ממשרד האוצר)",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 9,
+   "updated": "2026-12-08",
+   "example_ids": [
+    58909,
+    58910,
+    58911,
+    58912,
+    58913
+   ],
+   "score": 3.4,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מסים, אגרות, רשיונות וביטוח",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "440330"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מסים ואגרות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260530"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מסים לארגונים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "270260"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מסים מוניציפליים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "270250"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה באוטובוסים זעירים ציבוריים - כללי (ללא שירותי דיור וללא התמורה למשרות שכיר)",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה באוטובוסים זעירים ציבוריים - ללא דלקים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432030"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה באוטובוסים זעירים ציבוריים - כללי (ללא שירותי דיור)",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432005"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי תעסוקה ללא המגזר הציבורי",
+   "freq": "רבע",
+   "from": "2010",
+   "last": "2026-Q2",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "194350"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הוצאה לאור של ספרים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180560"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שכר דירה פרטי, ציבורי ושכירות ארוכת טווח בפיקוח ממשלתי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120460"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מסים עירוניים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120530"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותים ציבוריים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130225"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מסים וביטוח",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130220"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "health": [
+  {
+   "topic": "בריאות",
+   "table": "הפסקות היריון / אישורים להפסקות היריון, לפי סעיפי החוק",
+   "freq": "שנה",
+   "from": "1988",
+   "last": "2024-01",
+   "series": 10,
+   "updated": "2026-08-03",
+   "example_ids": [
+    70825,
+    70811,
+    70816,
+    70812,
+    70817
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "בריאות",
+   "table": "הפסקות היריון / פניות לוועדות להפסקת היריון",
+   "freq": "שנה",
+   "from": "1988",
+   "last": "2024-01",
+   "series": 4,
+   "updated": "2026-08-03",
+   "example_ids": [
+    70821,
+    70823,
+    70822,
+    70824
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  }
+ ],
+ "hitech": [
+  {
+   "topic": "יצוא שירותים",
+   "table": "לוח 1: יצוא שירותים (נתונים מקוריים, מנוכה עונתי  ומגמה) / יצוא שירותים - סה\"כ",
+   "freq": "חודש",
+   "from": "2016",
+   "last": "2026-05",
+   "series": 2,
+   "updated": "2026-08-13",
+   "example_ids": [
+    84370,
+    84371
+   ],
+   "score": 2.67,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "יצוא שירותים",
+   "table": "לוח 1: יצוא שירותים (נתונים מקוריים, מנוכה עונתי  ומגמה) / יצוא שירותים - סך הכל  (לא כולל חברות הזנק)",
+   "freq": "חודש",
+   "from": "2016",
+   "last": "2026-05",
+   "series": 5,
+   "updated": "2026-08-13",
+   "example_ids": [
+    84372,
+    84373,
+    84374,
+    84375,
+    84376
+   ],
+   "score": 2.67,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "יצוא שירותים",
+   "table": "לוח 1: יצוא שירותים (נתונים מקוריים, מנוכה עונתי  ומגמה) / יצוא שירותים עסקיים (לא כולל חברות הזנק) (1)",
+   "freq": "חודש",
+   "from": "2018",
+   "last": "2026-05",
+   "series": 4,
+   "updated": "2026-08-13",
+   "example_ids": [
+    84377,
+    84379,
+    84380,
+    84381
+   ],
+   "score": 2.53,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "יצוא שירותים",
+   "table": "לוח 1: יצוא שירותים (נתונים מקוריים, מנוכה עונתי  ומגמה) / מזה: יצוא שירותים של ענפי ההיי טק (לא כולל חברות ה",
+   "freq": "חודש",
+   "from": "2018",
+   "last": "2026-05",
+   "series": 3,
+   "updated": "2026-08-13",
+   "example_ids": [
+    84382,
+    84383,
+    84384
+   ],
+   "score": 2.53,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "מחקר ופיתוח עסקי / לפי בעלות",
+   "freq": "שנה",
+   "from": "2002",
+   "last": "2024-01",
+   "series": 34,
+   "updated": "2026-10-18",
+   "example_ids": [
+    622140,
+    622147,
+    622154,
+    622161,
+    622168
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "מחקר ופיתוח עסקי / לפי גודל חברה",
+   "freq": "שנה",
+   "from": "2002",
+   "last": "2024-01",
+   "series": 93,
+   "updated": "2026-10-18",
+   "example_ids": [
+    622149,
+    622156,
+    622163,
+    622170,
+    622177
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "הוצאות למחקרים בעלי מימון מיוחד באוניברסיטאות לפי מוסד ותחום לימוד / סך הכל",
+   "freq": "שנה",
+   "from": "2012",
+   "last": "2025-01",
+   "series": 9,
+   "updated": "2026-10-07",
+   "example_ids": [
+    668100,
+    668101,
+    668102,
+    668103,
+    668107
+   ],
+   "score": 0.87,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "הוצאות למחקרים בעלי מימון מיוחד באוניברסיטאות לפי מוסד ותחום לימוד / הטכניון- מכון טכנולוגי לישראל",
+   "freq": "שנה",
+   "from": "2012",
+   "last": "2025-01",
+   "series": 9,
+   "updated": "2026-10-07",
+   "example_ids": [
+    668118,
+    668119,
+    668120,
+    668121,
+    668125
+   ],
+   "score": 0.87,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "הוצאות למחקרים בעלי מימון מיוחד באוניברסיטאות לפי מוסד ותחום לימוד / אוניברסיטת תל אביב",
+   "freq": "שנה",
+   "from": "2012",
+   "last": "2025-01",
+   "series": 8,
+   "updated": "2026-10-07",
+   "example_ids": [
+    668127,
+    668128,
+    668130,
+    668134,
+    668131
+   ],
+   "score": 0.87,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "הוצאות למחקרים בעלי מימון מיוחד באוניברסיטאות לפי מוסד ותחום לימוד / אוניברסיטת חיפה",
+   "freq": "שנה",
+   "from": "2012",
+   "last": "2025-01",
+   "series": 8,
+   "updated": "2026-10-07",
+   "example_ids": [
+    668154,
+    668155,
+    668156,
+    668157,
+    668161
+   ],
+   "score": 0.87,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "הוצאות למחקרים בעלי מימון מיוחד באוניברסיטאות לפי מוסד ותחום לימוד / אוניברסיטת בן-גוריון בנגב",
+   "freq": "שנה",
+   "from": "2012",
+   "last": "2025-01",
+   "series": 9,
+   "updated": "2026-10-07",
+   "example_ids": [
+    668163,
+    668164,
+    668165,
+    668166,
+    668170
+   ],
+   "score": 0.87,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "הוצאות למחקרים בעלי מימון מיוחד באוניברסיטאות לפי מוסד ותחום לימוד / מכון ויצמן למדע",
+   "freq": "שנה",
+   "from": "2012",
+   "last": "2025-01",
+   "series": 9,
+   "updated": "2026-10-07",
+   "example_ids": [
+    668172,
+    668173,
+    668174,
+    668175,
+    668179
+   ],
+   "score": 0.87,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "מחקר ופיתוח עסקי / חברות הזנק",
+   "freq": "שנה",
+   "from": "2015",
+   "last": "2024-01",
+   "series": 9,
+   "updated": "2026-10-18",
+   "example_ids": [
+    622424,
+    622425,
+    622427,
+    622428,
+    622429
+   ],
+   "score": 0.6,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "יצוא שירותים",
+   "table": "לוח 1: יצוא שירותים (נתונים מקוריים, מנוכה עונתי  ומגמה) / יצוא שירותי תיירות",
+   "freq": "חודש",
+   "from": "2018",
+   "last": "2026-05",
+   "series": 2,
+   "updated": "2026-08-13",
+   "example_ids": [
+    84385,
+    84386
+   ],
+   "score": 2.53,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "יצוא שירותים",
+   "table": "לוח 2: יצוא שירותים (נתונים מקוריים) / מזה: ענפי היי טק (לא כולל חברות הזנק)",
+   "freq": "חודש",
+   "from": "2018",
+   "last": "2026-05",
+   "series": 5,
+   "updated": "2026-08-13",
+   "example_ids": [
+    84420,
+    84421,
+    84414,
+    84415,
+    84416
+   ],
+   "score": 2.53,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "יצוא שירותים",
+   "table": "לוח 2: יצוא שירותים (נתונים מקוריים) / שירותי תחבורה אחרים - סך הכל",
+   "freq": "חודש",
+   "from": "2018",
+   "last": "2026-05",
+   "series": 4,
+   "updated": "2026-08-13",
+   "example_ids": [
+    84403,
+    84404,
+    84405,
+    84406
+   ],
+   "score": 2.53,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "מחקר ופיתוח עסקי / לפי ענף כלכלי ראשי",
+   "freq": "שנה",
+   "from": "2002",
+   "last": "2024-01",
+   "series": 118,
+   "updated": "2026-10-18",
+   "example_ids": [
+    622000,
+    622007,
+    622014,
+    622021,
+    622028
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "מחקר ופיתוח עסקי / מימון",
+   "freq": "שנה",
+   "from": "2009",
+   "last": "2024-01",
+   "series": 7,
+   "updated": "2026-10-18",
+   "example_ids": [
+    622435,
+    622436,
+    622438,
+    622434,
+    622437
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "מחקר ופיתוח עסקי / מרכזי מו\"פ של חברות רבלאומיות",
+   "freq": "שנה",
+   "from": "2005",
+   "last": "2024-01",
+   "series": 8,
+   "updated": "2026-10-18",
+   "example_ids": [
+    622280,
+    622281,
+    622282,
+    622295,
+    622296
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "מחקר ופיתוח עסקי / לפי מחוז",
+   "freq": "שנה",
+   "from": "2002",
+   "last": "2024-01",
+   "series": 78,
+   "updated": "2026-10-18",
+   "example_ids": [
+    622312,
+    622318,
+    622324,
+    622330,
+    622336
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "מחקר ופיתוח עסקי / לפי מגדר",
+   "freq": "שנה",
+   "from": "2010",
+   "last": "2024-01",
+   "series": 4,
+   "updated": "2026-10-18",
+   "example_ids": [
+    622420,
+    622422,
+    622421,
+    622423
+   ],
+   "score": 0.93,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "הוצאות למחקרים בעלי מימון מיוחד באוניברסיטאות לפי מוסד ותחום לימוד / האוניברסיטה העברית בירושלים",
+   "freq": "שנה",
+   "from": "2012",
+   "last": "2025-01",
+   "series": 9,
+   "updated": "2026-10-07",
+   "example_ids": [
+    668109,
+    668110,
+    668111,
+    668112,
+    668116
+   ],
+   "score": 0.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "הוצאות למחקרים בעלי מימון מיוחד באוניברסיטאות לפי מוסד ותחום לימוד / אוניברסיטת בר-אילן",
+   "freq": "שנה",
+   "from": "2012",
+   "last": "2025-01",
+   "series": 9,
+   "updated": "2026-10-07",
+   "example_ids": [
+    668145,
+    668146,
+    668147,
+    668148,
+    668152
+   ],
+   "score": 0.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מחקר ופיתוח",
+   "table": "הוצאות למחקרים בעלי מימון מיוחד באוניברסיטאות לפי מוסד ותחום לימוד / אוניברסיטת אריאל בשומרון",
+   "freq": "שנה",
+   "from": "2017",
+   "last": "2025-01",
+   "series": 9,
+   "updated": "2026-10-07",
+   "example_ids": [
+    668136,
+    668137,
+    668138,
+    668139,
+    668143
+   ],
+   "score": 0.53,
+   "values_seen_on_page": true
+  }
+ ],
+ "home-electronics": [
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור ציוד תקשורת אלקטרוני",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181160"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מכשור אלקטרוני רפואי, מכשור רפואי וכירורגי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181230"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "בקרים אלקטרוניים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191853"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "אביזרים להתקנה חשמלית ביתית",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191810"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ריהוט משרדי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191986"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "דלק, שמנים וחשמל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260290"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "דלק שמנים וחשמל",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "400050"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "כבלי חשמל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800530"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חשמל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800490"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חומרי עזר לחשמל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800590"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ריהוט",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120670"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ריהוט לגן ולמרפסת",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120706"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מוצרי חשמל בידוריים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121200"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מוצרי מתכת, מכונות, כלי הובלה ומוצרי חשמל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130160"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חשמל ומים",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "451200"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור ציוד חשמלי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181090"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מחשבים, מכשור אלקטרוני ואופטי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181153"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור אריזות ומכלים מפח, זיווד אלקטרוני  ומוצרי פח לנמ\"א",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180990"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור רכיבים ולוחות אלקטרוניים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181157"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור סוגים אחרים של כבלים חשמלייים ואלקטרוניים כבלי סיבים אופטיים ומתקני חיווט",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181120"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור אביזרים לחלוקת חשמל ובקרתו",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180115"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מנועים חשמליים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191770"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מכשירי חשמל ביתיים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181137"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור ציוד תאורה חשמלית",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181133"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תיקון ציוד אלקטרוני, מכשור אופטי וציוד רפואי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181660"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תיקון של ציוד חשמל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181670"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "כלי בית מפלסטיק",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191220"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "לוחות חשמל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191790"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "דודי שמש ודודי חשמל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191745"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חשמל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260320"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שונות (הנהלת חשבונות, שירותי מחשב, צורכי משרד וכו')",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260550"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חלקים ממתכת, חלקים חשמליים וכו'",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "270200"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "דלק שמנים וחשמל",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "400200"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "צנרת חשמל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800520"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "לוחות חשמל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800510"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "אביזרי חשמל (מפסקים, שקעים וכד')",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800550"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "אביזרים לתאורת כביש ותשתית חשמל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "240740"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור ציוד חשמלי",
+   "freq": "רבע",
+   "from": "2007",
+   "last": "2026-Q3",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "193470"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מנועים חשמליים",
+   "freq": "רבע",
+   "from": "2007",
+   "last": "2026-Q3",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "193490"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור ציוד תאורה חשמלית",
+   "freq": "רבע",
+   "from": "2007",
+   "last": "2026-Q3",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "193510"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ריהוט וציוד לבית",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120660"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חשמל, גז, מים וכדומה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120580"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ריהוט וציוד לתינוק",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120704"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירות תיקונים למוצרי חשמל ביתיים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120846"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ציוד חשמלי אחר למטבח ולבית כגון מיקרוגל ושואב אבק",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120840"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ציוד חשמלי גדול",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120815"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ציוד חשמלי לחימום וקירור הבית",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120844"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חשמל ומים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130190"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירות תיקוני חשמל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140249"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "insurance": [
+  {
+   "topic": "מדדי מחירים",
+   "table": "גופי תאורה, נורות ופנסים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191800"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "פנסי רמזורים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "243460"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מסים, אגרות, רשיונות וביטוח",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "440330"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ביטוח",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "451270"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ביטוח",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260520"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ביטוח",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "400120"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ביטוח",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "400270"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ביטוח",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432360"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הוצאות דיור אחרות, כגון תיווך, עריכת חוזים וביטוח",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120510"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי ביטוח  בריאות בקופות חולים  ובחברות ביטוח",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121250"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מסים וביטוח",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130220"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "logistics-imports": [
+  {
+   "topic": "סחר חוץ",
+   "table": "יבוא סחורות / מוצרי השקעה לפי קבוצות סחורות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 32,
+   "updated": "2026-12-10",
+   "example_ids": [
+    51299,
+    51295,
+    51296,
+    271295,
+    271296
+   ],
+   "score": 3.87,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "סחר חוץ",
+   "table": "יבוא סחורות / מוצרי צריכה לפי קבוצות סחורות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 48,
+   "updated": "2026-12-10",
+   "example_ids": [
+    51315,
+    58543,
+    271314,
+    271315,
+    278543
+   ],
+   "score": 3.87,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מעליות נוסעים ומטען",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191700"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הובלה והרכבה של רכיבים טרומיים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800210"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הובלה שכורה של חומרי מחצבה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "240200"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי דואר",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121420"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מוצרי מתכת, מכונות, כלי הובלה ומוצרי חשמל",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130160"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "סחר חוץ",
+   "table": "יבוא סחורות / חומרי גלם לפי קבוצות סחורות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 75,
+   "updated": "2026-12-10",
+   "example_ids": [
+    271285,
+    51277,
+    51278,
+    58550,
+    271277
+   ],
+   "score": 3.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "סחר חוץ",
+   "table": "מאזן סחר חוץ, נטו / יבוא, לפי קבוצות סחורות נטו",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 24,
+   "updated": "2026-12-10",
+   "example_ids": [
+    80,
+    220080,
+    78,
+    65,
+    220065
+   ],
+   "score": 3.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור כלי תחבורה והובלה אחרים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181500"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ארגזי הובלה מפלסטיק",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191245"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הובלה שכורה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260500"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הובלה שכורה",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "400110"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הובלה שכורה",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "400250"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "manufacturing": [],
+ "media": [
+  {
+   "topic": "מדדי מחירים",
+   "table": "תקשורת לסוגיה",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "451210"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור ציוד תקשורת אלקטרוני",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181160"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור ציוד תקשורת",
+   "freq": "רבע",
+   "from": "2007",
+   "last": "2026-Q3",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "193570"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "הוצאה לאור של עיתונים וכתבי עת",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180570"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מודעות בעיתונים ובכתבי עת",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "190900"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תחבורה ותקשורת",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121320"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "עיתונים, שבועונים וירחונים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121140"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תקשורת",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121400"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי טלפון, אינטרנט,  טלוויזיה ומוצרי תקשורת",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121410"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תקשורת, נסיעות וכו'",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130200"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "פרסום",
+   "freq": "רבע",
+   "from": "2011",
+   "last": "2026-Q3",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "194270"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "עיתונים וכתבי עת (ללא מנויים)",
+   "freq": "חודש",
+   "from": "2016",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "194760"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מנויים לעיתונים ולכתבי עת",
+   "freq": "חודש",
+   "from": "2016",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "194780"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מנוי לשירותי האינטרנט הביתי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140637"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי טלוויזיה רב-ערוצית (3)",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140635"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "nonbank-credit": [
+  {
+   "topic": "SDDS PLUS",
+   "table": "Fiscal Sector / חוב  ממשלתי",
+   "freq": "רבע",
+   "from": "2006",
+   "last": "2026-06",
+   "series": 15,
+   "updated": "2026-10-22",
+   "example_ids": [
+    58998,
+    59001,
+    59016,
+    58999,
+    59002
+   ],
+   "score": 3.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "SDDS PLUS",
+   "table": "Fiscal Sector / חוב המגזר הממשלתי",
+   "freq": "רבע",
+   "from": "2006",
+   "last": "2026-06",
+   "series": 14,
+   "updated": "2026-10-22",
+   "example_ids": [
+    58984,
+    58985,
+    58986,
+    58987,
+    58988
+   ],
+   "score": 3.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מאזן התשלומים",
+   "table": "הנכסים וההתחייבויות של המשק / חוב חיצוני",
+   "freq": "רבע",
+   "from": "2001",
+   "last": "2026-09",
+   "series": 6,
+   "updated": "2026-12-09",
+   "example_ids": [
+    1901,
+    221901,
+    1909,
+    221909,
+    2221
+   ],
+   "score": 3.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "SDDS PLUS",
+   "table": "Financial Sector / ניירות ערך החוב ישראל",
+   "freq": "רבע",
+   "from": "2020",
+   "last": "2026-06",
+   "series": 44,
+   "updated": "2026-10-28",
+   "example_ids": [
+    63293,
+    63299,
+    63305,
+    63311,
+    63317
+   ],
+   "score": 2.4,
+   "values_seen_on_page": true
+  }
+ ],
+ "payments": [
+  {
+   "topic": "מדדי מחירים",
+   "table": "כרטיס כניסה לקולנוע",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140622"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "police": [],
+ "restaurants": [
+  {
+   "topic": "מדדי מחירים",
+   "table": "ארוחות במסעדות ובבתי קפה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120430"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "state-revenue": [
+  {
+   "topic": "מדדי מחירים",
+   "table": "מסים לארגונים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "270260"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מסים מוניציפליים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "270250"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מסים, אגרות, רשיונות וביטוח",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "440330"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מסים ואגרות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260530"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מסים עירוניים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120530"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מסים וביטוח",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130220"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "telecom": [
+  {
+   "topic": "מדדי מחירים",
+   "table": "תקשורת לסוגיה",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "451210"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור ציוד תקשורת אלקטרוני",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181160"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור ציוד תקשורת",
+   "freq": "רבע",
+   "from": "2007",
+   "last": "2026-Q3",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "193570"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תחבורה ותקשורת",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121320"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תקשורת",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121400"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי טלפון, אינטרנט,  טלוויזיה ומוצרי תקשורת",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121410"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תקשורת, נסיעות וכו'",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130200"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מנוי לשירותי האינטרנט הביתי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140637"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "tourism": [
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / סך הכל",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71338,
+    71339,
+    71340,
+    71341,
+    71342
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / כלי רכב פרטי",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 57,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71345,
+    71396,
+    71397,
+    71398,
+    71399
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / סה\"כ משאית",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71402,
+    71403,
+    71404,
+    71405,
+    71406
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / אוטובוס זעיר",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71423,
+    71424,
+    71425,
+    71426,
+    71427
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / אוטובוס",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71430,
+    71431,
+    71432,
+    71433,
+    71434
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / כלי רכב מיוחד",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71444,
+    71445,
+    71446,
+    71447,
+    71448
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / אופנוע",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 11,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71451,
+    71452,
+    71453,
+    71454,
+    71455
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תיירות ושירותי הארחה",
+   "table": "תושבים היוצאים לחו\"ל / סך הכל יציאות וחזרות",
+   "freq": "חודש",
+   "from": "2006",
+   "last": "2026-11",
+   "series": 62,
+   "updated": "2026-12-06",
+   "example_ids": [
+    36730,
+    36733,
+    36737,
+    36739,
+    36740
+   ],
+   "score": 4.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "תיירות ושירותי הארחה",
+   "table": "תושבים היוצאים לחו\"ל / כניסות, לפי דרך מעבר, משך השהות ותחנות גבול",
+   "freq": "חודש",
+   "from": "2005",
+   "last": "2026-11",
+   "series": 60,
+   "updated": "2026-12-06",
+   "example_ids": [
+    36804,
+    36821,
+    36839,
+    36805,
+    36822
+   ],
+   "score": 4.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "תעבורה / רישום של כלי רכב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-09",
+   "series": 12,
+   "updated": "2026-11-15",
+   "example_ids": [
+    73116,
+    73117,
+    73118,
+    73122,
+    73123
+   ],
+   "score": 3.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "תיירות ושירותי הארחה",
+   "table": "תושבים היוצאים לחו\"ל / יציאות לפי דרך מעבר ותחנות גבול",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 9,
+   "updated": "2026-12-06",
+   "example_ids": [
+    36765,
+    36766,
+    36770,
+    36768,
+    36769
+   ],
+   "score": 3.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "תיירות ושירותי הארחה",
+   "table": "תנועה בגבולות של מבקרים בישראל / כניסות מבקרים לפי אופן מעבר ותחנות גבול",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 38,
+   "updated": "2026-12-06",
+   "example_ids": [
+    37415,
+    37416,
+    37608,
+    37609,
+    37610
+   ],
+   "score": 3.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / משאית עד 3.5 טונות",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71409,
+    71410,
+    71411,
+    71412,
+    71413
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / משאית מעל 3.5 טונות",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71416,
+    71417,
+    71418,
+    71419,
+    71420
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / מונית",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71437,
+    71438,
+    71439,
+    71440,
+    71441
+   ],
+   "score": 1.0,
+   "values_seen_on_page": true
+  }
+ ],
+ "transport": [
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה באוטובוסים בקווים קבועים  (ללא שירותי דיור)",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "451010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מעליות נוסעים ומטען",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191700"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ציוד להרכבת אלומיניום",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800820"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה באוטובוסים זעירים ציבוריים - כללי (ללא שירותי דיור וללא התמורה למשרות שכיר)",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "נסיעה בתחבורה ציבורית",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121335"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "נסיעה באוטובוס",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140665"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / אוטובוס זעיר",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71423,
+    71424,
+    71425,
+    71426,
+    71427
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "תחבורה ותקשורת",
+   "table": "כלי רכב מנועיים / אוטובוס",
+   "freq": "שנה",
+   "from": "2000",
+   "last": "2025-01",
+   "series": 7,
+   "updated": "2026-09-24",
+   "example_ids": [
+    71430,
+    71431,
+    71432,
+    71433,
+    71434
+   ],
+   "score": 1.0,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "אחזקת אוטובוסים",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "451130"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה באוטובוסים זעירים ציבוריים - ללא דלקים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432030"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה באוטובוסים זעירים ציבוריים - כללי (ללא שירותי דיור)",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432005"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "אחזקת אוטובוסים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432180"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "נסיעה ברכבת",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140680"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "water": [
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור מזוודות, תיקים ומוצרים דומים, אוכפים ורתמות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180450"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260280"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מים",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "400040"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מים",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "400190"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מערכת קירור במים-יחידות עיבוי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800930"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "קב\"מ פינוי פסולת",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "801180"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "צינורות ביוב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "240293"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מערכות אספקת מים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "243510"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מתקני מים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "243530"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מערכות ביוב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "243610"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "קווי ביוב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "243620"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "קווי מים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "243520"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מתקני ביוב",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "243630"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי מים וביוב לצריכה ביתית",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120620"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חשמל ומים",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "451200"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור אביזרי מים סניטאריים ותעשייתיים, אביזרי מים להשקיה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "180980"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור סוגים אחרים של משאבות, מדחסים,  ברזים ושסתומים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181033"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ייצור תכשיטים יקרים ופריטים דומים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "181560"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "צינורות ואביזרי ביוב מבטון",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191350"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "ברגים ואומים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191650"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדי מים ונוזלים אחרים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191880"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שסתומים ומגופים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "191460"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "תבניות ופיגומים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800170"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מתקני חוץ - שוחות ביוב מבטון",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "800460"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "צינורות אספקת מים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "240294"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חשמל, גז, מים וכדומה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120580"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "חשמל ומים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130190"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "wholesale": [],
+ "business-services": [
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה באוטובוסים בקווים קבועים  (ללא שירותי דיור)",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "451010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי שמירה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "801190"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי מטמנה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "240390"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה באוטובוסים זעירים ציבוריים - כללי (ללא שירותי דיור וללא התמורה למשרות שכיר)",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432010"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותים משפטיים",
+   "freq": "רבע",
+   "from": "2007",
+   "last": "2026-Q3",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "194190"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי חשבונאות, הנהלת חשבונות וביקורת חשבונות; ייעוץ מס",
+   "freq": "רבע",
+   "from": "2007",
+   "last": "2026-Q3",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "194210"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי דיור בבעלות הדיירים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120490"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי מים וביוב לצריכה ביתית",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120620"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי טלפון, אינטרנט,  טלוויזיה ומוצרי תקשורת",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121410"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי דואר",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121420"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותים משפטיים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121480"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותים עסקיים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130280"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": false
+  },
+  {
+   "topic": "עסקים ומסחר",
+   "table": "עסקים / רכישות בכרטיסי אשראי על ידי צרכנים פרטיים, לפי קבוצת רכישה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-10",
+   "series": 45,
+   "updated": "2026-11-29",
+   "example_ids": [
+    3610,
+    3611,
+    3612,
+    3613,
+    3615
+   ],
+   "score": 3.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "עסקים ומסחר",
+   "table": "עסקים / מדדי פדיון על פי נתוני מס ערך מוסף (לפי סיווג ענפי הכלכלה 2011)",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-09",
+   "series": 87,
+   "updated": "2026-11-24",
+   "example_ids": [
+    3506,
+    3526,
+    3546,
+    3566,
+    3507
+   ],
+   "score": 3.87,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "המדד ללא התמורה למשרות שכיר",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "440070"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "עובדי מוסך ושירותים",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "440110"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "התמורה למשרות שכיר",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "440080"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "המדד ללא התמורה למשרות שכיר",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "451020"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "עובדי מוסך ושירותים",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "451060"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "התמורה למשרות שכיר",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "451030"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותים וטרינריים ותרופות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260510"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שונות (הנהלת חשבונות, שירותי מחשב, צורכי משרד וכו')",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "260550"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותים וטרינריים ותרופות",
+   "freq": "חודש",
+   "from": "2021",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "400260"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מדד מחירי תשומה באוטובוסים זעירים ציבוריים - כללי (ללא שירותי דיור)",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432005"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "התמורה למשרות שכיר",
+   "freq": "חודש",
+   "from": "2020",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "432100"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי תעסוקה",
+   "freq": "רבע",
+   "from": "2010",
+   "last": "2026-Q3",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "194310"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי תעסוקה ללא המגזר הציבורי",
+   "freq": "רבע",
+   "from": "2010",
+   "last": "2026-Q2",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "194350"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי ניקיון",
+   "freq": "רבע",
+   "from": "2008",
+   "last": "2026-Q3",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "194130"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "בדים, שירותי תפירה וחומרי עזר",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "120970"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותים רפואיים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121240"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי ביטוח  בריאות בקופות חולים  ובחברות ביטוח",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121250"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי חינוך",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "121060"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותים ציבוריים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130225"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי בנייה ודיור",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130180"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130210"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותים אישיים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130245"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותים אחרים",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130260"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי בריאות",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130240"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי הארחה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130270"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי בידור",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130250"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי חינוך",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "130230"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי אינסטלציה",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140247"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי צביעה וסיוד",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140245"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "מנוי לשירותי האינטרנט הביתי",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140637"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי טלוויזיה רב-ערוצית (3)",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140635"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  },
+  {
+   "topic": "מדדי מחירים",
+   "table": "שירותי בנק",
+   "freq": "חודש",
+   "from": "2013",
+   "last": "2026-11",
+   "series": 1,
+   "updated": "",
+   "example_ids": [
+    "140780"
+   ],
+   "score": 2.5,
+   "values_seen_on_page": true
+  }
+ ],
+ "connected": []
+}

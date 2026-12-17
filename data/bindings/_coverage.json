@@ -15,7 +15,7 @@
   },
   "cars.html": {
    "vectors": 255,
-   "bound": 0
+   "bound": 1
   },
   "connected.html": {
    "vectors": 99,
@@ -35,7 +35,7 @@
   },
   "energy.html": {
    "vectors": 9,
-   "bound": 2
+   "bound": 4
   },
   "enter.html": {
    "vectors": 0,
@@ -51,7 +51,7 @@
   },
   "food-producers.html": {
    "vectors": 9,
-   "bound": 1
+   "bound": 3
   },
   "food.html": {
    "vectors": 6,
@@ -59,7 +59,7 @@
   },
   "general-retail.html": {
    "vectors": 28,
-   "bound": 2
+   "bound": 5
   },
   "government.html": {
    "vectors": 21,
@@ -67,7 +67,7 @@
   },
   "health.html": {
    "vectors": 13,
-   "bound": 4
+   "bound": 6
   },
   "hitech.html": {
    "vectors": 10,
@@ -75,7 +75,7 @@
   },
   "home-electronics.html": {
    "vectors": 10,
-   "bound": 1
+   "bound": 2
   },
   "index.html": {
    "vectors": 0,
@@ -148,20 +148,21 @@
  },
  "totals": {
   "vectors": 835,
-  "bound": 181,
-  "pages_bound": 20
+  "bound": 192,
+  "pages_bound": 21
  },
  "by_source": {
-  "boi": 154,
-  "cbs": 27
+  "cbs": 38,
+  "boi": 154
  },
  "by_confidence": {
-  "full": 75,
-  "partial": 106
+  "partial": 117,
+  "full": 75
  },
  "not_bindable_by_discovery": {
   "cars.html": "counts computed from vehicle-registry microdata; needs a per-page recipe (phase 5)",
-  "insurance.html": "2017-2026 annual figures; data.gov.il gemel/pension resources hold only 2024 onward; older years sit in yearly resources",
+  "insurance.html": "2017-2026 annual figures; data.gov.il gemel/pension resources hold only 2024 onward",
+  "local-authority reports": "4,077 line codes a year in million-row resources; the portal refuses SQL on them; arnona 2025 is already checked by ckan_la_tax_2025_sum",
   "numbers in HTML tables or text": "not read by discovery; phase 5 moves them into data blocks"
  },
  "cbs_subtopics_not_downloaded": [
@@ -202,20 +203,8 @@
    "הנתונים למפעלים עם משרת שכיר אחת לפחות ,בסיס 2023=100"
   ],
   [
-   "16_4",
-   "עסקים"
-  ],
-  [
    "16_6",
    "דמוגרפיה של עצמאים"
-  ],
-  [
-   "8_2",
-   "יבוא סחורות"
-  ],
-  [
-   "8_3",
-   "יצוא סחורות(סיווג ענפי כלכלה 1993)"
   ],
   [
    "8_4",
@@ -330,60 +319,8 @@
    "משרות שכיר"
   ],
   [
-   "12_2",
-   "שיווק תוצרת חקלאית מקומית"
-  ],
-  [
-   "12_3",
-   "יצוא חקלאי"
-  ],
-  [
-   "12_4",
-   "מכירת תערובות"
-  ],
-  [
-   "12_5",
-   "מדד מחירי תפוקה חקלאית"
-  ],
-  [
    "12_6",
    "אספקת מזון וערכים תזונתיים, לנפש ליום"
-  ],
-  [
-   "12_7",
-   "שימושי קרקע"
-  ],
-  [
-   "12_8",
-   "תפוקה חקלאית (ערכים וכמויות)"
-  ],
-  [
-   "12_9",
-   "שטחי גידולים חקלאיים"
-  ],
-  [
-   "12_10",
-   "קבלת ירקות ופירות נבחרים מייצור מקומי במפעלי תעשייה"
-  ],
-  [
-   "12_11",
-   "אטלס חקלאות - נתונים היסטוריים"
-  ],
-  [
-   "12_12",
-   "מדדי חקלאות -  סביבה"
-  ],
-  [
-   "12_13",
-   "חומרי הדברה"
-  ],
-  [
-   "12_14",
-   "שטח יער נטוע"
-  ],
-  [
-   "12_15",
-   "צריכת מים בחקלאות"
   ],
   [
    "38_1",
@@ -502,7 +439,5 @@
    "התפלגות עסקים לפי ענף, נושא הערכות סוגי שאלות ותשובות  (שאלון משנת 2016)"
   ]
  ],
- "ckan_failed": [
-  "local-authorities annual sums (query times out)"
- ]
+ "fixed_17_12_2026": "CBS price indices are published in the base current at each date; fetch_cbs_price.py now chains them to the newest base (that unlocked 11 rebased-index bindings)"
 }

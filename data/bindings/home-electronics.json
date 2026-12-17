@@ -7,6 +7,28 @@
    "block": "G",
    "path": [
     "sections",
+    3,
+    "series",
+    1,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.price.120810",
+   "transform": "yearavg",
+   "scale": "rebase:2015",
+   "alternates": [],
+   "match": "10/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
     4,
     "series",
     0,

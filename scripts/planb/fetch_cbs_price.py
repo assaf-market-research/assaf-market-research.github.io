@@ -15,6 +15,23 @@ for c in {c['chapterId'] for c in chap}:
             codes[k['codeId']]=k['codeName']
 print('codes',len(codes),flush=True)
 ids=list(codes); out={}
+def chain(pts):
+    """CBS publishes each period in the base that was current then ("2022 ממוצע", "2024 ממוצע").
+    Rebase every point to the newest base: a base "Y ממוצע" means the average of year Y in the previous base = 100."""
+    import re as _re
+    if not pts: return pts
+    out = [list(p) for p in pts]; factor = 1.0; cur = out[-1][4]
+    for i in range(len(out) - 1, -1, -1):
+        b = out[i][4]
+        if b != cur and b:
+            m = _re.match(r'(\d{4})', cur or '')
+            yr = [q[1] for q in pts if q[0][:4] == (m.group(1) if m else '') and q[4] == b]
+            if m and len(yr) in (4, 12): factor *= 100.0 / (sum(yr) / len(yr))
+            else: factor = None
+            cur = b
+        out[i].append(out[i][1])                       # [5] value as published
+        out[i][1] = round(out[i][1] * factor, 4) if factor else None
+    return [p for p in out if p[1] is not None]
 def batch(b):
   try:
       j=get(f"{B}/data/price?id={','.join(map(str,b))}&format=json&download=false&last=160&PageSize=1000")
@@ -25,8 +42,9 @@ def batch(b):
               for d in m['date']:
                   if not d.get('currBase'): continue
                   p=f"{d['year']}-{d['month']:02d}" if kind=='month' else f"{d['year']}-Q{d['quarter']}"
-                  pts.append([p,d['currBase']['value'],d.get('percent'),d.get('percentYear')])
-              r[m['code']]={'name':m['name'],'freq':kind,'base':(m['date'][0]['currBase'] or {}).get('baseDesc') if m['date'] else None,'points':sorted(pts)}
+                  pts.append([p,d['currBase']['value'],d.get('percent'),d.get('percentYear'),d['currBase'].get('baseDesc')])
+              pts=chain(sorted(pts))
+              r[m['code']]={'name':m['name'],'freq':kind,'base':(m['date'][0]['currBase'] or {}).get('baseDesc') if m['date'] else None,'points':pts}
       return r
   except Exception:
     if len(b)==1: return {}
