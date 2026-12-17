@@ -1,0 +1,36 @@
+# Plan B phase 3: rediscover and recheck the bindings between page numbers and official series.
+# Manual only, read-only: downloads Bank of Israel, CBS (price indices + series database) and data.gov.il aggregates,
+# reruns discovery and the binding check, uploads the result. It does not edit pages, commit or push.
+name: planb-bindings
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  bind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install json5
+      - name: Bank of Israel flows
+        run: python3 scripts/planb/fetch_boi_flows.py /tmp/src/boi
+      - name: CBS price indices
+        run: python3 scripts/planb/fetch_cbs_price.py /tmp/src/cbs_price.json
+      - name: CBS series database (slow server; resumable)
+        run: python3 scripts/planb/fetch_cbs_series.py /tmp/src/cbs_series 4
+        timeout-minutes: 240
+        continue-on-error: true
+      - name: data.gov.il aggregates
+        run: python3 scripts/planb/fetch_ckan_agg.py /tmp/src/ckan.json
+      - name: Discover
+        run: python3 scripts/planb/discover.py --boi /tmp/src/boi --cbs-price /tmp/src/cbs_price.json --cbs-series /tmp/src/cbs_series --ckan /tmp/src/ckan.json --out /tmp/src/found.json
+      - name: Check current bindings
+        run: python3 scripts/planb/check_bindings.py --json /tmp/src/check.json
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: planb-bindings-${{ github.run_id }}
+          path: |
+            /tmp/src/found.json
+            /tmp/src/check.json

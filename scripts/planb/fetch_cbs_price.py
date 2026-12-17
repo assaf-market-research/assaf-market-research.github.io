@@ -1,4 +1,4 @@
-# Plan B phase 3: download every CBS price index (catalog -> chapters -> subjects -> codes) with 160 periods of history into /tmp/cbs/price/all.json
+# Plan B phase 3: download every CBS price index (catalog -> chapters -> subjects -> codes) with 160 periods of history. Usage: python3 scripts/planb/fetch_cbs_price.py OUT.json
 import json,urllib.request,concurrent.futures as cf,time
 def get(u):
     for i in range(3):
@@ -35,4 +35,4 @@ def batch(b):
     return r
 with cf.ThreadPoolExecutor(4) as ex:
     for r in ex.map(batch,[ids[i:i+6] for i in range(0,len(ids),6)]): out.update(r)
-json.dump(out,open('/tmp/cbs/price/all.json','w'),ensure_ascii=False); print('fetched',len(out))
+import sys,os; os.makedirs(os.path.dirname(sys.argv[1]) or '.',exist_ok=True); json.dump(out,open(sys.argv[1],'w'),ensure_ascii=False); print('fetched',len(out))

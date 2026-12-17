@@ -54,7 +54,24 @@ for sid, d in SER.items():
 PV = {}
 for p, l in PI.items(): l.sort(key=lambda x: x[0]); PV[p] = [x[0] for x in l]
 SCALES = (1, 1e-3, 1e-6, 1e-9, 1e3, 1e6, 0.01, 100)
+def match_rebased(vec):
+    """a page index rebased to 100 in one period (2015=100, 2020=100): compare source/source[base]*100"""
+    bases = [p for p, x in vec.items() if x == 100]
+    if not bases: return None
+    b = bases[0]; found = []; n = len(vec)
+    for (sid, tr), dd in TRV.items():
+        if not dd.get(b): continue
+        hit = [x for p, x in vec.items() if p in dd and p != b and round(dd[p] / dd[b] * 100, dp(x)) == x]
+        if len(hit) + 1 >= max(4, int(0.8 * n)) and len(set(hit)) >= 3:
+            found.append(((len(hit) + 1, PREF.get(tr, 0)), sid, len(hit) + 1, n, 'rebase:' + b, tr))
+    if not found: return None
+    top = max(f[0] for f in found); tied = sorted(f for f in found if f[0] == top)
+    tied.sort(key=lambda f: (0 if f[1].startswith('cbs') else 1, f[1], f[5]))
+    t = tied[0]; return (t[1], t[2], t[3], t[4], t[5], sorted({f[1] for f in tied[1:]} - {t[1]}))
 def match(vec):
+    r = match_plain(vec)
+    return r if r else match_rebased(vec)
+def match_plain(vec):
     per = [(p, x) for p, x in vec.items() if x != 0]
     if len(per) < 4: return None
     sp = sorted(per); hits = set()
