@@ -104,6 +104,10 @@
       "url": "./government.html"
     },
     {
+      "name": "משטרה",
+      "url": "./police.html"
+    },
+    {
       "name": "אלקטרוניקה ובית",
       "url": "./home-electronics.html"
     },
