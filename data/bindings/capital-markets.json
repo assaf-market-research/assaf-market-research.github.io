@@ -1,0 +1,25 @@
+{
+ "page": "capital-markets.html",
+ "found": "17.12.2026",
+ "method": "scripts/planb/discover.py: every number on the page compared with Bank of Israel, CBS and data.gov.il series",
+ "bindings": [
+  {
+   "block": "D",
+   "path": [
+    "etf_total"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.mf.etf_b_igall_mss_m",
+   "transform": "yearend",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "8/9",
+   "confidence": "partial",
+   "periods": [
+    "2018",
+    "2026"
+   ]
+  }
+ ]
+}

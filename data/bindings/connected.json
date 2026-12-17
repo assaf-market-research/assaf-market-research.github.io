@@ -1,0 +1,1480 @@
+{
+ "page": "connected.html",
+ "found": "17.12.2026",
+ "method": "scripts/planb/discover.py: every number on the page compared with Bank of Israel, CBS and data.gov.il series",
+ "bindings": [
+  {
+   "block": "MAC",
+   "path": [
+    "gdp"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.62916",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [
+    "boi.na.chained_gdp_a_n"
+   ],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "private_consumption"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.62966",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "pc_nondurables"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.62969",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "pc_durables"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.62988",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "pc_services"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.62994",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "pc_housing"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.62993",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "gov_expenditure"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.63116",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "gov_defence"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.63104",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "investment"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.63117",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "inv_residential"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.63119",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "exports"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.63156",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "exports_services"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.63150",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "imports"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.307030",
+   "transform": "yearsum",
+   "scale": 0.001,
+   "alternates": [
+    "boi.na.m_no_tax_q_n",
+    "cbs.series.63091"
+   ],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "national_saving"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.na.sav_q_n",
+   "transform": "yearsum",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "10/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "wage_avg"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.aw_no_frn_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [
+    "boi.lbm.cls11_lms_aw_no_frn_m_sa"
+   ],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "wage_trade"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_aw_g_no_frn_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "wage_hospitality"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_aw_i_no_frn_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "wage_finance"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_aw_k_no_frn_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "wage_ict"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_aw_j_no_frn_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "wage_construction"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_aw_f_no_frn_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "wage_realestate"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_aw_l_no_frn_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "wage_manufacturing"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_aw_c_no_frn_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "wage_transport"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_aw_h_no_frn_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "unemployment"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.ue_r_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "employed_k"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.em_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "emp_trade_k"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_em_g_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "emp_finance_k"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_em_k_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "emp_construction_k"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_em_f_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "emp_transport_k"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_em_h_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "cpi_food"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.pri.cp010000",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "cpi_housing"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.pri.cp020000",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "cpi_clothing"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.pri.cp050000",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "cpi_transport_comm"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.pri.cp080000",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "cpi_misc"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.pri.cp090000",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "inst_assets_total"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.insinv.msd_tot_asst_tot_inst_m",
+   "transform": "yearend",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "10/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "inst_pension_new"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.insinv.msd_tot_asst_pens_new_m",
+   "transform": "yearend",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "10/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "inst_provident"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.insinv.msd_tot_asst_fund_m",
+   "transform": "yearend",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "10/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "inst_study_funds"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.insinv.msd_tot_asst_krn_hisht_m",
+   "transform": "yearend",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "10/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "emp_manufacturing_mining_k"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_em_b_c_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "emp_realestate_k"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_em_l_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MAC",
+   "path": [
+    "cpi_veg"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.pri.cp000000",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "DEBT",
+   "path": [
+    "business_total"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0186",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "DEBT",
+   "path": [
+    "business_banks"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0169",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "DEBT",
+   "path": [
+    "business_institutional"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0172",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "DEBT",
+   "path": [
+    "business_bonds_public"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0184",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [
+    "boi.debt_agg.cra_out_0185"
+   ],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "DEBT",
+   "path": [
+    "business_nonresidents"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0178",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "DEBT",
+   "path": [
+    "business_cards"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0176",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [
+    "boi.debt_agg.cra_out_0177"
+   ],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "DEBT",
+   "path": [
+    "households_total"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0204",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "DEBT",
+   "path": [
+    "households_housing"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0209",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "DEBT",
+   "path": [
+    "households_nonhousing"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0208",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "DEBT",
+   "path": [
+    "households_banks"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0193",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "DEBT",
+   "path": [
+    "households_cards"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0199",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [
+    "boi.debt_agg.cra_out_0200"
+   ],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "DEBT",
+   "path": [
+    "households_institutional"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0196",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "DEBT",
+   "path": [
+    "private_nonfin_total"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0653",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "DEBT",
+   "path": [
+    "hh_debt_gdp"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0204_r_gdp",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "DEBT",
+   "path": [
+    "biz_debt_gdp"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0186_r_gdp",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "mf_balance"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.mf.mf_b_igall_mss_m",
+   "transform": "yearend",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "10/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "etf_balance"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.mf.etf_b_igall_mss_m",
+   "transform": "yearend",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "8/9",
+   "confidence": "partial",
+   "periods": [
+    "2018",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "mm_balance"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.mf.mf_b_igmm_mss_m",
+   "transform": "yearend",
+   "scale": 0.001,
+   "alternates": [
+    "boi.mf.mf_etf_b_igmm_mss_m"
+   ],
+   "match": "10/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "bond_total"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.insinv.hnp_il_total",
+   "transform": "yearsum",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "bond_re"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.insinv.hnp_real_estate_total",
+   "transform": "yearsum",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "bond_fin"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.insinv.hnp_finances_total",
+   "transform": "yearsum",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "bond_ins"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.insinv.hnp_insurance_total",
+   "transform": "yearsum",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "bond_comm"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.insinv.hnp_commerce_total",
+   "transform": "yearsum",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "bond_inv"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.insinv.hnp_investment_total",
+   "transform": "yearsum",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "hitech_share_exports"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.bop.bi_ex_hitech_r_ex_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "hitech_services_emp_k"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.em_serv_hitech_q",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "cpi_electricity"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.pri.cp030401",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "cpi_vehicle_fuel"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.pri.cpm1201",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "cpi_health_insurance"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.pri.cp070101",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "cpi_home_electrical"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.pri.cp040400",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "emp_health_k"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_em_q_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "wage_health"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_aw_q_no_frn_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "wage_agri"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_aw_a_no_frn_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "emp_electricity_k"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_em_d_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "public_posts_k"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.ep_8_q_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "gov_civilian"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.63096",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "defence_imports"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.na.m_def_q_n",
+   "transform": "yearsum",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "10/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "retail_rev_idx"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.econ_ind.mdd13_rev_mishar_m",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/11",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2025"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "consumer_imports_idx"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.econ_ind.mdd13_imp_c_m",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/11",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2025"
+   ]
+  },
+  {
+   "block": "MIS",
+   "path": [
+    "industrial_prod_idx"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.econ_ind.mdd13_tpr_m",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/11",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2025"
+   ]
+  }
+ ]
+}

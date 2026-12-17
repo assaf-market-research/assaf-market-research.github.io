@@ -1,0 +1,137 @@
+{
+ "page": "government.html",
+ "found": "17.12.2026",
+ "method": "scripts/planb/discover.py: every number on the page compared with Bank of Israel, CBS and data.gov.il series",
+ "bindings": [
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    2,
+    "series",
+    0,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.63096",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/11",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2025"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    2,
+    "series",
+    1,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.63104",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/11",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2025"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    3,
+    "series",
+    0,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.na.m_def_q_n",
+   "transform": "yearsum",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/11",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2025"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    4,
+    "series",
+    0,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.na.g_r_gdp_q_fp",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "concl",
+    "fc",
+    0,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.63096",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/11",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2025"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "concl",
+    "fc",
+    1,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.63104",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/11",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2025"
+   ]
+  }
+ ]
+}

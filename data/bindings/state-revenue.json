@@ -1,0 +1,209 @@
+{
+ "page": "state-revenue.html",
+ "found": "17.12.2026",
+ "method": "scripts/planb/discover.py: every number on the page compared with Bank of Israel, CBS and data.gov.il series",
+ "bindings": [
+  {
+   "block": "D",
+   "path": [
+    "burden"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.ps.tax_tot_r_gdp_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "16/16",
+   "confidence": "full",
+   "periods": [
+    "2010",
+    "2025"
+   ]
+  },
+  {
+   "block": "D",
+   "path": [
+    "burdenBn"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.ps.tax_tot_a_n",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "16/16",
+   "confidence": "full",
+   "periods": [
+    "2010",
+    "2025"
+   ]
+  },
+  {
+   "block": "D",
+   "path": [
+    "def"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.ps.def_total_r_gdp_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "16/16",
+   "confidence": "full",
+   "periods": [
+    "2010",
+    "2025"
+   ]
+  },
+  {
+   "block": "D",
+   "path": [
+    "expGdp"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.ps.e_total_r_gdp_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "16/16",
+   "confidence": "full",
+   "periods": [
+    "2010",
+    "2025"
+   ]
+  },
+  {
+   "block": "D",
+   "path": [
+    "mofRev"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.ps.mof_i_a_n",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "16/16",
+   "confidence": "full",
+   "periods": [
+    "2010",
+    "2025"
+   ]
+  },
+  {
+   "block": "D",
+   "path": [
+    "mofDom"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.ps.mof_id_a_n",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "16/16",
+   "confidence": "full",
+   "periods": [
+    "2010",
+    "2025"
+   ]
+  },
+  {
+   "block": "D",
+   "path": [
+    "mofExp"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.ps.mof_e_a_n",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "16/16",
+   "confidence": "full",
+   "periods": [
+    "2010",
+    "2025"
+   ]
+  },
+  {
+   "block": "D",
+   "path": [
+    "mofDef"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.ps.mof_def_a_n",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "16/16",
+   "confidence": "full",
+   "periods": [
+    "2010",
+    "2025"
+   ]
+  },
+  {
+   "block": "D",
+   "path": [
+    "mon"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.ps.i_tax_tot_m",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "23/23",
+   "confidence": "full",
+   "periods": [
+    "2025-01",
+    "2026-11"
+   ]
+  },
+  {
+   "block": "X",
+   "path": [
+    "fc",
+    0,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.59050",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "16/17",
+   "confidence": "partial",
+   "periods": [
+    "2010",
+    "2026"
+   ]
+  },
+  {
+   "block": "X",
+   "path": [
+    "fc",
+    1,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.ps.tax_tot_r_gdp_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "16/17",
+   "confidence": "partial",
+   "periods": [
+    "2010",
+    "2026"
+   ]
+  }
+ ]
+}

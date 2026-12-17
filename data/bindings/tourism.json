@@ -1,0 +1,63 @@
+{
+ "page": "tourism.html",
+ "found": "17.12.2026",
+ "method": "scripts/planb/discover.py: every number on the page compared with Bank of Israel, CBS and data.gov.il series",
+ "bindings": [
+  {
+   "block": "TT",
+   "path": [
+    "out"
+   ],
+   "labels_from": null,
+   "format": "js",
+   "series": "cbs.series.101879",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2014",
+    "2025"
+   ]
+  },
+  {
+   "block": "TT",
+   "path": [
+    "inc"
+   ],
+   "labels_from": null,
+   "format": "js",
+   "series": "cbs.series.1878",
+   "transform": "yearsum",
+   "scale": 1,
+   "alternates": [],
+   "match": "10/12",
+   "confidence": "partial",
+   "periods": [
+    "2014",
+    "2025"
+   ]
+  },
+  {
+   "block": "X",
+   "path": [
+    "fc",
+    1,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.pri.cpm1109",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "6/8",
+   "confidence": "partial",
+   "periods": [
+    "2019",
+    "2026"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "page": "banks.html",
+ "found": "17.12.2026",
+ "method": "scripts/planb/discover.py: every number on the page compared with Bank of Israel, CBS and data.gov.il series",
+ "bindings": [
+  {
+   "block": "SYS",
+   "path": [
+    "sal"
+   ],
+   "labels_from": "Y",
+   "format": "js",
+   "series": "boi.bfr_99.bnk_99910_fr_finrep_10",
+   "transform": "yearend",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "9/10",
+   "confidence": "partial",
+   "periods": [
+    "2016",
+    "2025"
+   ]
+  },
+  {
+   "block": "EFB",
+   "path": [
+    "לאומי"
+   ],
+   "labels_from": "Y5",
+   "format": "js",
+   "series": "boi.bfr_99.bnk_10001_fr_finrep_200",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "4/5",
+   "confidence": "partial",
+   "periods": [
+    "2021",
+    "2025"
+   ]
+  },
+  {
+   "block": "EFB",
+   "path": [
+    "הפועלים"
+   ],
+   "labels_from": "Y5",
+   "format": "js",
+   "series": "boi.bfr_99.bnk_12001_fr_finrep_200",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "5/5",
+   "confidence": "full",
+   "periods": [
+    "2021",
+    "2025"
+   ]
+  },
+  {
+   "block": "EFB",
+   "path": [
+    "מזרחי טפחות"
+   ],
+   "labels_from": "Y5",
+   "format": "js",
+   "series": "boi.bfr_99.bnk_20001_fr_finrep_200",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "5/5",
+   "confidence": "full",
+   "periods": [
+    "2021",
+    "2025"
+   ]
+  },
+  {
+   "block": "EFB",
+   "path": [
+    "הבינלאומי"
+   ],
+   "labels_from": "Y5",
+   "format": "js",
+   "series": "boi.bfr_99.bnk_31001_fr_finrep_200",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "5/5",
+   "confidence": "full",
+   "periods": [
+    "2021",
+    "2025"
+   ]
+  },
+  {
+   "block": "EFB",
+   "path": [
+    "ירושלים"
+   ],
+   "labels_from": "Y5",
+   "format": "js",
+   "series": "boi.bfr_99.bnk_54001_fr_finrep_200",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "5/5",
+   "confidence": "full",
+   "periods": [
+    "2021",
+    "2025"
+   ]
+  },
+  {
+   "block": "X",
+   "path": [
+    "fc",
+    0,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0169",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2026-Q2"
+   ]
+  },
+  {
+   "block": "X",
+   "path": [
+    "fc",
+    1,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0193",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2026-Q2"
+   ]
+  }
+ ]
+}

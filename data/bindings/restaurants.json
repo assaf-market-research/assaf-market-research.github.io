@@ -1,0 +1,27 @@
+{
+ "page": "restaurants.html",
+ "found": "17.12.2026",
+ "method": "scripts/planb/discover.py: every number on the page compared with Bank of Israel, CBS and data.gov.il series",
+ "bindings": [
+  {
+   "block": "X",
+   "path": [
+    "fc",
+    1,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.lbm.cls11_lms_aw_i_no_frn_m_sa",
+   "transform": "yearavg",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026"
+   ]
+  }
+ ]
+}

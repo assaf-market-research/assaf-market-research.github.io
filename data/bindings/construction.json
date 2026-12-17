@@ -1,0 +1,29 @@
+{
+ "page": "construction.html",
+ "found": "17.12.2026",
+ "method": "scripts/planb/discover.py: every number on the page compared with Bank of Israel, CBS and data.gov.il series",
+ "bindings": [
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    1,
+    "series",
+    2,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "cbs.series.674280",
+   "transform": "raw",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "6/8",
+   "confidence": "partial",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  }
+ ]
+}

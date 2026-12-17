@@ -1,0 +1,50 @@
+{
+ "page": "energy.html",
+ "found": "17.12.2026",
+ "method": "scripts/planb/discover.py: every number on the page compared with Bank of Israel, CBS and data.gov.il series",
+ "bindings": [
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    3,
+    "series",
+    0,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0657",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2026-Q1"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "concl",
+    "fc",
+    0,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0657",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2026-Q1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "page": "nonbank-credit.html",
+ "found": "17.12.2026",
+ "method": "scripts/planb/discover.py: every number on the page compared with Bank of Israel, CBS and data.gov.il series",
+ "bindings": [
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    2,
+    "series",
+    0,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0194",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2026-Q2"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    2,
+    "series",
+    1,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0199",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [
+    "boi.debt_agg.cra_out_0200"
+   ],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2026-Q2"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    2,
+    "series",
+    2,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0197",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2026-Q2"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    2,
+    "series",
+    3,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0202",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2026-Q2"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    3,
+    "series",
+    0,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0195",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2026-Q2"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    3,
+    "series",
+    1,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0198",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2026-Q2"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    3,
+    "series",
+    2,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0203",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2026-Q2"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    4,
+    "series",
+    0,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0173",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2026-Q2"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    4,
+    "series",
+    1,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0175",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [
+    "boi.debt_agg.cra_out_0189"
+   ],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2026-Q2"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "sections",
+    4,
+    "series",
+    2,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0176",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [
+    "boi.debt_agg.cra_out_0177"
+   ],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2026-Q2"
+   ]
+  },
+  {
+   "block": "G",
+   "path": [
+    "concl",
+    "fc",
+    1,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.debt_agg.cra_out_0173",
+   "transform": "yearend",
+   "scale": 1,
+   "alternates": [],
+   "match": "12/12",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2026-Q2"
+   ]
+  }
+ ]
+}

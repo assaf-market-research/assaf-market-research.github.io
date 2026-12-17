@@ -1,0 +1,27 @@
+{
+ "page": "insurance.html",
+ "found": "17.12.2026",
+ "method": "scripts/planb/discover.py: every number on the page compared with Bank of Israel, CBS and data.gov.il series",
+ "bindings": [
+  {
+   "block": "X",
+   "path": [
+    "fc",
+    0,
+    "v"
+   ],
+   "labels_from": null,
+   "format": "json",
+   "series": "boi.insinv.msd_tot_asst_tot_inst_m",
+   "transform": "yearend",
+   "scale": 0.001,
+   "alternates": [],
+   "match": "11/12",
+   "confidence": "partial",
+   "periods": [
+    "2015",
+    "2026-10"
+   ]
+  }
+ ]
+}

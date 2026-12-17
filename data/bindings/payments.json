@@ -1,0 +1,529 @@
+{
+ "page": "payments.html",
+ "found": "17.12.2026",
+ "method": "scripts/planb/discover.py: every number on the page compared with Bank of Israel, CBS and data.gov.il series",
+ "bindings": [
+  {
+   "block": "B",
+   "path": [
+    "zahV"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.zahav.pmt_zahav_vl_103202cov_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "B",
+   "path": [
+    "zahN"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.zahav.pmt_zahav_vm_103202cov_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "B",
+   "path": [
+    "mcrV"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.masav.pmt_50001_masav_vl_x_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "B",
+   "path": [
+    "mcrN"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.masav.pmt_50001_masav_vm_x_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "B",
+   "path": [
+    "mddV"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.masav.pmt_50001_masav_vl_x_03_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "B",
+   "path": [
+    "mddN"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.masav.pmt_50001_masav_vm_x_03_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "B",
+   "path": [
+    "chqV"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.cheques.pmt_cheques_vl_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "B",
+   "path": [
+    "chqN"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.cheques.pmt_cheques_vm_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "B",
+   "path": [
+    "crdV"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.cards.pmt_59001_cards_shva_vl_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "B",
+   "path": [
+    "crdN"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.cards.pmt_59001_cards_shva_vm_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "B",
+   "path": [
+    "atmV"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.atm.pmt_59001_atm_shva_vl_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "B",
+   "path": [
+    "atmN"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.atm.pmt_59001_atm_shva_vm_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "B",
+   "path": [
+    "cpV"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.cards.pmt_59001_cards_shva_vl_02_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "B",
+   "path": [
+    "cnpV"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.cards.pmt_59001_cards_shva_vl_03_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "B",
+   "path": [
+    "cpN"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.cards.pmt_59001_cards_shva_vm_02_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "B",
+   "path": [
+    "cnpN"
+   ],
+   "labels_from": "YR",
+   "format": "js",
+   "series": "boi.cards.pmt_59001_cards_shva_vm_03_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "8/8",
+   "confidence": "full",
+   "periods": [
+    "2018",
+    "2025"
+   ]
+  },
+  {
+   "block": "CHQ",
+   "path": [
+    "n"
+   ],
+   "labels_from": "CHQY",
+   "format": "js",
+   "series": "boi.cheques.pmt_cheques_vm_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "13/13",
+   "confidence": "full",
+   "periods": [
+    "2013",
+    "2025"
+   ]
+  },
+  {
+   "block": "CHQ",
+   "path": [
+    "v"
+   ],
+   "labels_from": "CHQY",
+   "format": "js",
+   "series": "boi.cheques.pmt_cheques_vl_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "13/13",
+   "confidence": "full",
+   "periods": [
+    "2013",
+    "2025"
+   ]
+  },
+  {
+   "block": "CHQ",
+   "path": [
+    "rn"
+   ],
+   "labels_from": "CHQY",
+   "format": "js",
+   "series": "boi.cheques.pmt_cheques_vm_06_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "13/13",
+   "confidence": "full",
+   "periods": [
+    "2013",
+    "2025"
+   ]
+  },
+  {
+   "block": "CHQ",
+   "path": [
+    "rv"
+   ],
+   "labels_from": "CHQY",
+   "format": "js",
+   "series": "boi.cheques.pmt_cheques_vl_06_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "13/13",
+   "confidence": "full",
+   "periods": [
+    "2013",
+    "2025"
+   ]
+  },
+  {
+   "block": "MAS",
+   "path": [
+    "org"
+   ],
+   "labels_from": "MASY",
+   "format": "js",
+   "series": "boi.masav.pmt_50001_masav_vm_i10_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/9",
+   "confidence": "full",
+   "periods": [
+    "2017",
+    "2025"
+   ]
+  },
+  {
+   "block": "MAS",
+   "path": [
+    "bank"
+   ],
+   "labels_from": "MASY",
+   "format": "js",
+   "series": "boi.masav.pmt_50001_masav_vm_i20_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/9",
+   "confidence": "full",
+   "periods": [
+    "2017",
+    "2025"
+   ]
+  },
+  {
+   "block": "MAS",
+   "path": [
+    "dd"
+   ],
+   "labels_from": "MASY",
+   "format": "js",
+   "series": "boi.masav.pmt_50001_masav_vm_x_03_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "9/9",
+   "confidence": "full",
+   "periods": [
+    "2017",
+    "2025"
+   ]
+  },
+  {
+   "block": "ZAH",
+   "path": [
+    "n"
+   ],
+   "labels_from": "ZAHY",
+   "format": "js",
+   "series": "boi.zahav.pmt_zahav_vm_103202cov_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/11",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2025"
+   ]
+  },
+  {
+   "block": "ZAH",
+   "path": [
+    "v"
+   ],
+   "labels_from": "ZAHY",
+   "format": "js",
+   "series": "boi.zahav.pmt_zahav_vl_103202cov_01_a",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "11/11",
+   "confidence": "full",
+   "periods": [
+    "2015",
+    "2025"
+   ]
+  },
+  {
+   "block": "MM",
+   "path": [
+    "cp"
+   ],
+   "labels_from": "MS_",
+   "format": "js",
+   "series": "boi.cards.pmt_59001_cards_shva_vl_02_m",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "35/35",
+   "confidence": "full",
+   "periods": [
+    "2024-01",
+    "2026-11"
+   ]
+  },
+  {
+   "block": "MM",
+   "path": [
+    "cnp"
+   ],
+   "labels_from": "MS_",
+   "format": "js",
+   "series": "boi.cards.pmt_59001_cards_shva_vl_03_m",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "35/35",
+   "confidence": "full",
+   "periods": [
+    "2024-01",
+    "2026-11"
+   ]
+  },
+  {
+   "block": "MM",
+   "path": [
+    "atm"
+   ],
+   "labels_from": "MS_",
+   "format": "js",
+   "series": "boi.atm.pmt_59001_atm_shva_vl_01_m",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "35/35",
+   "confidence": "full",
+   "periods": [
+    "2024-01",
+    "2026-11"
+   ]
+  },
+  {
+   "block": "MM",
+   "path": [
+    "chq"
+   ],
+   "labels_from": "MS_",
+   "format": "js",
+   "series": "boi.cheques.pmt_cheques_vl_01_m",
+   "transform": "raw",
+   "scale": 1,
+   "alternates": [],
+   "match": "35/35",
+   "confidence": "full",
+   "periods": [
+    "2024-01",
+    "2026-11"
+   ]
+  }
+ ]
+}
