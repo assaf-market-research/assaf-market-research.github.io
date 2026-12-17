@@ -1,0 +1,24 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "AMR series contract v1 (plan B, 17.12.2026)",
+ "description": "One file per series in data/series/. Every number on the site comes from exactly one series.",
+ "type": "object",
+ "required": ["id", "title", "unit", "frequency", "source", "license", "param_type", "vintage", "points"],
+ "properties": {
+  "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+  "title": {"type": "string"},
+  "unit": {"type": "string", "description": "e.g. ₪ מיליארד, %, יחידות, נק' אחוז"},
+  "frequency": {"enum": ["day", "month", "quarter", "year", "once"]},
+  "source": {"type": "object", "required": ["registry_id", "publisher", "url", "published"],
+   "properties": {"registry_id": {"type": "string"}, "publisher": {"type": "string"}, "url": {"type": "string"},
+    "published": {"type": "string", "description": "dd.mm.yyyy, the source's own publication date"}}},
+  "license": {"enum": ["open", "public-attributed", "paid-research", "press", "unknown"],
+   "description": "paid-research and unknown are blocked from publication by the licence gate"},
+  "param_type": {"enum": ["rate", "price_index", "share", "count", "amount", "other"],
+   "description": "selects the materiality rule in gen/contract/materiality.json"},
+  "overwrites": {"type": "boolean", "description": "the source deletes past values; the pipeline keeps a monthly snapshot"},
+  "vintage": {"type": "string", "description": "dd.mm.yyyy of this pull; a back revision creates a new vintage, never an error"},
+  "status": {"enum": ["verified-source", "verified-list", "unverified"], "default": "unverified"},
+  "points": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "string"}, {"type": ["number", "null"]}]}}
+ }
+}

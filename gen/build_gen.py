@@ -30,14 +30,14 @@ def section(s):
     if t == 'chart':
         h += f'<div class="box"><div class="ctl" id="lg-{i}"></div><div class="ch" id="ch-{i}"></div><div id="tb-{i}"></div><div class="cap">{E(s.get("cap",""))}</div></div>'
     elif t == 'tm':
-        h += f'<div class="grid2"><div class="box"><h4>{E(s.get("h4a","מפה"))}</h4><div class="u">{E(s.get("u",""))}</div><div class="{"dn mvd" if s.get("pie") else "tm mvt"}" id="tm-{i}"></div><div class="cap">{E(s.get("cap",""))}</div></div><div class="box"><h4>{E(s.get("h4b","הטבלה"))}</h4><div class="u">{E(s.get("u",""))} · % מהסך</div><div id="tb-{i}"></div></div></div>'
+        h += f'<div class="grid2"><div class="box"><h4>{E(s.get("h4a","מפה"))}</h4><div class="u">{html.escape(s.get("u",""))}</div><div class="{"dn mvd" if s.get("pie") else "tm mvt"}" id="tm-{i}"></div><div class="cap">{E(s.get("cap",""))}</div></div><div class="box"><h4>{E(s.get("h4b","הטבלה"))}</h4><div class="u">{html.escape(s.get("u2", s.get("u","") + " · % מהסך"))}</div><div id="tb-{i}"></div></div></div>'
     elif t == 'table':
         if s.get('search'): h += f'<div class="ctl"><span class="lab">חיפוש</span><input class="srch" id="q-{i}" type="search" placeholder="חיפוש" aria-label="חיפוש בטבלה"></div>'
         h += f'<div id="tb-{i}"></div>' + (f'<div class="cap">{E(s["cap"])}</div>' if s.get('cap') else '')
     elif t == 'fam':
         h += f'<div class="famg" id="fm-{i}"></div>' + (f'<div class="cap">{E(s["cap"])}</div>' if s.get('cap') else '') + ((f'<details class="more"><summary>{E(s["moreL"])}</summary>' + (f'<div class="ctl"><span class="lab">חיפוש</span><input class="srch" id="q-{i}" type="search" placeholder="חיפוש" aria-label="חיפוש בטבלה"></div>' if s.get('search') else '') + f'<div id="tb-{i}"></div></details>') if s.get('rows') else '')
     elif t == 'map':
-        h += f'<div class="ctl" id="mm-{i}"></div><div class="mapwrap"><div class="mapcol"><div class="mapfig mvm"><svg id="mp-{i}" viewBox="0 0 170.5 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="מפת מחוזות"></svg><div class="mlbls" id="ml-{i}"></div></div></div><div><div class="mlegend" id="mg-{i}"></div><div id="ms-{i}"></div></div></div><div class="box"><h4>{E(s.get("h4","המחוזות"))}</h4><div class="u">{E(s.get("u",""))}</div><div id="tb-{i}"></div><div class="cap">{E(s.get("cap",""))}</div></div>'
+        h += f'<div class="ctl" id="mm-{i}"></div><div class="mapwrap{(" "+s["wrapcls"]) if s.get("wrapcls") else ""}"><div class="mapcol"><div class="mapfig mvm"><svg id="mp-{i}" viewBox="0 0 170.5 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="מפת מחוזות"></svg><div class="mlbls" id="ml-{i}"></div></div></div><div><div class="mlegend" id="mg-{i}"></div><div id="ms-{i}"></div></div></div><div class="box"><h4>{E(s.get("h4","המחוזות"))}</h4><div class="u">{E(s.get("u",""))}</div><div id="tb-{i}"></div><div class="cap">{E(s.get("cap",""))}</div></div>'
     elif t == 'cards': h += f'<div class="cards" id="cd-{i}"></div>'
     elif t == 'links': h += f'<div class="ctl" id="fl-{i}"></div><div id="tb-{i}"></div>'
     elif t == 'src': h += f'<div id="tb-{i}"></div>'
@@ -53,7 +53,7 @@ body = f'''<nav class="sector" aria-label="בחירת שוק">{nav}</nav>
 <header class="top" id="top"><div class="tr1"><div class="brand"><h1>{E(cfg["h1"])}</h1><span class="made">Assaf Market Research · <span lang="en" dir="ltr">Made for Assaf Shachar™</span> · <a class="nw" href="tel:+972547700732"><bdi dir="ltr">054-7700732</bdi></a> · <a class="nw" href="mailto:ashachar17@gmail.com"><bdi dir="ltr">ashachar17@gmail.com</bdi></a></span></div><div class="tabs" role="tablist">{tabs}</div></div>
 <nav class="lk" id="nav-m" aria-label="ניווט בלשונית השוק">{navm}</nav>
 {('<nav class="lk" id="nav-p" aria-label="ניווט בלשונית החברות" hidden><a href="#c-kpi">מבט על</a><a href="#c-rev">הכנסות</a><a href="#c-net">רווח</a><a href="#c-tbl">טבלת חברות</a>' + ''.join(f'<a href="#s-{x["id"]}">{E(x["nav"])}</a>' for x in P.get('extra', [])) + '<a href="#c-notes">הערות</a></nav>') if P else ''}
-<nav class="lk" id="nav-c" aria-label="ניווט בלשונית המסקנות" hidden><a href="#x-concl">מסקנות</a><a href="#x-fc">תחזית 2027–2029</a><a href="#x-risk">סיכונים וסיכויים</a><a href="#x-plan">תוכנית עבודה</a><a href="#x-gaps">פערי נתונים</a><a href="#x-audit">בדיקת נאותות</a></nav>
+<nav class="lk" id="nav-c" aria-label="ניווט בלשונית המסקנות" hidden><a href="#x-concl">מסקנות</a><a href="#x-fc">{"תחזית" if C.get("fch") else "תחזית 2027–2029"}</a><a href="#x-risk">סיכונים וסיכויים</a><a href="#x-plan">תוכנית עבודה</a><a href="#x-gaps">פערי נתונים</a><a href="#x-audit">בדיקת נאותות</a></nav>
 </header><main>
 <div class="panel" id="p-m" role="tabpanel" aria-labelledby="t-m"><div class="lead"><h2>{E(L["h"])}</h2><p>{E(L["p"])}</p><div class="eyebrow" style="margin-top:8px">{E(L["eyebrow"])}</div><div class="conf"><span>🟢 נתון רשמי מדווח</span><span>🟡 משני, מעוגל או מומר</span><span>🟠 אומדן או מודל</span><span>🔴 ניחוש</span></div></div>
 <div class="band" id="kpiM"></div>{''.join(section(s) for s in secs)}</div>'''
@@ -66,9 +66,9 @@ if P:
 <section id="c-tbl"><h3>טבלת החברות</h3><p class="sub">חיפוש בשם ובתחום. מיון בלחיצה על כותרת.</p><div class="ctl"><span class="lab">חיפוש</span><input class="srch" id="q-co" type="search" placeholder="שם חברה או תחום" aria-label="חיפוש חברה"></div><div id="tb-co"></div></section>
 {''.join(section(x) for x in P.get('extra', []))}
 <section id="c-notes"><h3>הערות לנתונים</h3><div id="notes"></div></section></div>'''
-body += f'''<div class="panel" id="p-c" role="tabpanel" aria-labelledby="t-c" hidden><div class="lead"><h2>{E(C["lead"]["h"])}</h2><p>{E(C["lead"]["p"])}</p><div class="eyebrow" style="margin-top:8px">מסקנות ותחזית · 05.12.2026</div></div>
+body += f'''<div class="panel" id="p-c" role="tabpanel" aria-labelledby="t-c" hidden><div class="lead"><h2>{E(C["lead"]["h"])}</h2><p>{E(C["lead"]["p"])}</p><div class="eyebrow" style="margin-top:8px">מסקנות ותחזית · {E(C.get("asof","05.12.2026"))}</div></div>
 <section id="x-concl"><h3>מסקנות</h3><div id="concl"></div></section>
-<section id="x-fc"><h3>תחזית 2027–2029: שלושה תרחישים</h3><p class="sub">{E(C["fcsub"])}</p><div class="ctl"><span class="lab">מדד</span><span class="seg" id="seg-fc"></span></div><div class="box"><div class="ctl" id="lg-fc"></div><div class="ch" id="ch-fc"></div><div id="tb-fc"></div><div class="cap">בפועל: {E(C["fccap"])} 🟢. תרחישים: אומדן 🟠, ההנחות בטבלה שמתחת.</div></div><div id="tb-fca" style="margin-top:12px"></div></section>
+<section id="x-fc"><h3>{E(C.get("fch","תחזית 2027–2029: שלושה תרחישים"))}</h3><p class="sub">{E(C["fcsub"])}</p><div class="ctl"><span class="lab">מדד</span><span class="seg" id="seg-fc"></span></div><div class="box"><div class="ctl" id="lg-fc"></div><div class="ch" id="ch-fc"></div><div id="tb-fc"></div><div class="cap">בפועל: {E(C["fccap"])} 🟢. תרחישים: אומדן 🟠, ההנחות בטבלה שמתחת.</div></div><div id="tb-fca" style="margin-top:12px"></div></section>
 <section id="x-risk"><h3>מרשם סיכונים וסיכויים</h3><p class="sub">הסתברות והשפעה הן אומדן (🟠). מיון בלחיצה על כותרת.</p><div id="tb-risk"></div></section>
 <section id="x-plan"><h3>תוכנית עבודה מומלצת ל-3 שנים</h3><p class="sub">למי שפועל, משקיע או נכנס לשוק. פרשנות.</p><div id="tb-plan"></div></section>
 <section id="x-gaps"><h3>פערי נתונים</h3><div id="tb-gaps"></div></section>

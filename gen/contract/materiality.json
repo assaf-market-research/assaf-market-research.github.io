@@ -1,0 +1,12 @@
+{
+ "doc": "Plan B materiality rules (approved 17.12.2026). A material change is never blocked: it is raised to the top of the monthly report and triggers the conclusions-freshness check. A suspected error (schema or expect failure) is held. Thresholds are starting estimates, to be calibrated after three cycles.",
+ "rules": {
+  "rate": {"abs_change_pp": 0.25, "direction_change": true},
+  "price_index": {"monthly_change_sigma": 2, "window_months": 24},
+  "share": {"abs_change_pp": 1.0, "rank_change": true},
+  "count": {"seasonal_sigma": 2, "compare": "same month in previous years"},
+  "amount": {"monthly_change_sigma": 2, "window_months": 24},
+  "other": {"monthly_change_sigma": 2, "window_months": 24}
+ },
+ "all_series": {"multi_year_high_low": true, "trend_reversal_months": 3}
+}
