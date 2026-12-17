@@ -1,0 +1,8 @@
+<script id="segper-flt">(()=>{const S=document.getElementById('seg-per');if(!S)return;const C=S.closest('.ctl')||S;const T=document.querySelector('.top');const F=document.createElement('div');F.className='segflt';F.setAttribute('role','group');F.setAttribute('aria-label','תקופה');document.body.appendChild(F);
+const bs=()=>[...S.querySelectorAll('button')];
+const sync=()=>{F.innerHTML='<span class="sflab">תקופה</span>';bs().forEach((b,i)=>{const c=document.createElement('button');c.type='button';c.textContent=b.textContent.trim();c.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');c.dataset.i=i;F.appendChild(c)})};
+F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=bs()[+b.dataset.i];if(o)o.click()});
+sync();new MutationObserver(sync).observe(S,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed','class']});
+const tb=()=>T&&/sticky|fixed/.test(getComputedStyle(T).position)?T.getBoundingClientRect().bottom:0;
+const vis=()=>{F.classList.toggle('on',C.offsetParent!==null&&C.getBoundingClientRect().bottom<tb()+4)};
+addEventListener('scroll',vis,{passive:true});addEventListener('resize',vis);document.addEventListener('click',()=>setTimeout(vis,80));vis()})();</script>

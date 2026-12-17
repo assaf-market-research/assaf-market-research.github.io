@@ -1,0 +1,12 @@
+<script id="locper-flt">(()=>{const RX=/^\s*(20\d\d|Q[1-4]\s*20\d\d|Q[1-4]|H[12]|כל השנים|הכול)\s*$/;const PR=/^\s*(20\d\d|Q[1-4])/;
+const T=document.querySelector('.top');const F=document.createElement('div');F.className='locflt';F.setAttribute('role','group');F.setAttribute('aria-label','תקופה לגרף');document.body.appendChild(F);let cur=null;
+const groups=()=>{const s=new Set();document.querySelectorAll('button').forEach(b=>{const p=b.parentElement;if(!p||s.has(p))return;if(p.closest('.perbar,.perflt,.segflt,.locflt,#seg-per,nav,.sbd,#top,header'))return;const bs=[...p.querySelectorAll(':scope>button')];if(bs.filter(x=>PR.test(x.textContent)).length>=2&&bs.filter(x=>PR.test(x.textContent)||/^\s*(כל השנים|הכול|הכל)/.test(x.textContent)).length>=bs.length*0.8)s.add(p)});return [...s]};
+let G=[];const on=b=>b.getAttribute('aria-pressed')==='true'||b.getAttribute('aria-selected')==='true'||/(^|\s)(on|act|active|sel|is-on)(\s|$)/.test(b.className);
+const title=g=>{const sec=g.closest('section,.box');const h=sec&&sec.querySelector('h3,h4');return h?h.textContent.trim().replace(/^\d+\s*/,''):''};
+const draw=g=>{F.innerHTML='<span class="lflab">'+title(g).replace(/[<>&]/g,'')+'</span>';[...g.querySelectorAll(':scope>button')].forEach((b,i)=>{const c=document.createElement('button');c.type='button';c.textContent=b.textContent.trim();if(on(b))c.className='act';c.dataset.i=i;F.appendChild(c)})};
+F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;const o=cur.querySelectorAll(':scope>button')[+b.dataset.i];if(o){o.click();setTimeout(()=>draw(cur),60)}});
+const tb=()=>T&&/sticky|fixed/.test(getComputedStyle(T).position)?T.getBoundingClientRect().bottom:0;
+const vis=()=>{const t=tb(),H=innerHeight;let pick=null;for(const g of G){if(!g.offsetParent)continue;const r=g.getBoundingClientRect();if(r.bottom>=t+4)continue;const sec=g.closest('section')||g.parentElement;const sr=sec.getBoundingClientRect();if(sr.bottom>H*0.35)pick=g}
+ if(pick!==cur){cur=pick;if(cur)draw(cur)}F.classList.toggle('on',!!cur);const other=document.querySelector('.perflt.on,.segflt.on');F.style.bottom=other?(other.getBoundingClientRect().height+22)+'px':'14px'};
+const init=()=>{G=groups();vis()};addEventListener('scroll',vis,{passive:true});addEventListener('resize',vis);document.addEventListener('click',e=>{if(!F.contains(e.target))setTimeout(()=>{if(cur)draw(cur);vis()},80)});
+if(document.readyState==='complete')setTimeout(init,600);else addEventListener('load',()=>setTimeout(init,600));setTimeout(init,2500)})();</script>

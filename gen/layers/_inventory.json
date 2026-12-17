@@ -1,0 +1,170 @@
+{
+ "amr-fix-1209": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "amr-fix-1209-css": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "amr-polish": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "band-frame": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "fam-svc": {
+  "pages": 1,
+  "identical_in": 1,
+  "variants": 1,
+  "odd": []
+ },
+ "fnref-css": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "geo-sbs": {
+  "pages": 1,
+  "identical_in": 1,
+  "variants": 1,
+  "odd": []
+ },
+ "lk-on": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "lk-strip": {
+  "pages": 1,
+  "identical_in": 1,
+  "variants": 1,
+  "odd": []
+ },
+ "locper-css": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "locper-flt": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "mvr-guard": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "num-colors": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "num-colors-js": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "ora-add": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "ora-add-js": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "ora-theme": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "row-colors": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "sbd-swatch": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "sector-board": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "sector-board-js": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "segper-flt": {
+  "pages": 17,
+  "identical_in": 17,
+  "variants": 1,
+  "odd": []
+ },
+ "segper-flt-css": {
+  "pages": 17,
+  "identical_in": 17,
+  "variants": 1,
+  "odd": []
+ },
+ "sx-tool": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "tm-box": {
+  "pages": 14,
+  "identical_in": 14,
+  "variants": 1,
+  "odd": []
+ },
+ "tmleg-fix": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "uni-css": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ },
+ "uni-js": {
+  "pages": 18,
+  "identical_in": 18,
+  "variants": 1,
+  "odd": []
+ }
+}

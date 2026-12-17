@@ -1,0 +1,47 @@
+<script id="amr-fix-1209">(()=>{
+const PAL=['#1F5FBF','#E8590C','#2B9E44','#C92A2A','#7048E8','#C2DD3C','#3CDDDD','#DD3CA7','#571D63','#63571D','#6BBB1B','#3CDD8C','#1D5763','#361BBB','#A11BBB','#1D631D'];
+const parse=c=>{if(!c)return null;let m=c.match(/^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)/);if(m)return [m[1]*255,m[2]*255,m[3]*255,m[4]===undefined?1:+m[4]];m=c.match(/^#([0-9a-f]{6})$/i);if(m){const n=parseInt(m[1],16);return [n>>16&255,n>>8&255,n&255,1]}m=c.match(/[\d.]+/g);if(!m||m.length<3)return null;return [+m[0],+m[1],+m[2],m.length>3?+m[3]:1]};
+const key=a=>a?Math.round(a[0])+','+Math.round(a[1])+','+Math.round(a[2]):'';
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+const L=a=>{const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return 0.2126*f(a[0])+0.7152*f(a[1])+0.0722*f(a[2])};
+const cr=(x,y)=>(Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);
+const grey=a=>Math.max(a[0],a[1],a[2])-Math.min(a[0],a[1],a[2])<18;
+/* 1. distinct series colours: remap a close colour inside the chart's own box */
+const GM=new Map();
+const PROPS=[['backgroundColor','background-color','amrBg'],['fill','fill','amrFill'],['stroke','stroke','amrStroke'],['borderLeftColor','border-color','amrBd']];
+function legends(){const gs=new Set();document.querySelectorAll('i,.cdot,.sw').forEach(i=>{const r=i.getBoundingClientRect();if(!i.offsetParent||r.width<5||r.width>20||i.closest('nav.sector,nav.lk,.perflt,.segflt,.locflt,.ir-nofix'))return;const p=i.parentElement&&i.parentElement.parentElement;if(p)gs.add(p)});return gs}
+/* the colour an element had before this script touched it */
+const orig=(e,p,dk)=>{const o=e.dataset[dk];return o?o.split(',').map(Number).concat(1):parse(getComputedStyle(e)[p])};
+/* plan per legend, re-planned whenever its colours change (charts that re-render with new colours get a fresh map, never a stale one); identical colours are left alone, since a colour-keyed remap cannot tell them apart */
+function planMaps(){for(const g of [...GM.keys()])if(!g.isConnected)GM.delete(g);
+ legends().forEach(g=>{const sc=g.closest('.box,.card,section')||g.closest('.panel,[id^=p-],[id^=panel],main');if(!sc)return;const items=[...g.querySelectorAll(':scope>*>i,:scope>*>.cdot,:scope>*>.sw')].filter(i=>i.offsetParent&&!/מגמה/.test(i.parentElement.textContent)).map(i=>orig(i,'backgroundColor','amrBg')).filter(a=>a&&a[3]>0.5&&!(a[0]>230&&a[1]>230&&a[2]>230));
+ if(items.length<2){GM.delete(g);return}const sig=items.map(key).join('|');const cur=GM.get(g);if(cur&&cur.sig===sig&&cur.sc===sc)return;
+ const m={};const used=items.slice();
+ for(let j=1;j<used.length;j++){for(let k=0;k<j;k++){if(dist(used[j],used[k])<60){if(key(items[j])===key(items[k])||m[key(items[j])])break;let best=null,bd=0;PAL.forEach(h=>{const c=parse(h);const md=Math.min(...used.filter((_,x)=>x!==j).map(u=>dist(u,c)));if(md>bd){bd=md;best=h}});if(best&&bd>=60){m[key(items[j])]=best;used[j]=parse(best)}break}}}
+ GM.set(g,{sc,sig,m})})}
+/* apply by each element's original colour; an element whose colour no longer needs a remap gets its own colour back */
+function applyMaps(){const bySc=new Map();GM.forEach(({sc,m})=>{const o=bySc.get(sc)||{};Object.assign(o,m);bySc.set(sc,o)});
+ document.querySelectorAll('[data-amr-bg],[data-amr-fill],[data-amr-stroke],[data-amr-bd]').forEach(e=>{const sc=[...bySc.keys()].find(s=>s.contains(e));const m=sc?bySc.get(sc):{};PROPS.forEach(([p,css,dk])=>{const k=e.dataset[dk];if(k&&!m[k]){e.style.removeProperty(css);delete e.dataset[dk]}})});
+ bySc.forEach((m,sc)=>{if(!Object.keys(m).length)return;sc.querySelectorAll('*').forEach(e=>{if(e.closest('.ir-nofix'))return;const cs=getComputedStyle(e);PROPS.forEach(([p,css,dk])=>{let k=e.dataset[dk];if(!k){const v=cs[p];if(!v||v==='none')return;k=key(parse(v))}const t=m[k];if(!t)return;if(css==='border-color'&&cs.borderLeftWidth==='0px'&&cs.borderTopWidth==='0px')return;e.dataset[dk]=k;e.style.setProperty(css,t,'important')})})})}
+/* 2. readable text on coloured tiles: dark text on light fills, white on dark */
+function bgOf(e){while(e&&e.nodeType===1){const a=parse(getComputedStyle(e).backgroundColor);if(a&&a[3]>=0.5)return a;e=e.parentElement}return null}
+const SEEN=new WeakMap();function fixText(){document.querySelectorAll('body *').forEach(e=>{if(!e.offsetParent||e.closest('svg,nav.sector'))return;if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim().length>0))return;const bg=bgOf(e);const tx=e.textContent+'|'+key(bg);if(SEEN.get(e)===tx)return;SEEN.set(e,tx);const cs=getComputedStyle(e);const fg=parse(cs.color);if(!fg||fg[3]<0.5)return;if(!bg||grey(bg))return;const lb=L(bg);if(cr(L(fg),lb)>=3)return;e.style.setProperty('color',cr(0.0056,lb)>=cr(1,lb)?'#111110':'#FFFFFF','important')})}
+/* 3. tables without a total: change since the first year, a 100% check, or a one-line reason */
+const num=t=>{t=(t||'').split('\n')[0].replace(/[\u200e\u200f\u2066-\u2069₪,\s]/g,'').replace(/[−–]/g,'-');const m=t.match(/^[+-]?\d+(\.\d+)?%?/);return m?{v:parseFloat(m[0]),p:/%$/.test(m[0])}:null};
+const f1=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1);
+function totals(){document.querySelectorAll('main table, .panel table, section table').forEach(t=>{if(t.dataset.amrTot)return;const rows=[...t.querySelectorAll('tbody tr')].filter(r=>!r.classList.contains('tot'));if(rows.length<3)return;if(t.querySelector('tfoot,tr.tot,tr.amr-tot,tr.total'))return;const last=rows[rows.length-1].innerText;if(/סה.?כ|^סך|ממוצע|יחד/.test(last.trim()))return;
+ const nc=Math.max(...rows.map(r=>r.cells.length));const first=rows.map(r=>(r.cells[0]&&r.cells[0].innerText||'').trim());const isYear=first.filter(x=>/^(סוף\s*)?(19|20)\d\d/.test(x)||/^\d{1,2}\.(19|20)\d\d/.test(x)).length>=rows.length-1;
+ const tf=document.createElement('tfoot');const tr=document.createElement('tr');tr.className='tot amr-tot';tf.appendChild(tr);let why='';
+ if(isYear){const td0=document.createElement('td');td0.innerHTML='שינוי מתחילת התקופה<span class="why">'+first[0]+'→'+first[first.length-1]+'. סכום של שנים אינו נתון בעל משמעות, ולכן מוצג השינוי</span>';tr.appendChild(td0);
+  for(let c=1;c<nc;c++){const td=document.createElement('td');td.className='num';const vals=rows.map(r=>r.cells[c]?num(r.cells[c].innerText):null).filter(Boolean);if(vals.length>=2){const a=vals[0],b=vals[vals.length-1];td.textContent=a.p||b.p?f1(b.v-a.v)+' נק׳':(a.v!==0?f1((b.v/a.v-1)*100)+'%':'—')}else td.textContent='—';tr.appendChild(td)}}
+ else{const pc=[];for(let c=1;c<nc;c++){const vals=rows.map(r=>r.cells[c]?num(r.cells[c].innerText):null);if(vals.every(v=>v&&v.p)){const s=vals.reduce((x,v)=>x+v.v,0);pc.push([c,s])}}
+  if(pc.length&&pc.every(([c,s])=>s>95&&s<105)){const td0=document.createElement('td');td0.textContent='סה"כ';tr.appendChild(td0);for(let c=1;c<nc;c++){const td=document.createElement('td');td.className='num';const h=pc.find(x=>x[0]===c);td.textContent=h?h[1].toFixed(1)+'%':'';tr.appendChild(td)}}
+  else{const td0=document.createElement('td');td0.colSpan=nc;td0.innerHTML='אין שורת סכום<span class="why">כל שורה היא מדד או מחיר נפרד, ולכן חיבור ביניהן אינו נתון בעל משמעות</span>';tr.appendChild(td0)}}
+ t.appendChild(tf);t.dataset.amrTot='1'})}
+let tm=0;const run=()=>{try{totals();planMaps();applyMaps();fixText()}catch(e){}};
+const sched=()=>{clearTimeout(tm);tm=setTimeout(run,350)};
+if(document.readyState==='complete')setTimeout(run,800);else addEventListener('load',()=>setTimeout(run,800));
+setTimeout(run,3000);document.addEventListener('click',()=>setTimeout(run,500));addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(run,600)},{passive:true});
+try{new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&!n.closest?.('tfoot'))))sched()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+})();
+</script>
