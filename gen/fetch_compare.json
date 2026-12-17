@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-12-17T08:42:20.747Z",
+ "ran_at": "2026-12-17T11:34:39.444Z",
  "runtime": "node",
  "rows": [
   {
@@ -328,14 +328,14 @@
   {
    "id": "cbs_construction",
    "site_last": "2026-Q2",
-   "source_last": "2026-Q2",
+   "source_last": "2026-Q3",
    "pages": [
     "realestate.html"
    ],
    "registry": [
     "cb68ab66"
    ],
-   "status": "current"
+   "status": "new"
   },
   {
    "id": "cbs_retail_sales",
@@ -546,8 +546,8 @@
   }
  ],
  "counts": {
-  "new": 6,
-  "current": 24,
+  "new": 7,
+  "current": 23,
   "changed": 7,
   "unknown": 1,
   "stopped": 1,

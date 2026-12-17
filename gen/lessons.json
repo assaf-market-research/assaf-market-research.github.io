@@ -108,6 +108,22 @@
    "root": "בדף יש כלל .tm{position:absolute} שנועד לאריחים בתוך .tree/.tmw, והוא חל גם על מכל מפת השטח (div.tm עם id tm-*), שקיבל רוחב 0",
    "fix": "<style id=\"tm-box\"> מחזיר כל .tm[id^=tm-] לזרימה ברוחב מלא; הוחל על כל דף שבו שני הדברים קיימים",
    "check": "lessons_check.py: L13 (דף עם הכלל המוחלט ועם מכל tm-* בלי tm-box נכשל)"
+  },
+  {
+   "id": "L16",
+   "date": "17.12.2026",
+   "what": "דף הבית הראה \"עודכן 07.12.2026\" ו\"עדכון הבא 16.12.2026\" אחרי כמה שחרורים, מספר הגרסה בדף הבית ובקובץ README לא תאם את sw.js, ושורות \"נכון ל-\" בדשבורדים שהנתונים שלהם רועננו לא התעדכנו",
+   "root": "התאריכים ומספר הגרסה נכתבו ביד, ואף שלב בשחרור לא עדכן או בדק אותם",
+   "fix": "scripts/stamp_release.py ב-release.sh (גרסה מ-sw.js, עודכן, עדכון הבא = ה-17 הבא, README, ו-STAMP_PAGES לדפים שרועננו); scripts/gate_stamps.py",
+   "check": "lessons_check.py: L16 (gate_stamps עובר ו-release.sh מריץ את stamp_release)"
+  },
+  {
+   "id": "L17",
+   "date": "17.12.2026",
+   "what": "release.sh הדפיס RELEASE GATES PASSED גם כשבדיקת דף נכשלה (רכב: סרגל דביק 204 פיקסלים מעל 25% מגובה המסך)",
+   "root": "gate_all.py הדפיס FAIL ויצא בקוד 0",
+   "fix": "gate_all.py יוצא בקוד 1 כשיש כישלון; release.sh מריץ שוב פעם אחת דף שנכשל (כשל תזמון) ונעצר אם נכשל שוב",
+   "check": "lessons_check.py: L17"
   }
  ]
 }

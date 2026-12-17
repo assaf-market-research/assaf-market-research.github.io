@@ -97,7 +97,7 @@
    "flow": "PRI",
    "prefix": "CP",
    "freq": "M",
-   "site_last": "2026-10",
+   "site_last": "2026-11",
    "pages": [
     "connected.html",
     "home-electronics.html",
@@ -116,7 +116,7 @@
    "kind": "boi",
    "flow": "LBM",
    "freq": "M",
-   "site_last": "2026-10",
+   "site_last": "2026-11",
    "pages": [
     "connected.html",
     "general-retail.html",
@@ -126,7 +126,8 @@
    ],
    "registry": [
     "41d0af03"
-   ]
+   ],
+   "site_note": "משרות פנויות (CLS11_LMS_JOB_OPENINGS_Q_M) עד 2026-11; שכר ומועסקים עד 2026-09 / Q3"
   },
   {
    "id": "boi_insinv",
@@ -148,7 +149,7 @@
    "kind": "boi",
    "flow": "EXR",
    "freq": "D",
-   "site_last": "2026-12",
+   "site_last": "2026-12-16",
    "pages": [
     "connected.html",
     "payments.html",
@@ -197,7 +198,8 @@
    ],
    "registry": [
     "75f79a02"
-   ]
+   ],
+   "site_note": "סחורות ונתח עד 2026-08; שירותים (LMS_EX_SERV_HITECH_*) עד 2026-09, לא מוצגים בנפרד ל-2026"
   },
   {
    "id": "boi_payments",
@@ -318,7 +320,7 @@
    "kind": "boi",
    "flow": "BIR_MRTG_99",
    "freq": "M",
-   "site_last": "2026-10",
+   "site_last": "2026-11",
    "pages": [
     "realestate.html"
    ],
@@ -326,7 +328,7 @@
     "90f8b844",
     "d67ae7bb"
    ],
-   "site_note": "תקופה אחרונה בדף, הוסקה מהנתונים 🟡"
+   "site_note": "היקף המשכנתאות (897) עד 2026-11; ריביות, מספר ושיעור החזר מסתיימים ב-2026-08 גם במקור"
   },
   {
    "id": "boi_credit_by_industry",
@@ -373,7 +375,7 @@
     800010,
     240010
    ],
-   "site_last": "2026-10",
+   "site_last": "2026-11",
    "pages": [
     "realestate.html"
    ],
@@ -411,9 +413,10 @@
     552070,
     553828
    ],
-   "site_last": "2026-Q2",
+   "site_last": "2026-Q3",
    "pages": [
-    "realestate.html"
+    "realestate.html",
+    "construction.html"
    ],
    "registry": [
     "cb68ab66"
@@ -423,7 +426,8 @@
     "552070": "גמר בנייה · שטח · רבעוני",
     "553828": "היתרי בנייה · רבעוני"
    },
-   "fixed": "09.12.2026: מזהי סדרה נשמרו (נתיב 44)"
+   "fixed": "09.12.2026: מזהי סדרה נשמרו (נתיב 44)",
+   "series_map": "gen/cbs_construction_map.json (64 סדרות התחלות/גמר/בבנייה/היתרים/שטח + 19 עסקאות ומלאי; עסקאות עד 2026-10)"
   },
   {
    "id": "cbs_retail_sales",

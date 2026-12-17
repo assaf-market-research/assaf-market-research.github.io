@@ -56,3 +56,4 @@ async def main():
         await iframe(b); await b.close()
     print('GATE',PAGE,'PASS' if not FAILS else f'FAIL ({len(FAILS)})')
 asyncio.run(main())
+sys.exit(1 if FAILS else 0)  # L17: a failing page fails the release (until 17.12.2026 it printed FAIL and exited 0)
