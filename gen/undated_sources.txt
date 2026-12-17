@@ -106,7 +106,6 @@ capital-markets.html	רשות ניירות ערך דרך FUNDER | ניהול ת�
 nonbank-credit.html	DUNS 100 | דירוג חברות אשראי חוץ-בנקאי (תיק מימון ישיר) | 2026 | 2026
 nonbank-credit.html	בנק ישראל, התפתחויות האשראי בבינוי ונדל״ן | מלאי דירות לא מכורות ~83 אלף | 2025 | 2026
 realestate.html	אתר הנדל״ן הממשלתי · data.nadlan.gov.il · דפי יישוב: קנייה ושכירות · גרסה 20-08-2026
-realestate.html	בנק ישראל · תחזית חטיבת המחקר · יולי 2026
 realestate.html	כלכליסט · נתוני Colliers על שוכרי משרדים ביטחוניים · 2026
 realestate.html	מרכז הנדל״ן · ניתוח קבוצת יסודות על מכרזי רמ״י · 2026
 realestate.html	ynetnews · דוח מינהל התכנון לשנת 2025 · 2026

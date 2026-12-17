@@ -2,7 +2,7 @@
  "meta": {
   "built": "09.12.2026",
   "cycle_day": 17,
-  "count": 592,
+  "count": 620,
   "doc": "One entry per unique source (census unit). family: api/gov/company/research/press. tier 1=BoI+CBS, 2=other official, 3=company filings, 4=research, 5=press. importance 3 headline (hub or ≥2 dashboards), 2 body, 1 context. check_kind: מול המקור / מלוח הפרסומים / לא נבדק."
  },
  "sources": [
@@ -1477,6 +1477,28 @@
    ]
   },
   {
+   "id": "0610cfff",
+   "unit": "Bizportal::bizportal: סקר הוצאות משק הבית על בריאות | ₪967 לחודש למשק בית",
+   "family": "press",
+   "tier": 5,
+   "publisher": "Bizportal",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "10.09.2026",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.bizportal.co.il/guides/news/article/20041836",
+   "label": "Bizportal: סקר הוצאות משק הבית על בריאות | ₪967 לחודש למשק בית | — | 10.09.2026"
+  },
+  {
    "id": "3babe90a",
    "unit": "Bizportal::bizportal: עובדים זרים בבנייה (רשות האוכלוסין) | 77.5 אלף זרים, מכסה 116 אלף",
    "family": "press",
@@ -2094,12 +2116,18 @@
    "pub_date": "2026",
    "pub_date_quality": "year",
    "last_period": "2026",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.04.2027",
-   "status": "needs_date",
+   "status": "current",
    "url": "https://www.duns100.co.il/rating/%D7%93%D7%99%D7%A8%D7%95%D7%92%D7%99%D7%9D/%D7%94%D7%97%D7%91%D7%A8%D7%95%D7%AA_%D7%94%D7%9E%D7%95%D7%91%D7%99%D7%9C%D7%95%D7%AA_%D7%91%D7%9E%D7%A1%D7%97%D7%A8/2026",
-   "label": "Dun's 100, החברות המובילות במסחר 2026 | הכנסות ועובדים של רשתות פרטיות | 2025–2026 | 2026"
+   "label": "Dun's 100, החברות המובילות במסחר 2026 | הכנסות ועובדים של רשתות פרטיות | 2025–2026 | 2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: מהדורת 2026 באוויר, ללא תאריך"
   },
   {
    "id": "c013d15e",
@@ -2160,12 +2188,18 @@
    "pub_date": "2026",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.04.2027",
-   "status": "needs_date",
+   "status": "current",
    "url": "https://www.duns100.co.il/rating/%D7%9E%D7%A1%D7%97%D7%A8_%D7%95%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D/%D7%A8%D7%A9%D7%AA%D7%95%D7%AA_%D7%90%D7%95%D7%A4%D7%A0%D7%94_%D7%95%D7%94%D7%A0%D7%A2%D7%9C%D7%94",
-   "label": "Dun's 100, רשתות אופנה והנעלה 2026 | ריטיילורס | 2025 | 2026"
+   "label": "Dun's 100, רשתות אופנה והנעלה 2026 | ריטיילורס | 2025 | 2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: מהדורת 2026 באוויר, ללא תאריך"
   },
   {
    "id": "6aee9351",
@@ -2248,12 +2282,18 @@
    "pub_date": "2026",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.04.2027",
-   "status": "needs_date",
+   "status": "current",
    "url": "",
-   "label": "DUNS 100 | דירוג חברות אשראי חוץ-בנקאי (תיק מימון ישיר) | 2026 | 2026"
+   "label": "DUNS 100 | דירוג חברות אשראי חוץ-בנקאי (תיק מימון ישיר) | 2026 | 2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: מהדורת 2026 באוויר, ללא תאריך פרסום"
   },
   {
    "id": "bde49876",
@@ -2270,12 +2310,18 @@
    "pub_date": "2026",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.04.2027",
-   "status": "needs_date",
+   "status": "current",
    "url": "https://www.duns100.co.il/rating/%D7%AA%D7%97%D7%91%D7%95%D7%A8%D7%94_%D7%95%D7%A8%D7%9B%D7%91/%D7%97%D7%91%D7%A8%D7%95%D7%AA_%D7%9C%D7%99%D7%A1%D7%99%D7%A0%D7%92_%D7%95%D7%94%D7%A9%D7%9B%D7%A8%D7%AA_%D7%A8%D7%9B%D7%91/",
-   "label": "Duns 100 · חברות ליסינג והשכרת רכב 2026"
+   "label": "Duns 100 · חברות ליסינג והשכרת רכב 2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: מהדורת 2026 באוויר, ללא תאריך"
   },
   {
    "id": "993d6231",
@@ -2292,12 +2338,18 @@
    "pub_date": "2026",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.04.2027",
-   "status": "needs_date",
+   "status": "current",
    "url": "https://www.duns100.co.il/rating/%D7%AA%D7%97%D7%91%D7%95%D7%A8%D7%94_%D7%95%D7%A8%D7%9B%D7%91/%D7%97%D7%91%D7%A8%D7%95%D7%AA_%D7%9C%D7%99%D7%A1%D7%99%D7%A0%D7%92_%D7%95%D7%94%D7%A9%D7%9B%D7%A8%D7%AA_%D7%A8%D7%9B%D7%91/",
-   "label": "Duns 100 · חברות ליסינג והשכרת רכב, מהדורת 2026"
+   "label": "Duns 100 · חברות ליסינג והשכרת רכב, מהדורת 2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: מהדורת 2026 באוויר, ללא תאריך"
   },
   {
    "id": "5b409d6c",
@@ -2314,12 +2366,18 @@
    "pub_date": "2026",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.04.2027",
-   "status": "needs_date",
+   "status": "current",
    "url": "https://www.duns100.co.il/rating/%D7%AA%D7%97%D7%91%D7%95%D7%A8%D7%94_%D7%95%D7%A8%D7%9B%D7%91/%D7%A1%D7%95%D7%9B%D7%A0%D7%95%D7%99%D7%95%D7%AA_%D7%99%D7%91%D7%95%D7%90_%D7%95%D7%A9%D7%99%D7%95%D7%95%D7%A7_%D7%A8%D7%9B%D7%91/2026",
-   "label": "Duns 100 · סוכנויות יבוא ושיווק רכב, מהדורת 2026"
+   "label": "Duns 100 · סוכנויות יבוא ושיווק רכב, מהדורת 2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: מהדורת 2026 באוויר, ללא תאריך"
   },
   {
    "id": "8238fb2b",
@@ -3305,6 +3363,28 @@
    "label": "Globes, דור אלון קונה 50% מ-BBB (מחזור מעל ₪500 מיליון) · 25.01.2021"
   },
   {
+   "id": "8775063d",
+   "unit": "Globes::globes: רשת בתי החולים הפרטיים מדיקה | בעלות על אלישע, רפאל ו-rmc; לאומית ומאוחדת",
+   "family": "press",
+   "tier": 5,
+   "publisher": "Globes",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "29.12.2025",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://en.globes.co.il/en/article-1001530494",
+   "label": "Globes: רשת בתי החולים הפרטיים מדיקה | בעלות על אלישע, רפאל ו-RMC; לאומית ומאוחדת | 2025 | 29.12.2025"
+  },
+  {
    "id": "1f438afa",
    "unit": "HOT 2025::hot 2025 (ice, לפי אלטיס) · 04.2026",
    "family": "press",
@@ -4249,7 +4329,7 @@
    "pub_date": "2024",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -4299,7 +4379,7 @@
    "pub_date": "2024",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -4322,7 +4402,7 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -4345,7 +4425,7 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -4368,7 +4448,7 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -4391,7 +4471,7 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -4414,7 +4494,7 @@
    "pub_date": "03.11.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -4437,7 +4517,7 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -4460,7 +4540,7 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -4483,7 +4563,7 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -4533,7 +4613,7 @@
    "pub_date": "2024",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -4556,7 +4636,7 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -4579,7 +4659,7 @@
    "pub_date": "01.12.2026",
    "pub_date_quality": "day",
    "last_period": "2026-09",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -4588,8 +4668,8 @@
    "fetch_status": "current"
   },
   {
-   "id": "52b6f8bc",
-   "unit": "data.gov.il::data.gov.il · תאונות דרכים לפי רשות מוניציפלית (5 שנים עד 09.2026), עודכן במאגר ,",
+   "id": "56363983",
+   "unit": "data.gov.il::data.gov.il · תאונות דרכים לפי רשות מוניציפלית (ינואר 2021 עד ספטמבר 2026, מצטבר), עודכן במאגר ,",
    "family": "api",
    "tier": 2,
    "publisher": "data.gov.il",
@@ -4599,16 +4679,15 @@
    "importance": 2,
    "importance_basis": "family default",
    "cadence": "monthly",
-   "pub_date": "09.2026",
-   "pub_date_quality": "month",
-   "last_period": "2026-09",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
    "last_checked": "09.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://data.gov.il/dataset/accidents_municipal",
-   "label": "data.gov.il · תאונות דרכים לפי רשות מוניציפלית (5 שנים עד 09.2026), עודכן במאגר 07.12.2026, נמשך 09.12.2026",
-   "fetch_status": "current"
+   "label": "data.gov.il · תאונות דרכים לפי רשות מוניציפלית (ינואר 2021 עד ספטמבר 2026, מצטבר), עודכן במאגר 07.12.2026, נמשך 09.12.2026"
   },
   {
    "id": "78608e40",
@@ -4625,7 +4704,7 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -4648,7 +4727,7 @@
    "pub_date": "09.12.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -5097,28 +5176,6 @@
    "label": "ice, גולף Q3 2026 · 16.11.2026"
   },
   {
-   "id": "c6ff6bbd",
-   "unit": "ice::ice, דוחות מליסרון לרבעון השלישי 2026 | פדיון שוכרים ודמי שכירות בקניונים",
-   "family": "press",
-   "tier": 5,
-   "publisher": "ice",
-   "dashboards": [
-    "general-retail.html"
-   ],
-   "importance": 1,
-   "importance_basis": "family default",
-   "cadence": "once",
-   "pub_date": "11.2026",
-   "pub_date_quality": "month",
-   "last_period": "2026-11",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
-   "next_due": "",
-   "status": "closed",
-   "url": "https://www.ice.co.il/realestate/news/article/1138228",
-   "label": "ice, דוחות מליסרון לרבעון השלישי 2026 | פדיון שוכרים ודמי שכירות בקניונים | 9 חודשים 2026 | 11.2026"
-  },
-  {
    "id": "6c9b5374",
    "unit": "ice::ice, דחיית צו ה-$130 · 06.2026",
    "family": "press",
@@ -5491,28 +5548,6 @@
    "status": "closed",
    "url": "https://www.ice.co.il/food/news/article/1136366",
    "label": "ice, קבוצת ניראור: צ'וקה 21 סניפים, 2 חדשים · 04.11.2026"
-  },
-  {
-   "id": "29100c78",
-   "unit": "ice::ice, קבוצת עזריאלי: הרווח זינק, הפדיונות בקניונים ירדו | פדיון בקניונים",
-   "family": "press",
-   "tier": 5,
-   "publisher": "ice",
-   "dashboards": [
-    "general-retail.html"
-   ],
-   "importance": 1,
-   "importance_basis": "family default",
-   "cadence": "once",
-   "pub_date": "11.2026",
-   "pub_date_quality": "month",
-   "last_period": "2026-11",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
-   "next_due": "",
-   "status": "closed",
-   "url": "https://www.ice.co.il/finance/news/article/1139030",
-   "label": "ice, \"קבוצת עזריאלי: הרווח זינק, הפדיונות בקניונים ירדו\" | פדיון בקניונים | Q3 2026 | 11.2026"
   },
   {
    "id": "914b3dc9",
@@ -6419,12 +6454,62 @@
    "pub_date": "13.01.2026",
    "pub_date_quality": "day",
    "last_period": "",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
+   "next_due": "17.12.2026",
+   "status": "stale",
+   "url": "",
+   "label": "אגף הכלכלן הראשי: הכנסות המדינה ממסים, דצמבר 2025 (13.01.2026). PDF, אין API. 🟢",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "stale"
+   },
+   "note": "סבב 17.12.2026: נתוני 11.2026 פורסמו 08.12.2026 (funder.co.il): ~50.2 מיליארד ₪ בנובמבר"
+  },
+  {
+   "id": "7478f7a5",
+   "unit": "אגף השכר באוצר::אגף השכר באוצר, דוח השכר במערכת הבריאות (דרך bizportal) | שכר לפי מקצוע, דרגה, אזור ומגדר; מסלול רופא",
+   "family": "press",
+   "tier": 5,
+   "publisher": "אגף השכר באוצר",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "03.09.2026",
+   "pub_date_quality": "day",
+   "last_period": "2024",
    "last_checked": "",
    "check_kind": "לא נבדק",
-   "next_due": "17.12.2026",
-   "status": "current",
-   "url": "",
-   "label": "אגף הכלכלן הראשי: הכנסות המדינה ממסים, דצמבר 2025 (13.01.2026). PDF, אין API. 🟢"
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.bizportal.co.il/career/news/article/20041181",
+   "label": "אגף השכר באוצר, דוח השכר במערכת הבריאות (דרך Bizportal) | שכר לפי מקצוע, דרגה, אזור ומגדר; מסלול רופא | 2023–2024 | 03.09.2026"
+  },
+  {
+   "id": "c661b482",
+   "unit": "אגף השכר באוצר::אגף השכר באוצר, דוח השכר במערכת הבריאות (דרך ynetnews) | משרות, אחיות, מתמחים, תורנויות לפי התמחות",
+   "family": "press",
+   "tier": 5,
+   "publisher": "אגף השכר באוצר",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "03.09.2026",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.ynetnews.com/health_science/article/rk93wyi00mg",
+   "label": "אגף השכר באוצר, דוח השכר במערכת הבריאות (דרך ynetnews) | משרות, אחיות, מתמחים, תורנויות לפי התמחות | 2024 | 03.09.2026"
   },
   {
    "id": "133b9931",
@@ -6794,7 +6879,7 @@
    "check_kind": "לא נבדק",
    "next_due": "17.12.2026",
    "status": "current",
-   "url": "",
+   "url": "https://www.btl.gov.il/Publications/survey/Documents/pirsumhaverut2025.pdf",
    "label": "ביטוח לאומי, חברות בקופת חולים 2025 | מבוטחים לפי קופה, נתחים, קפיטציה, מעברים | 2015–2025 | 03.2026",
    "kpis": [
     "health.html: מבוטחים בקופות החולים 9.80 מיליון סוף 2025, +1.2% (ביטוח לאומי) 🟢"
@@ -6834,15 +6919,22 @@
    "importance": 2,
    "importance_basis": "family default",
    "cadence": "quarterly",
-   "pub_date": "2025",
+   "pub_date": "05.03.2026",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
    "next_due": "17.04.2027",
-   "status": "needs_date",
+   "status": "current",
    "url": "https://www.bankhapoalim.co.il/sites/default/files/media/DohotKaspiem/ANNUAL-25-Taagidi.pdf",
-   "label": "בנק הפועלים · דוח שנתי 2025, ממשל תאגידי (משרות)"
+   "label": "בנק הפועלים · דוח שנתי 2025, ממשל תאגידי (משרות)",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "current",
+    "pub_date": "05.03.2026"
+   },
+   "note": "סבב 17.12.2026: דוח שנתי 2025 פורסם 05.03.2026 (poenta)"
   },
   {
    "id": "94b9b470",
@@ -6859,7 +6951,7 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -6885,10 +6977,10 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
-   "status": "current",
+   "status": "stale",
    "url": "",
    "label": "בנק ישראל · ממשק SDMX · BR (ריבית), BIR_MRTG_99 (משכנתאות), BFR_99 (אשראי לפי ענף ולפי בנק) · נשלף 02.12.2026",
    "kpis": [
@@ -6897,7 +6989,7 @@
     "realestate.html: אשראי לנדל״ן (L), כל הבנקים 136.5 מיליארד ₪ 🟢 בנק ישראל Q2/2026",
     "realestate.html: חלק מהאשראי העסקי 37.8% 🟢 חישוב · בנק ישראל מדווח על כ-39% בהגדרה מאזנית Q2/2026"
    ],
-   "fetch_status": "current"
+   "fetch_status": "new"
   },
   {
    "id": "d67ae7bb",
@@ -6914,10 +7006,10 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
-   "status": "current",
+   "status": "stale",
    "url": "",
    "label": "בנק ישראל · ממשק SDMX · BR (ריבית), BIR_MRTG_99 (משכנתאות), BFR_99 (אשראי לפי ענף ולפי בנק) · נשלף 02.12.2026",
    "kpis": [
@@ -6926,7 +7018,7 @@
     "realestate.html: אשראי לנדל״ן (L), כל הבנקים 136.5 מיליארד ₪ 🟢 בנק ישראל Q2/2026",
     "realestate.html: חלק מהאשראי העסקי 37.8% 🟢 חישוב · בנק ישראל מדווח על כ-39% בהגדרה מאזנית Q2/2026"
    ],
-   "fetch_status": "current"
+   "fetch_status": "new"
   },
   {
    "id": "9ea88e85",
@@ -6943,7 +7035,7 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -6969,13 +7061,13 @@
    "pub_date": "08.2026",
    "pub_date_quality": "month",
    "last_period": "2026-08",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
-   "status": "current",
+   "status": "stale",
    "url": "https://edge.boi.gov.il/",
    "label": "בנק ישראל API · BOP | יצוא ענפי הייטק, שירותים, נתח מהיצוא | 2015–08.2026 | נמשך 05.12.2026 · API",
-   "fetch_status": "current"
+   "fetch_status": "new"
   },
   {
    "id": "15757dee",
@@ -6993,7 +7085,7 @@
    "pub_date": "2026",
    "pub_date_quality": "year",
    "last_period": "2026",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -7022,7 +7114,7 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -7048,7 +7140,7 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -7078,7 +7170,7 @@
    "pub_date": "04.12.2026",
    "pub_date_quality": "day",
    "last_period": "2026-Q2",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -7107,7 +7199,7 @@
    "pub_date": "2026",
    "pub_date_quality": "year",
    "last_period": "2026",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "stale",
@@ -7136,7 +7228,7 @@
    "pub_date": "04.12.2026",
    "pub_date_quality": "day",
    "last_period": "2026-12",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -7164,7 +7256,7 @@
    "pub_date": "04.12.2026",
    "pub_date_quality": "day",
    "last_period": "2026-12",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -7196,10 +7288,10 @@
    "pub_date": "04.12.2026",
    "pub_date_quality": "day",
    "last_period": "2026-10",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
-   "status": "current",
+   "status": "stale",
    "url": "https://edge.boi.gov.il/",
    "label": "בנק ישראל API · LBM | שכר ומועסקים לפי ענף, אבטלה | 2015–10.2026 | 04.12.2026",
    "kpis": [
@@ -7208,7 +7300,7 @@
     "general-retail.html: עסקה ממוצעת בכרטיס, 2025 ₪216 2.58 מיליארד עסקאות בשנה, כל הענפים (בנק ישראל) 🟢",
     "logistics-imports.html: עוגן כספי: יבוא סחורות ושירותים 2025 ₪543.4 מיליארד חשבונאות לאומית (בנק ישראל). זה ערך הסחורות שעוברות, לא הכנסות הענף 🟢"
    ],
-   "fetch_status": "current"
+   "fetch_status": "new"
   },
   {
    "id": "1d21265c",
@@ -7225,7 +7317,7 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -7251,7 +7343,7 @@
    "pub_date": "10.2026",
    "pub_date_quality": "month",
    "last_period": "2026-10",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -7283,7 +7375,7 @@
    "pub_date": "04.12.2026",
    "pub_date_quality": "day",
    "last_period": "2026-Q3",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -7317,10 +7409,10 @@
    "pub_date": "04.12.2026",
    "pub_date_quality": "day",
    "last_period": "2026-10",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
-   "status": "current",
+   "status": "stale",
    "url": "https://edge.boi.gov.il/",
    "label": "בנק ישראל API · PRI | מדד המחירים לצרכן וסעיפיו, מדד תשומות הבנייה | 2015–10.2026 | 04.12.2026",
    "kpis": [
@@ -7329,7 +7421,7 @@
     "general-retail.html: מסחר: מועסקים ושכר 429 אלף 2025; שכר ₪11,258 = 81% מהממוצע במשק (בנק ישראל) 🟢",
     "general-retail.html: עסקה ממוצעת בכרטיס, 2025 ₪216 2.58 מיליארד עסקאות בשנה, כל הענפים (בנק ישראל) 🟢"
    ],
-   "fetch_status": "current"
+   "fetch_status": "new"
   },
   {
    "id": "4754669e",
@@ -7346,7 +7438,7 @@
    "pub_date": "2026",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "stale",
@@ -7375,7 +7467,7 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -7489,12 +7581,18 @@
    "pub_date": "05.01.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
-   "status": "current",
+   "status": "stale",
    "url": "https://boi.org.il/media/odbnnh0j/%D7%94%D7%97%D7%9C%D7%98%D7%AA-%D7%A8%D7%99%D7%91%D7%99%D7%AA-05012026.pdf",
-   "label": "בנק ישראל · החלטת ריבית 05.01.2026"
+   "label": "בנק ישראל · החלטת ריבית 05.01.2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "stale"
+   },
+   "note": "סבב 17.12.2026: החלטה אחרונה 23.11.2026: ריבית 3.25% ללא שינוי; הבאה 04.01.2027"
   },
   {
    "id": "c2efd913",
@@ -7589,15 +7687,21 @@
    "pub_date": "18.05.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://boi.org.il/media/psgdvces/%D7%A1%D7%A7%D7%99%D7%A8%D7%AA-%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA-%D7%94%D7%91%D7%A0%D7%A7%D7%90%D7%95%D7%AA-%D7%9C%D7%A9%D7%A0%D7%AA-2025-003.pdf",
    "label": "בנק ישראל · מערכת הבנקאות בישראל, סקירה שנתית 2025 (18.05.2026)",
    "kpis": [
     "banks.html: ריבית בנק ישראל 3.25% החלטה 23.11.2026 · 4.5% עד נובמבר 2025 🟢"
-   ]
+   ],
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין פרסום חדש בלוח הפיקוח; סקירת מחצית 2026 טרם פורסמה"
   },
   {
    "id": "3b856bd9",
@@ -7670,8 +7774,8 @@
    "pub_date": "06.07.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "09.12.2026",
-   "check_kind": "מלוח הפרסומים",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "stale",
    "url": "",
@@ -7686,11 +7790,11 @@
     "pub_date": "06.07.2026",
     "pub_date_quality": "day",
     "status": "stale",
-    "last_checked": "09.12.2026",
-    "check_kind": "מלוח הפרסומים",
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
     "next_due": "17.12.2026"
    },
-   "note": "הוחלפה בתחזית אוקטובר 2026 (פורסמה 21.10.2026). התחזית הבאה צפויה ב-01.2027."
+   "note": "סבב 17.12.2026: מהדורה חדשה: תחזית חטיבת המחקר אוקטובר 2026, 21.10.2026 (צמיחה 3.4%/5.1%, אינפלציה 1.5% סוף 2026)"
   },
   {
    "id": "eedbd14e",
@@ -7707,8 +7811,8 @@
    "pub_date": "12.05.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "",
@@ -7718,7 +7822,13 @@
     "realestate.html: אשראי לבינוי (F), כל הבנקים 261.3 מיליארד ₪ 🟢 בנק ישראל · FINREP Q2/2026",
     "realestate.html: אשראי לנדל״ן (L), כל הבנקים 136.5 מיליארד ₪ 🟢 בנק ישראל Q2/2026",
     "realestate.html: חלק מהאשראי העסקי 37.8% 🟢 חישוב · בנק ישראל מדווח על כ-39% בהגדרה מאזנית Q2/2026"
-   ]
+   ],
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין פרסום חדש מאז 12.05.2026"
   },
   {
    "id": "654e89bf",
@@ -7735,12 +7845,18 @@
    "pub_date": "03.2026",
    "pub_date_quality": "month",
    "last_period": "2026-03",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://fs.knesset.gov.il/25/SecondaryLaw/25_scl_rp_12092860.pdf",
-   "label": "בנק ישראל, דין וחשבון 2025 (עותק הכנסת) | השקעה בבנייה +11.6%, ‎−13.8% מהמגמה | 2025 | 03.2026"
+   "label": "בנק ישראל, דין וחשבון 2025 (עותק הכנסת) | השקעה בבנייה +11.6%, ‎−13.8% מהמגמה | 2025 | 03.2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: דוח 2026 צפוי 03–04.2027"
   },
   {
    "id": "dd24f558",
@@ -7757,8 +7873,8 @@
    "pub_date": "23.03.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://boi.org.il/publications/regularpublications/boi-reports/%D7%93%D7%95%D7%97-%D7%91%D7%A0%D7%A7-%D7%99%D7%A9%D7%A8%D7%90%D7%9C-2025-1/",
@@ -7766,7 +7882,13 @@
    "kpis": [
     "government.html: גירעון תקציבי 2025 (משרד האוצר) 4.7% מהתוצר ~₪98.6 מיליארד; 6.8% ב-2024. גירעון הממשלה הרחבה (בנק ישראל): 6.5%, הגדרה אחרת 🟢",
     "government.html: צריכה ציבורית ביטחונית ₪158.0 מיליארד 2025; פי 2.34 מ-2019 (בנק ישראל) 🟢"
-   ]
+   ],
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: דוח 2026 צפוי 03–04.2027"
   },
   {
    "id": "2987c80e",
@@ -7784,12 +7906,18 @@
    "pub_date": "03.2026",
    "pub_date_quality": "month",
    "last_period": "2026-03",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://boi.org.il/media/c4gf00sz/chap-4-2025.pdf",
-   "label": "בנק ישראל, דין וחשבון 2025, פרק ד' | אשראי עסקי לפי ענף | 2025 | 03.2026"
+   "label": "בנק ישראל, דין וחשבון 2025, פרק ד' | אשראי עסקי לפי ענף | 2025 | 03.2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: דוח 2026 צפוי 03–04.2027"
   },
   {
    "id": "b00ee965",
@@ -7806,12 +7934,18 @@
    "pub_date": "03.2026",
    "pub_date_quality": "month",
    "last_period": "2026-03",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://boi.org.il/media/c4gf00sz/chap-4-2025.pdf",
-   "label": "בנק ישראל, דין וחשבון 2025, פרק ד' | אשראי עסקי לפי ענף ולפי מלווה | 2025 | 03.2026"
+   "label": "בנק ישראל, דין וחשבון 2025, פרק ד' | אשראי עסקי לפי ענף ולפי מלווה | 2025 | 03.2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: דוח 2026 צפוי 03–04.2027"
   },
   {
    "id": "4bcd732b",
@@ -7828,12 +7962,18 @@
    "pub_date": "03.2026",
    "pub_date_quality": "month",
    "last_period": "2026-03",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://boi.org.il/media/c4gf00sz/chap-4-2025.pdf",
-   "label": "בנק ישראל, דין וחשבון 2025, פרק ד' | משקל הענף בחוב העסקי | 2025 | 03.2026"
+   "label": "בנק ישראל, דין וחשבון 2025, פרק ד' | משקל הענף בחוב העסקי | 2025 | 03.2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: דוח 2026 צפוי 03–04.2027"
   },
   {
    "id": "b668f963",
@@ -8078,15 +8218,21 @@
    "pub_date": "10.2026",
    "pub_date_quality": "month",
    "last_period": "2026-10",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "",
    "label": "בנק ישראל, סקירת ההתפתחויות בשימוש במזומן (10.2026)",
    "kpis": [
     "payments.html: זרם התשלומים 2025 ₪12.8 טריליון 6 אמצעים, סכום (חישוב) על נתוני בנק ישראל 🟢"
-   ]
+   ],
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין מהדורה חדשה מאז 12.10.2026"
   },
   {
    "id": "e5930f33",
@@ -8103,8 +8249,8 @@
    "pub_date": "10.2026",
    "pub_date_quality": "month",
    "last_period": "2026-10",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://boi.org.il/media/flpbnbte/%D7%A1%D7%A7%D7%99%D7%A8%D7%AA-%D7%94%D7%94%D7%AA%D7%A4%D7%AA%D7%97%D7%95%D7%99%D7%95%D7%AA-%D7%91%D7%A9%D7%99%D7%9E%D7%95%D7%A9-%D7%91%D7%9E%D7%96%D7%95%D7%9E%D7%9F.pdf",
@@ -8112,7 +8258,13 @@
    "kpis": [
     "general-retail.html: מסחר: מועסקים ושכר 429 אלף 2025; שכר ₪11,258 = 81% מהממוצע במשק (בנק ישראל) 🟢",
     "general-retail.html: עסקה ממוצעת בכרטיס, 2025 ₪216 2.58 מיליארד עסקאות בשנה, כל הענפים (בנק ישראל) 🟢"
-   ]
+   ],
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין מהדורה חדשה מאז 12.10.2026"
   },
   {
    "id": "8806131e",
@@ -8180,15 +8332,21 @@
    "pub_date": "22.10.2026",
    "pub_date_quality": "day",
    "last_period": "2026-Q3",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "",
    "label": "בנק ישראל, סקר מגמות באשראי | ביקוש ומרווחים בבינוי ונדל״ן | Q3 2026 | 22.10.2026",
    "kpis": [
     "connected.html: הוצאה בכרטיסים 2025 ₪555.6 מיליארד 16 ענפים, בנק ישראל 🟡"
-   ]
+   ],
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין סקר חדש מאז Q3 2026 (22.10.2026)"
   },
   {
    "id": "20b65b4f",
@@ -8205,12 +8363,18 @@
    "pub_date": "12.05.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://www.boi.org.il/publications/pressreleases/12-05-2026/",
-   "label": "בנק ישראל: התפתחות האשראי בענף הבינוי והנדל\"ן | ליווי, קרקעות, כושר ספיגה | 2025 | 12.05.2026"
+   "label": "בנק ישראל: התפתחות האשראי בענף הבינוי והנדל\"ן | ליווי, קרקעות, כושר ספיגה | 2025 | 12.05.2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין פרסום חדש מאז 12.05.2026"
   },
   {
    "id": "ea5e59a5",
@@ -8908,12 +9072,18 @@
    "pub_date": "06.2025",
    "pub_date_quality": "month",
    "last_period": "2025-06",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://www.btl.gov.il/About/newspapers/Pages/dovrotdohsachar2025.aspx",
-   "label": "הביטוח הלאומי: דיווחי שכר חודשיים, ינואר–יוני 2025 | משרות ושכר בתחבורה ואחסנה | 01–06.2025 | 2025"
+   "label": "הביטוח הלאומי: דיווחי שכר חודשיים, ינואר–יוני 2025 | משרות ושכר בתחבורה ואחסנה | 01–06.2025 | 2025",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין מהדורה חדשה מעבר ל-01–06.2025"
   },
   {
    "id": "6915e52a",
@@ -8930,12 +9100,18 @@
    "pub_date": "06.2025",
    "pub_date_quality": "month",
    "last_period": "2025-06",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://www.btl.gov.il/About/newspapers/Pages/dovrotdohsachar2025.aspx",
-   "label": "הביטוח הלאומי: דיווחי שכר חודשיים, ינואר–יוני 2025 | משרות ושכר לפי ענף | 01–06.2025 | 2025"
+   "label": "הביטוח הלאומי: דיווחי שכר חודשיים, ינואר–יוני 2025 | משרות ושכר לפי ענף | 01–06.2025 | 2025",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין מהדורה חדשה"
   },
   {
    "id": "b2aa39f8",
@@ -8952,12 +9128,18 @@
    "pub_date": "06.2025",
    "pub_date_quality": "month",
    "last_period": "2025-06",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://www.btl.gov.il/About/newspapers/Pages/dovrotdohsachar2025.aspx",
-   "label": "הביטוח הלאומי: דיווחי שכר חודשיים, ינואר–יוני 2025 | משרות, שכר, מעסיקים לפי ענף | 01–06.2025 | 2025"
+   "label": "הביטוח הלאומי: דיווחי שכר חודשיים, ינואר–יוני 2025 | משרות, שכר, מעסיקים לפי ענף | 01–06.2025 | 2025",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין מהדורה חדשה"
   },
   {
    "id": "5b103997",
@@ -8974,12 +9156,18 @@
    "pub_date": "06.2025",
    "pub_date_quality": "month",
    "last_period": "2025-06",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://www.btl.gov.il/About/newspapers/Pages/dovrotdohsachar2025.aspx",
-   "label": "הביטוח הלאומי: דיווחי שכר מחצית 1 2025 | משרות ומעסיקים בענף המסחר | 01–06.2025 | 2025"
+   "label": "הביטוח הלאומי: דיווחי שכר מחצית 1 2025 | משרות ומעסיקים בענף המסחר | 01–06.2025 | 2025",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין מהדורה חדשה"
   },
   {
    "id": "672d9466",
@@ -9046,6 +9234,72 @@
    "status": "current",
    "url": "",
    "label": "הטוטו: דוחות כספיים כפי שפורסמו (ספורט1, אייס, ישראל היום, גלובס) | הכנסות, פרסים, כסף למדינה, פילוח מהמרים | 2023–2025 | 02.2024–01.2026"
+  },
+  {
+   "id": "7903db17",
+   "unit": "הכנסת · מרכז המחקר::הכנסת, odata v4: kns_bill | 12,547 הצעות חוק בכנסות 24–26: סוג, סטטוס, ועדה, תאריך פרסום",
+   "family": "gov",
+   "tier": 2,
+   "publisher": "הכנסת · מרכז המחקר",
+   "dashboards": [
+    "government.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "10.12.2026",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "10.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.12.2026",
+   "status": "current",
+   "url": "https://knesset.gov.il/OdataV4/ParliamentInfo/KNS_Bill",
+   "label": "הכנסת, OData v4: KNS_Bill | 12,547 הצעות חוק בכנסות 24–26: סוג, סטטוס, ועדה, תאריך פרסום | 2021–10.12.2026 | נמשך 10.12.2026"
+  },
+  {
+   "id": "0eaa5a73",
+   "unit": "הכנסת · מרכז המחקר::הכנסת, odata v4: kns_committee | שמות הוועדות",
+   "family": "api",
+   "tier": 2,
+   "publisher": "הכנסת · מרכז המחקר",
+   "dashboards": [
+    "government.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "2026",
+   "last_checked": "10.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.12.2026",
+   "status": "current",
+   "url": "https://knesset.gov.il/OdataV4/ParliamentInfo/KNS_Committee",
+   "label": "הכנסת, OData v4: KNS_Committee | שמות הוועדות | 2021–2026 | נמשך 10.12.2026"
+  },
+  {
+   "id": "d92e4fcf",
+   "unit": "הכנסת · מרכז המחקר::הכנסת, odata v4: kns_status | 82 סטטוסים של הליך החקיקה",
+   "family": "api",
+   "tier": 2,
+   "publisher": "הכנסת · מרכז המחקר",
+   "dashboards": [
+    "government.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "10.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.12.2026",
+   "status": "current",
+   "url": "https://knesset.gov.il/OdataV4/ParliamentInfo/KNS_Status",
+   "label": "הכנסת, OData v4: KNS_Status | 82 סטטוסים של הליך החקיקה | שוטף | נמשך 10.12.2026"
   },
   {
    "id": "493bcb5d",
@@ -9268,6 +9522,100 @@
    "label": "מרכז המחקר של הכנסת · רווחי הבנקים (21.10.2025)"
   },
   {
+   "id": "5f30c241",
+   "unit": "הלמ\"ס::הלמ ס api, דמוגרפיה של עצמאים (16,6) | עסקים עצמאיים חדשים",
+   "family": "api",
+   "tier": 1,
+   "publisher": "הלמ\"ס",
+   "dashboards": [
+    "government.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "2023",
+   "pub_date_quality": "year",
+   "last_period": "2023",
+   "last_checked": "10.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.12.2026",
+   "status": "current",
+   "url": "https://www.cbs.gov.il/he/Pages/%D7%A1%D7%93%D7%A8%D7%95%D7%AA-%D7%A2%D7%99%D7%AA%D7%99%D7%95%D7%AA-%D7%91%D7%90%D7%9E%D7%A6%D7%A2%D7%95%D7%AA-API.aspx",
+   "label": "הלמ\"ס API, דמוגרפיה של עצמאים (16,6) | עסקים עצמאיים חדשים | 2010–2023 | עודכן 27.03.2025, נמשך 10.12.2026"
+  },
+  {
+   "id": "3210817d",
+   "unit": "הלמ\"ס::הלמ ס api, דמוגרפיה של עצמאים (16,6) | עסקים עצמאיים חדשים במסחר",
+   "family": "api",
+   "tier": 1,
+   "publisher": "הלמ\"ס",
+   "dashboards": [
+    "general-retail.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "monthly",
+   "pub_date": "2023",
+   "pub_date_quality": "year",
+   "last_period": "2023",
+   "last_checked": "10.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.12.2026",
+   "status": "current",
+   "url": "https://www.cbs.gov.il/he/Pages/%D7%A1%D7%93%D7%A8%D7%95%D7%AA-%D7%A2%D7%99%D7%AA%D7%99%D7%95%D7%AA-%D7%91%D7%90%D7%9E%D7%A6%D7%A2%D7%95%D7%AA-API.aspx",
+   "label": "הלמ\"ס API, דמוגרפיה של עצמאים (16,6) | עסקים עצמאיים חדשים במסחר | 2010–2023 | עודכן 27.03.2025, נמשך 10.12.2026",
+   "kpis": [
+    "general-retail.html: קטגוריות קמעונאות לצרכן 101 ב-18 משפחות, לפי סל מדד המחירים (הלמ\"ס, 01.2025) 🟢"
+   ]
+  },
+  {
+   "id": "7e07cd0f",
+   "unit": "הלמ\"ס::הלמ ס api, עסקים לפי אזור גיאוגרפי (54,1) | עסקים במסחר לפי מחוז וגודל",
+   "family": "api",
+   "tier": 1,
+   "publisher": "הלמ\"ס",
+   "dashboards": [
+    "general-retail.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "monthly",
+   "pub_date": "2024",
+   "pub_date_quality": "year",
+   "last_period": "2024",
+   "last_checked": "10.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.12.2026",
+   "status": "current",
+   "url": "https://www.cbs.gov.il/he/Pages/%D7%A1%D7%93%D7%A8%D7%95%D7%AA-%D7%A2%D7%99%D7%AA%D7%99%D7%95%D7%AA-%D7%91%D7%90%D7%9E%D7%A6%D7%A2%D7%95%D7%AA-API.aspx",
+   "label": "הלמ\"ס API, עסקים לפי אזור גיאוגרפי (54,1) | עסקים במסחר לפי מחוז וגודל | 2019–2024 | נמשך 10.12.2026",
+   "kpis": [
+    "general-retail.html: קטגוריות קמעונאות לצרכן 101 ב-18 משפחות, לפי סל מדד המחירים (הלמ\"ס, 01.2025) 🟢"
+   ]
+  },
+  {
+   "id": "b3994cb2",
+   "unit": "הלמ\"ס::הלמ ס api, עסקים לפי אזור גיאוגרפי (54,1) | עסקים לפי מחוז, ענף וגודל",
+   "family": "api",
+   "tier": 1,
+   "publisher": "הלמ\"ס",
+   "dashboards": [
+    "government.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "2024",
+   "pub_date_quality": "year",
+   "last_period": "2024",
+   "last_checked": "10.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.12.2026",
+   "status": "current",
+   "url": "https://www.cbs.gov.il/he/Pages/%D7%A1%D7%93%D7%A8%D7%95%D7%AA-%D7%A2%D7%99%D7%AA%D7%99%D7%95%D7%AA-%D7%91%D7%90%D7%9E%D7%A6%D7%A2%D7%95%D7%AA-API.aspx",
+   "label": "הלמ\"ס API, עסקים לפי אזור גיאוגרפי (54,1) | עסקים לפי מחוז, ענף וגודל | 2019–2024 | נמשך 10.12.2026"
+  },
+  {
    "id": "59b8ff37",
    "unit": "הלמ\"ס::הלמ ס · ירחון מחירים, לוח 2.2 · מחירים ממוצעים לפי מחוז, עיר וחדרים · ירחונים 12/2018, 12/2019, 12/2020, 12/2023, 12/2025, 10/2026",
    "family": "gov",
@@ -9304,7 +9652,7 @@
    "pub_date": "02.11.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -9327,13 +9675,13 @@
    "pub_date": "",
    "pub_date_quality": "none",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
-   "status": "current",
+   "status": "stale",
    "url": "",
    "label": "הלמ״ס · ממשק מדדי המחירים (api.cbs.gov.il) · מדדים 40010, 60000–60500, 120010, 120460, 200010, 800010, 240010 · נשלף 02.12.2026",
-   "fetch_status": "current"
+   "fetch_status": "new"
   },
   {
    "id": "d2f4087e",
@@ -9350,8 +9698,8 @@
    "pub_date": "06.2026",
    "pub_date_quality": "month",
    "last_period": "2026-06",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://govil.ai/datasets/%D7%94%D7%AA%D7%97%D7%9C%D7%95%D7%AA-%D7%95%D7%92%D7%9E%D7%A8-%D7%91%D7%A0%D7%99%D7%99%D7%94-construction-starts/",
@@ -9360,7 +9708,13 @@
     "construction.html: גודל השוק: השקעה גולמית בבינוי 2024 ₪220.3 מיליארד מגורים 49.2%, שלא למגורים 31.3%, הנדסה אזרחית 19.5% (הלמ\"ס) 🟢",
     "construction.html: התחלות בנייה 2025 80,010 דירות +14.6%, השיא מאז 1991 (הלמ\"ס, 19.03.2026) 🟢",
     "construction.html: דירות בבנייה פעילה ~208 אלף סוף 2025; 124 אלף ב-2018 (הלמ\"ס) 🟡"
-   ]
+   ],
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין הודעת Q3 2026"
   },
   {
    "id": "4bdb8ec7",
@@ -9402,13 +9756,97 @@
    "pub_date": "2026",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "",
    "label": "הלמ\"ס, API סדרות (apis.cbs.gov.il): פעולות המגזר הממשלתי, שנתי ורבעוני, עד רבעון 2 2026. 🟢",
    "fetch_status": "current"
+  },
+  {
+   "id": "5764d62d",
+   "unit": "הלמ\"ס::הלמ ס, אומדן ראשון 2025 (דרך ynet) | הוצאה לאומית 2025 ומקורות מימון",
+   "family": "press",
+   "tier": 1,
+   "publisher": "הלמ\"ס",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "once",
+   "pub_date": "26.11.2026",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.ynet.co.il/health/article/r1f4tkbk7g",
+   "label": "הלמ\"ס, אומדן ראשון 2025 (דרך ynet) | הוצאה לאומית 2025 ומקורות מימון | 2025 | 26.11.2026",
+   "kpis": [
+    "health.html: גודל השוק: הוצאה לאומית לבריאות 2025 ₪157.2 מיליארד 7.4% תמ\"ג · ציבורי 63.9% · פרטי 34.8% (הלמ\"ס, אומדן ראשון, 26.11.2026) 🟡"
+   ]
+  },
+  {
+   "id": "8f401e41",
+   "unit": "הלמ\"ס::הלמ ס, ההוצאה הלאומית לבריאות 2023 (הודעה לתקשורת) | הוצאה לאומית 2023 ומקורות מימון",
+   "family": "gov",
+   "tier": 1,
+   "publisher": "הלמ\"ס",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "08.2024",
+   "pub_date_quality": "month",
+   "last_period": "2024-08",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.12.2026",
+   "status": "stale",
+   "url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2024/263/08_24_263b.pdf",
+   "label": "הלמ\"ס, ההוצאה הלאומית לבריאות 2023 (הודעה לתקשורת) | הוצאה לאומית 2023 ומקורות מימון | 2023 | 08.2024",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "stale"
+   },
+   "note": "סבב 17.12.2026: נתון 2025 בהודעה 282/2026 (09.09.2026)"
+  },
+  {
+   "id": "c4711eb0",
+   "unit": "הלמ\"ס::הלמ ס, ההוצאה הלאומית לבריאות 2024 (הודעה לתקשורת) | הוצאה לאומית, מקורות מימון, מגזר מבצע",
+   "family": "gov",
+   "tier": 1,
+   "publisher": "הלמ\"ס",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "annual",
+   "pub_date": "08.2025",
+   "pub_date_quality": "month",
+   "last_period": "2025-08",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.12.2026",
+   "status": "stale",
+   "url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2025/360/08_25_360b.pdf",
+   "label": "הלמ\"ס, ההוצאה הלאומית לבריאות 2024 (הודעה לתקשורת) | הוצאה לאומית, מקורות מימון, מגזר מבצע | 2024 | 08.2025",
+   "kpis": [
+    "health.html: גודל השוק: הוצאה לאומית לבריאות 2025 ₪157.2 מיליארד 7.4% תמ\"ג · ציבורי 63.9% · פרטי 34.8% (הלמ\"ס, אומדן ראשון, 26.11.2026) 🟡"
+   ],
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "stale"
+   },
+   "note": "סבב 17.12.2026: נתון 2025 בהודעה 282/2026 (09.09.2026): 156.8 מיליארד ₪, 7.4% תוצר"
   },
   {
    "id": "f2f166a6",
@@ -9425,8 +9863,8 @@
    "pub_date": "19.03.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2026/089/04_26_089b.pdf",
@@ -9435,7 +9873,13 @@
     "construction.html: גודל השוק: השקעה גולמית בבינוי 2024 ₪220.3 מיליארד מגורים 49.2%, שלא למגורים 31.3%, הנדסה אזרחית 19.5% (הלמ\"ס) 🟢",
     "construction.html: התחלות בנייה 2025 80,010 דירות +14.6%, השיא מאז 1991 (הלמ\"ס, 19.03.2026) 🟢",
     "construction.html: דירות בבנייה פעילה ~208 אלף סוף 2025; 124 אלף ב-2018 (הלמ\"ס) 🟡"
-   ]
+   ],
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין הודעת Q3 2026"
   },
   {
    "id": "e0133118",
@@ -9452,15 +9896,21 @@
    "pub_date": "06.01.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "",
    "label": "הלמ\"ס, יציאות ישראלים לחו\"ל, לוח 1, הודעה 007/2026 (06.01.2026)",
    "kpis": [
     "tourism.html: פדיון מלונות התיירות 2025 ₪13.7 מיליארד גודל השוק · הלמ\"ס 🟢 · 2024: ₪13.5 מיליארד"
-   ]
+   ],
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין הודעה חודשית 2026; בעיתונות 721.3 אלף יציאות ב-11.2026 (מעריב 08.12.2026)"
   },
   {
    "id": "80841001",
@@ -9477,15 +9927,21 @@
    "pub_date": "28.10.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
    "next_due": "17.12.2026",
-   "status": "current",
+   "status": "stale",
    "url": "",
    "label": "הלמ\"ס, כניסות מבקרים, לוח 1, הודעה 345/2026 (28.10.2026)",
    "kpis": [
     "tourism.html: פדיון מלונות התיירות 2025 ₪13.7 מיליארד גודל השוק · הלמ\"ס 🟢 · 2024: ₪13.5 מיליארד"
-   ]
+   ],
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "stale"
+   },
+   "note": "סבב 17.12.2026: נתוני 11.2026 דווחו 09.12.2026 (ice.co.il מצטט למ\"ס): 129.7 אלף כניסות; הודעת הלמ\"ס עצמה לא אותרה"
   },
   {
    "id": "f140f3ed",
@@ -9502,15 +9958,21 @@
    "pub_date": "28.01.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "",
    "label": "הלמ\"ס, לינות במלונות תיירות, לוח 1, הודעה 030/2026 (28.01.2026)",
    "kpis": [
     "tourism.html: פדיון מלונות התיירות 2025 ₪13.7 מיליארד גודל השוק · הלמ\"ס 🟢 · 2024: ₪13.5 מיליארד"
-   ]
+   ],
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין הודעה חדשה מאז 339/2026"
   },
   {
    "id": "3972495f",
@@ -9527,15 +9989,21 @@
    "pub_date": "28.10.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "",
    "label": "הלמ\"ס, לינות ינואר–ספטמבר 2026, הודעה 339/2026 (28.10.2026)",
    "kpis": [
     "tourism.html: פדיון מלונות התיירות 2025 ₪13.7 מיליארד גודל השוק · הלמ\"ס 🟢 · 2024: ₪13.5 מיליארד"
-   ]
+   ],
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין הודעה חדשה מאז 339/2026 (28.10.2026)"
   },
   {
    "id": "9d2a94a2",
@@ -9577,12 +10045,18 @@
    "pub_date": "13.10.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "",
-   "label": "הלמ\"ס, סקר הוצאות משק הבית 2024 | הרכב ההוצאה: דיור 25.0%, תחבורה ותקשורת 18.4%, מזון 17.9% | 2024 | 13.10.2026"
+   "label": "הלמ\"ס, סקר הוצאות משק הבית 2024 | הרכב ההוצאה: דיור 25.0%, תחבורה ותקשורת 18.4%, מזון 17.9% | 2024 | 13.10.2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אומת: הודעה 315/2026, 13.10.2026"
   },
   {
    "id": "4f0c94bc",
@@ -9649,8 +10123,8 @@
    "pub_date": "04.2026",
    "pub_date_quality": "month",
    "last_period": "2026-02",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2026/118/29_26_118b.pdf",
@@ -9658,7 +10132,13 @@
    "kpis": [
     "general-retail.html: צמיחה ריאלית ברשתות, I–VIII 2026 +7.1% פדיון רשתות השיווק, מחירים קבועים, בלי דלק (הלמ\"ס, 10.11.2026) 🟢",
     "general-retail.html: קטגוריות קמעונאות לצרכן 101 ב-18 משפחות, לפי סל מדד המחירים (הלמ\"ס, 01.2025) 🟢"
-   ]
+   ],
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין הודעה חדשה מאז 352/2026"
   },
   {
    "id": "c97a9962",
@@ -9675,8 +10155,8 @@
    "pub_date": "10.11.2026",
    "pub_date_quality": "day",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
    "url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2026/352/29_26_352b.pdf",
@@ -9684,7 +10164,35 @@
    "kpis": [
     "general-retail.html: צמיחה ריאלית ברשתות, I–VIII 2026 +7.1% פדיון רשתות השיווק, מחירים קבועים, בלי דלק (הלמ\"ס, 10.11.2026) 🟢",
     "general-retail.html: קטגוריות קמעונאות לצרכן 101 ב-18 משפחות, לפי סל מדד המחירים (הלמ\"ס, 01.2025) 🟢"
-   ]
+   ],
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין הודעה חדשה מאז 352/2026 (10.11.2026)"
+  },
+  {
+   "id": "c03c52fa",
+   "unit": "הלמ\"ס::הלמ ס, רשימת יישובים (data.gov.il) | שיוך יישוב לנפה ולמחוז",
+   "family": "api",
+   "tier": 1,
+   "publisher": "הלמ\"ס",
+   "dashboards": [
+    "government.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "10.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.12.2026",
+   "status": "current",
+   "url": "https://data.gov.il/dataset/citiesandsettelments",
+   "label": "הלמ\"ס, רשימת יישובים (data.gov.il) | שיוך יישוב לנפה ולמחוז | 2026 | נמשך 10.12.2026"
   },
   {
    "id": "25afb2f8",
@@ -10075,12 +10583,18 @@
    "pub_date": "2025",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מול המקור",
    "next_due": "17.04.2027",
-   "status": "needs_date",
+   "status": "current",
    "url": "https://www.idi.org.il/haredi/2025/?chapter=62169",
-   "label": "המכון הישראלי לדמוקרטיה — שנתון החברה החרדית 2025, חינוך"
+   "label": "המכון הישראלי לדמוקרטיה — שנתון החברה החרדית 2025, חינוך",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מול המקור",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: אין שנתון 2026; האחרון 2025"
   },
   {
    "id": "6e83c1fe",
@@ -10571,16 +11085,21 @@
    "pub_date": "2026",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
    "next_due": "17.04.2027",
-   "status": "needs_date",
+   "status": "current",
    "url": "https://ir.victory.co.il/en/investors/",
    "label": "ויקטורי, אתר המשקיעים (67 סניפים) · 2026",
    "kpis": [
     "food.html: מתוך הכנסות הרשתות שפרסמו12.4%שופרסל, רמי לוי, ויקטורי, טיב טעם"
    ],
-   "note": "אתר משקיעים חי בלי תאריך. נדרש: להחליף בדוח רבעוני Q3 2026 של ויקטורי (מאיה)."
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: דוח Q3 2026 דווח 26.11.2026 (ice.co.il); 69 סניפים; לא אומת במאיה"
   },
   {
    "id": "4f8c3b79",
@@ -11777,6 +12296,28 @@
    "label": "לאומי · הודעה לעיתונות Q3 2026"
   },
   {
+   "id": "dfc3fb7c",
+   "unit": "מאוחדת::מאוחדת, דוח שנתי 2025 | הכנסות שב ן",
+   "family": "company",
+   "tier": 3,
+   "publisher": "מאוחדת",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "quarterly",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "17.04.2027",
+   "status": "needs_date",
+   "url": "https://www.gov.il/BlobFolder/reports/mehuchedet-2025/he/files_publications_units_shaban_mehuchedet-2025.pdf",
+   "label": "מאוחדת, דוח שנתי 2025 | הכנסות שב\"ן | 2025 | 2026"
+  },
+  {
    "id": "50933c8f",
    "unit": "מאיה::מאיה · קרסו מוטורס: שינויי שם לפריסבי מימון ולפריסבי ביטוח, 2026",
    "family": "company",
@@ -11791,12 +12332,18 @@
    "pub_date": "2026",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "09.12.2026",
-   "check_kind": "מול המקור",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
    "next_due": "17.04.2027",
-   "status": "needs_date",
+   "status": "current",
    "url": "https://mayafiles.tase.co.il/rpdf/1732001-1733000/P1732694-00.pdf",
-   "label": "מאיה · קרסו מוטורס: שינויי שם לפריסבי מימון ולפריסבי ביטוח, 2026"
+   "label": "מאיה · קרסו מוטורס: שינויי שם לפריסבי מימון ולפריסבי ביטוח, 2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: דוח Q3 2026 דווח 30.11.2026 (ice.co.il); לא אומת במאיה"
   },
   {
    "id": "7f6ff2af",
@@ -11988,6 +12535,28 @@
    "status": "current",
    "url": "https://meitar.com/wp-content/uploads/2025/10/Significant-Changes-in-the-Taxation-of-the-Israeli-High-Tech-Sector-HEB.pdf",
    "label": "מיתר: שינויים במיסוי ההייטק (חוזר 8/2025) | ייחוס הכנסות למרכזי מו\"פ | 2025 | 10.2025"
+  },
+  {
+   "id": "4988937c",
+   "unit": "מכבי שירותי בריאות::מכבי שירותי בריאות, דוח כספי שנתי 2025 | שב ן, קניות מאסותא, תוצאות אסותא, אסותא אשדוד",
+   "family": "company",
+   "tier": 3,
+   "publisher": "מכבי שירותי בריאות",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "quarterly",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "2025",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "17.04.2027",
+   "status": "needs_date",
+   "url": "https://www.gov.il/BlobFolder/reports/macabi-2025/he/files_publications_units_shaban_macabi-2025.pdf",
+   "label": "מכבי שירותי בריאות, דוח כספי שנתי 2025 | שב\"ן, קניות מאסותא, תוצאות אסותא, אסותא אשדוד | 2023–2025 | 2026"
   },
   {
    "id": "6b2f7c63",
@@ -12754,26 +13323,254 @@
    ]
   },
   {
-   "id": "c00b8904",
-   "unit": "משרד הבריאות::משרד הבריאות, פעילות קופות החולים 2025 (דרך ice, וואלה) | גירעונות ותמיכות",
+   "id": "1db1f0fa",
+   "unit": "משרד הבריאות::משרד הבריאות, אחיות ל-1,000 נפש (דרך ice) | 7.05 אחיות ל-1,000, סטודנטים לסיעוד",
    "family": "press",
    "tier": 5,
    "publisher": "משרד הבריאות",
    "dashboards": [
     "health.html"
    ],
-   "importance": 1,
-   "importance_basis": "family default",
+   "importance": 3,
+   "importance_basis": "KPI",
    "cadence": "once",
+   "pub_date": "11.2025",
+   "pub_date_quality": "month",
+   "last_period": "2025-11",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.ice.co.il/health/news/article/1091383",
+   "label": "משרד הבריאות, אחיות ל-1,000 נפש (דרך ice) | 7.05 אחיות ל-1,000, סטודנטים לסיעוד | 2025 | 11.2025",
+   "kpis": [
+    "health.html: מיטות אשפוז כלליות 17,623 1.78 ל-1,000 נפש, סוף 2025 (משרד הבריאות) 🟡"
+   ]
+  },
+  {
+   "id": "9de5c0ff",
+   "unit": "משרד הבריאות::משרד הבריאות, דוח הזיהומים 2025 (דרך הידברות) | זיהומים נרכשים ואלח דם",
+   "family": "press",
+   "tier": 5,
+   "publisher": "משרד הבריאות",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "once",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.hidabroot.org/article/1224476",
+   "label": "משרד הבריאות, דוח הזיהומים 2025 (דרך הידברות) | זיהומים נרכשים ואלח דם | 2025 | 2026",
+   "kpis": [
+    "health.html: מיטות אשפוז כלליות 17,623 1.78 ל-1,000 נפש, סוף 2025 (משרד הבריאות) 🟡"
+   ]
+  },
+  {
+   "id": "1b21a8ef",
+   "unit": "משרד הבריאות::משרד הבריאות, דוח הקופות 2025 (דרך הון, כותרת) | הכנסות שב ן ₪8.1 מיליארד",
+   "family": "press",
+   "tier": 5,
+   "publisher": "משרד הבריאות",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "once",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.hon.co.il/?p=282509",
+   "label": "משרד הבריאות, דוח הקופות 2025 (דרך הון, כותרת) | הכנסות שב\"ן ₪8.1 מיליארד | 2025 | 2026",
+   "kpis": [
+    "health.html: מיטות אשפוז כלליות 17,623 1.78 ל-1,000 נפש, סוף 2025 (משרד הבריאות) 🟡"
+   ]
+  },
+  {
+   "id": "ade4deef",
+   "unit": "משרד הבריאות::משרד הבריאות, הרופאים החדשים 2024 (דרך וואלה) | רישיונות חדשים, מתחילי לימודים",
+   "family": "press",
+   "tier": 5,
+   "publisher": "משרד הבריאות",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "once",
+   "pub_date": "2025",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://news.walla.co.il/item/3751387",
+   "label": "משרד הבריאות, הרופאים החדשים 2024 (דרך וואלה) | רישיונות חדשים, מתחילי לימודים | 2024 | 2025",
+   "kpis": [
+    "health.html: מיטות אשפוז כלליות 17,623 1.78 ל-1,000 נפש, סוף 2025 (משרד הבריאות) 🟡"
+   ]
+  },
+  {
+   "id": "bfe22900",
+   "unit": "משרד הבריאות::משרד הבריאות, זמני המתנה ל-mri 2025 (דרך כאן) | חציון וממוצע המתנה, מספר בדיקות",
+   "family": "press",
+   "tier": 5,
+   "publisher": "משרד הבריאות",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "once",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.kan.org.il/content/kan-news/local/1076038/",
+   "label": "משרד הבריאות, זמני המתנה ל-MRI 2025 (דרך כאן) | חציון וממוצע המתנה, מספר בדיקות | 2025 | 2026",
+   "kpis": [
+    "health.html: מיטות אשפוז כלליות 17,623 1.78 ל-1,000 נפש, סוף 2025 (משרד הבריאות) 🟡"
+   ]
+  },
+  {
+   "id": "6480d0fd",
+   "unit": "משרד הבריאות::משרד הבריאות, יעדי כוח אדם ברפואה (דרך israel national news) | מתחילי לימודי רפואה 2020–2025, יעד 2030",
+   "family": "gov",
+   "tier": 2,
+   "publisher": "משרד הבריאות",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "annual",
    "pub_date": "2026",
    "pub_date_quality": "year",
    "last_period": "2025",
    "last_checked": "",
    "check_kind": "לא נבדק",
+   "next_due": "17.12.2026",
+   "status": "needs_date",
+   "url": "https://www.israelnationalnews.com/news/434666",
+   "label": "משרד הבריאות, יעדי כוח אדם ברפואה (דרך Israel National News) | מתחילי לימודי רפואה 2020–2025, יעד 2030 | 2025 | 2026",
+   "kpis": [
+    "health.html: מיטות אשפוז כלליות 17,623 1.78 ל-1,000 נפש, סוף 2025 (משרד הבריאות) 🟡"
+   ]
+  },
+  {
+   "id": "665a92d5",
+   "unit": "משרד הבריאות::משרד הבריאות, מבט עומק: ביטוח ניתוחים בישראל | חפיפת רשימות המנתחים בשב ן ובביטוח המסחרי",
+   "family": "gov",
+   "tier": 2,
+   "publisher": "משרד הבריאות",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "annual",
+   "pub_date": "01.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-01",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "17.12.2026",
+   "status": "current",
+   "url": "https://www.gov.il/BlobFolder/reports/insurances-surgeons-2025/he/files_publications_digital_health_insurances-surgeons-2025.pdf",
+   "label": "משרד הבריאות, מבט עומק: ביטוח ניתוחים בישראל | חפיפת רשימות המנתחים בשב\"ן ובביטוח המסחרי | 2025 | 01.2026",
+   "kpis": [
+    "health.html: מיטות אשפוז כלליות 17,623 1.78 ל-1,000 נפש, סוף 2025 (משרד הבריאות) 🟡"
+   ]
+  },
+  {
+   "id": "52b1bead",
+   "unit": "משרד הבריאות::משרד הבריאות, מיטות אשפוז ועמדות ברישוי, דצמבר 2025 | מיטות לפי סוג, בעלות, מחוז ובית חולים",
+   "family": "gov",
+   "tier": 2,
+   "publisher": "משרד הבריאות",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "annual",
+   "pub_date": "05.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-05",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "17.12.2026",
+   "status": "current",
+   "url": "https://www.gov.il/BlobFolder/reports/licensed-inpatient-hospital-beds-dec-2025/he/files_publications_units_info_beds2025_dec2025.pdf",
+   "label": "משרד הבריאות, מיטות אשפוז ועמדות ברישוי, דצמבר 2025 | מיטות לפי סוג, בעלות, מחוז ובית חולים | 2015–2025 | 05.2026",
+   "kpis": [
+    "health.html: מיטות אשפוז כלליות 17,623 1.78 ל-1,000 נפש, סוף 2025 (משרד הבריאות) 🟡"
+   ]
+  },
+  {
+   "id": "14594dd6",
+   "unit": "משרד הבריאות::משרד הבריאות, פעילות קופות החולים 2025 (דרך ice) | גירעונות ותמיכות",
+   "family": "press",
+   "tier": 5,
+   "publisher": "משרד הבריאות",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "once",
+   "pub_date": "13.10.2026",
+   "pub_date_quality": "day",
+   "last_period": "2025",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
    "next_due": "",
    "status": "closed",
-   "url": "",
-   "label": "משרד הבריאות, פעילות קופות החולים 2025 (דרך ice, וואלה) | גירעונות ותמיכות | 2024–2025 | 2026"
+   "url": "https://www.ice.co.il/finance/news/article/1133371",
+   "label": "משרד הבריאות, פעילות קופות החולים 2025 (דרך ice) | גירעונות ותמיכות | 2024–2025 | 13.10.2026",
+   "kpis": [
+    "health.html: מיטות אשפוז כלליות 17,623 1.78 ל-1,000 נפש, סוף 2025 (משרד הבריאות) 🟡"
+   ]
+  },
+  {
+   "id": "6493394e",
+   "unit": "משרד הבריאות::משרד הבריאות: מחירון, ניתוחים בשב ן ובביטוח מסחרי (דרך bizportal) | מחירי טיפולים, מספר ניתוחים פרטיים, חפיפת מנתחים",
+   "family": "press",
+   "tier": 5,
+   "publisher": "משרד הבריאות",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "once",
+   "pub_date": "11.09.2026",
+   "pub_date_quality": "day",
+   "last_period": "2025",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.bizportal.co.il/guides/news/article/20041906",
+   "label": "משרד הבריאות: מחירון, ניתוחים בשב\"ן ובביטוח מסחרי (דרך Bizportal) | מחירי טיפולים, מספר ניתוחים פרטיים, חפיפת מנתחים | 2018–2025 | 11.09.2026",
+   "kpis": [
+    "health.html: מיטות אשפוז כלליות 17,623 1.78 ל-1,000 נפש, סוף 2025 (משרד הבריאות) 🟡"
+   ]
   },
   {
    "id": "a03d2eb5",
@@ -13362,12 +14159,18 @@
    "pub_date": "2026",
    "pub_date_quality": "year",
    "last_period": "2025",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
    "next_due": "17.12.2026",
-   "status": "needs_date",
+   "status": "current",
    "url": "https://innovationisrael.org.il/report/state-of-high-tech-2026-macro/",
-   "label": "רשות החדשנות, מצב ההייטק 2026: מאקרו | תוצר החומרה ב-2025 | 2025 | 2026"
+   "label": "רשות החדשנות, מצב ההייטק 2026: מאקרו | תוצר החומרה ב-2025 | 2025 | 2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: PDF בתיקיית 05.2026; תאריך מדויק לא אומת"
   },
   {
    "id": "9930dd1e",
@@ -13498,12 +14301,18 @@
    "pub_date": "2025",
    "pub_date_quality": "year",
    "last_period": "2025",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
    "next_due": "17.12.2026",
-   "status": "needs_date",
+   "status": "current",
    "url": "",
-   "label": "רשות שדות התעופה, סיכומי שנה 2019–2025 דרך IAS ומעריב"
+   "label": "רשות שדות התעופה, סיכומי שנה 2019–2025 דרך IAS ומעריב",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "current"
+   },
+   "note": "סבב 17.12.2026: נתב\"ג 2025: 19,160,160 נוסעים (דוח שנתי רש\"ת, ללא תאריך)"
   },
   {
    "id": "f2a26c9c",
@@ -13542,7 +14351,7 @@
    "pub_date": "10.2026",
    "pub_date_quality": "month",
    "last_period": "2026-10",
-   "last_checked": "09.12.2026",
+   "last_checked": "17.12.2026",
    "check_kind": "מול המקור",
    "next_due": "17.12.2026",
    "status": "current",
@@ -13562,15 +14371,22 @@
    "importance": 2,
    "importance_basis": "family default",
    "cadence": "annual",
-   "pub_date": "2026",
+   "pub_date": "08.09.2026",
    "pub_date_quality": "year",
    "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
    "next_due": "17.12.2026",
-   "status": "needs_date",
+   "status": "current",
    "url": "https://www.gov.il/he/departments/publications/reports/",
-   "label": "רשות שוק ההון · דוח הממונה על שוק ההון לשנת 2025 (פרקים 3, 5, 6), 2026"
+   "label": "רשות שוק ההון · דוח הממונה על שוק ההון לשנת 2025 (פרקים 3, 5, 6), 2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "current",
+    "pub_date": "08.09.2026"
+   },
+   "note": "סבב 17.12.2026: פורסם 08.09.2026 (funder.co.il)"
   },
   {
    "id": "6574bbb5",
@@ -13593,6 +14409,79 @@
    "status": "closed",
    "url": "",
    "label": "רשות שוק ההון, דוח הממונה (דרך FUNDER) | אשראי חוץ-בנקאי ₪84 מיליארד, חשיפה לנדל״ן ~₪40 מיליארד | סוף 2025 | 01.09.2026"
+  },
+  {
+   "id": "0571e968",
+   "unit": "רשות שוק ההון::רשות שוק ההון, דוח הממונה 2025, פרק 5 | פרמיות ותביעות בביטוח בריאות",
+   "family": "gov",
+   "tier": 2,
+   "publisher": "רשות שוק ההון",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "08.09.2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "17.12.2026",
+   "check_kind": "מלוח הפרסומים",
+   "next_due": "17.12.2026",
+   "status": "current",
+   "url": "https://www.gov.il/BlobFolder/reports/tender-0102/he/Commissioner%20Report%202025%20chapter%205_Digital%20-%20%D7%9E%D7%95%D7%A0%D7%92%D7%A9%20%D7%A1%D7%95%D7%A4%D7%99.pdf",
+   "label": "רשות שוק ההון, דוח הממונה 2025, פרק 5 | פרמיות ותביעות בביטוח בריאות | 2025 | 2026",
+   "manual": {
+    "last_checked": "17.12.2026",
+    "check_kind": "מלוח הפרסומים",
+    "status": "current",
+    "pub_date": "08.09.2026"
+   },
+   "note": "סבב 17.12.2026: פורסם 08.09.2026 (funder.co.il)"
+  },
+  {
+   "id": "1b1827b8",
+   "unit": "רשם החברות::רשם החברות, מאגר חברות (data.gov.il) | חברות חדשות ושרידות לפי שם",
+   "family": "api",
+   "tier": 2,
+   "publisher": "רשם החברות",
+   "dashboards": [
+    "general-retail.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "09.12.2026",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "10.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.12.2026",
+   "status": "current",
+   "url": "https://data.gov.il/dataset/ica_companies",
+   "label": "רשם החברות, מאגר חברות (data.gov.il) | חברות חדשות ושרידות לפי שם | 2015–09.12.2026 | עודכן 10.12.2026, נמשך 10.12.2026"
+  },
+  {
+   "id": "331142f3",
+   "unit": "רשם החברות::רשם החברות, מאגר חברות (data.gov.il) | תאריך התאגדות, סטטוס, תת-סטטוס, יישוב של 730,812 חברות ישראליות",
+   "family": "api",
+   "tier": 2,
+   "publisher": "רשם החברות",
+   "dashboards": [
+    "government.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "09.12.2026",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "10.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.12.2026",
+   "status": "current",
+   "url": "https://data.gov.il/dataset/ica_companies",
+   "label": "רשם החברות, מאגר חברות (data.gov.il) | תאריך התאגדות, סטטוס, תת-סטטוס, יישוב של 730,812 חברות ישראליות | 1936–09.12.2026 | עודכן 10.12.2026, נמשך 10.12.2026"
   },
   {
    "id": "476bb582",
@@ -13659,6 +14548,28 @@
    "status": "closed",
    "url": "https://www.sherutplus.com/",
    "label": "שירות פלוס, פריסה ארצית לפי אזור: קרפור 138 (18.09.2026), טיב טעם 42 (10.06.2026) · 09.2026"
+  },
+  {
+   "id": "e5ff1de8",
+   "unit": "שירותי בריאות כללית::שירותי בריאות כללית, דוח שנתי 2025 | שב ן, מדילנד ומרכז רפואי הרצליה",
+   "family": "company",
+   "tier": 3,
+   "publisher": "שירותי בריאות כללית",
+   "dashboards": [
+    "health.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "quarterly",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "2025",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "17.04.2027",
+   "status": "needs_date",
+   "url": "https://www.gov.il/BlobFolder/reports/clalit-2025/he/files_publications_units_shaban_clalit-2025.pdf",
+   "label": "שירותי בריאות כללית, דוח שנתי 2025 | שב\"ן, מדילנד ומרכז רפואי הרצליה | 2023–2025 | 2026"
   }
  ]
 }
