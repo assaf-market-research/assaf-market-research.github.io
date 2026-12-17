@@ -1,18 +1,23 @@
 """Plan B, phase 2: rebuild every engine page from the repo alone.
-page = gen/shells/<id>.html (frozen core v1 shell) + body from gen/build_gen.py + G from gen/<id>.json.
+page = core/engine-shell.v1.html + gen/shells/<id>.patch.json + body from gen/build_gen.py + G from gen/<id>.json.
 Pages whose body still needs an engine feature (gen/shells/<id>.frozen-body.html) keep that body until phase 5.
 Usage: python3 scripts/planb/assemble.py OUT_DIR [--check]   (--check: compare each page with the live file in the repo root, exit 1 on any difference)"""
 import json, os, re, subprocess, sys, glob
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 out_dir = os.path.abspath(sys.argv[1]); check = '--check' in sys.argv; os.makedirs(out_dir, exist_ok=True)
 dec = json.JSONDecoder(); bad = []; n = 0
+sys.path.insert(0, os.path.dirname(__file__)); import shells as SH
+RT = SH.TOK.split(open(os.path.join(ROOT, 'core', 'engine-shell.v1.html'), encoding='utf8').read())
+def shell_for(gid, cfg):
+    toks = list(RT)
+    for i1, i2, rep in reversed(json.load(open(os.path.join(ROOT, 'gen', 'shells', gid + '.patch.json'), encoding='utf8'))['ops']): toks[i1:i2] = rep
+    return SH.denorm(''.join(toks), cfg)
 def split(s):
     gi = s.find('G={"id"') + 2; _, end = dec.raw_decode(s[gi:]); i = s.find('<h1>'); j = s.rfind('<script', 0, gi)
     return s[i:j], s[gi:gi + end]
-for sh in sorted(glob.glob(os.path.join(ROOT, 'gen', 'shells', '*.html'))):
-    if sh.endswith('.frozen-body.html'): continue
-    gid = os.path.basename(sh)[:-5]; shell = open(sh, encoding='utf8').read()
-    cfg = json.load(open(os.path.join(ROOT, 'gen', gid + '.json'), encoding='utf8')); f = cfg['file']
+for pf in sorted(glob.glob(os.path.join(ROOT, 'gen', 'shells', '*.patch.json'))):
+    gid = os.path.basename(pf)[:-11]; sh = pf[:-11] + '.html'
+    cfg = json.load(open(os.path.join(ROOT, 'gen', gid + '.json'), encoding='utf8')); f = cfg['file']; shell = shell_for(gid, cfg)
     tmp = os.path.join(out_dir, '_tmp'); os.makedirs(tmp, exist_ok=True)
     r = subprocess.run([sys.executable, os.path.join(ROOT, 'gen', 'build_gen.py'), gid, tmp], capture_output=True, text=True)
     if r.returncode: bad.append((f, 'build failed: ' + r.stderr[-200:])); continue
