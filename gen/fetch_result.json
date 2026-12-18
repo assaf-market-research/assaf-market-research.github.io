@@ -1,11 +1,11 @@
 {
- "ran_at": "2026-12-17T08:42:20.747Z",
+ "ran_at": "2026-12-17T11:34:39.444Z",
  "runtime": "node",
  "results": [
   {
    "id": "boi_ps_tax_m",
    "ok": true,
-   "ms": 1111,
+   "ms": 917,
    "last_period": "2026-11",
    "n_series": 2,
    "values": {
@@ -23,7 +23,7 @@
   {
    "id": "boi_ps_q",
    "ok": true,
-   "ms": 704,
+   "ms": 186,
    "last_period": "2026-Q3",
    "n_series": 21,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PS/1.0?lastNObservations=1&format=csv"
@@ -31,7 +31,7 @@
   {
    "id": "boi_na",
    "ok": true,
-   "ms": 888,
+   "ms": 415,
    "last_period": "2026-Q3",
    "n_series": 351,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0?lastNObservations=1&format=csv"
@@ -39,7 +39,7 @@
   {
    "id": "boi_debt_agg",
    "ok": true,
-   "ms": 718,
+   "ms": 224,
    "last_period": "2026-Q2",
    "n_series": 248,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/DEBT_AGG/1.0?lastNObservations=1&format=csv"
@@ -47,7 +47,7 @@
   {
    "id": "boi_pri_cpi",
    "ok": true,
-   "ms": 1226,
+   "ms": 1299,
    "last_period": "2026-11",
    "n_series": 1423,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0?lastNObservations=1&format=csv"
@@ -55,7 +55,7 @@
   {
    "id": "boi_lbm",
    "ok": true,
-   "ms": 903,
+   "ms": 403,
    "last_period": "2026-11",
    "n_series": 348,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0?lastNObservations=1&format=csv"
@@ -63,7 +63,7 @@
   {
    "id": "boi_insinv",
    "ok": true,
-   "ms": 703,
+   "ms": 216,
    "last_period": "2026-12",
    "n_series": 44,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/INSINV/1.0?lastNObservations=1&format=csv"
@@ -71,7 +71,7 @@
   {
    "id": "boi_exr",
    "ok": true,
-   "ms": 685,
+   "ms": 202,
    "last_period": "2026-12-16",
    "n_series": 30,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0?lastNObservations=1&format=csv"
@@ -79,7 +79,7 @@
   {
    "id": "boi_mf",
    "ok": true,
-   "ms": 692,
+   "ms": 208,
    "last_period": "2026-10",
    "n_series": 125,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/MF/1.0?lastNObservations=1&format=csv"
@@ -87,7 +87,7 @@
   {
    "id": "boi_br",
    "ok": true,
-   "ms": 697,
+   "ms": 201,
    "last_period": "2026-12-17",
    "n_series": 5,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BR/1.0?lastNObservations=1&format=csv"
@@ -95,7 +95,7 @@
   {
    "id": "boi_bop",
    "ok": true,
-   "ms": 697,
+   "ms": 1364,
    "last_period": "2026-09",
    "n_series": 26,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BOP/1.0?lastNObservations=1&format=csv"
@@ -103,7 +103,7 @@
   {
    "id": "boi_payments",
    "ok": true,
-   "ms": 694,
+   "ms": 199,
    "last_period": "2026-11",
    "n_series": 12,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ZAHAV/1.0?lastNObservations=1&format=csv"
@@ -111,7 +111,7 @@
   {
    "id": "boi_masav",
    "ok": true,
-   "ms": 697,
+   "ms": 209,
    "last_period": "2026-11",
    "n_series": 12,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/MASAV/1.0?lastNObservations=1&format=csv"
@@ -119,7 +119,7 @@
   {
    "id": "boi_cheques",
    "ok": true,
-   "ms": 697,
+   "ms": 199,
    "last_period": "2026-11",
    "n_series": 4,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/CHEQUES/1.0?lastNObservations=1&format=csv"
@@ -127,7 +127,7 @@
   {
    "id": "boi_cards",
    "ok": true,
-   "ms": 712,
+   "ms": 396,
    "last_period": "2026-11",
    "n_series": 6,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/CARDS/1.0?lastNObservations=1&format=csv"
@@ -135,7 +135,7 @@
   {
    "id": "boi_atm",
    "ok": true,
-   "ms": 702,
+   "ms": 201,
    "last_period": "2026-11",
    "n_series": 2,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ATM/1.0?lastNObservations=1&format=csv"
@@ -143,7 +143,7 @@
   {
    "id": "boi_bkn",
    "ok": true,
-   "ms": 708,
+   "ms": 201,
    "last_period": "2026-11",
    "n_series": 27,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BKN/1.0?lastNObservations=1&format=csv"
@@ -151,7 +151,7 @@
   {
    "id": "boi_mortgage_rates",
    "ok": true,
-   "ms": 696,
+   "ms": 193,
    "last_period": "2026-11",
    "n_series": 113,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BIR_MRTG_99/1.0?lastNObservations=1&format=csv"
@@ -159,7 +159,7 @@
   {
    "id": "boi_credit_by_industry",
    "ok": true,
-   "ms": 1094,
+   "ms": 736,
    "last_period": "2026-Q2",
    "n_series": 1402,
    "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BFR_99/1.0?lastNObservations=1&format=csv"
@@ -167,7 +167,7 @@
   {
    "id": "boi_econ_ind_retail",
    "ok": true,
-   "ms": 718,
+   "ms": 210,
    "last_period": "2026-05",
    "n_series": 2,
    "values": {
@@ -185,7 +185,7 @@
   {
    "id": "cbs_price",
    "ok": true,
-   "ms": 4652,
+   "ms": 3369,
    "last_period": "2026-11",
    "n_series": 6,
    "values": {
@@ -219,7 +219,7 @@
   {
    "id": "cbs_gov_ops",
    "ok": true,
-   "ms": 1216,
+   "ms": 1636,
    "last_period": "2026-Q2",
    "source_updated": "2026-10-22",
    "n_series": 3,
@@ -245,25 +245,25 @@
   {
    "id": "cbs_construction",
    "ok": true,
-   "ms": 1096,
-   "last_period": "2026-Q2",
-   "source_updated": "2026-09-10",
+   "ms": 1328,
+   "last_period": "2026-Q3",
+   "source_updated": "2026-12-09",
    "n_series": 3,
    "values": {
     "552070": {
-     "period": "2026-Q2",
-     "value": 3009,
-     "updated": "2026-09-10"
+     "period": "2026-Q3",
+     "value": 4418,
+     "updated": "2026-12-09"
     },
     "552073": {
-     "period": "2026-Q2",
-     "value": 4186,
-     "updated": "2026-09-10"
+     "period": "2026-Q3",
+     "value": 4691,
+     "updated": "2026-12-09"
     },
     "553828": {
-     "period": "2026-Q2",
-     "value": 4363,
-     "updated": "2026-09-10"
+     "period": "2026-Q3",
+     "value": 5051,
+     "updated": "2026-12-09"
     }
    },
    "url": "https://apis.cbs.gov.il/series/data/list?id=552073,552070,553828&format=json&download=false&last=1"
@@ -271,7 +271,7 @@
   {
    "id": "cbs_retail_sales",
    "ok": true,
-   "ms": 1155,
+   "ms": 868,
    "last_period": "2026-10",
    "source_updated": "2026-12-13",
    "n_series": 3,
@@ -297,7 +297,7 @@
   {
    "id": "ckan_la_reports",
    "ok": true,
-   "ms": 570,
+   "ms": 697,
    "last_period": "2025",
    "modified": "2026-12-15",
    "n_resources": 6,
@@ -306,7 +306,7 @@
   {
    "id": "ckan_la_tax_2025_sum",
    "ok": true,
-   "ms": 959,
+   "ms": 941,
    "last_period": "2025",
    "value": 44960210.8,
    "n_records": 259,
@@ -315,7 +315,7 @@
   {
    "id": "ckan_accidents_municipal",
    "ok": true,
-   "ms": 351,
+   "ms": 541,
    "last_period": "2026-09",
    "n_records": 1174,
    "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=b17b1634-c001-4d37-96c6-a661b2ecd98c&limit=1&sort=YEARMONTH%20desc"
@@ -323,7 +323,7 @@
   {
    "id": "ckan_new_cars_monthly",
    "ok": true,
-   "ms": 374,
+   "ms": 324,
    "last_period": "2026-11",
    "n_records": 248123,
    "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=602ac32d-19c0-4b41-88e0-e3ce8a7e80b7&limit=1&sort=sgira_month%20desc"
@@ -331,7 +331,7 @@
   {
    "id": "ckan_gemel",
    "ok": true,
-   "ms": 422,
+   "ms": 379,
    "last_period": "2026-10",
    "n_records": 24568,
    "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=a30dcbea-a1d2-482c-ae29-8f781f5025fb&limit=1&sort=REPORT_PERIOD%20desc"
@@ -339,7 +339,7 @@
   {
    "id": "ckan_pensia",
    "ok": true,
-   "ms": 341,
+   "ms": 503,
    "last_period": "2026-10",
    "n_records": 9602,
    "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=6d47d6b5-cb08-488b-b333-f1e717b1e1bd&limit=1&sort=REPORT_PERIOD%20desc"
@@ -347,7 +347,7 @@
   {
    "id": "ckan_bituah",
    "ok": true,
-   "ms": 338,
+   "ms": 380,
    "last_period": "2026-10",
    "n_records": 6706,
    "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=c6c62cc7-fe02-4b18-8f3e-813abfbb4647&limit=1&sort=REPORT_PERIOD%20desc"
@@ -355,7 +355,7 @@
   {
    "id": "ckan_vehicles_registry",
    "ok": true,
-   "ms": 272,
+   "ms": 215,
    "last_period": null,
    "modified": "2026-12-17",
    "n_resources": 2,
@@ -364,7 +364,7 @@
   {
    "id": "ckan_motorcycle",
    "ok": true,
-   "ms": 657,
+   "ms": 213,
    "last_period": null,
    "modified": "2026-12-17",
    "n_resources": 1,
@@ -373,7 +373,7 @@
   {
    "id": "ckan_vehicle_history",
    "ok": true,
-   "ms": 262,
+   "ms": 242,
    "last_period": null,
    "modified": "2026-12-17",
    "n_resources": 2,
@@ -382,7 +382,7 @@
   {
    "id": "ckan_importer_prices",
    "ok": true,
-   "ms": 267,
+   "ms": 311,
    "last_period": null,
    "modified": "2026-12-17",
    "n_resources": 1,
@@ -391,7 +391,7 @@
   {
    "id": "ckan_scrapped",
    "ok": true,
-   "ms": 279,
+   "ms": 244,
    "last_period": null,
    "modified": "2026-12-17",
    "n_resources": 3,
@@ -400,7 +400,7 @@
   {
    "id": "ckan_ev",
    "ok": true,
-   "ms": 251,
+   "ms": 221,
    "last_period": null,
    "modified": "2026-12-17",
    "n_resources": 1,
@@ -409,7 +409,7 @@
   {
    "id": "ckan_wltp",
    "ok": true,
-   "ms": 269,
+   "ms": 213,
    "last_period": null,
    "modified": "2026-12-17",
    "n_resources": 2,
@@ -418,7 +418,7 @@
   {
    "id": "ckan_accidents_blank_district",
    "ok": true,
-   "ms": 345,
+   "ms": 441,
    "last_period": null,
    "blanks": [
     "חוף השרון",

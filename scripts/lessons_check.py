@@ -66,4 +66,8 @@ for f in glob.glob(os.path.join(ROOT, '*.html')):
 KNOWN15 = {'media.html#spend'}  # 2016–2022 ad spend; source of the media card's ₪ figure; awaiting Assaf's decision (10.12.2026)
 new15 = [b for b in bad15 if b not in KNOWN15]
 check('L15', not new15, ','.join(new15[:6]) or ('ממתין להחלטה: ' + ','.join(sorted(KNOWN15 & set(bad15))) if bad15 else 'אין גרף שנגמר ב-2022 או לפני'))
+r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'gate_stamps.py')], capture_output=True, text=True)
+check('L16', r.returncode == 0 and 'stamp_release.py' in open(os.path.join(ROOT, 'scripts', 'release.sh'), encoding='utf8').read(), (r.stdout.strip().splitlines() or [''])[-1][:120])
+gate_all = open(os.path.join(ROOT, 'scripts', 'gate_all.py'), encoding='utf8').read()
+check('L17', 'sys.exit(1 if FAILS else 0)' in gate_all, 'gate_all מחזיר שגיאה כשדף נכשל')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
