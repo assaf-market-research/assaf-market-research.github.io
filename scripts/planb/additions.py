@@ -145,22 +145,35 @@ add(id='w1_media_by_channel', wave=1, page='media.html', page_label='מדיה ו
     series=[('cbs.price.194285', 'raw'), ('cbs.price.194275', 'raw'), ('cbs.price.194290', 'raw'), ('cbs.price.194295', 'raw'), ('cbs.price.194280', 'raw')])
 ny = [str(y) for y in YEARS]; new = SER['674361']; sec = SER['574069']
 n, cN, pN = ytd(SER['574361'], 2026); _, cS, pS = ytd(SER['574064'], 2026)
+DMO = {k: v['points'] for k, v in json.load(open(os.path.join(ROOT, 'gen', 'additions', '_district_sales_monthly_source.json'), encoding='utf8')).items()}
+MMAP = {'M': ('574370', '574073'), 'T': ('574371', '574074'), 'S': ('574372', '574075'), 'H': ('574369', '574072'), 'N': ('574368', '574071'), 'J': ('574367', '574070'), 'JS': ('574373', '574076')}
+dlm = max(DMO['574361']); dn_ = int(dlm[5:]); DLM = f'{dlm[5:]}.{dlm[:4]}'
+def dytd(k, y): return sum(DMO[k].get(f'{y}-{m:02d}', 0) for m in range(1, dn_ + 1))
+US = {k: v['points'] for k, v in json.load(open(os.path.join(ROOT, 'gen', 'additions', '_unsold_source.json'), encoding='utf8')).items()}
+_lm = max(US['574362'])
+uk = [f'{y}-12' for y in range(2019, int(_lm[:4])) if f'{y}-12' in US['574362']] + [_lm]
+ul = [k[:4] if k.endswith('-12') else f'{k[5:]}.{k[2:4]}*' for k in uk]
+uv = [round(US['574362'][k] / 1000, 1) for k in uk]
+_y0 = int(_lm[:4]); _m0 = int(_lm[5:])
+_t12 = [f'{_y0 - 1}-{m:02d}' for m in range(_m0 + 1, 13)] + [f'{_y0}-{m:02d}' for m in range(1, _m0 + 1)]
+assert all(p in DMO['574361'] for p in _t12), 'trailing-12 months missing'
+sold12 = sum(DMO['574361'][p] for p in _t12)
+sv = [round(SER['674361'][k[:4]] / 1000, 1) for k in uk[:-1]] + [round(sold12 / 1000, 1)]
+sec12 = sum(DMO['574064'][p] for p in _t12) if all(p in DMO['574064'] for p in _t12) else None
+assert sec12, 'second-hand trailing months missing'
+scv = [round(SER['574069'][k[:4]] / 1000, 1) for k in uk[:-1]] + [round(sec12 / 1000, 1)]
 add(id='w1_construction_sales', wave=1, page='construction.html', page_label='בנייה ותשתיות', where='פרק חדש ליד "התחלות בנייה לפי מחוז"',
-    section={'type': 'chart', 'kind': 'stack', 'title': 'דירות שנמכרו: חדשות ויד שנייה',
-             'sub': f'דירות בשנה. 2026 חלקית (ינואר–{n:02d}) ולכן לא בגרף: חדשות {f0(cN)} מול {f0(pN)}, יד שנייה {f0(cS)} מול {f0(pS)} בתקופה המקבילה.', 'labels': ny, 'unit': 'דירות', 'dec': 0, 'table': 'flow',
-             'series': [{'n': 'חדשות', 'c': C['a'], 'v': [new[y] for y in ny]}, {'n': 'יד שנייה', 'c': C['c'], 'v': [sec[y] for y in ny]}],
-             'cap': 'הלמ"ס, דירות בעסקאות נדל"ן (674361, 574069 שנתי; 574361, 574064 חודשי) 🟢',
-             'read': f'ב-{ny[-1]} נמכרו {f0(new[ny[-1]])} דירות חדשות ו-{f0(sec[ny[-1]])} יד שנייה. מול התחלות הבנייה באותו מחוז, זה מראה אם ההיצע עונה לביקוש או נערם.'},
-    series=[('cbs.series.674361', 'raw'), ('cbs.series.574069', 'raw')])
+    section={'type': 'chart', 'kind': 'line', 'title': 'היצע מול ביקוש: דירות שנמכרו, חדשות ויד שנייה, מול דירות חדשות שנותרו למכירה',
+             'sub': f'אלפי דירות. ביקוש = דירות שנמכרו בשנה, חדשות ויד שנייה. היצע = דירות חדשות שנותרו למכירה בסוף השנה (כולל גמורות, בבנייה ולפני בנייה). בנקודה האחרונה ({_lm[5:]}.{_lm[:4]}) המכירות הן 12 החודשים שהסתיימו באותו חודש. ליד שנייה אין נתון היצע. ינואר–{n:02d} 2026 מול 2025: חדשות {f0(cN)} מול {f0(pN)}, יד שנייה {f0(cS)} מול {f0(pS)}.', 'labels': ul, 'unit': 'אלפי דירות', 'dec': 1, 'axdec': 0, 'partialLast': True, 'table': 'stock', 'trend': False,
+             'series': [{'n': 'היצע: דירות חדשות שנותרו למכירה', 'c': C['e'], 'v': uv}, {'n': 'ביקוש: חדשות שנמכרו', 'c': C['a'], 'v': sv}, {'n': 'ביקוש: יד שנייה שנמכרו', 'c': C['c'], 'v': scv}],
+             'cap': 'הלמ"ס, דירות בעסקאות נדל"ן: דירות חדשות שנותרו למכירה בסוף התקופה (574362), דירות שנמכרו, חדשות ויד שנייה, שנתי (674361, 574069) וחודשי (574361, 574064), חודשי היצע (574500), נמשך מה-API ב-18.12.2026 🟢; 12 חודשים אחרונים (חישוב). החלוקה לפי שלב בנייה, ובה דירות גמורות שלא נמכרו, לא מתפרסמת בסדרות הפתוחות של הלמ"ס.',
+             'read': f'הפער הולך וגדל: בסוף 2021 ההיצע היה {f0(US["574362"]["2021-12"])} דירות חדשות מול {f0(SER["674361"]["2021"])} חדשות שנמכרו באותה שנה, פחות משנה של מכירות. ב-{_lm[5:]}.{_lm[:4]} נותרו {f0(US["574362"][_lm])} דירות מול {f0(sold12)} חדשות שנמכרו ב-12 החודשים האחרונים, פי {f1(US["574362"][_lm] / sold12)} (חישוב), ולפי הלמ"ס {f1(US["574500"][_lm])} חודשי היצע מול {f1(US["574500"]["2021-12"])} ב-2021. מכירות היד השנייה חזרו לרמה של 2019 אחרי שיא ב-2021 ({f0(SER["574069"]["2019"])} ב-2019, {f0(sec12)} ב-12 החודשים האחרונים), אבל להן אין היצע מצטבר: העודף נערם בדירות החדשות. כמה מהן כבר גמורות: הלמ"ס לא מפרסמת; גורמים במשרד הבינוי והשיכון העריכו 15–16 אלף דירות מוכנות למגורים (אומדן שדווח ב-ice.co.il ב-2026, לא נתון רשמי, 🟠).'},
+    series=[('cbs.series.574362', 'raw'), ('cbs.series.574500', 'raw'), ('cbs.series.674361', 'raw'), ('cbs.series.574069', 'raw'), ('cbs.series.574361', 'raw'), ('cbs.series.574064', 'raw')])
 DS = json.load(open(os.path.join(ROOT, 'gen', 'additions', '_district_sales_source.json'), encoding='utf8'))
 RT = json.load(open(os.path.join(ROOT, 'gen', 'rt.json'), encoding='utf8')); GEO = [x for x in RT['sections'] if x.get('type') == 'map'][0]
 DMAP = [('M', 'המרכז', '674370', '574403'), ('T', 'תל אביב', '674371', '574404'), ('S', 'הדרום', '674372', '574405'), ('H', 'חיפה', '674369', '574402'),
         ('N', 'הצפון', '674368', '574401'), ('J', 'ירושלים', '674367', '574078'), ('JS', 'יהודה ושומרון', '674373', '574406')]
 def dv(k, y): return DS[k]['points'][y]
-DMO = {k: v['points'] for k, v in json.load(open(os.path.join(ROOT, 'gen', 'additions', '_district_sales_monthly_source.json'), encoding='utf8')).items()}
-MMAP = {'M': ('574370', '574073'), 'T': ('574371', '574074'), 'S': ('574372', '574075'), 'H': ('574369', '574072'), 'N': ('574368', '574071'), 'J': ('574367', '574070'), 'JS': ('574373', '574076')}
-dlm = max(DMO['574361']); dn_ = int(dlm[5:]); DLM = f'{dlm[5:]}.{dlm[:4]}'
-def dytd(k, y): return sum(DMO[k].get(f'{y}-{m:02d}', 0) for m in range(1, dn_ + 1))
 dist, rows = {}, []
 for key, nm, kn, ks in DMAP:
     n25, s25, n24, s24 = dv(kn, '2025'), dv(ks, '2025'), dv(kn, '2024'), dv(ks, '2024')
@@ -173,23 +186,6 @@ rows.sort(key=lambda r: -r['v'])
 T = {k: sum(r[k] for r in rows) for k in ('v', 'nw', 'sh')}; T24 = sum(dv(kn, '2024') + dv(ks, '2024') for _, _, kn, ks in DMAP)
 T26 = sum(r['v26'] for r in rows); T26n = sum(r['n26'] for r in rows); T25p = sum(dytd(a, 2025) + dytd(b, 2025) for a, b in MMAP.values())
 top2 = rows[0]['v'] + rows[1]['v']
-US = {k: v['points'] for k, v in json.load(open(os.path.join(ROOT, 'gen', 'additions', '_unsold_source.json'), encoding='utf8')).items()}
-_lm = max(US['574362'])
-uk = [f'{y}-12' for y in range(2019, int(_lm[:4])) if f'{y}-12' in US['574362']] + [_lm]
-ul = [k[:4] if k.endswith('-12') else f'{k[5:]}.{k[2:4]}*' for k in uk]
-uv = [round(US['574362'][k] / 1000, 1) for k in uk]
-_y0 = int(_lm[:4]); _m0 = int(_lm[5:])
-_t12 = [f'{_y0 - 1}-{m:02d}' for m in range(_m0 + 1, 13)] + [f'{_y0}-{m:02d}' for m in range(1, _m0 + 1)]
-assert all(p in DMO['574361'] for p in _t12), 'trailing-12 months missing'
-sold12 = sum(DMO['574361'][p] for p in _t12)
-sv = [round(SER['674361'][k[:4]] / 1000, 1) for k in uk[:-1]] + [round(sold12 / 1000, 1)]
-add(id='w1_unsold_new', wave=1, page='construction.html', page_label='בנייה ותשתיות', where='מתחת לגרף הדירות שנמכרו, אותו פרק',
-    section={'type': 'chart', 'kind': 'line', 'title': 'היצע מול ביקוש: דירות חדשות שנותרו למכירה מול דירות חדשות שנמכרו',
-             'sub': f'אלפי דירות. היצע = דירות חדשות שנותרו למכירה בסוף השנה (כולל גמורות, בבנייה ולפני בנייה). ביקוש = דירות חדשות שנמכרו בשנה. בנקודה האחרונה ({_lm[5:]}.{_lm[:4]}) הביקוש הוא 12 החודשים שהסתיימו באותו חודש. ליד שנייה אין נתון היצע, ולכן ההשוואה רק לדירות חדשות.', 'labels': ul, 'unit': 'אלפי דירות', 'dec': 1, 'axdec': 0, 'partialLast': True, 'table': 'stock', 'trend': False,
-             'series': [{'n': 'היצע: נותרו למכירה', 'c': C['e'], 'v': uv}, {'n': 'ביקוש: נמכרו בשנה', 'c': C['a'], 'v': sv}],
-             'cap': 'הלמ"ס, דירות בעסקאות נדל"ן: דירות חדשות שנותרו למכירה בסוף התקופה (574362), דירות חדשות שנמכרו, שנתי (674361) וחודשי (574361), חודשי היצע (574500), נמשך מה-API ב-18.12.2026 🟢; 12 חודשים אחרונים (חישוב). החלוקה לפי שלב בנייה, ובה דירות גמורות שלא נמכרו, לא מתפרסמת בסדרות הפתוחות של הלמ"ס.',
-             'read': f'עד 2021 ההיצע היה בערך שנה של מכירות ({f0(US["574362"]["2021-12"])} דירות מול {f0(SER["674361"]["2021"])} שנמכרו). מאז ההיצע עלה והמכירות ירדו: ב-{_lm[5:]}.{_lm[:4]} נותרו {f0(US["574362"][_lm])} דירות מול {f0(sold12)} שנמכרו ב-12 החודשים האחרונים, פי {f1(US["574362"][_lm] / sold12)} (חישוב). לפי הלמ"ס זה {f1(US["574500"][_lm])} חודשי היצע, מול {f1(US["574500"]["2021-12"])} בסוף 2021. כמה מהדירות כבר גמורות: הלמ"ס לא מפרסמת. גורמים במשרד הבינוי והשיכון העריכו 15–16 אלף דירות מוכנות למגורים (אומדן שדווח ב-ice.co.il ב-2026, לא נתון רשמי, 🟠).'},
-    series=[('cbs.series.574362', 'raw'), ('cbs.series.574500', 'raw'), ('cbs.series.674361', 'raw'), ('cbs.series.574361', 'raw')])
 add(id='w1_construction_sales_map', wave=1, page='construction.html', page_label='בנייה ותשתיות', where='מתחת לגרף הדירות שנמכרו, אותו פרק',
     section={'type': 'map', 'title': f'דירות שנמכרו לפי מחוז: 2025, ו-2026 עד {DLM}', 'sub': f'2025 = שנה מלאה. 2026 = ינואר–{DLM}, הנתון האחרון שפרסמה הלמ"ס, מול אותם חודשים ב-2025. מפת מחוזות הלמ"ס. לחיצה על מחוז, במפה או בטבלה, פותחת לצד המפה טבלה של המחוז מול כל הארץ, עם החלוקה לחדשות ויד שנייה.',
              'h4': 'המחוזות: מכירות, חדשות מול יד שנייה, שינוי', 'u': f'דירות · 2025 מלאה ו-2026 עד {DLM} · ממוין מהגדול לקטן', 'ramp': C['a'], 'pre': '',
