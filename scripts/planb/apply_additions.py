@@ -11,7 +11,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 ENGINE = {'transport.html': ('tp', 'price'), 'water.html': ('wa', 'tariff'), 'food-producers.html': ('ag', 'costs'), 'media.html': ('md', 'shift'),
           'construction.html': ('cn', 'geo'), 'logistics-imports.html': ('lg', 'trade'), 'wholesale.html': ('ws', 'use'), 'business-services.html': ('bs', 'jobs'),
           'hitech.html': ('hi', 'exp'), 'government.html': ('gv', 'fiscal'), 'nonbank-credit.html': ('nb', 'map'), 'energy.html': ('en', 'mix')}
-AFTER = {'w2_hitech_rnd': 'fx', 'w1_construction_sales_map': 'x_w1_construction_sales', 'w1_media_by_channel': 'x_w1_media_adprice', 'w1_bs_vacancies_by_industry': 'x_w1_bs_vacancies', 'w2_energy_by_sector': 'x_w2_energy_final', 'w2_energy_per_household': 'x_w2_energy_by_sector', 'w1_bs_vacancies_by_occupation': 'x_w1_bs_vacancies'}  # R&D goes after the last chart, before the hidden angles
+AFTER = {'w2_hitech_rnd': 'fx', 'w1_construction_sales_map': 'x_w1_construction_sales', 'w1_media_by_channel': 'x_w1_media_adprice', 'w1_bs_vacancies_by_industry': 'x_w1_bs_vacancies', 'w2_energy_by_sector': 'x_w2_energy_final', 'w2_energy_per_household': 'x_w2_energy_by_sector', 'w1_bs_vacancies_by_occupation': 'x_w1_bs_vacancies', 'w1_unsold_new': 'x_w1_construction_sales'}  # R&D goes after the last chart, before the hidden angles
 ap = argparse.ArgumentParser(); ap.add_argument('--decide'); ap.add_argument('--set', nargs=2); ap.add_argument('--write', action='store_true'); A = ap.parse_args()
 D = os.path.join(ROOT, 'gen', 'additions'); ADD = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(D, '*.json')) if not os.path.basename(f).startswith('_')}
 def setst(i, st):

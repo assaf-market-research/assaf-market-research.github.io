@@ -157,26 +157,52 @@ RT = json.load(open(os.path.join(ROOT, 'gen', 'rt.json'), encoding='utf8')); GEO
 DMAP = [('M', 'המרכז', '674370', '574403'), ('T', 'תל אביב', '674371', '574404'), ('S', 'הדרום', '674372', '574405'), ('H', 'חיפה', '674369', '574402'),
         ('N', 'הצפון', '674368', '574401'), ('J', 'ירושלים', '674367', '574078'), ('JS', 'יהודה ושומרון', '674373', '574406')]
 def dv(k, y): return DS[k]['points'][y]
+DMO = {k: v['points'] for k, v in json.load(open(os.path.join(ROOT, 'gen', 'additions', '_district_sales_monthly_source.json'), encoding='utf8')).items()}
+MMAP = {'M': ('574370', '574073'), 'T': ('574371', '574074'), 'S': ('574372', '574075'), 'H': ('574369', '574072'), 'N': ('574368', '574071'), 'J': ('574367', '574070'), 'JS': ('574373', '574076')}
+dlm = max(DMO['574361']); dn_ = int(dlm[5:]); DLM = f'{dlm[5:]}.{dlm[:4]}'
+def dytd(k, y): return sum(DMO[k].get(f'{y}-{m:02d}', 0) for m in range(1, dn_ + 1))
 dist, rows = {}, []
 for key, nm, kn, ks in DMAP:
     n25, s25, n24, s24 = dv(kn, '2025'), dv(ks, '2025'), dv(kn, '2024'), dv(ks, '2024')
-    v = {'v': n25 + s25, 'nw': n25, 'sh': s25, 'pn': round(n25 / (n25 + s25) * 100, 1), 'g': round(pc(n25 + s25, n24 + s24), 1)}
+    mn, ms = MMAP[key]; a26, a25 = dytd(mn, 2026) + dytd(ms, 2026), dytd(mn, 2025) + dytd(ms, 2025)
+    v = {'v': n25 + s25, 'nw': n25, 'sh': s25, 'pn': round(n25 / (n25 + s25) * 100, 1), 'g': round(pc(n25 + s25, n24 + s24), 1),
+         'v26': a26, 'n26': dytd(mn, 2026), 'g26': round(pc(a26, a25), 1)}
     dist[key] = {'n': nm, 'lab': GEO['dist'][key]['lab'], 'vals': v, 'parts': [{'n': 'חדשות', 'v': n25, 'c': C['a']}, {'n': 'יד שנייה', 'v': s25, 'c': C['c']}]}
     rows.append({'k': key, 'n': nm, **v})
 rows.sort(key=lambda r: -r['v'])
 T = {k: sum(r[k] for r in rows) for k in ('v', 'nw', 'sh')}; T24 = sum(dv(kn, '2024') + dv(ks, '2024') for _, _, kn, ks in DMAP)
+T26 = sum(r['v26'] for r in rows); T26n = sum(r['n26'] for r in rows); T25p = sum(dytd(a, 2025) + dytd(b, 2025) for a, b in MMAP.values())
 top2 = rows[0]['v'] + rows[1]['v']
+US = {k: v['points'] for k, v in json.load(open(os.path.join(ROOT, 'gen', 'additions', '_unsold_source.json'), encoding='utf8')).items()}
+_lm = max(US['574362'])
+uk = [f'{y}-12' for y in range(2019, int(_lm[:4])) if f'{y}-12' in US['574362']] + [_lm]
+ul = [k[:4] if k.endswith('-12') else f'{k[5:]}.{k[2:4]}*' for k in uk]
+uv = [round(US['574362'][k] / 1000, 1) for k in uk]
+_y0 = int(_lm[:4]); _m0 = int(_lm[5:])
+_t12 = [f'{_y0 - 1}-{m:02d}' for m in range(_m0 + 1, 13)] + [f'{_y0}-{m:02d}' for m in range(1, _m0 + 1)]
+assert all(p in DMO['574361'] for p in _t12), 'trailing-12 months missing'
+sold12 = sum(DMO['574361'][p] for p in _t12)
+sv = [round(SER['674361'][k[:4]] / 1000, 1) for k in uk[:-1]] + [round(sold12 / 1000, 1)]
+add(id='w1_unsold_new', wave=1, page='construction.html', page_label='בנייה ותשתיות', where='מתחת לגרף הדירות שנמכרו, אותו פרק',
+    section={'type': 'chart', 'kind': 'line', 'title': 'היצע מול ביקוש: דירות חדשות שנותרו למכירה מול דירות חדשות שנמכרו',
+             'sub': f'אלפי דירות. היצע = דירות חדשות שנותרו למכירה בסוף השנה (כולל גמורות, בבנייה ולפני בנייה). ביקוש = דירות חדשות שנמכרו בשנה. בנקודה האחרונה ({_lm[5:]}.{_lm[:4]}) הביקוש הוא 12 החודשים שהסתיימו באותו חודש. ליד שנייה אין נתון היצע, ולכן ההשוואה רק לדירות חדשות.', 'labels': ul, 'unit': 'אלפי דירות', 'dec': 1, 'axdec': 0, 'partialLast': True, 'table': 'stock', 'trend': False,
+             'series': [{'n': 'היצע: נותרו למכירה', 'c': C['e'], 'v': uv}, {'n': 'ביקוש: נמכרו בשנה', 'c': C['a'], 'v': sv}],
+             'cap': 'הלמ"ס, דירות בעסקאות נדל"ן: דירות חדשות שנותרו למכירה בסוף התקופה (574362), דירות חדשות שנמכרו, שנתי (674361) וחודשי (574361), חודשי היצע (574500), נמשך מה-API ב-18.12.2026 🟢; 12 חודשים אחרונים (חישוב). החלוקה לפי שלב בנייה, ובה דירות גמורות שלא נמכרו, לא מתפרסמת בסדרות הפתוחות של הלמ"ס.',
+             'read': f'עד 2021 ההיצע היה בערך שנה של מכירות ({f0(US["574362"]["2021-12"])} דירות מול {f0(SER["674361"]["2021"])} שנמכרו). מאז ההיצע עלה והמכירות ירדו: ב-{_lm[5:]}.{_lm[:4]} נותרו {f0(US["574362"][_lm])} דירות מול {f0(sold12)} שנמכרו ב-12 החודשים האחרונים, פי {f1(US["574362"][_lm] / sold12)} (חישוב). לפי הלמ"ס זה {f1(US["574500"][_lm])} חודשי היצע, מול {f1(US["574500"]["2021-12"])} בסוף 2021. כמה מהדירות כבר גמורות: הלמ"ס לא מפרסמת. גורמים במשרד הבינוי והשיכון העריכו 15–16 אלף דירות מוכנות למגורים (אומדן שדווח ב-ice.co.il ב-2026, לא נתון רשמי, 🟠).'},
+    series=[('cbs.series.574362', 'raw'), ('cbs.series.574500', 'raw'), ('cbs.series.674361', 'raw'), ('cbs.series.574361', 'raw')])
 add(id='w1_construction_sales_map', wave=1, page='construction.html', page_label='בנייה ותשתיות', where='מתחת לגרף הדירות שנמכרו, אותו פרק',
-    section={'type': 'map', 'title': 'דירות שנמכרו לפי מחוז, 2025', 'sub': 'מפת מחוזות הלמ"ס. לחיצה על מחוז, במפה או בטבלה, פותחת לצד המפה טבלה של המחוז מול כל הארץ, עם החלוקה לחדשות ויד שנייה.',
-             'h4': 'המחוזות: מכירות, חדשות מול יד שנייה, שינוי', 'u': 'דירות, 2025 · ממוין מהגדול לקטן', 'ramp': C['a'], 'pre': '',
+    section={'type': 'map', 'title': f'דירות שנמכרו לפי מחוז: 2025, ו-2026 עד {DLM}', 'sub': f'2025 = שנה מלאה. 2026 = ינואר–{DLM}, הנתון האחרון שפרסמה הלמ"ס, מול אותם חודשים ב-2025. מפת מחוזות הלמ"ס. לחיצה על מחוז, במפה או בטבלה, פותחת לצד המפה טבלה של המחוז מול כל הארץ, עם החלוקה לחדשות ויד שנייה.',
+             'h4': 'המחוזות: מכירות, חדשות מול יד שנייה, שינוי', 'u': f'דירות · 2025 מלאה ו-2026 עד {DLM} · ממוין מהגדול לקטן', 'ramp': C['a'], 'pre': '',
              'geo': GEO['geo'], 'dist': dist,
-             'metrics': [{'k': 'v', 'n': 'סך דירות שנמכרו', 'dec': 0}, {'k': 'pn', 'n': 'חלק החדשות %', 'dec': 1, 'post': '%'}, {'k': 'g', 'n': 'שינוי מול 2024 %', 'dec': 1, 'post': '%'}],
+             'metrics': [{'k': 'v', 'n': 'סך דירות שנמכרו', 'dec': 0}, {'k': 'pn', 'n': 'חלק החדשות %', 'dec': 1, 'post': '%'}, {'k': 'g', 'n': 'שינוי מול 2024 %', 'dec': 1, 'post': '%'},
+                         {'k': 'v26', 'n': f'סך 2026 (ינואר–{DLM})', 'dec': 0}, {'k': 'g26', 'n': '2026 מול אותם חודשים ב-2025 %', 'dec': 1, 'post': '%'}],
              'cols': [{'h': 'מחוז', 'k': 'n'}, {'h': 'סך 2025', 'k': 'v', 'num': True, 'dec': 0, 'pct': True}, {'h': 'חדשות', 'k': 'nw', 'num': True, 'dec': 0},
-                      {'h': 'יד שנייה', 'k': 'sh', 'num': True, 'dec': 0}, {'h': 'חלק החדשות %', 'k': 'pn', 'num': True, 'dec': 1}, {'h': 'מול 2024 %', 'k': 'g', 'num': True, 'dec': 1}],
-             'rows': rows, 'total': {'n': 'סך 7 המחוזות', 'v': T['v'], 'nw': T['nw'], 'sh': T['sh'], 'pn': round(T['nw'] / T['v'] * 100, 1), 'g': round(pc(T['v'], T24), 1)},
-             'cap': 'הלמ"ס, דירות בעסקאות נדל"ן לפי מחוז: חדשות (674367–674373) ויד שנייה (574078, 574401–574406), שנתי, נמשך מהמקור ב-18.12.2026 🟢; חלקים ושינויים (חישוב). כל ערכי המפה והטבלה הושוו מחדש מול ה-API ב-18.12.2026 ותואמים. שורת הסיכום היא סכום 7 המחוזות: 33,708 חדשות ו-56,119 יד שנייה, מול סך ארצי של 33,711 ו-56,123 (674361, 574069). הפער של 7 דירות לא שויך למחוז במקור.',
-             'read': f'{rows[0]["n"]} ו{rows[1]["n"]} הם {f0(top2 / T["v"] * 100)}% מהדירות שנמכרו ב-2025 (חישוב). המכירות ירדו ב-{f1(abs(pc(T["v"], T24)))}% מול 2024, והירידה כולה בחדשות: יד שנייה כמעט לא זזה.'},
-    series=[('cbs.series.' + kn, 'raw') for _, _, kn, _ in DMAP] + [('cbs.series.' + ks, 'raw') for _, _, _, ks in DMAP])
+                      {'h': 'יד שנייה', 'k': 'sh', 'num': True, 'dec': 0}, {'h': 'חלק החדשות %', 'k': 'pn', 'num': True, 'dec': 1}, {'h': 'מול 2024 %', 'k': 'g', 'num': True, 'dec': 1},
+                      {'h': f'2026 עד {DLM}', 'k': 'v26', 'num': True, 'dec': 0}, {'h': '2026 מול 2025 %', 'k': 'g26', 'num': True, 'dec': 1}],
+             'rows': rows, 'total': {'n': 'סך 7 המחוזות', 'v': T['v'], 'nw': T['nw'], 'sh': T['sh'], 'pn': round(T['nw'] / T['v'] * 100, 1), 'g': round(pc(T['v'], T24), 1), 'v26': T26, 'g26': round(pc(T26, T25p), 1)},
+             'cap': 'הלמ"ס, דירות בעסקאות נדל"ן לפי מחוז: חדשות (674367–674373) ויד שנייה (574078, 574401–574406), שנתי; 2026 מהסדרות החודשיות (574367–574373, 574070–574076), סכום ינואר עד החודש האחרון שפורסם, נמשך מהמקור ב-18.12.2026 🟢; חלקים ושינויים (חישוב). כל ערכי המפה והטבלה הושוו מחדש מול ה-API ב-18.12.2026 ותואמים. שורת הסיכום היא סכום 7 המחוזות: 33,708 חדשות ו-56,119 יד שנייה, מול סך ארצי של 33,711 ו-56,123 (674361, 574069). הפער של 7 דירות לא שויך למחוז במקור.',
+             'read': f'{rows[0]["n"]} ו{rows[1]["n"]} הם {f0(top2 / T["v"] * 100)}% מהדירות שנמכרו ב-2025 (חישוב). המכירות ירדו ב-{f1(abs(pc(T["v"], T24)))}% מול 2024, והירידה כולה בחדשות: יד שנייה כמעט לא זזה. ב-2026 עד {DLM} נמכרו {f0(T26)} דירות, {"+" if T26 >= T25p else "−"}{f1(abs(pc(T26, T25p)))}% מול אותם חודשים ב-2025; העלייה הגדולה ב{max(rows, key=lambda r: r["g26"])["n"]} ({"+" if max(r["g26"] for r in rows) >= 0 else ""}{f1(max(r["g26"] for r in rows))}%) (חישוב).'},
+    series=[('cbs.series.' + kn, 'raw') for _, _, kn, _ in DMAP] + [('cbs.series.' + ks, 'raw') for _, _, _, ks in DMAP] + [('cbs.series.' + x, 'raw') for p in MMAP.values() for x in p])
 yl = [str(y) for y in range(2019, 2026)]
 def ysum(k, ys): return [round(sum(months(SER[k], int(y))) / 1000, 1) for y in ys]
 CI = json.load(open(os.path.join(ROOT, 'gen', 'additions', '_consumer_imports_source.json'), encoding='utf8'))
@@ -413,9 +439,9 @@ for a in ADD:
                    'license': 'open', 'param_type': 'count', 'overwrites': False, 'vintage': '18.12.2026', 'status': 'verified-source', 'points': pts}
         elif sid.split('.')[2] in VS or sid.split('.')[2] in VO:
             continue  # written from the kept source file
-        elif sid.split('.')[2] in WG or sid.split('.')[2] in RD or sid.split('.')[2] == '924476' or sid.split('.')[2] in SX:
-            c = sid.split('.')[2]; X = WG if c in WG else (RD if c in RD else (SX if c in SX else {'924476': HH}))
-            doc = {'id': sid, 'title': c, 'unit': 'ש"ח' if c in WG else ('אלפים' if c == '924476' else ('מיליוני דולרים' if c in SX else 'מיליוני ש"ח')), 'frequency': 'month' if c in SX else 'year',
+        elif sid.split('.')[2] in WG or sid.split('.')[2] in RD or sid.split('.')[2] == '924476' or sid.split('.')[2] in SX or sid.split('.')[2] in US or sid.split('.')[2] in DMO:
+            c = sid.split('.')[2]; X = WG if c in WG else (RD if c in RD else (SX if c in SX else (US if c in US else (DMO if c in DMO else {'924476': HH}))))
+            doc = {'id': sid, 'title': c, 'unit': 'ש"ח' if c in WG else ('אלפים' if c == '924476' else ('מיליוני דולרים' if c in SX else ('דירות' if c == '574362' else ('חודשים' if c == '574500' else ('דירות' if c in DMO else 'מיליוני ש"ח'))))), 'frequency': 'month' if (c in SX or c in US or c in DMO) else 'year',
                    'source': {'registry_id': '', 'publisher': 'הלשכה המרכזית לסטטיסטיקה', 'url': f'https://apis.cbs.gov.il/series/data/list?id={c}&format=json&download=false', 'published': ''},
                    'license': 'open', 'param_type': 'amount', 'overwrites': False, 'vintage': '18.12.2026', 'status': 'verified-source', 'points': sorted([q, v] for q, v in X[c].items())}
         else:
