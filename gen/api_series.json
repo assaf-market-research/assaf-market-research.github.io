@@ -668,6 +668,459 @@
     "2318af62"
    ],
    "note": "נבדק בדפדפן 09.12.2026: בדיוק שתי שורות בלי מחוז במקור — חוף השרון (שויכה ל-M) ויהודה ושומרון (JS)"
+  },
+  {
+   "id": "add_w1_bs_unemployed_vs_vacancies_boi_lbm",
+   "kind": "boi",
+   "flow": "LBM",
+   "series": [
+    "UE_M_SA"
+   ],
+   "site_last": "2026-10",
+   "pages": [
+    "business-services.html"
+   ],
+   "registry": [],
+   "addition": "w1_bs_unemployed_vs_vacancies",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w1_bs_unemployed_vs_vacancies_cbs_series",
+   "kind": "cbs_series",
+   "ids": [
+    91018
+   ],
+   "site_last": "2026-11",
+   "pages": [
+    "business-services.html"
+   ],
+   "registry": [],
+   "addition": "w1_bs_unemployed_vs_vacancies",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w1_bs_vacancies_by_industry_cbs_series",
+   "kind": "cbs_series",
+   "ids": [
+    91018,
+    643916,
+    643917,
+    643918,
+    643919,
+    643920,
+    643921,
+    643922,
+    643923,
+    643924,
+    643925,
+    664788
+   ],
+   "site_last": "2026-11",
+   "pages": [
+    "business-services.html"
+   ],
+   "registry": [],
+   "addition": "w1_bs_vacancies_by_industry",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w1_bs_vacancies_by_occupation_cbs_series",
+   "kind": "cbs_series",
+   "ids": [
+    631611,
+    631626,
+    631641,
+    631656,
+    631671,
+    631701,
+    631716,
+    631731,
+    643922
+   ],
+   "site_last": "2026-11",
+   "pages": [
+    "business-services.html"
+   ],
+   "registry": [],
+   "addition": "w1_bs_vacancies_by_occupation",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w1_construction_sales_cbs_series",
+   "kind": "cbs_series",
+   "ids": [
+    574064,
+    574069,
+    574361,
+    574362,
+    574500,
+    674361
+   ],
+   "site_last": "2026-10",
+   "pages": [
+    "construction.html"
+   ],
+   "registry": [],
+   "addition": "w1_construction_sales",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w1_construction_sales_map_cbs_series",
+   "kind": "cbs_series",
+   "ids": [
+    574070,
+    574071,
+    574072,
+    574073,
+    574074,
+    574075,
+    574076,
+    574078,
+    574367,
+    574368,
+    574369,
+    574370,
+    574371,
+    574372,
+    574373,
+    574401,
+    574402,
+    574403,
+    574404,
+    574405,
+    574406,
+    674367,
+    674368,
+    674369,
+    674370,
+    674371,
+    674372,
+    674373
+   ],
+   "site_last": "2026-10",
+   "pages": [
+    "construction.html"
+   ],
+   "registry": [],
+   "addition": "w1_construction_sales_map",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w1_fashion_margin_cbs_price",
+   "kind": "cbs_price",
+   "ids": [
+    120010,
+    120850,
+    180370
+   ],
+   "site_last": "2026-11",
+   "pages": [
+    "fashion.html"
+   ],
+   "registry": [],
+   "addition": "w1_fashion_margin",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w1_hitech_monthly_cbs_series",
+   "kind": "cbs_series",
+   "ids": [
+    84371,
+    84383,
+    84386
+   ],
+   "site_last": "2026-05",
+   "pages": [
+    "hitech.html"
+   ],
+   "registry": [],
+   "addition": "w1_hitech_monthly",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w1_logistics_use_cbs_series",
+   "kind": "cbs_series",
+   "ids": [
+    271301,
+    271302,
+    271304,
+    271307,
+    271309,
+    271311,
+    271314
+   ],
+   "site_last": "2026-11",
+   "pages": [
+    "logistics-imports.html"
+   ],
+   "registry": [],
+   "addition": "w1_logistics_use",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w1_media_adprice_cbs_price",
+   "kind": "cbs_price",
+   "ids": [
+    120010,
+    190900,
+    194270
+   ],
+   "site_last": "2026-09",
+   "pages": [
+    "media.html"
+   ],
+   "registry": [],
+   "addition": "w1_media_adprice",
+   "note": "plan B addition, live since 2026.12.18",
+   "period_note": "monthly source, the page shows quarters: Q3 2026 = 2026-09; a new quarter is complete when its third month is published"
+  },
+  {
+   "id": "add_w1_media_by_channel_cbs_price",
+   "kind": "cbs_price",
+   "ids": [
+    194275,
+    194280,
+    194285,
+    194290,
+    194295
+   ],
+   "site_last": "2026-09",
+   "pages": [
+    "media.html"
+   ],
+   "registry": [],
+   "addition": "w1_media_by_channel",
+   "note": "plan B addition, live since 2026.12.18",
+   "period_note": "monthly source, the page shows quarters: Q3 2026 = 2026-09; a new quarter is complete when its third month is published"
+  },
+  {
+   "id": "add_w1_telecom_prices_cbs_price",
+   "kind": "cbs_price",
+   "ids": [
+    120010,
+    121410,
+    140635,
+    140637
+   ],
+   "site_last": "2026-11",
+   "pages": [
+    "telecom.html"
+   ],
+   "registry": [],
+   "addition": "w1_telecom_prices",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w1_transport_cost_cbs_price",
+   "kind": "cbs_price",
+   "ids": [
+    120010,
+    121335,
+    140665,
+    140680,
+    140685,
+    451010
+   ],
+   "site_last": "2026-11",
+   "pages": [
+    "transport.html"
+   ],
+   "registry": [],
+   "addition": "w1_transport_cost",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w1_water_price_cbs_price",
+   "kind": "cbs_price",
+   "ids": [
+    120010,
+    120620,
+    260280
+   ],
+   "site_last": "2026-11",
+   "pages": [
+    "water.html"
+   ],
+   "registry": [],
+   "addition": "w1_water_price",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w1_wholesale_monthly_cbs_series",
+   "kind": "cbs_series",
+   "ids": [
+    271307,
+    271309,
+    271311,
+    271314
+   ],
+   "site_last": "2026-11",
+   "pages": [
+    "wholesale.html"
+   ],
+   "registry": [],
+   "addition": "w1_wholesale_monthly",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w2_business_debt_by_industry_boi_debt_agg",
+   "kind": "boi",
+   "flow": "DEBT_AGG",
+   "series": [
+    "CRA_OUT_0654",
+    "CRA_OUT_0655",
+    "CRA_OUT_0656",
+    "CRA_OUT_0657",
+    "CRA_OUT_0658",
+    "CRA_OUT_0659",
+    "CRA_OUT_0660",
+    "CRA_OUT_0661",
+    "CRA_OUT_0662",
+    "CRA_OUT_0663",
+    "CRA_OUT_0664",
+    "CRA_OUT_0665",
+    "CRA_OUT_0666",
+    "CRA_OUT_0667"
+   ],
+   "site_last": "2026-Q1",
+   "pages": [
+    "nonbank-credit.html"
+   ],
+   "registry": [],
+   "addition": "w2_business_debt_by_industry",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w2_edu_teachers_cbs_series",
+   "kind": "cbs_series",
+   "ids": [
+    616046,
+    616874,
+    800533
+   ],
+   "site_last": "2025",
+   "pages": [
+    "education.html"
+   ],
+   "registry": [],
+   "addition": "w2_edu_teachers",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w2_energy_by_sector_cbs_series",
+   "kind": "cbs_series",
+   "ids": [
+    650256,
+    650389,
+    650390,
+    650774,
+    650777
+   ],
+   "site_last": "2025",
+   "pages": [
+    "energy.html"
+   ],
+   "registry": [],
+   "addition": "w2_energy_by_sector",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w2_energy_final_cbs_series",
+   "kind": "cbs_series",
+   "ids": [
+    650265,
+    650267,
+    650268,
+    650388
+   ],
+   "site_last": "2025",
+   "pages": [
+    "energy.html"
+   ],
+   "registry": [],
+   "addition": "w2_energy_final",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w2_energy_per_household_cbs_series",
+   "kind": "cbs_series",
+   "ids": [
+    650774,
+    650777,
+    650778,
+    924476
+   ],
+   "site_last": "2025",
+   "pages": [
+    "energy.html"
+   ],
+   "registry": [],
+   "addition": "w2_energy_per_household",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w2_gov_debt_cbs_series",
+   "kind": "cbs_series",
+   "ids": [
+    59001,
+    59016
+   ],
+   "site_last": "2026-Q2",
+   "pages": [
+    "government.html"
+   ],
+   "registry": [],
+   "addition": "w2_gov_debt",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w2_hitech_rnd_cbs_series",
+   "kind": "cbs_series",
+   "ids": [
+    622434,
+    622436,
+    622438,
+    622439,
+    622440
+   ],
+   "site_last": "2024",
+   "pages": [
+    "hitech.html"
+   ],
+   "registry": [],
+   "addition": "w2_hitech_rnd",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w2_nonbank_govdebt_cbs_series",
+   "kind": "cbs_series",
+   "ids": [
+    58998
+   ],
+   "site_last": "2026-Q2",
+   "pages": [
+    "nonbank-credit.html"
+   ],
+   "registry": [],
+   "addition": "w2_nonbank_govdebt",
+   "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "add_w2_nonbank_govdebt_boi_debt_agg",
+   "kind": "boi",
+   "flow": "DEBT_AGG",
+   "series": [
+    "CRA_OUT_0186",
+    "CRA_OUT_0204",
+    "CRA_OUT_0659"
+   ],
+   "site_last": "2026-Q2",
+   "pages": [
+    "nonbank-credit.html"
+   ],
+   "registry": [],
+   "addition": "w2_nonbank_govdebt",
+   "note": "plan B addition, live since 2026.12.18"
   }
  ]
 }

@@ -14,6 +14,7 @@ python3 scripts/gate_consistency.py "$SITE"
 python3 scripts/gate_stamps.py   # L16: one version everywhere, dates not stale
 node scripts/fetch/test_core.cjs
 python3 scripts/lessons_check.py "$SITE"
+python3 scripts/gate_totals.py "$SITE" --shots "$SITE/_shots"  # L18: what total rows say; screenshots of added sections to look at before release
 python3 scripts/test_colour_fixer.py "$SITE"
 for f in "$SITE"/*.html; do n=$(basename "$f" .html); case "$n" in index|enter|_frame_*) continue;; esac; python3 scripts/gate_all.py "$n" || { echo "retry $n (one retry for timing flakes)"; python3 scripts/gate_all.py "$n"; }; done   # L17: a page that fails twice stops the release
 python3 scripts/gate_ir_cut.py "$SITE"   # importer room: a filter that drops "me" moves "me" into the cut

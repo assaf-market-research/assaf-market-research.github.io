@@ -94,9 +94,21 @@
     return m[1] + '-' + m[2];
   }
   async function cbsSeries(s) {
+    // the series API returns at most 10 series per call, silently (18.12.2026: 12 and 28 ids came back short): ask in chunks
     const url = CBS_SERIES + '?id=' + s.ids.join(',') + '&format=json&download=false&last=1';
-    const j = await get(url, 'json');
-    const list = (j.DataSet && j.DataSet.Series) || [];
+    const list = [];
+    for (let k = 0; k < s.ids.length; k += 10) {
+      const ids = s.ids.slice(k, k + 10); let got = [];
+      // the server sometimes answers empty, or a series without its observation: retry the chunk (up to 4 tries)
+      for (let t = 0; t < 4; t++) {
+        let j = null; try { j = await get(CBS_SERIES + '?id=' + ids.join(',') + '&format=json&download=false&last=1', 'json'); } catch (e) { if (t === 3) throw e; }
+        got = (j && j.DataSet && j.DataSet.Series) || [];
+        const full = ids.every(id => got.some(x => String(x.id) === String(id) && x.obs && x.obs.length));
+        if (full) break;
+        await new Promise(r => setTimeout(r, 1500 * (t + 1)));
+      }
+      list.push(...got);
+    }
     const out = {}; let top = '', upd = '';
     for (const ser of list) {
       const o = ser.obs && ser.obs[ser.obs.length - 1];
