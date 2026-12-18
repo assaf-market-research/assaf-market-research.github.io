@@ -6,6 +6,7 @@ Usage: python3 scripts/planb/inject_handbuilt.py SRC_DIR OUT_DIR   (SRC_DIR hold
 import json, os, sys, glob, html
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SRC, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
+ONLY = sys.argv[3:]  # optional: limit to these pages
 PLACE = {'fashion.html': ('<section id="m-dec">', 'h3'), 'telecom.html': ('<section id="m3">', 'h3'), 'education.html': ('<section id="s-cls" class="card">', 'h2')}
 CSS = ('<style id="amrx-css">.amrx{margin:10px 0 4px}.amrx-lg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}'
        '.amrx-chip{font:inherit;font-size:12.5px;border:1px solid #E2DFD6;background:#FFFFFF;color:#1A1A1A;border-radius:999px;padding:3px 10px;cursor:pointer}'
@@ -18,7 +19,7 @@ JS = '<script id="amrx-js">' + open(os.path.join(ROOT, 'scripts', 'planb', 'mini
 E = html.escape
 for f in sorted(glob.glob(os.path.join(ROOT, 'gen', 'additions', 'w*.json'))):
     a = json.load(open(f, encoding='utf8'))
-    if a['status'] != 'on' or a['page'] not in PLACE: continue
+    if a['status'] != 'on' or a['page'] not in PLACE or (ONLY and a['page'] not in ONLY): continue
     page = a['page']; anchor, hx = PLACE[page]; s = a['section']; sid = s['id']
     out = os.path.join(OUT, page); src = out if os.path.exists(out) else os.path.join(SRC, page)
     L = open(src, encoding='utf8').read(); live = open(os.path.join(SRC, page), encoding='utf8').read()
@@ -36,7 +37,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'gen', 'additions', 'w*.json'))):
     back = L.replace(block, '').replace(CSS, '').replace(JS, '')
     assert back == live or out == src, page + ': removing the inserts does not give the live file back'
     open(out, 'w', encoding='utf8').write(L); print(page, '+', sid)
-for p in PLACE:
+for p in (ONLY or PLACE):
     o = os.path.join(OUT, p)
     if os.path.exists(o):
         back = open(o, encoding='utf8').read().replace(CSS, '').replace(JS, '')

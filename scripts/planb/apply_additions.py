@@ -14,7 +14,7 @@ ENGINE = {'transport.html': ('tp', 'price'), 'water.html': ('wa', 'tariff'), 'fo
 AFTER = {'w2_hitech_rnd': 'fx', 'w1_construction_sales_map': 'x_w1_construction_sales', 'w1_media_by_channel': 'x_w1_media_adprice', 'w1_bs_vacancies_by_industry': 'x_w1_bs_vacancies', 'w2_energy_by_sector': 'x_w2_energy_final', 'w2_energy_per_household': 'x_w2_energy_by_sector', 'w1_bs_vacancies_by_occupation': 'x_w1_bs_vacancies', 'w2_business_debt_by_industry': 'x_w2_nonbank_govdebt'}  # R&D goes after the last chart, before the hidden angles
 ORDER = ['w1_bs_unemployed_vs_vacancies', 'w1_bs_vacancies', 'w1_bs_vacancies_by_occupation', 'w1_bs_vacancies_by_industry', 'w1_construction_sales', 'w1_construction_sales_map',
          'w1_media_adprice', 'w1_media_by_channel', 'w2_energy_final', 'w2_energy_by_sector', 'w2_energy_per_household', 'w2_nonbank_govdebt', 'w2_business_debt_by_industry', 'w1_hitech_monthly', 'w2_hitech_rnd']
-MAP_OK = {'rt'}  # engine shells that carry rMap
+MAP_OK = {'rt', 'cn'}  # engine shells that carry rMap (cn: injected 18.12.2026 by inject_map.py)
 ap = argparse.ArgumentParser(); ap.add_argument('--decide'); ap.add_argument('--set', nargs=2); ap.add_argument('--write', action='store_true'); A = ap.parse_args()
 D = os.path.join(ROOT, 'gen', 'additions'); ADD = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(D, '*.json')) if not os.path.basename(f).startswith('_')}
 def setst(i, st):
