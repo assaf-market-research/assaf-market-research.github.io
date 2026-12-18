@@ -70,4 +70,18 @@ r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'gate_stamps.p
 check('L16', r.returncode == 0 and 'stamp_release.py' in open(os.path.join(ROOT, 'scripts', 'release.sh'), encoding='utf8').read(), (r.stdout.strip().splitlines() or [''])[-1][:120])
 gate_all = open(os.path.join(ROOT, 'scripts', 'gate_all.py'), encoding='utf8').read()
 check('L17', 'sys.exit(1 if FAILS else 0)' in gate_all, 'gate_all מחזיר שגיאה כשדף נכשל')
+bad18 = []  # a newest-first year table must not get the auto "change since start" row from an unfixed script
+FIX18 = "desc=yr(first[0])>yr(first[first.length-1])"
+src18 = all(FIX18 in open(os.path.join(ROOT, f), encoding='utf8').read() for f in ('core/engine-shell.v1.html', 'gen/layers/amr-fix-1209.html') if os.path.exists(os.path.join(ROOT, f)))  # sources live on the plan-b branch
+for f in glob.glob(os.path.join(ROOT, '*.html')):
+    t = open(f, encoding='utf8').read(); i = t.find('var G=')
+    if i < 0 or FIX18 in t: continue
+    try: G, _ = json.JSONDecoder().raw_decode(t[i + 6:])
+    except Exception: continue
+    for sct in G.get('sections', []):
+        rows = sct.get('rows') or []
+        if sct.get('type') != 'table' or sct.get('total') or len(rows) < 3: continue
+        k0 = (sct.get('cols') or [{}])[0].get('k'); ys = [re.search(r'(19|20)\d\d', str(r.get(k0, ''))) for r in rows]
+        if all(ys) and int(ys[0].group(0)) > int(ys[-1].group(0)): bad18.append(os.path.basename(f) + '#' + str(sct.get('id')))
+check('L18', src18 and not bad18, ','.join(bad18) or ('תיקון הסדר במקור' if src18 else 'המקור בלי תיקון הסדר'))
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
