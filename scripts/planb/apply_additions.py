@@ -1,0 +1,41 @@
+"""Plan B: add or remove an addition on a dashboard with one decision, without touching anything else.
+Every addition lives in gen/additions/<id>.json with status: proposed | on | off.
+  --decide FILE   read the decisions copied from the preview page ("<id> : V add" / "<id> : X remove") and set status
+  --set ID on|off set one addition by hand
+  (no flag)       dry run: print what would change on each engine page
+  --write         insert every 'on' section into gen/<page>.json after its anchor section, remove every 'off' one
+Pages built by hand (telecom, fashion, food, cars, education) are listed and left alone: they take the section in phase 5.
+Nothing is published: the monthly release (and Assaf's approval by email) does that."""
+import json, os, sys, glob, re, argparse
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+ENGINE = {'transport.html': ('tp', 'price'), 'water.html': ('wa', 'tariff'), 'food-producers.html': ('ag', 'costs'), 'media.html': ('md', 'shift'),
+          'construction.html': ('cn', 'geo'), 'logistics-imports.html': ('lg', 'trade'), 'wholesale.html': ('ws', 'use'), 'business-services.html': ('bs', 'jobs'),
+          'hitech.html': ('hi', 'exp'), 'government.html': ('gv', 'fiscal'), 'nonbank-credit.html': ('nb', 'map'), 'energy.html': ('en', 'mix')}
+AFTER = {'w2_hitech_rnd': 'fx'}  # R&D goes after the last chart, before the hidden angles
+ap = argparse.ArgumentParser(); ap.add_argument('--decide'); ap.add_argument('--set', nargs=2); ap.add_argument('--write', action='store_true'); A = ap.parse_args()
+D = os.path.join(ROOT, 'gen', 'additions'); ADD = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(D, '*.json'))}
+def setst(i, st):
+    a = json.load(open(ADD[i], encoding='utf8')); a['status'] = st; json.dump(a, open(ADD[i], 'w', encoding='utf8'), ensure_ascii=False, indent=1); print(f'{i}: {st}')
+if A.set: setst(A.set[0], A.set[1])
+if A.decide:
+    for line in open(A.decide, encoding='utf8'):
+        m = re.match(r'\s*(w\d_[\w]+)\s*:\s*([VX-])', line)
+        if m and m[1] in ADD and m[2] != '-': setst(m[1], 'on' if m[2] == 'V' else 'off')
+todo = {}
+for i, f in sorted(ADD.items()):
+    a = json.load(open(f, encoding='utf8'))
+    if a['page'] not in ENGINE: print(f'{i}: {a["status"]} · {a["page"]} is hand-built, enters in phase 5'); continue
+    todo.setdefault(ENGINE[a['page']][0], []).append(a)
+for pid, L in todo.items():
+    p = os.path.join(ROOT, 'gen', pid + '.json'); g = json.load(open(p, encoding='utf8')); ids = [s.get('id') for s in g['sections']]; changed = False
+    for a in L:
+        sid = a['section']['id']; here = sid in ids
+        if a['status'] == 'on' and not here:
+            anchor = AFTER.get(a['id'], ENGINE[a['page']][1]); k = ids.index(anchor) + 1
+            sec = {k2: v for k2, v in a['section'].items()}; sec['nav'] = a['section']['title'][:18]
+            g['sections'].insert(k, sec); ids.insert(k, sid); changed = True; print(f'{pid}: + {sid} after {anchor}')
+        elif a['status'] == 'off' and here:
+            g['sections'] = [s for s in g['sections'] if s.get('id') != sid]; ids.remove(sid); changed = True; print(f'{pid}: − {sid}')
+        else: print(f'{pid}: {sid} {a["status"]}, no change')
+    if changed and A.write: open(p, 'w', encoding='utf8').write(json.dumps(g, ensure_ascii=False, indent=1) + ('\n' if open(p, encoding='utf8').read().endswith('\n') else '')); print(f'{pid}: written')
+    elif changed: print(f'{pid}: dry run, not written (--write to apply)')
