@@ -6,6 +6,7 @@ import json, os, re, subprocess, sys, glob
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 out_dir = os.path.abspath(sys.argv[1]); check = '--check' in sys.argv; os.makedirs(out_dir, exist_ok=True)
 dec = json.JSONDecoder(); bad = []; n = 0
+PEND = json.load(open(os.path.join(ROOT, 'gen', 'shells', '_pending.json'), encoding='utf8'))
 sys.path.insert(0, os.path.dirname(__file__)); import shells as SH
 RT = SH.TOK.split(open(os.path.join(ROOT, 'core', 'engine-shell.v1.html'), encoding='utf8').read())
 def shell_for(gid, cfg):
@@ -26,7 +27,11 @@ for pf in sorted(glob.glob(os.path.join(ROOT, 'gen', 'shells', '*.patch.json')))
     if os.path.exists(fb): body = open(fb, encoding='utf8').read()
     page = shell.replace('%%BODY%%', body).replace('%%G%%', graw)
     open(os.path.join(out_dir, f), 'w', encoding='utf8').write(page); n += 1
-    if check and page != open(os.path.join(ROOT, f), encoding='utf8').read(): bad.append((f, 'differs from live'))
+    if check:
+        live = open(os.path.join(ROOT, f), encoding='utf8').read()
+        for pp in PEND:  # released next: gen/shells/_pending.json (source fixed, not yet on the live page)
+            if pp['file'] in (f, '*'): live = live.replace(pp['old'], pp['new'])
+        if page != live: bad.append((f, 'differs from live'))
 for b in bad: print('FAIL', *b)
 print(f'{n} pages assembled', '' if not check else f'· {n - len(bad)} identical to live')
 sys.exit(1 if bad else 0)

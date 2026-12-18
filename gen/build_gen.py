@@ -3,6 +3,13 @@ import re, json, sys, html, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))  # plan B: every input comes from the repo
 sid = sys.argv[1]; SITE = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, '_build')
 cfg = json.load(open(os.path.join(ROOT, 'gen', f'{sid}.json'), encoding='utf8'))
+# build-only overlay (plan B, 18.12.2026): body wording the live page carries but G does not (b_* keys never reach G).
+# Kept outside gen/<id>.json because extract_configs.py rewrites that file from the live G.
+_ov = os.path.join(ROOT, 'gen', 'overlays', f'{sid}.json')
+if os.path.exists(_ov):
+    _o = json.load(open(_ov, encoding='utf8'))
+    for _s in cfg['sections']: _s.update(_o.get('sections', {}).get(_s.get('id'), {}))
+    for _k in ('concl', 'lead'): cfg[_k].update(_o.get(_k, {}))
 pay = open(os.path.join(ROOT, 'payments.html'), encoding='utf8').read()
 import os
 pay = re.sub(r'<!--(xc|uni)-start-->.*?<!--\1-end-->', '', pay, flags=re.S)  # page-level layers are added by scripts/build_xc.py and scripts/build_uni.py, not copied

@@ -47,7 +47,7 @@ gtxt = json.dumps(G, ensure_ascii=False)
 h = h[:k] + gtxt + h[end:]
 
 # 3. body: the map section markup (same template as gen/build_gen.py)
-E = H.escape
+E = lambda x: H.escape(str(x), quote=False)  # same as gen/build_gen.py
 a = h.find(f'<section id="s-{SID}">'); b = h.find('</section>', a) + len('</section>')
 assert a > 0
 i = SID
