@@ -7,7 +7,9 @@
    "block": "X",
    "path": [
     "fc",
-    0,
+    {
+     "n": "משכנתאות"
+    },
     "v"
    ],
    "labels_from": null,
@@ -29,7 +31,9 @@
    "block": "X",
    "path": [
     "fc",
-    1,
+    {
+     "n": "חוב ענף הבינוי והנדל״ן"
+    },
     "v"
    ],
    "labels_from": null,

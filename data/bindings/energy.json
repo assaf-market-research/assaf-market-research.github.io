@@ -7,9 +7,13 @@
    "block": "G",
    "path": [
     "sections",
-    5,
+    {
+     "id": "prices"
+    },
     "series",
-    0,
+    {
+     "n": "חשמל"
+    },
     "v"
    ],
    "labels_from": null,
@@ -33,9 +37,13 @@
    "block": "G",
    "path": [
     "sections",
-    5,
+    {
+     "id": "prices"
+    },
     "series",
-    3,
+    {
+     "n": "גז מרכזי"
+    },
     "v"
    ],
    "labels_from": null,
@@ -60,9 +68,13 @@
    "block": "G",
    "path": [
     "sections",
-    6,
+    {
+     "id": "debt"
+    },
     "series",
-    0,
+    {
+     "n": "חוב הענף"
+    },
     "v"
    ],
    "labels_from": null,
@@ -85,7 +97,9 @@
    "path": [
     "concl",
     "fc",
-    0,
+    {
+     "n": "חוב ענף החשמל והגז"
+    },
     "v"
    ],
    "labels_from": null,

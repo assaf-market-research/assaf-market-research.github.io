@@ -7,9 +7,13 @@
    "block": "G",
    "path": [
     "sections",
-    2,
+    {
+     "id": "trade"
+    },
     "series",
-    0,
+    {
+     "n": "יבוא"
+    },
     "v"
    ],
    "labels_from": null,
@@ -34,9 +38,13 @@
    "block": "G",
    "path": [
     "sections",
-    2,
+    {
+     "id": "trade"
+    },
     "series",
-    1,
+    {
+     "n": "יצוא"
+    },
     "v"
    ],
    "labels_from": null,
@@ -58,9 +66,13 @@
    "block": "G",
    "path": [
     "sections",
-    4,
+    {
+     "id": "emp"
+    },
     "series",
-    0,
+    {
+     "n": "מועסקים"
+    },
     "v"
    ],
    "labels_from": null,
@@ -86,9 +98,13 @@
    "block": "G",
    "path": [
     "sections",
-    5,
+    {
+     "id": "debt"
+    },
     "series",
-    0,
+    {
+     "n": "חוב הענף"
+    },
     "v"
    ],
    "labels_from": null,
@@ -111,7 +127,9 @@
    "path": [
     "concl",
     "fc",
-    0,
+    {
+     "n": "יבוא סחורות ושירותים"
+    },
     "v"
    ],
    "labels_from": null,
@@ -137,7 +155,9 @@
    "path": [
     "concl",
     "fc",
-    1,
+    {
+     "n": "מועסקים בתחבורה ואחסנה"
+    },
     "v"
    ],
    "labels_from": null,

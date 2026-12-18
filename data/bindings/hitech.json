@@ -7,9 +7,13 @@
    "block": "G",
    "path": [
     "sections",
-    1,
+    {
+     "id": "exp"
+    },
     "series",
-    0,
+    {
+     "n": "שירותים"
+    },
     "v"
    ],
    "labels_from": null,
@@ -36,9 +40,13 @@
    "block": "G",
    "path": [
     "sections",
-    3,
+    {
+     "id": "share"
+    },
     "series",
-    0,
+    {
+     "n": "נתח ההייטק"
+    },
     "v"
    ],
    "labels_from": null,
@@ -65,9 +73,13 @@
    "block": "G",
    "path": [
     "sections",
-    4,
+    {
+     "id": "emp"
+    },
     "series",
-    0,
+    {
+     "n": "שירותי הייטק"
+    },
     "v"
    ],
    "labels_from": null,
@@ -91,9 +103,13 @@
    "block": "G",
    "path": [
     "sections",
-    4,
+    {
+     "id": "emp"
+    },
     "series",
-    1,
+    {
+     "n": "תעשיית הייטק"
+    },
     "v"
    ],
    "labels_from": null,
@@ -117,9 +133,13 @@
    "block": "G",
    "path": [
     "sections",
-    5,
+    {
+     "id": "wage"
+    },
     "series",
-    0,
+    {
+     "n": "הייטק"
+    },
     "v"
    ],
    "labels_from": null,
@@ -145,9 +165,13 @@
    "block": "G",
    "path": [
     "sections",
-    5,
+    {
+     "id": "wage"
+    },
     "series",
-    1,
+    {
+     "n": "כלל המשק"
+    },
     "v"
    ],
    "labels_from": null,
@@ -176,7 +200,9 @@
    "path": [
     "concl",
     "fc",
-    0,
+    {
+     "n": "יצוא ענפי ההייטק"
+    },
     "v"
    ],
    "labels_from": null,
@@ -203,7 +229,9 @@
    "path": [
     "concl",
     "fc",
-    1,
+    {
+     "n": "מועסקים בשירותי הייטק"
+    },
     "v"
    ],
    "labels_from": null,

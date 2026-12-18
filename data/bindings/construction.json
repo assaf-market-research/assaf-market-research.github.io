@@ -7,9 +7,13 @@
    "block": "G",
    "path": [
     "sections",
-    1,
+    {
+     "id": "starts"
+    },
     "series",
-    2,
+    {
+     "n": "גמר בנייה"
+    },
     "v"
    ],
    "labels_from": null,

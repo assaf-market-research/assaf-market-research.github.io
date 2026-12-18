@@ -4,7 +4,7 @@ data/bindings/<page>.json (one file per page). Confidence: full = every point eq
 Usage: python3 scripts/planb/write_bindings.py FOUND.json --boi DIR --cbs-price FILE --cbs-series DIR --ckan FILE"""
 import json, os, sys, glob, csv, re, collections, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from series_lib import normp, variants, page_vector, dp
+from series_lib import normp, variants, page_vector, dp, blocks, keyed
 ap = argparse.ArgumentParser(); ap.add_argument('found'); ap.add_argument('--boi'); ap.add_argument('--cbs-price'); ap.add_argument('--cbs-series'); ap.add_argument('--ckan')
 ap.add_argument('--vintage', default='17.12.2026'); A = ap.parse_args()
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -77,6 +77,7 @@ for b in found:
     base = str(sc).split(':')[1] if str(sc).startswith('rebase:') else None
     diff = [p for p, v in vec.items() if p in d and (round(d[p] / d[base] * 100, dp(v)) if base else round(d[p] * sc, dp(v))) != v]
     absent = sorted(p for p in vec if p not in d)
+    _o = next((ob for nm, ob, _ in blocks(s) if nm == b['block']), None); b = dict(b, path=keyed(_o, b['path']) if _o is not None else b['path'])  # keyed: survives inserted sections
     by[b['page']].append({k: b[k] for k in ('block', 'path', 'labels_from', 'format', 'series', 'transform', 'scale', 'alternates')} |
                          {'match': f"{b['ok']}/{b['n']}", 'confidence': 'full' if not diff else 'partial', 'differs': diff, 'not_in_source': absent, 'periods': b['periods']})
 bd = os.path.join(ROOT, 'data', 'bindings'); os.makedirs(bd, exist_ok=True)

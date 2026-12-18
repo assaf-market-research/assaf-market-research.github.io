@@ -187,7 +187,9 @@
    "block": "X",
    "path": [
     "fc",
-    0,
+    {
+     "n": "הכנסות המגזר הממשלתי"
+    },
     "v"
    ],
    "labels_from": null,
@@ -227,7 +229,9 @@
    "block": "X",
    "path": [
     "fc",
-    1,
+    {
+     "n": "נטל המס"
+    },
     "v"
    ],
    "labels_from": null,

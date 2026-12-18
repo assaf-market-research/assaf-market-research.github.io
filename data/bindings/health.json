@@ -7,9 +7,13 @@
    "block": "G",
    "path": [
     "sections",
-    15,
+    {
+     "id": "emp"
+    },
     "series",
-    0,
+    {
+     "n": "מועסקים"
+    },
     "v"
    ],
    "labels_from": null,
@@ -33,9 +37,13 @@
    "block": "G",
    "path": [
     "sections",
-    16,
+    {
+     "id": "wage"
+    },
     "series",
-    0,
+    {
+     "n": "בריאות ורווחה"
+    },
     "v"
    ],
    "labels_from": null,
@@ -61,9 +69,13 @@
    "block": "G",
    "path": [
     "sections",
-    16,
+    {
+     "id": "wage"
+    },
     "series",
-    1,
+    {
+     "n": "כלל המשק"
+    },
     "v"
    ],
    "labels_from": null,
@@ -91,9 +103,13 @@
    "block": "G",
    "path": [
     "sections",
-    17,
+    {
+     "id": "prices"
+    },
     "series",
-    2,
+    {
+     "n": "בריאות (כולל)"
+    },
     "v"
    ],
    "labels_from": null,
@@ -119,9 +135,13 @@
    "block": "G",
    "path": [
     "sections",
-    17,
+    {
+     "id": "prices"
+    },
     "series",
-    3,
+    {
+     "n": "תפוקת תעשיית התרופות"
+    },
     "v"
    ],
    "labels_from": null,
@@ -149,7 +169,9 @@
    "path": [
     "concl",
     "fc",
-    0,
+    {
+     "n": "מועסקים בבריאות ורווחה"
+    },
     "v"
    ],
    "labels_from": null,

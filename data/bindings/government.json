@@ -7,9 +7,13 @@
    "block": "G",
    "path": [
     "sections",
-    2,
+    {
+     "id": "cons"
+    },
     "series",
-    0,
+    {
+     "n": "אזרחית"
+    },
     "v"
    ],
    "labels_from": null,
@@ -31,9 +35,13 @@
    "block": "G",
    "path": [
     "sections",
-    2,
+    {
+     "id": "cons"
+    },
     "series",
-    1,
+    {
+     "n": "ביטחונית"
+    },
     "v"
    ],
    "labels_from": null,
@@ -55,9 +63,13 @@
    "block": "G",
    "path": [
     "sections",
-    3,
+    {
+     "id": "imp"
+    },
     "series",
-    0,
+    {
+     "n": "יבוא ביטחוני"
+    },
     "v"
    ],
    "labels_from": null,
@@ -79,9 +91,13 @@
    "block": "G",
    "path": [
     "sections",
-    4,
+    {
+     "id": "share"
+    },
     "series",
-    0,
+    {
+     "n": "צריכה ציבורית / תוצר"
+    },
     "v"
    ],
    "labels_from": null,
@@ -105,9 +121,13 @@
    "block": "G",
    "path": [
     "sections",
-    9,
+    {
+     "id": "binc"
+    },
     "series",
-    1,
+    {
+     "n": "לידות עסקים עצמאיים (הלמ\"ס)"
+    },
     "v"
    ],
    "labels_from": null,
@@ -132,7 +152,9 @@
    "path": [
     "concl",
     "fc",
-    0,
+    {
+     "n": "צריכה ציבורית אזרחית"
+    },
     "v"
    ],
    "labels_from": null,
@@ -155,7 +177,9 @@
    "path": [
     "concl",
     "fc",
-    1,
+    {
+     "n": "צריכה ציבורית ביטחונית"
+    },
     "v"
    ],
    "labels_from": null,

@@ -7,9 +7,13 @@
    "block": "G",
    "path": [
     "sections",
-    4,
+    {
+     "id": "hh"
+    },
     "series",
-    0,
+    {
+     "n": "בנקים"
+    },
     "v"
    ],
    "labels_from": null,
@@ -31,9 +35,13 @@
    "block": "G",
    "path": [
     "sections",
-    4,
+    {
+     "id": "hh"
+    },
     "series",
-    1,
+    {
+     "n": "חברות כרטיסים"
+    },
     "v"
    ],
    "labels_from": null,
@@ -57,9 +65,13 @@
    "block": "G",
    "path": [
     "sections",
-    4,
+    {
+     "id": "hh"
+    },
     "series",
-    2,
+    {
+     "n": "מוסדיים"
+    },
     "v"
    ],
    "labels_from": null,
@@ -81,9 +93,13 @@
    "block": "G",
    "path": [
     "sections",
-    4,
+    {
+     "id": "hh"
+    },
     "series",
-    3,
+    {
+     "n": "ממשלה"
+    },
     "v"
    ],
    "labels_from": null,
@@ -105,9 +121,13 @@
    "block": "G",
    "path": [
     "sections",
-    5,
+    {
+     "id": "mort"
+    },
     "series",
-    0,
+    {
+     "n": "בנקים"
+    },
     "v"
    ],
    "labels_from": null,
@@ -129,9 +149,13 @@
    "block": "G",
    "path": [
     "sections",
-    5,
+    {
+     "id": "mort"
+    },
     "series",
-    1,
+    {
+     "n": "מוסדיים"
+    },
     "v"
    ],
    "labels_from": null,
@@ -153,9 +177,13 @@
    "block": "G",
    "path": [
     "sections",
-    5,
+    {
+     "id": "mort"
+    },
     "series",
-    2,
+    {
+     "n": "ממשלה"
+    },
     "v"
    ],
    "labels_from": null,
@@ -177,9 +205,13 @@
    "block": "G",
    "path": [
     "sections",
-    6,
+    {
+     "id": "biz"
+    },
     "series",
-    0,
+    {
+     "n": "מוסדיים: הלוואות"
+    },
     "v"
    ],
    "labels_from": null,
@@ -201,9 +233,13 @@
    "block": "G",
    "path": [
     "sections",
-    6,
+    {
+     "id": "biz"
+    },
     "series",
-    1,
+    {
+     "n": "מוסדיים: אג\"ח לא סחיר"
+    },
     "v"
    ],
    "labels_from": null,
@@ -227,9 +263,13 @@
    "block": "G",
    "path": [
     "sections",
-    6,
+    {
+     "id": "biz"
+    },
     "series",
-    2,
+    {
+     "n": "חברות כרטיסים"
+    },
     "v"
    ],
    "labels_from": null,
@@ -254,7 +294,9 @@
    "path": [
     "concl",
     "fc",
-    1,
+    {
+     "n": "הלוואות מוסדיים לעסקים"
+    },
     "v"
    ],
    "labels_from": null,

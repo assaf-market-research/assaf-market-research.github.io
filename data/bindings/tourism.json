@@ -74,7 +74,9 @@
    "block": "X",
    "path": [
     "fc",
-    1,
+    {
+     "n": "מדד מחירי מלונות"
+    },
     "v"
    ],
    "labels_from": null,

@@ -7,7 +7,9 @@
    "block": "X",
    "path": [
     "fc",
-    1,
+    {
+     "n": "מדד ביטוח רכב"
+    },
     "v"
    ],
    "labels_from": null,

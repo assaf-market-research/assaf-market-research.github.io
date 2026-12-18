@@ -112,10 +112,35 @@ def pvars_of(B):
 def getp(o, path):
     for k in path: o = o[k]
     return o
+def resolve(o, path):
+    """keyed path -> index path. A step {"id": x} picks the list item whose id is x, {"n": x} the one named x,
+    so a binding survives sections inserted before it (18.12.2026: 20 index paths broke on one insert)."""
+    out = []
+    for k in path:
+        if isinstance(k, dict):
+            (f, v), = k.items(); hit = [i for i, x in enumerate(o) if isinstance(x, dict) and x.get(f) == v]
+            if len(hit) != 1: return None
+            k = hit[0]
+        o = o[k]; out.append(k)
+    return out
+def keyed(o, path):
+    """index path -> keyed path: list steps over items that carry an id (or a name) become {"id": ...} / {"n": ...}"""
+    out = []
+    for k in path:
+        if isinstance(o, list) and isinstance(k, int) and isinstance(o[k], dict):
+            for f in ('id', 'n'):
+                v = o[k].get(f)
+                if v is not None and sum(1 for x in o if isinstance(x, dict) and x.get(f) == v) == 1: out.append({f: v}); break
+            else: out.append(k)
+        else: out.append(k)
+        o = o[k]
+    return out
 def page_vector(s, block, path, labels_from=None):
     """the period->value vector a binding points at, read from the page source s"""
     B = list(blocks(s)); o = next((ob for name, ob, _ in B if name == block), None)
     if o is None: return None
+    path = resolve(o, path)
+    if path is None: return None
     if labels_from:
         ps = pvars_of(B).get(labels_from); arr = getp(o, path)
         return {p: x for p, x in zip(ps, arr) if p and num(x)}
