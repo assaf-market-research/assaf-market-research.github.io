@@ -11,9 +11,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 ENGINE = {'transport.html': ('tp', 'price'), 'water.html': ('wa', 'tariff'), 'food-producers.html': ('ag', 'costs'), 'media.html': ('md', 'shift'),
           'construction.html': ('cn', 'geo'), 'logistics-imports.html': ('lg', 'trade'), 'wholesale.html': ('ws', 'use'), 'business-services.html': ('bs', 'jobs'),
           'hitech.html': ('hi', 'exp'), 'government.html': ('gv', 'fiscal'), 'nonbank-credit.html': ('nb', 'map'), 'energy.html': ('en', 'mix')}
-AFTER = {'w2_hitech_rnd': 'fx'}  # R&D goes after the last chart, before the hidden angles
+AFTER = {'w2_hitech_rnd': 'fx', 'w1_construction_sales_map': 'x_w1_construction_sales', 'w1_media_by_channel': 'x_w1_media_adprice', 'w1_bs_vacancies_by_industry': 'x_w1_bs_vacancies', 'w2_energy_by_sector': 'x_w2_energy_final', 'w2_energy_per_household': 'x_w2_energy_by_sector'}  # R&D goes after the last chart, before the hidden angles
 ap = argparse.ArgumentParser(); ap.add_argument('--decide'); ap.add_argument('--set', nargs=2); ap.add_argument('--write', action='store_true'); A = ap.parse_args()
-D = os.path.join(ROOT, 'gen', 'additions'); ADD = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(D, '*.json'))}
+D = os.path.join(ROOT, 'gen', 'additions'); ADD = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(D, '*.json')) if not os.path.basename(f).startswith('_')}
 def setst(i, st):
     a = json.load(open(ADD[i], encoding='utf8')); a['status'] = st; json.dump(a, open(ADD[i], 'w', encoding='utf8'), ensure_ascii=False, indent=1); print(f'{i}: {st}')
 if A.set: setst(A.set[0], A.set[1])
@@ -31,7 +31,9 @@ for pid, L in todo.items():
     for a in L:
         sid = a['section']['id']; here = sid in ids
         if a['status'] == 'on' and not here:
-            anchor = AFTER.get(a['id'], ENGINE[a['page']][1]); k = ids.index(anchor) + 1
+            anchor = AFTER.get(a['id'], ENGINE[a['page']][1])
+            if anchor not in ids: anchor = ENGINE[a['page']][1]  # its partner section was not added
+            k = ids.index(anchor) + 1
             sec = {k2: v for k2, v in a['section'].items()}; sec['nav'] = a['section']['title'][:18]
             g['sections'].insert(k, sec); ids.insert(k, sid); changed = True; print(f'{pid}: + {sid} after {anchor}')
         elif a['status'] == 'off' and here:

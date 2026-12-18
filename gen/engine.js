@@ -13,7 +13,7 @@ kpis($('#kpiM'),G.kpis);
 
 /* ---------- section renderers ---------- */
 function rChart(s){var sel=new Sel(s.series.length,draw);if(s.sel)sel.on=s.sel.slice();CH[s.id]={s:s,sel:sel};
- function draw(){legend($('#lg-'+s.id),s.series,sel);lineChart($('#ch-'+s.id),{labels:s.labels,series:s.series,stacked:s.kind==='stack',sel:sel,trend:s.trend!==false,trendSkipLast:!!s.partialLast,fmt:F(s.axdec==null?0:s.axdec),noTot:s.kind!=='stack'&&!s.sumable,totLabel:s.totLabel});}
+ function draw(){legend($('#lg-'+s.id),s.series,sel);lineChart($('#ch-'+s.id),{labels:s.labels,series:s.series,stacked:s.kind==='stack',sel:sel,trend:s.trend!==false,trendSkipLast:!!s.partialLast,fmt:F(s.axdec==null?0:s.axdec),noTot:s.kind!=='stack'&&!s.sumable,totLabel:s.totLabel,events:s.events});}
  draw();onResize(draw);
  var d=s.dec==null?1:s.dec,f=F(d),host=$('#tb-'+s.id),mode=s.table||'stock';if(mode==='none')return;
  var showT=s.kind==='stack'||s.sumable;

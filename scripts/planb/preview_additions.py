@@ -3,7 +3,7 @@ V / ✕ choice to every addition. Output: _build/additions-preview.html (not a s
 Usage: python3 scripts/planb/preview_additions.py"""
 import json, os, glob, copy, subprocess, sys, re, html
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-A = [json.load(open(f, encoding='utf8')) for f in sorted(glob.glob(os.path.join(ROOT, 'gen', 'additions', '*.json')))]
+A = [json.load(open(f, encoding='utf8')) for f in sorted(glob.glob(os.path.join(ROOT, 'gen', 'additions', '*.json'))) if not os.path.basename(f).startswith('_')]
 A.sort(key=lambda a: (a['wave'], a['page_label']))
 cfg = copy.deepcopy(json.load(open(os.path.join(ROOT, 'gen', 'cn.json'), encoding='utf8')))
 cfg.pop('companies', None)
