@@ -66,6 +66,12 @@ _ud2 = _ud.replace('x_w1_bs_vacancies_by_industry', 'x_w1_bs_vacancies_by_occupa
 _k = h.find('<script id="mvr-guard">'); _e = h.find('</script>', _k) + len('</script>')
 assert _k > 0
 h = h[:_e] + '\n' + _ud + '\n' + _ud2 + h[_e:]
+# page edits made inside the artifact (map district card vs whole country, 18.12.2026); preview only, core untouched until phase 5
+for _p in json.load(open(os.path.join(ROOT, 'scripts', 'planb', 'page_patches.json'), encoding='utf8')):
+    if _p['after'] is not None:
+        _a = _p['after'] + '\n'; assert h.count(_a) == 1, 'patch anchor'; h = h.replace(_a, _a + _p['new'] + '\n', 1)
+    else:
+        assert h.count(_p['old']) == 1, 'patch old'; h = h.replace(_p['old'], _p['new'], 1)
 h = h.replace('</body>', ui + '</body>', 1)
 # the preview has no conclusions tab: hide the tab bar and the other panels
 h = h.replace('</head>', '<style>.tabs,[role=tablist],#p-p,#p-c,#nav-c{display:none!important}</style></head>', 1)
