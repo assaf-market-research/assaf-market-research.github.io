@@ -270,7 +270,7 @@ for k, d in VO.items():
     if len(mm) < nv - 2: oskip.append(d['name']); continue
     a25 = sum(P_[f'2025-{m:02d}'] for m in mm) / len(mm); a26 = sum(P_[f'2026-{m:02d}'] for m in mm) / len(mm)
     g = round(pc(a26, a25), 1) if a25 else 0
-    orows.append({'n': d['name'], 'a': round(a25), 'b': round(a26), 'sh': 0, 'g': round(g, 1), 't': 'ביקוש עולה' if g > 2 else ('ביקוש יורד' if g < -2 else 'יציב')})
+    orows.append({'n': d['name'].replace('מקצויים', 'מקצועיים'), 'a': round(a25), 'b': round(a26), 'sh': 0, 'g': round(g, 1), 't': 'ביקוש עולה' if g > 2 else ('ביקוש יורד' if g < -2 else 'יציב')})
 ot26 = vavg('643922', 2026)
 for r in orows: r['sh'] = round(r['b'] / ot26 * 100, 1)
 orows.sort(key=lambda r: -r['b'])
@@ -326,17 +326,39 @@ add(id='w2_gov_debt', wave=2, page='government.html', page_label='ממשלה ו�
     series=[('cbs.series.59001', 'raw'), ('cbs.series.59016', 'raw')])
 import csv as _csv2
 DA = {}
-for r in _csv2.DictReader(open('/tmp/boi/DEBT_AGG.csv', encoding='utf8')):
-    if r['SERIES_CODE'] in ('CRA_OUT_0186', 'CRA_OUT_0204') and r['OBS_VALUE']: DA.setdefault(r['SERIES_CODE'], {})[r['TIME_PERIOD']] = float(r['OBS_VALUE'])
-qn = [p for p in q if p in DA['CRA_OUT_0186'] and p in DA['CRA_OUT_0204']]
+BD = json.load(open(os.path.join(ROOT, 'gen', 'additions', '_business_debt_source.json'), encoding='utf8'))['series']
+for c in ('CRA_OUT_0186', 'CRA_OUT_0204'): DA[c] = BD[c]['points']
+FL = 'CRA_OUT_0659'
+def brsum(br, p): return sum(v['points'].get(p, 0) for v in BD.values() if v['branch'] == br)
+qn = [p for p in q if p in DA['CRA_OUT_0186'] and p in DA['CRA_OUT_0204'] and p in BD[FL]['points']]
+for p in BD[FL]['points']: assert abs(brsum('F', p) + brsum('L', p) - BD[FL]['points'][p]) < 0.5, p
 gq, bq, hq = [round(SER['58998'][p] / 1000) for p in qn], [round(DA['CRA_OUT_0186'][p]) for p in qn], [round(DA['CRA_OUT_0204'][p]) for p in qn]
 add(id='w2_nonbank_govdebt', wave=2, page='nonbank-credit.html', page_label='אשראי חוץ-בנקאי', where='בפרק "האשראי שאינו מבנק", כרקע',
     section={'type': 'chart', 'kind': 'line', 'title': 'החוב הממשלתי מול האשראי לעסקים ולמשקי הבית',
              'sub': f'מיליארדי ₪, סוף רבעון, {ql(qn[0])}–{ql(qn[-1])}. שלושת הלווים הגדולים במשק: הממשלה, המגזר העסקי ומשקי הבית.', 'labels': [ql(p) for p in qn], 'unit': 'מיליארדי ₪', 'dec': 0, 'axdec': 0, 'table': 'avg', 'avgWhy': 'יתרות, לא מצטברות', 'trend': True,
-             'series': [{'n': 'חוב ממשלתי', 'c': C['e'], 'v': gq}, {'n': 'אשראי למגזר העסקי', 'c': C['a'], 'v': bq}, {'n': 'אשראי למשקי בית', 'c': C['c'], 'v': hq}],
-             'cap': 'הלמ"ס, SDDS PLUS: חוב ממשלתי (58998) ובנק ישראל, חוב לא סחיר וסחיר של המגזר הפרטי (CRA_OUT_0186 עסקי, CRA_OUT_0204 משקי בית) 🟢',
+             'series': [{'n': 'חוב ממשלתי', 'c': C['e'], 'v': gq}, {'n': 'אשראי למגזר העסקי', 'c': C['a'], 'v': bq}, {'n': 'אשראי למשקי בית', 'c': C['c'], 'v': hq}, {'n': 'מזה בעסקי: בינוי ונדל"ן', 'c': C['b'], 'v': [round(BD[FL]['points'][p]) for p in qn]}],
+             'cap': 'הלמ"ס, SDDS PLUS: חוב ממשלתי (58998) ובנק ישראל, חוב לא סחיר וסחיר של המגזר הפרטי (CRA_OUT_0186 עסקי, CRA_OUT_0204 משקי בית, CRA_OUT_0659 בינוי ונדל"ן) 🟢. הפירוק לענפים מתפרסם עד Q1 2026, ולכן הגרף נגמר שם.',
              'read': f'מאז {ql(qn[0])}: החוב הממשלתי +{f0(pc(gq[-1], gq[0]))}%, האשראי לעסקים +{f0(pc(bq[-1], bq[0]))}%, האשראי למשקי בית +{f0(pc(hq[-1], hq[0]))}% (חישוב). כשהממשלה לווה מהר יותר מהעסקים, היא לוקחת חלק גדל מהכסף של המוסדיים, וזה הכסף שהאשראי החוץ-בנקאי מתחרה עליו.'},
-    series=[('cbs.series.58998', 'raw'), ('boi.debt_agg.cra_out_0186', 'raw'), ('boi.debt_agg.cra_out_0204', 'raw')])
+    series=[('cbs.series.58998', 'raw'), ('boi.debt_agg.cra_out_0186', 'raw'), ('boi.debt_agg.cra_out_0204', 'raw'), ('boi.debt_agg.cra_out_0659', 'raw')])
+_fl0, _fl1 = BD[FL]['points'][qn[0]], BD[FL]['points'][qn[-1]]
+ADD[-1]['section']['read'] += f' בתוך האשראי העסקי, בינוי ונדל"ן עלו מ-₪{f0(_fl0)} ל-₪{f0(_fl1)} מיליארד (+{f0(pc(_fl1, _fl0))}%), ועכשיו הם {f0(_fl1 / DA["CRA_OUT_0186"][qn[-1]] * 100)}% מכל האשראי לעסקים (חישוב).'
+bq4 = sorted(p for p in BD[FL]['points'] if p.endswith('Q4')) + [max(BD[FL]['points'])]
+BR = [('F', 'בינוי', C['b']), ('L', 'נדל"ן', '#B8642A'), ('CRA_OUT_0664', 'פיננסים וביטוח', C['d']), ('CRA_OUT_0660', 'מסחר', C['a']), ('CRA_OUT_0656', 'תעשייה', C['c']),
+      ('CRA_OUT_0665', 'שירותים עסקיים ואחרים', '#D3B11C'), ('CRA_OUT_0657', 'חשמל ומים', C['e'])]
+def brv(k, p): return brsum(k, p) if k in ('F', 'L') else BD[k]['points'][p]
+ALLB = [f'CRA_OUT_0{n}' for n in range(654, 668)]
+def ballt(p): return sum(BD[c]['points'][p] for c in ALLB)
+bser = [{'n': n_, 'c': c_, 'v': [round(brv(k, p), 1) for p in bq4]} for k, n_, c_ in BR]
+bser.append({'n': 'אחר', 'c': '#7D7A71', 'v': [round(ballt(p) - sum(brv(k, p) for k, _, _ in BR), 1) for p in bq4]})
+assert min(bser[-1]['v']) > 0
+_g = lambda k: pc(brv(k, bq4[-1]), brv(k, bq4[0]))
+add(id='w2_business_debt_by_industry', wave=2, page='nonbank-credit.html', page_label='אשראי חוץ-בנקאי', where='מתחת לגרף החוב הממשלתי מול האשראי, אותו פרק',
+    section={'type': 'chart', 'kind': 'stack', 'title': 'לאן הולך החוב העסקי: אשראי לעסקים לפי ענף',
+             'sub': f'מיליארדי ₪, יתרה בסוף כל שנה (Q4); הנקודה האחרונה {ql(bq4[-1])}. כל מקורות האשראי: בנקים, מוסדיים, אג"ח, כרטיסי אשראי וחו"ל. בינוי ונדל"ן מפוצלים לשניים. "אחר" = תחבורה, תקשורת, אירוח, חקלאות, כרייה, מים, שירותים ציבוריים וענף לא ידוע.', 'labels': [p[:4] if p.endswith('Q4') else ql(p) + '*' for p in bq4], 'unit': 'מיליארדי ₪', 'dec': 0, 'axdec': 0, 'partialLast': True, 'table': 'stock', 'totName': 'סך אשראי לעסקים',
+             'series': bser,
+             'cap': 'בנק ישראל, DEBT_AGG: חוב המגזר העסקי לפי ענף (CRA_OUT_0654–0667; בינוי ונדל"ן מסכום הסדרות לפי מלווה של ענפי F ו-L, תואם ל-CRA_OUT_0659), הורד ב-18.12.2026 🟢; "אחר" = הסך פחות הענפים המוצגים (חישוב).',
+             'read': f'מ-{bq4[0][:4]} עד {ql(bq4[-1])}: בינוי +{f0(_g("F"))}%, נדל"ן +{f0(_g("L"))}%, פיננסים +{f0(_g("CRA_OUT_0664"))}%, תעשייה +{f0(_g("CRA_OUT_0656"))}% (חישוב). בינוי ונדל"ן יחד הם {f0((brv("F", bq4[-1]) + brv("L", bq4[-1])) / ballt(bq4[-1]) * 100)}% מהחוב העסקי, מול {f0((brv("F", bq4[0]) + brv("L", bq4[0])) / ballt(bq4[0]) * 100)}% ב-{bq4[0][:4]}. מתוך הגידול של ₪{f0(ballt(bq4[-1]) - ballt(bq4[0]))} מיליארד בחוב העסקי, ₪{f0(brv("F", bq4[-1]) + brv("L", bq4[-1]) - brv("F", bq4[0]) - brv("L", bq4[0]))} מיליארד, {f0((brv("F", bq4[-1]) + brv("L", bq4[-1]) - brv("F", bq4[0]) - brv("L", bq4[0])) / (ballt(bq4[-1]) - ballt(bq4[0])) * 100)}%, הלכו לבנייה ולנדל"ן (חישוב).'},
+    series=[('boi.debt_agg.' + c.lower(), 'raw') for c in ALLB])
 el = [str(y) for y in range(2015, 2026) if str(y) in SER['650256']]
 oth = [round(SER['650256'][y] - SER['650267'][y] - SER['650265'][y] - SER['650388'][y] - SER['650268'][y]) for y in el]
 add(id='w2_energy_final', wave=2, page='energy.html', page_label='אנרגיה, דלק וחשמל', where='פרק חדש ליד "ממה מייצרים חשמל"',
@@ -431,7 +453,7 @@ for a in ADD:
                    'source': {'registry_id': '', 'publisher': 'הלשכה המרכזית לסטטיסטיקה', 'url': f'https://api.cbs.gov.il/index/data/price?id={c}&format=json&download=false', 'published': ''},
                    'license': 'open', 'param_type': 'price_index', 'overwrites': False, 'vintage': '18.12.2026', 'status': 'verified-source', 'points': pts}
         elif sid.startswith('boi.'):
-            c = sid.split('.')[2].upper(); src_ = UE if c in UE else DA; pts = sorted([q_, v] for q_, v in src_[c].items())
+            c = sid.split('.')[2].upper(); src_ = UE if c in UE else (DA if c in DA else {k_: v_['points'] for k_, v_ in BD.items()}); pts = sorted([q_, v] for q_, v in src_[c].items())
             doc = {'id': sid, 'title': ('LBM · ' if c in UE else 'DEBT_AGG · ') + c, 'unit': 'אלפים' if c == 'UE_M_SA' else ('מיליארדי ₪' if c not in UE else '%'), 'frequency': 'month',
                    'source': {'registry_id': '', 'publisher': 'בנק ישראל', 'url': f'https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/{"LBM" if c in UE else "DEBT_AGG"}/1.0/?c%5BSERIES_CODE%5D={c}&format=csv', 'published': ''},
                    'license': 'open', 'param_type': 'count', 'overwrites': False, 'vintage': '18.12.2026', 'status': 'verified-source', 'points': pts}

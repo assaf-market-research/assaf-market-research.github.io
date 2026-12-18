@@ -65,7 +65,8 @@ _ud = open(os.path.join(ROOT, 'scripts', 'planb', 'vac_ud_snippet.html'), encodi
 _ud2 = _ud.replace('x_w1_bs_vacancies_by_industry', 'x_w1_bs_vacancies_by_occupation').replace('vac-ud-css', 'vac-ud-css-occ').replace('vac-ud-js', 'vac-ud-js-occ')
 _k = h.find('<script id="mvr-guard">'); _e = h.find('</script>', _k) + len('</script>')
 assert _k > 0
-h = h[:_e] + '\n' + _ud + '\n' + _ud2 + h[_e:]
+_vx = open(os.path.join(ROOT, 'scripts', 'planb', 'vxc_ind_snippet.html'), encoding='utf8').read()
+h = h[:_e] + '\n' + _vx + '\n' + _ud + '\n' + _ud2 + h[_e:]
 # page edits made inside the artifact (map district card vs whole country, 18.12.2026); preview only, core untouched until phase 5
 for _p in json.load(open(os.path.join(ROOT, 'scripts', 'planb', 'page_patches.json'), encoding='utf8')):
     if _p['after'] is not None:
@@ -73,6 +74,8 @@ for _p in json.load(open(os.path.join(ROOT, 'scripts', 'planb', 'page_patches.js
     else:
         assert h.count(_p['old']) == 1, 'patch old'; h = h.replace(_p['old'], _p['new'], 1)
 h = h.replace('</body>', ui + '</body>', 1)
+# household energy index chart (made in the page, 18.12.2026)
+h = h.replace('</body>', '\n' + open(os.path.join(ROOT, 'scripts', 'planb', 'hh_chart_snippet.html'), encoding='utf8').read() + '</body>', 1)
 # the preview has no conclusions tab: hide the tab bar and the other panels
 h = h.replace('</head>', '<style>.tabs,[role=tablist],#p-p,#p-c,#nav-c{display:none!important}</style></head>', 1)
 open(page, 'w', encoding='utf8').write(h); print(page, len(h))
