@@ -288,13 +288,15 @@ import csv as _csv
 UE = {}
 for r in _csv.DictReader(open('/tmp/boi/LBM.csv', encoding='utf8')):
     if r['SERIES_CODE'] in ('UE_M_SA', 'UE_R_M_SA') and r['OBS_VALUE']: UE.setdefault(r['SERIES_CODE'], {})[r['TIME_PERIOD']] = float(r['OBS_VALUE'])
-um = sorted(p for p in UE['UE_M_SA'] if p >= '2023-01' and p in VS['91018']['points'])
+um = sorted(p for p in UE['UE_M_SA'] if p >= '2019-01' and p in VS['91018']['points'])
+UEV = [('2020-03', 'קורונה'), ('2022-04', 'העלאות ריבית'), ('2023-10', '7.10'), ('2025-06', 'עם כלביא')]
 add(id='w1_bs_unemployed_vs_vacancies', wave=1, page='business-services.html', page_label='שירותים עסקיים', where='בראש פרק המשרות, לפני גרף המשרות הפנויות',
     section={'type': 'chart', 'kind': 'line', 'title': 'מובטלים מול משרות פנויות בכל המשק',
              'sub': f'אלפים, חודשי, {um[0][5:]}.{um[0][:4]}–{um[-1][5:]}.{um[-1][:4]}. מובטלים: סקר כוח אדם, מנוכה עונתיות. משרות פנויות: אומדן מנופח, נתונים מקוריים. חודש בלי נתון באחת הסדרות לא מוצג.', 'labels': [f'{p[5:]}.{p[2:4]}' for p in um], 'unit': 'אלפים', 'dec': 1, 'axdec': 0, 'table': 'none', 'trend': True,
+             'events': [{'i': um.index(p), 't': t} for p, t in UEV if p in um],
              'series': [{'n': 'מובטלים', 'c': C['e'], 'v': [round(UE['UE_M_SA'][p], 1) for p in um]}, {'n': 'משרות פנויות', 'c': C['a'], 'v': [round(VS['91018']['points'][p] / 1000, 1) for p in um]}],
              'cap': 'בנק ישראל, שוק העבודה (UE_M_SA, UE_R_M_SA) והלמ"ס, סקר משרות פנויות (91018) 🟢. מקבלי דמי אבטלה (ביטוח לאומי) ודורשי עבודה (שירות התעסוקה) אין בסדרות הפתוחות שיש לנו; הקובץ של שירות התעסוקה ב-data.gov.il עודכן לאחרונה ב-2023.',
-             'read': f'ב-{um[-1][5:]}.{um[-1][:4]} היו {f1(UE["UE_M_SA"][um[-1]])} אלף מובטלים ו-{f1(VS["91018"]["points"][um[-1]] / 1000)} אלף משרות פנויות, ושיעור האבטלה {f1(UE["UE_R_M_SA"][um[-1]])}% (חישוב). כשהמשרות הפנויות מתקרבות למספר המובטלים, השוק צפוף והשכר נלחץ למעלה.'},
+             'read': f'ב-{um[-1][5:]}.{um[-1][:4]} היו {f1(UE["UE_M_SA"][um[-1]])} אלף מובטלים ו-{f1(VS["91018"]["points"][um[-1]] / 1000)} אלף משרות פנויות, ושיעור האבטלה {f1(UE["UE_R_M_SA"][um[-1]])}% (חישוב). כשהמשרות הפנויות מתקרבות למספר המובטלים, השוק צפוף והשכר נלחץ למעלה. בקורונה המובטלים זינקו ל-{f0(max(UE["UE_M_SA"][p] for p in um if p[:4] == "2020"))} אלף והמשרות הפנויות צנחו ל-{f1(min(VS["91018"]["points"][p] for p in um if p[:4] == "2020") / 1000)} אלף; אחרי 7.10 המשרות הפנויות ירדו ל-{f1(min(VS["91018"]["points"][p] for p in um if "2023-10" <= p <= "2024-03") / 1000)} אלף (חישוב).'},
     series=[('boi.lbm.ue_m_sa', 'raw'), ('cbs.series.91018', 'raw')])
 SX = {k: v['points'] for k, v in json.load(open('gen/additions/_services_exports_source.json')).items()}
 hm = sorted(set.intersection(*[set(v) for v in SX.values()]))
