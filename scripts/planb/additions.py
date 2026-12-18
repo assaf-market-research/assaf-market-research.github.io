@@ -71,17 +71,17 @@ add(id='w1_telecom_prices', wave=1, page='telecom.html', page_label='תקשור�
              'cap': SRC_P(['121410', '140635', '140637', '120010']),
              'read': f'מאז 2015: כל התקשורת {"+" if tel[-1] >= 100 else "−"}{f1(abs(tel[-1] - 100))}%, טלוויזיה רב-ערוצית {"+" if tv_[-1] >= 100 else "−"}{f1(abs(tv_[-1] - 100))}%, אינטרנט ביתי {"+" if net_[-1] >= 100 else "−"}{f1(abs(net_[-1] - 100))}%, מול +{f1(gen[-1] - 100)}% במדד הכללי (חישוב).'},
     series=[('cbs.price.121410', 'avg'), ('cbs.price.140635', 'avg'), ('cbs.price.140637', 'avg'), ('cbs.price.120010', 'avg')])
-lab, bus = price_vs('140665', '2021'); _, pt = price_vs('121335', '2021'); _, g21 = price_vs('120010', '2021')
+lab, bus = price_vs('140665', '2021'); _, pt = price_vs('121335', '2021'); _, g21 = price_vs('120010', '2021'); _, rail = price_vs('140680', '2021'); _, abroad = price_vs('140685', '2021')
 inp_d = pr('451010'); ilab, iv = annual(inp_d, 'avg', list(range(2021, 2026))); inp = rebase(ilab, iv, '2021')
 lab21 = [l for l in lab if l[:4] >= '2021']; k0 = lab.index('2021')
 add(id='w1_transport_cost', wave=1, page='transport.html', page_label='תחבורה ציבורית', where='בפרק "מחיר הנסיעה מול עלות ההפעלה", במקום ההשוואה השנתית',
-    section={'type': 'chart', 'kind': 'line', 'title': 'מחיר הנסיעה מול עלות ההפעלה של האוטובוסים',
+    section={'type': 'chart', 'kind': 'line', 'title': 'מחירי הנסיעה בתחבורה הציבורית: אוטובוס, רכבת וטיסות לחו"ל מול עלות ההפעלה',
              'sub': f'מדד, 2021 = 100, ממוצע שנתי (2026 = ינואר–{LMP[:2]}). מדד התשומה מתחיל ב-2020.', 'labels': lab21, 'unit': 'מדד', 'partialLast': True, 'axdec': 0, 'table': 'stock',
-             'series': [{'n': 'נסיעה באוטובוס', 'c': C['a'], 'v': bus[k0:]}, {'n': 'תחבורה ציבורית', 'c': C['c'], 'v': pt[k0:]},
+             'series': [{'n': 'נסיעה באוטובוס', 'c': C['a'], 'v': bus[k0:]}, {'n': 'תחבורה ציבורית, סך', 'c': C['c'], 'v': pt[k0:]}, {'n': 'נסיעה ברכבת', 'c': C['d'], 'v': rail[k0:]}, {'n': 'נסיעה לחו"ל (טיסות וחבילות)', 'c': C['e'], 'v': abroad[k0:]},
                         {'n': 'תשומות אוטובוס בקו קבוע', 'c': C['b'], 'v': inp}, {'n': 'מדד כללי', 'c': C['gen'], 'v': g21[k0:]}],
-             'cap': 'הלמ"ס, מדד המחירים לצרכן (140665, 121335, 120010) ומדד מחירי תשומה באוטובוסים בקווים קבועים (451010) 🟢; בסיס 2021 = 100 (חישוב)',
-             'read': f'מאז 2021 עלות ההפעלה של אוטובוס עלתה ב-{f1(inp[-1] - 100)}%, והנסיעה לנוסע עלתה ב-{f1(bus[k0:][-1] - 100)}%, כמעט פי שניים מהמדד הכללי (+{f1(g21[k0:][-1] - 100)}%): עלייה ריאלית של כ-{f0(pc(bus[k0:][-1], g21[k0:][-1]))}% במחיר הנסיעה ({f1(bus[k0:][-1])} ÷ {f1(g21[k0:][-1])}, חישוב). רוב הקפיצה הגיעה ב-2025 (+{f1(pc(bus[lab.index("2025")], bus[lab.index("2024")]))}% בשנה אחת). את הפער מול עלות ההפעלה סוגר הסבסוד של המדינה (פרשנות 🟠).'},
-    series=[('cbs.price.140665', 'avg'), ('cbs.price.121335', 'avg'), ('cbs.price.451010', 'avg'), ('cbs.price.120010', 'avg')])
+             'cap': 'הלמ"ס, מדד המחירים לצרכן (140665 אוטובוס, 140680 רכבת, 121335 תחבורה ציבורית, 140685 נסיעה לחו"ל, 120010) ומדד מחירי תשומה באוטובוסים בקווים קבועים (451010) 🟢; בסיס 2021 = 100 (חישוב)',
+             'read': f'מאז 2021 עלות ההפעלה של אוטובוס עלתה ב-{f1(inp[-1] - 100)}%, והנסיעה לנוסע עלתה ב-{f1(bus[k0:][-1] - 100)}%, כמעט פי שניים מהמדד הכללי (+{f1(g21[k0:][-1] - 100)}%): עלייה ריאלית של כ-{f0(pc(bus[k0:][-1], g21[k0:][-1]))}% במחיר הנסיעה ({f1(bus[k0:][-1])} ÷ {f1(g21[k0:][-1])}, חישוב). רוב הקפיצה הגיעה ב-2025 (+{f1(pc(bus[lab.index("2025")], bus[lab.index("2024")]))}% בשנה אחת). את הפער מול עלות ההפעלה סוגר הסבסוד של המדינה (פרשנות 🟠). הרכבת עלתה ב-{f1(rail[k0:][-1] - 100)}% והנסיעה לחו"ל ב-{f1(abroad[k0:][-1] - 100)}% באותה תקופה (חישוב).'},
+    series=[('cbs.price.140665', 'avg'), ('cbs.price.140680', 'avg'), ('cbs.price.140685', 'avg'), ('cbs.price.121335', 'avg'), ('cbs.price.451010', 'avg'), ('cbs.price.120010', 'avg')])
 lab, wat = price_vs('120620'); _, wag = price_vs('260280')
 add(id='w1_water_price', wave=1, page='water.html', page_label='מים וסביבה', where='בפרק "תעריף המים הביתי", מעל טבלת התעריפים',
     section={'type': 'chart', 'kind': 'line', 'title': 'מחיר המים לבית ולחקלאות מול המדד הכללי',
@@ -240,6 +240,27 @@ add(id='w1_bs_vacancies_by_industry', wave=1, page='business-services.html', pag
              'cap': 'הלמ"ס, סקר משרות פנויות לפי ענף (643916–643925, 664788; כלל המשק 91018), חודשי, אומדן מנופח, נמשך מהמקור ב-18.12.2026 🟢; ממוצעים ושינויים (חישוב). שורת "כלל המשק" היא הסדרה הרשמית ולא סכום הענפים (חסרים חקלאות ומינהל ציבורי).',
              'read': f'בכלל המשק המשרות הפנויות {"עלו" if t26 >= t25 else "ירדו"} ב-{f1(abs(pc(t26, t25)))}% (חישוב). ביקוש עולה: {", ".join(up) if up else "אין"}. ביקוש יורד: {", ".join(dn) if dn else "אין"}.'},
     series=[('cbs.series.' + k, 'raw') for k, _ in IND] + [('cbs.series.91018', 'raw')])
+VO = json.load(open(os.path.join(ROOT, 'gen', 'additions', '_vacancies_occ_source.json'), encoding='utf8'))
+orows = []; oskip = []
+for k, d in VO.items():
+    P_ = d['points']; mm = [m for m in range(1, nv + 1) if f'2025-{m:02d}' in P_ and f'2026-{m:02d}' in P_]
+    if len(mm) < nv - 2: oskip.append(d['name']); continue
+    a25 = sum(P_[f'2025-{m:02d}'] for m in mm) / len(mm); a26 = sum(P_[f'2026-{m:02d}'] for m in mm) / len(mm)
+    g = round(pc(a26, a25), 1) if a25 else 0
+    orows.append({'n': d['name'], 'a': round(a25), 'b': round(a26), 'sh': 0, 'g': round(g, 1), 't': 'ביקוש עולה' if g > 2 else ('ביקוש יורד' if g < -2 else 'יציב')})
+ot26 = vavg('643922', 2026)
+for r in orows: r['sh'] = round(r['b'] / ot26 * 100, 1)
+orows.sort(key=lambda r: -r['b'])
+oup = [r['n'] for r in orows if r['t'] == 'ביקוש עולה']; odn = [r['n'] for r in orows if r['t'] == 'ביקוש יורד']
+add(id='w1_bs_vacancies_by_occupation', wave=1, page='business-services.html', page_label='שירותים עסקיים', where='מתחת לגרף המשרות הפנויות, לפני הטבלה לפי ענף',
+    section={'type': 'table', 'title': 'אילו עובדים מחפשים בשירותים העסקיים: משרות פנויות לפי סוג משרה',
+             'sub': f'ממוצע חודשי של משרות פנויות בענף (נדל"ן, שירותים מקצועיים ושירותי ניהול ותמיכה), לפי קבוצת משלח יד, ינואר–{nv:02d} 2026 מול אותם חודשים ב-2025. ממוין מהקבוצה הגדולה לקטנה.',
+             'filt': 't', 'filtL': 'מגמה',
+             'cols': [{'h': 'סוג משרה', 'k': 'n'}, {'h': f'2025 (I–{nv})', 'k': 'a', 'num': True, 'dec': 0}, {'h': f'2026 (I–{nv})', 'k': 'b', 'num': True, 'dec': 0}, {'h': '% מהענף', 'k': 'sh', 'num': True, 'dec': 1}, {'h': 'שינוי %', 'k': 'g', 'num': True, 'dec': 1}, {'h': 'מגמה', 'k': 't'}],
+             'rows': orows, 'total': {'n': 'כל הענף', 'a': round(vavg('643922', 2025)), 'b': round(ot26), 'sh': 100.0, 'g': round(pc(ot26, vavg('643922', 2025)), 1), 't': '', '_isT': True},
+             'cap': 'הלמ"ס, סקר משרות פנויות, מספר משרות פנויות לפי משלח יד וענף, ענף L+M+N (631626, 631641, 631656, 631671, 631701, 631716, 631731; סך הענף 643922), אומדן מנופח, נמשך מה-API ב-18.12.2026 🟢; ממוצעים ושינויים (חישוב). שורת "כל הענף" היא הסדרה הרשמית; ההפרש מסכום הקבוצות הוא מנהלים ומשלח יד לא ידוע' + (f' (לא מוצגים בגלל חודשים חסרים: {", ".join(oskip)})' if oskip else '') + '.',
+             'read': f'הקבוצה הגדולה: {orows[0]["n"]}, {f0(orows[0]["sh"])}% מהמשרות הפנויות בענף (חישוב). ביקוש עולה: {", ".join(oup) if oup else "אין"}. ביקוש יורד: {", ".join(odn) if odn else "אין"}.'},
+    series=[('cbs.series.' + k, 'raw') for k in VO] + [('cbs.series.643922', 'raw')])
 import csv as _csv
 UE = {}
 for r in _csv.DictReader(open('/tmp/boi/LBM.csv', encoding='utf8')):
@@ -252,14 +273,20 @@ add(id='w1_bs_unemployed_vs_vacancies', wave=1, page='business-services.html', p
              'cap': 'בנק ישראל, שוק העבודה (UE_M_SA, UE_R_M_SA) והלמ"ס, סקר משרות פנויות (91018) 🟢. מקבלי דמי אבטלה (ביטוח לאומי) ודורשי עבודה (שירות התעסוקה) אין בסדרות הפתוחות שיש לנו; הקובץ של שירות התעסוקה ב-data.gov.il עודכן לאחרונה ב-2023.',
              'read': f'ב-{um[-1][5:]}.{um[-1][:4]} היו {f1(UE["UE_M_SA"][um[-1]])} אלף מובטלים ו-{f1(VS["91018"]["points"][um[-1]] / 1000)} אלף משרות פנויות, ושיעור האבטלה {f1(UE["UE_R_M_SA"][um[-1]])}% (חישוב). כשהמשרות הפנויות מתקרבות למספר המובטלים, השוק צפוף והשכר נלחץ למעלה.'},
     series=[('boi.lbm.ue_m_sa', 'raw'), ('cbs.series.91018', 'raw')])
-hm = sorted(p for p in SER['84371'] if len(p) == 7 and p >= '2023-01')
+SX = {k: v['points'] for k, v in json.load(open('gen/additions/_services_exports_source.json')).items()}
+hm = sorted(set.intersection(*[set(v) for v in SX.values()]))
+c_ht = [round(SX['84383'][p]) for p in hm]; c_bo = [round(SX['84378'][p] - SX['84383'][p]) for p in hm]; c_tr = [round(SX['84386'][p]) for p in hm]
+c_ot = [round(SX['84373'][p] - SX['84378'][p] - SX['84386'][p]) for p in hm]; c_st = [round(SX['84371'][p] - SX['84373'][p]) for p in hm]
+assert min(c_bo + c_ot + c_st) >= 0, 'negative residual'
+sh = lambda v: v[-1] / SX['84371'][hm[-1]] * 100
 add(id='w1_hitech_monthly', wave=1, page='hitech.html', page_label='הייטק ויצוא', where='בפרק "יצוא ענפי ההייטק", כמבט חודשי מתחת לגרף השנתי',
-    section={'type': 'chart', 'kind': 'line', 'title': 'יצוא השירותים, חודש אחרי חודש',
-             'sub': f'מיליוני $ בחודש, מנוכה עונתיות, {hm[0][5:]}.{hm[0][:4]}–{hm[-1][5:]}.{hm[-1][:4]}. סך יצוא השירותים; הפירוק להייטק בחודשי חסר בחלק מהחודשים ולכן לא בגרף.', 'labels': [f'{p[5:]}.{p[2:4]}' for p in hm], 'unit': 'מיליוני $', 'dec': 0, 'axdec': 0, 'table': 'none', 'sumable': False, 'trend': True,
-             'series': [{'n': 'יצוא שירותים, סך', 'c': C['a'], 'v': [round(SER['84371'][p]) for p in hm]}],
-             'cap': 'הלמ"ס, יצוא שירותים, לוח 1 (84371, מנוכה עונתיות) 🟢',
-             'read': f'ב-{hm[-1][5:]}.{hm[-1][:4]} יצאו שירותים ב-${f0(SER["84371"][hm[-1]])} מיליון, מול ${f0(SER["84371"][hm[0]])} מיליון ב-{hm[0][5:]}.{hm[0][:4]} ({"+" if SER["84371"][hm[-1]] >= SER["84371"][hm[0]] else "−"}{f1(abs(pc(SER["84371"][hm[-1]], SER["84371"][hm[0]])))}%, חישוב). חודשי במקום שנתי: שינוי מגמה נראה כמה חודשים מוקדם יותר.'},
-    series=[('cbs.series.84371', 'raw')])
+    section={'type': 'chart', 'kind': 'stack', 'title': 'יצוא השירותים, חודש אחרי חודש, לפי סוג שירות',
+             'sub': f'מיליוני $ בחודש, מנוכה עונתיות, {hm[0][5:]}.{hm[0][:4]}–{hm[-1][5:]}.{hm[-1][:4]}. "שירותים עסקיים אחרים", "תחבורה ואחר" ו"חברות הזנק" מחושבים כהפרש בין סדרות הלמ"ס (חישוב).', 'labels': [f'{p[5:]}.{p[2:4]}' for p in hm], 'unit': 'מיליוני $', 'dec': 0, 'axdec': 0, 'table': 'none', 'totName': 'יצוא שירותים, סך',
+             'series': [{'n': 'הייטק', 'c': C['a'], 'v': c_ht}, {'n': 'שירותים עסקיים אחרים', 'c': C['d'], 'v': c_bo}, {'n': 'חברות הזנק', 'c': C['c'], 'v': c_st},
+                        {'n': 'תיירות', 'c': C['b'], 'v': c_tr}, {'n': 'תחבורה ואחר', 'c': '#7D7A71', 'v': c_ot}],
+             'cap': 'הלמ"ס, יצוא שירותים, לוח 1, מנוכה עונתיות: סך (84371), סך ללא חברות הזנק (84373), שירותים עסקיים (84378), מזה הייטק (84383), תיירות (84386) 🟢; הפרשים (חישוב). הסכום בכל חודש = הסך הרשמי.',
+             'read': f'ב-{hm[-1][5:]}.{hm[-1][:4]}: הייטק {f0(sh(c_ht))}% מיצוא השירותים, שירותים עסקיים אחרים {f0(sh(c_bo))}%, חברות הזנק {f0(sh(c_st))}%, תיירות {f0(sh(c_tr))}% (חישוב). התיירות ירדה מ-${f0(c_tr[0])} מיליון ב-{hm[0][5:]}.{hm[0][:4]} ל-${f0(c_tr[-1])} מיליון.'},
+    series=[('cbs.series.84371', 'raw'), ('cbs.series.84383', 'raw'), ('cbs.series.84386', 'raw')])
 
 # ---------- wave 2 ----------
 q = sorted(p for p in SER['58998'] if p >= '2019')
@@ -305,7 +332,7 @@ add(id='w2_energy_by_sector', wave=2, page='energy.html', page_label='אנרגי
              'sub': 'אלפי שעט"ן בשנה, צריכה סופית לפי מגזר. "מסחר, שירותים ואחר" = הסך פחות שלושת המגזרים (חישוב), וכולל חקלאות ואת הגז הטבעי, שהמאזן לא משייך בו למגזר.', 'labels': el, 'unit': 'אלפי שעט"ן', 'dec': 0, 'axdec': 0, 'table': 'flow', 'totName': 'צריכה סופית',
              'series': [{'n': 'תחבורה', 'c': C['b'], 'v': sec_tr}, {'n': 'תעשייה', 'c': C['d'], 'v': sec_in}, {'n': 'משקי בית', 'c': C['a'], 'v': sec_hh}, {'n': 'מסחר, שירותים ואחר', 'c': C['c'], 'v': sec_ot}],
              'cap': 'הלמ"ס, מאזן האנרגיה: צריכה סופית לפי מגזר (תחבורה 650390; תעשייה 650389, 650425, 650435, 650411, 650680, 650831; משקי בית 650774, 650777, 650778; סך 650256) 🟢; סכומים ושארית (חישוב)',
-             'read': f'ב-{el[-1]}: תחבורה {f0(sec_tr[-1] / SER["650256"][el[-1]] * 100)}%, משקי בית {f0(sec_hh[-1] / SER["650256"][el[-1]] * 100)}%, תעשייה {f0(sec_in[-1] / SER["650256"][el[-1]] * 100)}% מהאנרגיה (חישוב). מספר משקי הבית והעסקים לא נמצא בסדרות הפתוחות, ולכן אין כאן צריכה לבית או לעסק.'},
+             'read': f'ב-{el[-1]}: תחבורה {f0(sec_tr[-1] / SER["650256"][el[-1]] * 100)}%, משקי בית {f0(sec_hh[-1] / SER["650256"][el[-1]] * 100)}%, תעשייה {f0(sec_in[-1] / SER["650256"][el[-1]] * 100)}% מהאנרגיה (חישוב). צריכת משקי הבית עלתה מאז {el[0]} ב-{f1(pc(sec_hh[-1], sec_hh[0]))}%, מ-{f0(sec_hh[0])} ל-{f0(sec_hh[-1])} אלף שעט״ן ({f0(sec_hh[-1])} ÷ {f0(sec_hh[0])} = {sec_hh[-1] / sec_hh[0]:.3f}), הקצב המהיר מכל המגזרים: תחבורה {"+" if sec_tr[-1] >= sec_tr[0] else "−"}{f1(abs(pc(sec_tr[-1], sec_tr[0])))}%, תעשייה {"+" if sec_in[-1] >= sec_in[0] else "−"}{f1(abs(pc(sec_in[-1], sec_in[0])))}%, כלל הצריכה {"+" if SER["650256"][el[-1]] >= SER["650256"][el[0]] else "−"}{f1(abs(pc(SER["650256"][el[-1]], SER["650256"][el[0]])))}%. חלקם בצריכה עלה מ-{f1(sec_hh[0] / round(SER["650256"][el[0]]) * 100)}% ל-{f0(sec_hh[-1] / round(SER["650256"][el[-1]]) * 100)}% (חישוב). מספר העסקים לא נמצא בסדרות הפתוחות, ולכן אין כאן צריכה לעסק.'},
     series=[('cbs.series.650390', 'raw'), ('cbs.series.650389', 'raw'), ('cbs.series.650774', 'raw'), ('cbs.series.650777', 'raw'), ('cbs.series.650256', 'raw')])
 HH = {y: float(v) for y, v in json.load(open('gen/additions/_households_source.json'))['924476']['points'].items()}
 hy = [y for y in el if y in HH]
@@ -378,11 +405,11 @@ for a in ADD:
             doc = {'id': sid, 'title': ('LBM · ' if c in UE else 'DEBT_AGG · ') + c, 'unit': 'אלפים' if c == 'UE_M_SA' else ('מיליארדי ₪' if c not in UE else '%'), 'frequency': 'month',
                    'source': {'registry_id': '', 'publisher': 'בנק ישראל', 'url': f'https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/{"LBM" if c in UE else "DEBT_AGG"}/1.0/?c%5BSERIES_CODE%5D={c}&format=csv', 'published': ''},
                    'license': 'open', 'param_type': 'count', 'overwrites': False, 'vintage': '18.12.2026', 'status': 'verified-source', 'points': pts}
-        elif sid.split('.')[2] in VS:
+        elif sid.split('.')[2] in VS or sid.split('.')[2] in VO:
             continue  # written from the kept source file
-        elif sid.split('.')[2] in WG or sid.split('.')[2] in RD or sid.split('.')[2] == '924476':
-            c = sid.split('.')[2]; X = WG if c in WG else (RD if c in RD else {'924476': HH})
-            doc = {'id': sid, 'title': c, 'unit': 'ש"ח' if c in WG else ('אלפים' if c == '924476' else 'מיליוני ש"ח'), 'frequency': 'year',
+        elif sid.split('.')[2] in WG or sid.split('.')[2] in RD or sid.split('.')[2] == '924476' or sid.split('.')[2] in SX:
+            c = sid.split('.')[2]; X = WG if c in WG else (RD if c in RD else (SX if c in SX else {'924476': HH}))
+            doc = {'id': sid, 'title': c, 'unit': 'ש"ח' if c in WG else ('אלפים' if c == '924476' else ('מיליוני דולרים' if c in SX else 'מיליוני ש"ח')), 'frequency': 'month' if c in SX else 'year',
                    'source': {'registry_id': '', 'publisher': 'הלשכה המרכזית לסטטיסטיקה', 'url': f'https://apis.cbs.gov.il/series/data/list?id={c}&format=json&download=false', 'published': ''},
                    'license': 'open', 'param_type': 'amount', 'overwrites': False, 'vintage': '18.12.2026', 'status': 'verified-source', 'points': sorted([q, v] for q, v in X[c].items())}
         else:

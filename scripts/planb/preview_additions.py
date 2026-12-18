@@ -60,6 +60,12 @@ h = re.sub(r'<script>/\* terms gate.*?</script>(<noscript>.*?</noscript>)?', '',
 h = re.sub(r'<script data-goatcounter=[^>]*></script>', '', h)
 assert 'terms gate' not in h and 'goatcounter' not in h
 h = re.sub(r'(<title>[^<]*</title>)', r'\1<meta name="claude:search" content="תצוגה מקדימה של תוספות נתונים לדשבורדים של Assaf Market Research. כל תוספת מוצגת כגרף וטבלה כפי שתיראה בדשבורד, עם כפתורי V ו-✕ לבחירה והעתקה של ההחלטות. סקירת שינויים, דף אישור.">', h, count=1)
+# up/down colouring for the vacancy tables (first made in the page, 18.12.2026)
+_ud = open(os.path.join(ROOT, 'scripts', 'planb', 'vac_ud_snippet.html'), encoding='utf8').read()
+_ud2 = _ud.replace('x_w1_bs_vacancies_by_industry', 'x_w1_bs_vacancies_by_occupation').replace('vac-ud-css', 'vac-ud-css-occ').replace('vac-ud-js', 'vac-ud-js-occ')
+_k = h.find('<script id="mvr-guard">'); _e = h.find('</script>', _k) + len('</script>')
+assert _k > 0
+h = h[:_e] + '\n' + _ud + '\n' + _ud2 + h[_e:]
 h = h.replace('</body>', ui + '</body>', 1)
 # the preview has no conclusions tab: hide the tab bar and the other panels
 h = h.replace('</head>', '<style>.tabs,[role=tablist],#p-p,#p-c,#nav-c{display:none!important}</style></head>', 1)
