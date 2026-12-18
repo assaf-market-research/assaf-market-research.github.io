@@ -71,9 +71,10 @@ add(id='w1_telecom_prices', wave=1, page='telecom.html', page_label='תקשור�
              'cap': SRC_P(['121410', '140635', '140637', '120010']),
              'read': f'מאז 2015: כל התקשורת {"+" if tel[-1] >= 100 else "−"}{f1(abs(tel[-1] - 100))}%, טלוויזיה רב-ערוצית {"+" if tv_[-1] >= 100 else "−"}{f1(abs(tv_[-1] - 100))}%, אינטרנט ביתי {"+" if net_[-1] >= 100 else "−"}{f1(abs(net_[-1] - 100))}%, מול +{f1(gen[-1] - 100)}% במדד הכללי (חישוב).'},
     series=[('cbs.price.121410', 'avg'), ('cbs.price.140635', 'avg'), ('cbs.price.140637', 'avg'), ('cbs.price.120010', 'avg')])
-lab, bus = price_vs('140665', '2021'); _, pt = price_vs('121335', '2021'); _, g21 = price_vs('120010', '2021'); _, rail = price_vs('140680', '2021'); _, abroad = price_vs('140685', '2021')
+lab, bus = price_vs('140665', '2021'); _, pt = price_vs('121335', '2021'); _, g21 = price_vs('120010', '2021'); rl_, rail_ = price_vs('140680', '2021'); al_, abroad_ = price_vs('140685', '2021')
 inp_d = pr('451010'); ilab, iv = annual(inp_d, 'avg', list(range(2021, 2026))); inp = rebase(ilab, iv, '2021')
 lab21 = [l for l in lab if l[:4] >= '2021']; k0 = lab.index('2021')
+rail = [None] * k0 + [dict(zip(rl_, rail_))[l] for l in lab21]; abroad = [None] * k0 + [dict(zip(al_, abroad_))[l] for l in lab21]
 add(id='w1_transport_cost', wave=1, page='transport.html', page_label='תחבורה ציבורית', where='בפרק "מחיר הנסיעה מול עלות ההפעלה", במקום ההשוואה השנתית',
     section={'type': 'chart', 'kind': 'line', 'title': 'מחירי הנסיעה בתחבורה הציבורית: אוטובוס, רכבת וטיסות לחו"ל מול עלות ההפעלה',
              'sub': f'מדד, 2021 = 100, ממוצע שנתי (2026 = ינואר–{LMP[:2]}). מדד התשומה מתחיל ב-2020.', 'labels': lab21, 'unit': 'מדד', 'partialLast': True, 'axdec': 0, 'table': 'stock',
