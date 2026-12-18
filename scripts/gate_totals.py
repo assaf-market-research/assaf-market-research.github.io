@@ -36,6 +36,11 @@ with sync_playwright() as p:
         if shots:
             os.makedirs(shots, exist_ok=True)
             for el in pg.query_selector_all('section[id^="s-x_"]'):
+                if not el.is_visible():  # in a closed tab: open the tab that holds it first (trial run 18.12.2026 timed out here)
+                    pid = el.evaluate("e => (e.closest('.panel,[role=tabpanel]')||{}).id || ''")
+                    tab = pg.query_selector(f'[role=tab][aria-controls="{pid}"]') if pid else None
+                    if tab: tab.click(); pg.wait_for_timeout(500)
+                if not el.is_visible(): print(f'NOTE {f}#{el.get_attribute("id")}: hidden, no screenshot'); continue
                 el.scroll_into_view_if_needed(); pg.wait_for_timeout(2500)
                 el.screenshot(path=os.path.join(shots, f[:-5] + '__' + el.get_attribute('id') + '.png'))
     b.close()
