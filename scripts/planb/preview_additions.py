@@ -74,6 +74,8 @@ for _p in json.load(open(os.path.join(ROOT, 'scripts', 'planb', 'page_patches.js
     else:
         assert h.count(_p['old']) == 1, 'patch old'; h = h.replace(_p['old'], _p['new'], 1)
 h = h.replace('</body>', ui + '</body>', 1)
+# closed for decisions (18.12.2026): the same banner as the live artifact, so a rebuild does not undo it
+h = h.replace('<body>', '<body><div dir="rtl" style="position:sticky;top:0;z-index:50;background:#111;color:#fff;font:600 14px/1.5 Heebo,Arial,sans-serif;padding:10px 16px;text-align:right">הדף נסגר להחלטות ב-18.12.2026: אושרו 22 תוספות ו-4 הוסרו. כל ה-22 באתר החי מגרסה 2026.12.18b. כפתורי V ו-✕ כאן כבר לא משנים דבר, והמצב העדכני מופיע במסמך העבודה.</div>', 1)
 # household energy index chart (made in the page, 18.12.2026)
 h = h.replace('</body>', '\n' + open(os.path.join(ROOT, 'scripts', 'planb', 'hh_chart_snippet.html'), encoding='utf8').read() + '</body>', 1)
 # the preview has no conclusions tab: hide the tab bar and the other panels
