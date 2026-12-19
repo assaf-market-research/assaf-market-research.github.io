@@ -36,6 +36,8 @@ for page, sids in sorted(ON.items()):
     li, le = gspan(L); ai, ae = gspan(A0); bi, be = gspan(A1)
     assert L[li:le] == A0[ai:ae], page + ': built G (no additions) differs from live G'
     g_live, g_new = json.loads(L[li:le]), json.loads(A1[bi:be])
+    _lid = {x.get('id') for x in g_live['sections']}; sids = [x for x in sids if x not in _lid]  # only additions not yet live (19.12.2026)
+    if not sids: print(page, ': nothing new'); continue
     assert [s for s in g_new['sections'] if s.get('id') not in sids] == g_live['sections'], page + ': G changes beyond the additions'
     assert {k: v for k, v in g_new.items() if k != 'sections'} == {k: v for k, v in g_live.items() if k != 'sections'}, page + ': G keys changed'
     body0, body1 = A0[:ai] + '\x00' + A0[ae:], A1[:bi] + '\x00' + A1[be:]
@@ -44,13 +46,20 @@ for page, sids in sorted(ON.items()):
         gid = g_live['id']; tmp = os.path.join(OUT, '_g'); os.makedirs(tmp, exist_ok=True)
         subprocess.run([sys.executable, os.path.join(ROOT, 'gen', 'build_gen.py'), gid, tmp], check=True, capture_output=True)
         fresh = open(os.path.join(tmp, page), encoding='utf8').read()
-        for sid in sids:
-            m = re.search(r'<section id="s-' + re.escape(sid) + r'">.*?</section>', fresh, re.S); assert m, sid
-            idx = [s.get('id') for s in g_new['sections']].index(sid); anchor = g_new['sections'][idx - 1]['id']
+        gids = [x.get('id') for x in g_new['sections']]; groups = {}
+        for sid in sorted(sids, key=gids.index):  # consecutive new sections go in together after the nearest live section
+            j = gids.index(sid) - 1
+            while gids[j] in sids: j -= 1
+            groups.setdefault(gids[j], []).append(sid)
+        for anchor, run in groups.items():
+            secs = ''; navs = ''
+            for sid in run:
+                m = re.search(r'<section id="s-' + re.escape(sid) + r'">.*?</section>', fresh, re.S); assert m, sid; secs += m.group(0)
+                mn = re.search(r'<a href="#s-' + re.escape(sid) + r'">[^<]*</a>', fresh); navs += (mn.group(0) if mn and not navs else '')  # one nav link per run: more links wrap the sticky bar on phones
             ma = re.search(r'<section id="s-' + re.escape(anchor) + r'">.*?</section>', L, re.S); assert ma, anchor
-            ins.append(('@' + ma.group(0), m.group(0)))
-            mn = re.search(r'<a href="#s-' + re.escape(sid) + r'">[^<]*</a>', fresh); na = re.search(r'<a href="#s-' + re.escape(anchor) + r'">[^<]*</a>', L)
-            if mn and na: ins.append(('@' + na.group(0), mn.group(0)))
+            ins.append(('@' + ma.group(0), secs))
+            na = re.search(r'<a href="#s-' + re.escape(anchor) + r'">[^<]*</a>', L)
+            if navs and na: ins.append(('@' + na.group(0), navs))
     newL = L[:li] + A1[bi:be] + L[le:]
     done = []
     for ctx, txt in sorted(ins, key=lambda x: (x[0].startswith("@"), -len(x[0]))):  # later inserts first, so earlier anchors stay intact
