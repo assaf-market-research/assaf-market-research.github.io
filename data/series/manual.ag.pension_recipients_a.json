@@ -1,0 +1,77 @@
+{
+ "id": "manual.ag.pension_recipients_a",
+ "title": "החשב הכללי · מספר גמלאים מקבלי קצבה לפי קבוצה",
+ "unit": "זכאים",
+ "frequency": "year",
+ "source": {
+  "registry_id": "",
+  "publisher": "החשב הכללי, ביאור 19 \"מספר זכאים\"",
+  "url": "https://www.gov.il/BlobFolder/reports/financial-reports-2025-main/he/financial-reports_financial-reports-2025-UnAccessibleFile.pdf",
+  "published": ""
+ },
+ "license": "open",
+ "param_type": "count",
+ "overwrites": false,
+ "vintage": "19.12.2026",
+ "status": "verified-source",
+ "points": [],
+ "groups": {
+  "גמלאי הוראה": [
+   59925,
+   61401,
+   62207,
+   64327,
+   66708,
+   68489,
+   70405,
+   72236
+  ],
+  "גמלאי מדינה": [
+   44201,
+   44014,
+   44289,
+   44633,
+   47124,
+   47480,
+   47474,
+   48636
+  ],
+  "שוטרים וסוהרים": [
+   22150,
+   22544,
+   23090,
+   23478,
+   24384,
+   24982,
+   25553,
+   null
+  ],
+  "ביטוח לאומי": [
+   1844,
+   1895,
+   1989,
+   2064,
+   2108,
+   2308,
+   2321,
+   2346
+  ]
+ },
+ "years": [
+  "2018",
+  "2019",
+  "2020",
+  "2021",
+  "2022",
+  "2023",
+  "2024",
+  "2025"
+ ],
+ "classified": [
+  "מערכת הביטחון (כל השנים)",
+  "שוטרים וסוהרים (2025)"
+ ],
+ "addition": [
+  "w4_gov_pension_recipients"
+ ]
+}

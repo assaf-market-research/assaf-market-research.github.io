@@ -1,0 +1,66 @@
+{
+ "id": "manual.ag.pension_groups_a",
+ "title": "החשב הכללי · זכאים, קצבאות והתחייבות לפי קבוצה (2025)",
+ "unit": "מעורב",
+ "frequency": "year",
+ "source": {
+  "registry_id": "",
+  "publisher": "החשב הכללי, חלק ג' פרק 6 וביאור 19",
+  "url": "https://www.gov.il/BlobFolder/reports/financial-reports-2025-main/he/financial-reports_financial-reports-2025-UnAccessibleFile.pdf",
+  "published": ""
+ },
+ "license": "open",
+ "param_type": "amount",
+ "overwrites": false,
+ "vintage": "19.12.2026",
+ "status": "verified-source",
+ "points": [],
+ "as_of": "2025",
+ "groups": {
+  "הוראה": {
+   "pensioners": 72236,
+   "actives": 24915,
+   "avg_month": 7865,
+   "paid_sep_k": 567958,
+   "liab_pens_m": 118252,
+   "liab_act_m": 80805
+  },
+  "מדינה": {
+   "pensioners": 48636,
+   "actives": 12842,
+   "avg_month": null,
+   "paid_sep_k": 371209,
+   "liab_pens_m": 68706,
+   "liab_act_m": 35071
+  },
+  "שוטרים וסוהרים": {
+   "pensioners": null,
+   "pensioners_2024": 25553,
+   "actives": null,
+   "actives_2024": 10126,
+   "avg_month": 13181,
+   "paid_sep_k": 352408,
+   "liab_pens_m": 86361,
+   "liab_act_m": 54340,
+   "liab_pens_2024_m": 81379
+  },
+  "מערכת הביטחון": {
+   "pensioners": null,
+   "actives": null,
+   "median_month": 14945,
+   "paid_sep_k": 995451,
+   "liab_pens_m": 232247,
+   "liab_act_m": 36633
+  },
+  "ביטוח לאומי": {
+   "pensioners": 2346,
+   "actives": 636,
+   "liab_pens_m": 4176,
+   "liab_act_m": 1753
+  }
+ },
+ "addition": [
+  "w4_gov_pension_groups",
+  "w4_gov_pension_retired"
+ ]
+}

@@ -1,0 +1,92 @@
+[
+ {
+  "unit": "שבא::הוצאות בכרטיסי חיוב חודשי",
+  "family": "press",
+  "tier": 5,
+  "publisher": "שבא",
+  "dashboards": [
+   "payments.html"
+  ],
+  "importance": 3,
+  "importance_basis": "manual: wave-4 addition",
+  "cadence": "monthly",
+  "pub_date": "03.12.2026",
+  "pub_date_quality": "day",
+  "last_period": "11.2026",
+  "last_checked": "19.12.2026",
+  "check_kind": "מול המקור",
+  "status": "current",
+  "url": "https://www.funder.co.il/",
+  "label": "שבא · סך ההוצאות בכרטיסי חיוב, חודשי (הודעות לתקשורת)",
+  "series": "data/series/manual.shva.card_spend_m.json",
+  "additions": [
+   "w4_payments_shva",
+   "w4_payments_shva_years"
+  ],
+  "fetch": "manual: הודעת שבא החודשית (funder/ביזפורטל/וואלה/אייס) → נקודה חדשה בקובץ הסדרה → w4_build.py → update_additions.py",
+  "id": "edf2a735",
+  "pinned": true
+ },
+ {
+  "unit": "בנק ישראל::המדד החודשי לפעילות המשק",
+  "family": "api",
+  "tier": 1,
+  "publisher": "בנק ישראל",
+  "dashboards": [
+   "connected.html"
+  ],
+  "importance": 3,
+  "importance_basis": "manual: wave-4 addition",
+  "cadence": "monthly",
+  "pub_date": "16.12.2026",
+  "pub_date_quality": "day",
+  "last_period": "11.2026",
+  "last_checked": "19.12.2026",
+  "check_kind": "מול המקור",
+  "status": "current",
+  "url": "https://www.boi.org.il/publications/pressreleases/16-12-26a/",
+  "label": "בנק ישראל · המדד החודשי לפעילות המשק, הודעה לעיתונות, לוח 1",
+  "series": "data/series/manual.boi.mai_m.json + manual.boi.mai_contrib_m.json",
+  "additions": [
+   "w4_connected_index",
+   "w4_connected_index_table",
+   "w4_connected_contrib",
+   "w4_connected_contrib_table"
+  ],
+  "fetch": "manual: PDF ההודעה מ-www.boi.org.il, לוח 1 (6 חודשים, מחליפים) → w4_build.py → update_additions.py. אסור ערך שנקרא מגרף; הסדרה חייבת להיות שלמה עד החודש האחרון",
+  "id": "002c8877",
+  "pinned": true
+ },
+ {
+  "unit": "החשב הכללי::דוחות כספיים מאוחדים, פנסיה תקציבית",
+  "family": "gov",
+  "tier": 2,
+  "publisher": "החשב הכללי",
+  "dashboards": [
+   "government.html"
+  ],
+  "importance": 3,
+  "importance_basis": "manual: wave-4 addition",
+  "cadence": "annual",
+  "pub_date": "15.09.2026",
+  "pub_date_quality": "day",
+  "last_period": "2025",
+  "last_checked": "19.12.2026",
+  "check_kind": "מול המקור",
+  "status": "current",
+  "url": "https://www.gov.il/BlobFolder/reports/financial-reports-2025-main/he/financial-reports_financial-reports-2025-UnAccessibleFile.pdf",
+  "label": "החשב הכללי · דוחות כספיים 2025, ביאור 19 וחלק ג' פרק 6 (פנסיה תקציבית)",
+  "series": "data/series/manual.ag.pension_*.json",
+  "additions": [
+   "w4_gov_pension_liab",
+   "w4_gov_pension_flow",
+   "w4_gov_pension_horizon",
+   "w4_gov_pension_groups",
+   "w4_gov_pension_retired",
+   "w4_gov_pension_recipients"
+  ],
+  "fetch": "manual, ספטמבר: הדוח החדש (pdftotext -layout), ביאור 19 + פרק 6 → קבצי הסדרות → w4_build.py (טבלאות הקבוצות ידנית) → update_additions.py",
+  "id": "501429cf",
+  "pinned": true
+ }
+]

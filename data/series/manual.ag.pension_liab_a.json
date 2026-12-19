@@ -1,0 +1,55 @@
+{
+ "id": "manual.ag.pension_liab_a",
+ "title": "החשב הכללי · התחייבויות בגין פנסיה תקציבית, נטו (מאוחד)",
+ "unit": "₪ מיליון",
+ "frequency": "year",
+ "source": {
+  "registry_id": "",
+  "publisher": "החשב הכללי, דוחות כספיים מאוחדים",
+  "url": "https://www.gov.il/BlobFolder/reports/financial-reports-2025-main/he/financial-reports_financial-reports-2025-UnAccessibleFile.pdf",
+  "published": ""
+ },
+ "license": "open",
+ "param_type": "amount",
+ "overwrites": false,
+ "vintage": "19.12.2026",
+ "status": "verified-source",
+ "points": [
+  [
+   "2018",
+   647318
+  ],
+  [
+   "2019",
+   797570
+  ],
+  [
+   "2020",
+   848233
+  ],
+  [
+   "2021",
+   935708
+  ],
+  [
+   "2022",
+   789578
+  ],
+  [
+   "2023",
+   747289
+  ],
+  [
+   "2024",
+   716313
+  ],
+  [
+   "2025",
+   723446
+  ]
+ ],
+ "how": "פעם בשנה (ספטמבר): ביאור 19 בדוח החדש. כל שנה לפי הדוח המאוחר ביותר שמציג אותה (מוצג מחדש).",
+ "addition": [
+  "w4_gov_pension_liab"
+ ]
+}

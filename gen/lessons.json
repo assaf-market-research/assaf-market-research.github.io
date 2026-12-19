@@ -135,6 +135,52 @@
    "where": [
     "energy.html"
    ]
+  },
+  {
+   "id": "L19",
+   "date": "19.12.2026",
+   "what": "שש תוספות פנסיה בדף הממשלה הוסיפו שש קישורים לסרגל, והסרגל הדביק עבר 25% מהמסך בנייד (261 פיקסלים ב-390×844)",
+   "root": "inject_additions.py הוסיף קישור ניווט לכל סעיף חדש",
+   "fix": "קישור אחד לכל רצף סעיפים חדשים, עם שם קצר (\"פנסיה תקציבית\")",
+   "check": "lessons_check.py: L19 — נכשל אם inject_additions.py לא מגביל לקישור אחד לרצף",
+   "where": [
+    "government.html"
+   ]
+  },
+  {
+   "id": "L20",
+   "date": "19.12.2026",
+   "what": "בתצוגה המקדימה של גל 4 הוצגו ערכים שנקראו מגרף של בנק ישראל כנתונים, ומדד משולב שלא כיסה את כל התקופה",
+   "root": "אין חוזה לסדרה ידנית: לא נרשם מאיפה בא כל מספר, ולא נבדק שהסדרה שלמה עד החודש האחרון",
+   "fix": "כל מספר של גל 4 יושב ב-data/series/manual.*.json עם מקור, תאריך ומעמד; w4_build.py בונה ממנו את התוספות ובודק רצף חודשים; update_additions.py מרענן תוספת חיה",
+   "check": "lessons_check.py: L20 — נכשל על סדרה ידנית במעמד אחר מ-verified-source/press-verified, על חור בסדרה חודשית, או כש-w4_build --check לא זהה",
+   "where": [
+    "payments.html",
+    "connected.html",
+    "government.html"
+   ]
+  },
+  {
+   "id": "L21",
+   "date": "19.12.2026",
+   "what": "שלושת מקורות גל 4 לא היו ברשימת המקורות ולא בתור החודשי, ובניית הרשימה מחדש הייתה מוחקת אותם",
+   "root": "build_registry.py קוצר מקורות רק מרשימות המקורות שבדפים",
+   "fix": "gen/registry_extra.json מוזג בכל בנייה, עם מתכון העדכון והתוספות של כל מקור",
+   "check": "lessons_check.py: L21 — נכשל אם מקור מ-registry_extra חסר ב-registry.json",
+   "where": [
+    "gen/registry.json"
+   ]
+  },
+  {
+   "id": "L22",
+   "date": "19.12.2026",
+   "what": "ברשימת המקורות כל next_due היה 17.12.2026, כלומר בעבר, גם אחרי הבנייה מחדש",
+   "root": "TODAY היה קבוע בקוד (09.12.2026)",
+   "fix": "TODAY = היום, או AMR_TODAY לריצת ניסיון",
+   "check": "lessons_check.py: L22 — נכשל אם build_registry.py קובע תאריך קבוע",
+   "where": [
+    "gen/build_registry.py"
+   ]
   }
  ]
 }
