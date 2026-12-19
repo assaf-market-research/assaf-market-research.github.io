@@ -1312,7 +1312,7 @@ function drawMap(){var met=MAPM.filter(function(m){return m.k===MS.m;})[0];
  if(MS.sel){var k=MS.sel,F=function(r){return r[1]===k;};var c=el('div',{cls:'rcard'});
   var tax=laBy(F,3)/1000,rec=laBy(F,5)/1000,st=laBy(F,13)/1000,gr=laBy(F,12)/1000,ls=laBy(F,14)/1000+laBy(F,15)/1000,fe=laBy(F,16)/1000,oth=rec-tax-st-gr-ls-fe;
   var parts=[['מסים מקומיים (ארנונה)',tax,C.blue],['תקבולים משרדי ממשלה לשירותים ממלכתיים',st,C.violet],['מענק כללי ומיוחד',gr,C.sand],['שירותים מקומיים ומפעלים (מים, ביוב)',ls,C.teal],['אגרות',fe,C.green],['אחר (בלתי רגילים ושאר) *',oth,C.steel]];
-  var h='<h4><span>'+DN[k]+'</span><button class="bk" id="tm-back">✕ חזרה לכל הארץ</button></h4>';
+  var h='<h4><span>'+DN[k]+'</span><button class="bk" id="tm-back">✕ סגירה וחזרה לכל הארץ</button></h4>';
   parts.forEach(function(p){h+='<div class="row"><span>'+p[0]+'</span><span class="trk"><span class="fl" style="display:block;width:'+Math.max(0,p[1]/rec*100).toFixed(1)+'%;background:'+p[2]+'"></span></span><span class="bv">'+f0(p[1])+'</span><span class="pc">'+pc(p[1],rec)+'</span></div>';});
   h+='<div class="row tot"><span>סך תקבולי התקציב הרגיל, 2025 (₪ מיליון)</span><span class="colh">'+D.LA.filter(F).length+' רשויות · * חישוב: סך פחות הרכיבים</span><span class="bv">'+f0(rec)+'</span><span class="pc">100%</span></div>';
   c.innerHTML=h;side.appendChild(c);

@@ -1440,7 +1440,7 @@ function drawMap(){var met=MAPM.filter(function(m){return m.k===MS.m;})[0];
  $('#tm-legend').innerHTML='<span class="ramp">'+[0,.25,.5,.75,1].map(function(x){return '<span style="background:color-mix(in srgb, #3CCBB6 '+Math.round(12+Math.pow(x,.85)*80)+'%, var(--card3))"></span>';}).join('')+'</span> נמוך → גבוה · '+esc(met.n);
  var side=$('#tm-side');side.innerHTML='';
  if(MS.sel){var k=MS.sel,tot=dsum(k,6);var c=el('div',{cls:'rcard'});var nat=NAT[6];
-  var h='<h4><span>'+DN[k]+'</span><button class="bk" id="tm-back">✕ חזרה לכל הארץ</button></h4>';
+  var h='<h4><span>'+DN[k]+'</span><button class="bk" id="tm-back">✕ סגירה וחזרה לכל הארץ</button></h4>';
   ['FOOD','MNF','OTH','SERV'].forEach(function(g){var v=dsum(k,6,g),nv=0;Object.keys(SUB).forEach(function(sd){nv+=SUB[sd][g][6];});h+='<div class="row"><span>'+GRP[g].n+'</span><span class="trk"><span class="fl" style="display:block;width:'+(v/tot*100).toFixed(1)+'%;background:'+GRP[g].c+'"></span></span><span class="bv">'+f0(v)+'</span><span class="pc">'+pc(v,tot)+'</span></div>';});
   h+='<div class="row tot"><span>סך המחוז, 2025</span><span class="colh">'+pc(tot,nat)+' מהארצי · לנפש ₪'+f1(tot/POP[k])+' אלף 🟠</span><span class="bv">'+f0(tot)+'</span><span class="pc">100%</span></div>';
   c.innerHTML=h;side.appendChild(c);
