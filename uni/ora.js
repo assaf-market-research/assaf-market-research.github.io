@@ -57,5 +57,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function scan(){[].forEach.call(document.querySelectorAll('svg.pie:not(.go):not(.done)'),function(s){if(!s._oraWatch){s._oraWatch=1;io.observe(s)}})}
  scan();addEventListener('load',scan);setInterval(scan,1200)})();
 /* site v1.1: compact tables only where there is room; inside a narrow box (a chart card, a half-width column) the table fills its box */
-(function(){function fit(){[].forEach.call(document.querySelectorAll('main table'),function(t){var p=t.parentElement;if(!p)return;var w=p.clientWidth;t.classList.toggle('ofull',w>0&&w<760)})}
+(function(){function fit(){[].forEach.call(document.querySelectorAll('main table'),function(t){var p=t.parentElement;if(!p)return;var w=p.clientWidth;t.classList.toggle('ofull',w>0&&w<760);t.classList.remove('owrap');if(t.offsetParent&&t.scrollWidth>p.clientWidth+1)t.classList.add('owrap')})}
  fit();addEventListener('load',fit);addEventListener('resize',function(){clearTimeout(fit._t);fit._t=setTimeout(fit,150)});setTimeout(fit,800)})();

@@ -2604,6 +2604,12 @@ html body table thead th.sort:not([data-dir]):not(#_a)::after,html body table th
 /* site v1.1: rows never move in (approved "nothing jumps"): the hand-built pages' row motion is switched off too */
 html body .mv-wait:not(#_a#_b),html body .mv-go:not(#_a#_b){opacity:1!important;transform:none!important;transition:none!important}
 @media (max-width:700px){html body #kpiM:not(#_a),html body .okpis:not(#_a),html body .band:not(#_a){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}html body .band .kpi:not(#_a){padding:12px 12px!important}html body .band .kpi .kv:not(#_a){font-size:24px!important}html body .band .kpi .kl:not(#_a){min-height:0}}
+/* a table that would still overflow its box lets its cells wrap and tightens padding, instead of scrolling */
+html body main table.owrap:not(#_a#_b) td,html body main table.owrap:not(#_a#_b) th{white-space:normal!important;padding-inline:4px!important}
+/* site v1.2: sharp tabs stay one row in the sticky bar: compact on pages with many tabs */
+html body .tabs .tab:not(#_a#_b){padding:7px 16px!important;min-height:38px}
+html body .tabs:has(.tab:nth-child(6)) .tab:not(#_a#_b){padding:5px 10px!important;min-height:32px;font-size:13px!important}
+html body .tabs:has(.tab:nth-child(6)) .tn{display:none}
 </style><script id="ora-site-js">/* Ora site layer v1 (19.12.2026): approved decisions from the preview, for every dashboard. One table per block, chart beside a narrow table, sharp tabs, numbered and tracked section nav, "פרשנות:" label, sort marks, in-cell bars, KPI squares. */
 (function(){
  function sbsWrap(){try{if(typeof G==='undefined'||!G.sections)return;G.sections.forEach(function(x){if(x.type!=='chart'||!x.series||x.series.length>3||x.table==='none')return;var lg=document.getElementById('lg-'+x.id),ch=document.getElementById('ch-'+x.id),tb=document.getElementById('tb-'+x.id);if(!lg||!ch||!tb||lg.parentNode!==tb.parentNode||lg.closest('.osbs'))return;var g=document.createElement('div');g.className='osbs';var a=document.createElement('div');lg.parentNode.insertBefore(g,lg);a.appendChild(lg);a.appendChild(ch);g.appendChild(a);g.appendChild(tb);try{if(typeof CH!=='undefined'&&CH[x.id])CH[x.id].sel.cb()}catch(e){}})}catch(e){}}
@@ -2663,7 +2669,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function scan(){[].forEach.call(document.querySelectorAll('svg.pie:not(.go):not(.done)'),function(s){if(!s._oraWatch){s._oraWatch=1;io.observe(s)}})}
  scan();addEventListener('load',scan);setInterval(scan,1200)})();
 /* site v1.1: compact tables only where there is room; inside a narrow box (a chart card, a half-width column) the table fills its box */
-(function(){function fit(){[].forEach.call(document.querySelectorAll('main table'),function(t){var p=t.parentElement;if(!p)return;var w=p.clientWidth;t.classList.toggle('ofull',w>0&&w<760)})}
+(function(){function fit(){[].forEach.call(document.querySelectorAll('main table'),function(t){var p=t.parentElement;if(!p)return;var w=p.clientWidth;t.classList.toggle('ofull',w>0&&w<760);t.classList.remove('owrap');if(t.offsetParent&&t.scrollWidth>p.clientWidth+1)t.classList.add('owrap')})}
  fit();addEventListener('load',fit);addEventListener('resize',function(){clearTimeout(fit._t);fit._t=setTimeout(fit,150)});setTimeout(fit,800)})();
 </script><!--uni-end--></body>
 </html>

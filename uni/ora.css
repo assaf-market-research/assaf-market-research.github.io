@@ -256,3 +256,9 @@ html body table thead th.sort:not([data-dir]):not(#_a)::after,html body table th
 /* site v1.1: rows never move in (approved "nothing jumps"): the hand-built pages' row motion is switched off too */
 html body .mv-wait:not(#_a#_b),html body .mv-go:not(#_a#_b){opacity:1!important;transform:none!important;transition:none!important}
 @media (max-width:700px){html body #kpiM:not(#_a),html body .okpis:not(#_a),html body .band:not(#_a){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}html body .band .kpi:not(#_a){padding:12px 12px!important}html body .band .kpi .kv:not(#_a){font-size:24px!important}html body .band .kpi .kl:not(#_a){min-height:0}}
+/* a table that would still overflow its box lets its cells wrap and tightens padding, instead of scrolling */
+html body main table.owrap:not(#_a#_b) td,html body main table.owrap:not(#_a#_b) th{white-space:normal!important;padding-inline:4px!important}
+/* site v1.2: sharp tabs stay one row in the sticky bar: compact on pages with many tabs */
+html body .tabs .tab:not(#_a#_b){padding:7px 16px!important;min-height:38px}
+html body .tabs:has(.tab:nth-child(6)) .tab:not(#_a#_b){padding:5px 10px!important;min-height:32px;font-size:13px!important}
+html body .tabs:has(.tab:nth-child(6)) .tn{display:none}
