@@ -117,4 +117,18 @@ for f in glob.glob(os.path.join(ROOT, '*.html')):
     t = open(f, encoding='utf8').read()
     if 'var G={"id"' in t and re.search(r'id="(vxc-ind-js|vac-ud-js|hh-chart-js|amr-map-card)"', t): bad23.append(os.path.basename(f))
 check('L23', not bad23, ','.join(bad23) or 'אפשרויות המנוע במנוע, לא בסקריפט עמוד')
+bad24 = []
+for f in glob.glob(os.path.join(ROOT, '*.html')):
+    t = open(f, encoding='utf8').read(); b = os.path.basename(f)
+    if 'const ramp=t=>' in t and "color-mix(in srgb, #3CCBB6 ${Math.round(12+Math.pow(t,.85)*80)}%, var(--card3))" not in t: bad24.append(b + ':ramp')
+    if 'class="box rsel"' in t or "'box rsel'" in t or 'box rsel' in t:
+        if 'id="map-uni"' not in t: bad24.append(b + ':card')
+    if '✕ חזרה לכל הארץ' in t: bad24.append(b + ':button')
+    i = t.find('var G={"id"')
+    if i >= 0:
+        try: G, _ = json.JSONDecoder().raw_decode(t[i + 6:])
+        except Exception: G = {}
+        for sct in G.get('sections', []):
+            if sct.get('type') == 'map' and sct.get('ramp', '#3CCBB6') != '#3CCBB6': bad24.append(b + ':engine ramp')
+check('L24', not bad24, ','.join(bad24[:6]) or 'מפות המחוזות במראה אחד')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)

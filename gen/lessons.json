@@ -195,6 +195,26 @@
     "construction.html",
     "general-retail.html"
    ]
+  },
+  {
+   "id": "L24",
+   "date": "19.12.2026",
+   "what": "13 מפות המחוזות ב-10 דשבורדים נראו שונות: חמישה צבעי סקאלה (טורקיז, שני כחולים, ירוק, נקודות), שתי מסגרות כרטיס ושני נוסחים לכפתור הסגירה",
+   "root": "כל דף שנבנה ביד קבע ramp, כרטיס וכפתור משלו; המנוע קיבל ramp לפי סעיף",
+   "fix": "map_uni.py: נוסחת ה-ramp של המנוע (#3CCBB6, 12–92%) בכל הדפים, מסגרת rcard לכרטיס .rsel, וכפתור \"✕ סגירה וחזרה לכל הארץ\"; סעיפי map במנוע עם ramp #3CCBB6",
+   "check": "lessons_check.py: L24 — נכשל על דף שיש בו מפת מחוזות עם נוסחת ramp אחרת, בלי map-uni, או עם הכפתור הישן",
+   "where": [
+    "banks.html",
+    "cars.html",
+    "fashion.html",
+    "food.html",
+    "restaurants.html",
+    "insurance.html",
+    "payments.html",
+    "tourism.html",
+    "construction.html",
+    "general-retail.html"
+   ]
   }
  ]
 }
