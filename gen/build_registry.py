@@ -14,7 +14,7 @@ spec = importlib.util.spec_from_file_location('census', os.path.join(HERE, 'sour
 C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 from playwright.async_api import async_playwright
 
-TODAY = date(2026, 12, 9)
+TODAY = date.fromisoformat(os.environ["AMR_TODAY"]) if os.environ.get("AMR_TODAY") else date.today()  # was fixed at 09.12.2026, which left every next_due in the past (19.12.2026)
 CYCLE_DAY = 17
 JS = r'''(sel)=>{document.querySelectorAll('.sl-pub').forEach(a=>a.remove());const out=[];const seen=new Set();document.querySelectorAll(sel).forEach(c=>{
  let items=[...c.querySelectorAll('li, tbody tr, p')]; if(!items.length) items=[...c.querySelectorAll('tr')];
@@ -207,6 +207,18 @@ def main():
         for k in ('manual', 'note', 'fetch'):  # never overwrite manual fields
             if k in o: rec[k] = o[k]
         out.append(apply_fetch(apply_manual(rec)))
+    # pinned sources (19.12.2026): additions whose source is not in a page's source list (wave 4) live in registry_extra.json;
+    # they are kept on every rebuild, with the last check carried over from the previous registry
+    px = os.path.join(HERE, 'registry_extra.json')
+    if os.path.exists(px):
+        have = {r['unit'] for r in out}
+        for e in json.load(open(px, encoding='utf8')):
+            if e['unit'] in have: continue
+            o = old.get(e['unit'], {}); rec = dict(e)
+            for k in ('last_checked', 'check_kind', 'last_period', 'pub_date', 'status', 'manual', 'note', 'fetch'):
+                if k in o: rec[k] = o[k]
+            rec['next_due'] = due(rec['family'], rec['cadence'], rec['tier'], rec['last_checked'])
+            out.append(apply_manual(rec))
     meta = {'built': TODAY.strftime('%d.%m.%Y'), 'cycle_day': CYCLE_DAY, 'count': len(out),
             'doc': 'One entry per unique source (census unit). family: api/gov/company/research/press. tier 1=BoI+CBS, 2=other official, 3=company filings, 4=research, 5=press. importance 3 headline (hub or ≥2 dashboards), 2 body, 1 context. check_kind: מול המקור / מלוח הפרסומים / לא נבדק.'}
     json.dump({'meta': meta, 'sources': out}, open(p, 'w', encoding='utf8'), ensure_ascii=False, indent=1)

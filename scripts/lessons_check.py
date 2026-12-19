@@ -84,4 +84,28 @@ for f in glob.glob(os.path.join(ROOT, '*.html')):
         k0 = (sct.get('cols') or [{}])[0].get('k'); ys = [re.search(r'(19|20)\d\d', str(r.get(k0, ''))) for r in rows]
         if all(ys) and int(ys[0].group(0)) > int(ys[-1].group(0)): bad18.append(os.path.basename(f) + '#' + str(sct.get('id')))
 check('L18', src18 and not bad18, ','.join(bad18) or ('תיקון הסדר במקור' if src18 else 'המקור בלי תיקון הסדר'))
+pl = os.path.join(ROOT, 'scripts', 'planb')
+ia = open(os.path.join(pl, 'inject_additions.py'), encoding='utf8').read() if os.path.exists(os.path.join(pl, 'inject_additions.py')) else 'and not navs'
+check('L19', 'and not navs' in ia, 'קישור ניווט אחד לרצף סעיפים חדשים')
+bad20 = []
+for f in sorted(glob.glob(os.path.join(ROOT, 'data', 'series', 'manual.*.json'))):
+    s20 = json.load(open(f, encoding='utf8'))
+    if s20.get('status') not in ('verified-source', 'press-verified'): bad20.append(os.path.basename(f) + ':status')
+    ps = [p[0] for p in s20.get('points', [])]
+    if s20.get('frequency') == 'month':
+        for a_, b_ in zip(ps, ps[1:]):
+            y, m = int(a_[:4]), int(a_[5:])
+            if f'{y + (m == 12)}-{m % 12 + 1:02d}' != b_: bad20.append(os.path.basename(f) + ':gap ' + a_)
+if os.path.exists(os.path.join(pl, 'w4_build.py')):
+    r = subprocess.run([sys.executable, os.path.join(pl, 'w4_build.py'), '--check'], capture_output=True, text=True)
+    if r.returncode: bad20.append('w4_build: ' + r.stdout.strip()[-80:])
+check('L20', not bad20, ','.join(bad20[:5]) or 'סדרות ידניות במקור מאומת, רציפות, והתוספות נבנות מהן')
+px = os.path.join(ROOT, 'gen', 'registry_extra.json')
+miss21 = []
+if os.path.exists(px):
+    units = {x['unit'] for x in json.load(open(os.path.join(ROOT, 'gen', 'registry.json'), encoding='utf8'))['sources']}
+    miss21 = [e['unit'] for e in json.load(open(px, encoding='utf8')) if e['unit'] not in units]
+check('L21', not miss21, ','.join(miss21) or 'מקורות גל 4 ברשימת המקורות')
+br = open(os.path.join(ROOT, 'gen', 'build_registry.py'), encoding='utf8').read()
+check('L22', not re.search(r'^TODAY = date\(', br, re.M), 'תאריך הבנייה הוא היום')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
