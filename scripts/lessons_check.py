@@ -108,4 +108,13 @@ if os.path.exists(px):
 check('L21', not miss21, ','.join(miss21) or 'מקורות גל 4 ברשימת המקורות')
 br = open(os.path.join(ROOT, 'gen', 'build_registry.py'), encoding='utf8').read()
 check('L22', not re.search(r'^TODAY = date\(', br, re.M), 'תאריך הבנייה הוא היום')
+bad23 = []
+core23 = os.path.join(ROOT, 'core', 'engine-shell.v1.html')
+if os.path.exists(core23):  # the engine core lives on the plan-b branch
+    c23 = open(core23, encoding='utf8').read()
+    if 'function rMap(s)' not in c23 or 'function rPre(s)' not in c23: bad23.append('core')
+for f in glob.glob(os.path.join(ROOT, '*.html')):
+    t = open(f, encoding='utf8').read()
+    if 'var G={"id"' in t and re.search(r'id="(vxc-ind-js|vac-ud-js|hh-chart-js|amr-map-card)"', t): bad23.append(os.path.basename(f))
+check('L23', not bad23, ','.join(bad23) or 'אפשרויות המנוע במנוע, לא בסקריפט עמוד')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)

@@ -14,7 +14,7 @@ ENGINE = {'transport.html': ('tp', 'price'), 'water.html': ('wa', 'tariff'), 'fo
 AFTER = {'w2_hitech_rnd': 'fx', 'w1_construction_sales_map': 'x_w1_construction_sales', 'w1_media_by_channel': 'x_w1_media_adprice', 'w1_bs_vacancies_by_industry': 'x_w1_bs_vacancies', 'w2_energy_by_sector': 'x_w2_energy_final', 'w2_energy_per_household': 'x_w2_energy_by_sector', 'w1_bs_vacancies_by_occupation': 'x_w1_bs_vacancies', 'w2_business_debt_by_industry': 'x_w2_nonbank_govdebt', 'w4_gov_pension_liab': 'x_w2_gov_debt', 'w4_gov_pension_flow': 'x_w4_gov_pension_liab', 'w4_gov_pension_horizon': 'x_w4_gov_pension_flow', 'w4_gov_pension_groups': 'x_w4_gov_pension_horizon', 'w4_gov_pension_retired': 'x_w4_gov_pension_groups', 'w4_gov_pension_recipients': 'x_w4_gov_pension_retired'}  # R&D goes after the last chart, before the hidden angles
 ORDER = ['w1_bs_unemployed_vs_vacancies', 'w1_bs_vacancies', 'w1_bs_vacancies_by_occupation', 'w1_bs_vacancies_by_industry', 'w1_construction_sales', 'w1_construction_sales_map',
          'w1_media_adprice', 'w1_media_by_channel', 'w2_energy_final', 'w2_energy_by_sector', 'w2_energy_per_household', 'w2_nonbank_govdebt', 'w2_business_debt_by_industry', 'w1_hitech_monthly', 'w2_hitech_rnd', 'w4_gov_pension_liab', 'w4_gov_pension_flow', 'w4_gov_pension_horizon', 'w4_gov_pension_groups', 'w4_gov_pension_retired', 'w4_gov_pension_recipients']
-MAP_OK = {'rt', 'cn'}  # engine shells that carry rMap (cn: injected 18.12.2026 by inject_map.py)
+MAP_OK = None  # phase 5 (19.12.2026): rMap is in the engine core, so every engine page can carry a map
 ap = argparse.ArgumentParser(); ap.add_argument('--decide'); ap.add_argument('--set', nargs=2); ap.add_argument('--write', action='store_true'); A = ap.parse_args()
 D = os.path.join(ROOT, 'gen', 'additions'); ADD = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(D, '*.json')) if not os.path.basename(f).startswith('_')}
 def setst(i, st):
@@ -39,7 +39,7 @@ for pid, L in todo.items():
             if anchor not in ids: anchor = ENGINE[a['page']][1]  # its partner section was not added
             k = ids.index(last.get(anchor, anchor)) + 1; last[anchor] = sid  # several sections on one anchor keep ORDER
             sec = {k2: v for k2, v in a['section'].items()}; sec['nav'] = a['section']['title'][:18]
-            if sec['type'] == 'map' and pid not in MAP_OK:  # this page's engine has no map renderer: ship the district table
+            if sec['type'] == 'map' and MAP_OK is not None and pid not in MAP_OK:  # this page's engine has no map renderer: ship the district table
                 sec = {'type': 'table', 'id': sid, 'nav': sec['nav'], 'title': sec['title'], 'sub': re.sub(r'\s*מפת מחוזות.*$', '', sec['sub']) + ' מפת המחוזות תיכנס כשהמנוע של הדף יתמוך במפות.',
                        'cols': [dict(c, pct=False) if c.get('pct') else c for c in sec['cols']], 'rows': [{k3: v3 for k3, v3 in r.items() if k3 != 'k'} for r in sec['rows']], 'total': sec['total'], 'cap': sec['cap'], 'read': sec['read']}
             g['sections'].insert(k, sec); ids.insert(k, sid); changed = True; print(f'{pid}: + {sid} after {anchor}')
