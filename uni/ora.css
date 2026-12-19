@@ -255,3 +255,4 @@ html body table thead th.sort:not([data-dir]):not(#_a)::after,html body table th
 @media (min-width:701px) and (max-width:1180px){html body main table td:not(#_a#_b),html body main table th:not(#_a#_b){padding-inline:6px!important}}
 /* site v1.1: rows never move in (approved "nothing jumps"): the hand-built pages' row motion is switched off too */
 html body .mv-wait:not(#_a#_b),html body .mv-go:not(#_a#_b){opacity:1!important;transform:none!important;transition:none!important}
+@media (max-width:700px){html body #kpiM:not(#_a),html body .okpis:not(#_a),html body .band:not(#_a){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}html body .band .kpi:not(#_a){padding:12px 12px!important}html body .band .kpi .kv:not(#_a){font-size:24px!important}html body .band .kpi .kl:not(#_a){min-height:0}}
