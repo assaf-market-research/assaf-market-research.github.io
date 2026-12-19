@@ -24,7 +24,15 @@ CSS = ('<style id="map-uni">/* one look for every district map card (19.12.2026)
        '.box.rsel h4 .chip{font-size:12px!important;font-weight:700!important;color:var(--ink2)!important;background:transparent!important;border:1px solid var(--bd-control)!important;border-radius:999px!important;padding:2px 10px!important;min-height:28px!important;line-height:normal!important}'
        '</style>\n')
 BTN_OLD, BTN_NEW = '✕ חזרה לכל הארץ', '✕ סגירה וחזרה לכל הארץ'
-PAGES = list(OLD) + ['payments.html', 'tourism.html']
+PAGES = list(OLD) + ['payments.html', 'tourism.html', 'state-revenue.html', 'realestate.html']
+# real estate draws the districts as tiles (a cartogram), not a geographic map: same ramp, same card frame, same button
+RE_OLD = "const shade=v=>{const t=tt(v);const a=[33,66,92],b=[118,214,201];return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(',')});color:${t<.55?'#201F1D':'#FFFFFF'}`};"
+RE_NEW = 'const shade=v=>{const t=tt(v);return `color-mix(in srgb, #3CCBB6 ${Math.round(12+Math.pow(t,.85)*80)}%, var(--card3));color:#201F1D`};'
+RE_CSS = ('<style id="map-uni">/* one look for every district map card (19.12.2026) = the engine rcard */'
+          '.rc{background:rgba(48,108,181,.08)!important;border:1px solid rgba(48,108,181,.45)!important;border-radius:8px!important;padding:12px!important;margin:0 0 12px!important}'
+          '.rc h5{margin:0 0 6px!important;font-size:16px!important;font-weight:700!important;display:flex!important;justify-content:space-between!important;gap:8px!important;align-items:center!important}'
+          '.rc h5 .chip{font-size:12px!important;font-weight:700!important;color:var(--ink2)!important;background:transparent!important;border:1px solid var(--bd-control)!important;border-radius:999px!important;padding:2px 10px!important;min-height:28px!important;line-height:normal!important}'
+          '</style>\n')
 if sys.argv[1:2] == ['--gen']:
     for p in [os.path.join(ROOT, 'gen', 'cn.json'), os.path.join(ROOT, 'gen', 'rt.json')] + glob.glob(os.path.join(ROOT, 'gen', 'additions', '*map*.json')):
         raw = open(p, encoding='utf8').read(); d = json.loads(raw); n = 0
@@ -36,11 +44,14 @@ src, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
 for f in PAGES:
     a = open(os.path.join(src, f), encoding='utf8').read(); s = a
     assert RAMP not in a and BTN_NEW not in a, f + ': already changed'
+    if f == 'realestate.html':
+        assert s.count(RE_OLD) == 1 and s.count('</head>') == 1, f; s = s.replace(RE_OLD, RE_NEW).replace('</head>', RE_CSS + '</head>')
     if f in OLD:
         assert s.count(OLD[f]) == 1, f + ': ramp'; s = s.replace(OLD[f], RAMP)
         assert s.count('</head>') == 1 and 'id="map-uni"' not in s, f; s = s.replace('</head>', CSS + '</head>')
     assert s.count(BTN_OLD) == 1, f + ': button'; s = s.replace(BTN_OLD, BTN_NEW)
     back = s.replace(BTN_NEW, BTN_OLD).replace(CSS, '')
     if f in OLD: back = back.replace(RAMP, OLD[f])
+    if f == 'realestate.html': back = back.replace(RE_NEW, RE_OLD).replace(RE_CSS, '')
     assert back == a, f + ': undoing the changes does not give the source back'
     open(os.path.join(out, f), 'w', encoding='utf8').write(s); print(f, 'ok', len(a), '→', len(s))

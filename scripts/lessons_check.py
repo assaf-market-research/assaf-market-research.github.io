@@ -124,6 +124,8 @@ for f in glob.glob(os.path.join(ROOT, '*.html')):
     if 'class="box rsel"' in t or "'box rsel'" in t or 'box rsel' in t:
         if 'id="map-uni"' not in t: bad24.append(b + ':card')
     if '✕ חזרה לכל הארץ' in t: bad24.append(b + ':button')
+    if 'const shade=v=>{const t=tt(v);' in t and 'const shade=v=>{const t=tt(v);return `color-mix(in srgb, #3CCBB6' not in t: bad24.append(b + ':tile ramp')
+    if 'class="rc"' in t and 'id="map-uni"' not in t: bad24.append(b + ':tile card')
     i = t.find('var G={"id"')
     if i >= 0:
         try: G, _ = json.JSONDecoder().raw_decode(t[i + 6:])
