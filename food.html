@@ -2392,6 +2392,9 @@ html body main table.oauto:not(#_a#_b){table-layout:auto!important}
 /* 20.12.2026: a number in a bdi never breaks (−₪18.8), and a tag chip inside a narrow card may wrap between words */
 html body main bdi:not(#_a){white-space:nowrap}
 html body table.cardify td .stag:not(#_a#_b){white-space:normal!important;max-width:100%;height:auto;text-align:start}
+html body main table.ocomp:not(#_a#_b) td,html body main table.ocomp:not(#_a#_b) th{font-size:11.5px!important;padding:4px 3px!important}
+html body main table.ocomp2:not(#_a#_b) td,html body main table.ocomp2:not(#_a#_b) th{font-size:10.5px!important;padding:3px 2px!important;letter-spacing:-.02em}
+html body main table.ocomp2:not(#_a#_b) td small{font-size:9.5px!important}
 </style><script id="ora-site-js">/* Ora site layer v1 (19.12.2026): approved decisions from the preview, for every dashboard. One table per block, chart beside a narrow table, sharp tabs, numbered and tracked section nav, "פרשנות:" label, sort marks, in-cell bars, KPI squares. */
 (function(){
  function sbsWrap(){try{if(typeof G==='undefined'||!G.sections)return;G.sections.forEach(function(x){if(x.type!=='chart'||!x.series||x.series.length>3||x.table==='none')return;var lg=document.getElementById('lg-'+x.id),ch=document.getElementById('ch-'+x.id),tb=document.getElementById('tb-'+x.id);if(!lg||!ch||!tb||lg.parentNode!==tb.parentNode||lg.closest('.osbs'))return;var g=document.createElement('div');g.className='osbs';var a=document.createElement('div');lg.parentNode.insertBefore(g,lg);a.appendChild(lg);a.appendChild(ch);g.appendChild(a);g.appendChild(tb);try{if(typeof CH!=='undefined'&&CH[x.id])CH[x.id].sel.cb()}catch(e){}})}catch(e){}}
@@ -2534,11 +2537,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* 20.12.2026: a word never breaks and never spills into the next column. A fixed-layout table where a cell's whole word is
    wider than its column switches to auto layout, so each column is at least as wide as its longest word. */
 (function(){
- function fix(){[].forEach.call(document.querySelectorAll('main table'),function(t){if(!t.offsetParent||t.classList.contains('oauto'))return;if(getComputedStyle(t).tableLayout!=='fixed')return;
-  var over=[].some.call(t.querySelectorAll('td,th'),function(c){return c.offsetParent&&c.scrollWidth>c.clientWidth+2&&getComputedStyle(c).overflow!=='hidden'});if(over)t.classList.add('oauto')})}
- var h;function soon(){clearTimeout(h);h=setTimeout(fix,500)}
- soon();addEventListener('load',soon);addEventListener('resize',soon);
- [].forEach.call(document.querySelectorAll('.tabs .tab, nav.tabs button'),function(b){b.addEventListener('click',function(){setTimeout(fix,700)})});
+ function fix(){[].forEach.call(document.querySelectorAll('main table'),function(t){if(!t.offsetParent)return;if(t.classList.contains('oauto')){var bx=t.parentElement;if(t.scrollWidth>bx.clientWidth+1){t.classList.add('ocomp');if(t.scrollWidth>bx.clientWidth+1)t.classList.add('ocomp2')}return}if(getComputedStyle(t).tableLayout!=='fixed')return;
+  var over=[].some.call(t.querySelectorAll('td,th'),function(c){return c.offsetParent&&c.scrollWidth>c.clientWidth+2&&getComputedStyle(c).overflow!=='hidden'});if(!over)return;t.classList.add('oauto');
+  /* auto layout may make it wider than its box: tighten in two steps rather than break a word */
+  var box=t.parentElement,wide=function(){return t.scrollWidth>box.clientWidth+1};if(wide())t.classList.add('ocomp');if(wide())t.classList.add('ocomp2')})}
+ var h;function soon(){clearTimeout(h);h=setTimeout(fix,60)}
+ fix();requestAnimationFrame(fix);addEventListener('load',fix);addEventListener('resize',soon);
+ try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var k=0;k<a.length;k++){var n=a[k];if(n.nodeType===1&&(n.tagName==='TABLE'||n.tagName==='TR'||n.querySelector&&n.querySelector('table'))){soon();return}}}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+ [].forEach.call(document.querySelectorAll('.tabs .tab, nav.tabs button'),function(b){b.addEventListener('click',function(){fix();setTimeout(fix,120)})});
 })();
 </script><!--uni-end--></body>
 </html>

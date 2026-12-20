@@ -140,9 +140,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* 20.12.2026: a word never breaks and never spills into the next column. A fixed-layout table where a cell's whole word is
    wider than its column switches to auto layout, so each column is at least as wide as its longest word. */
 (function(){
- function fix(){[].forEach.call(document.querySelectorAll('main table'),function(t){if(!t.offsetParent||t.classList.contains('oauto'))return;if(getComputedStyle(t).tableLayout!=='fixed')return;
-  var over=[].some.call(t.querySelectorAll('td,th'),function(c){return c.offsetParent&&c.scrollWidth>c.clientWidth+2&&getComputedStyle(c).overflow!=='hidden'});if(over)t.classList.add('oauto')})}
- var h;function soon(){clearTimeout(h);h=setTimeout(fix,500)}
- soon();addEventListener('load',soon);addEventListener('resize',soon);
- [].forEach.call(document.querySelectorAll('.tabs .tab, nav.tabs button'),function(b){b.addEventListener('click',function(){setTimeout(fix,700)})});
+ function fix(){[].forEach.call(document.querySelectorAll('main table'),function(t){if(!t.offsetParent)return;if(t.classList.contains('oauto')){var bx=t.parentElement;if(t.scrollWidth>bx.clientWidth+1){t.classList.add('ocomp');if(t.scrollWidth>bx.clientWidth+1)t.classList.add('ocomp2')}return}if(getComputedStyle(t).tableLayout!=='fixed')return;
+  var over=[].some.call(t.querySelectorAll('td,th'),function(c){return c.offsetParent&&c.scrollWidth>c.clientWidth+2&&getComputedStyle(c).overflow!=='hidden'});if(!over)return;t.classList.add('oauto');
+  /* auto layout may make it wider than its box: tighten in two steps rather than break a word */
+  var box=t.parentElement,wide=function(){return t.scrollWidth>box.clientWidth+1};if(wide())t.classList.add('ocomp');if(wide())t.classList.add('ocomp2')})}
+ var h;function soon(){clearTimeout(h);h=setTimeout(fix,60)}
+ fix();requestAnimationFrame(fix);addEventListener('load',fix);addEventListener('resize',soon);
+ try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var k=0;k<a.length;k++){var n=a[k];if(n.nodeType===1&&(n.tagName==='TABLE'||n.tagName==='TR'||n.querySelector&&n.querySelector('table'))){soon();return}}}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+ [].forEach.call(document.querySelectorAll('.tabs .tab, nav.tabs button'),function(b){b.addEventListener('click',function(){fix();setTimeout(fix,120)})});
 })();
