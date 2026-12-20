@@ -181,6 +181,29 @@
    "where": [
     "gen/build_registry.py"
    ]
+  },
+  {
+   "id": "L24",
+   "date": "20.12.2026",
+   "what": "כל אחוז חיובי נצבע בירוק וכל שלילי באדום, גם כשעלייה רעה (הרוגים, נטישה) או ניטרלית (מחירים, הוצאה, תקציב)",
+   "root": "num-colors-js צובע לפי הסימן בלבד, בלי לדעת מה המדד",
+   "fix": "שכבת Ora (uni/ora.js): data-pol מפורש, אחרת מילות הכותרת, השורה והכותרת הראשית; data-op=i הופך צבע, data-op=n שחור",
+   "check": "scripts/test_polarity.py — 10 מקרים בכרום; נכשל על 2026.12.20a",
+   "where": [
+    "uni/ora.js",
+    "uni/ora.css"
+   ]
+  },
+  {
+   "id": "L25",
+   "date": "20.12.2026",
+   "what": "בגרף מוערם היה רק קו מגמה דק אחד לסך",
+   "root": "lineChart המשותף צייר מגמה לסך בלבד",
+   "fix": "scripts/ora_trend.py: קו עבה לסך וקו מקווקו לכל שכבה",
+   "check": "scripts/test_polarity.py נכשל על דף שעדיין נושא את הקו הישן",
+   "where": [
+    "*.html (lineChart)"
+   ]
   }
  ]
 }

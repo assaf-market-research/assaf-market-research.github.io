@@ -108,4 +108,8 @@ if os.path.exists(px):
 check('L21', not miss21, ','.join(miss21) or 'מקורות גל 4 ברשימת המקורות')
 br = open(os.path.join(ROOT, 'gen', 'build_registry.py'), encoding='utf8').read()
 check('L22', not re.search(r'^TODAY = date\(', br, re.M), 'תאריך הבנייה הוא היום')
+if site:
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'test_polarity.py'), site], capture_output=True, text=True)
+    check('L24', r.returncode == 0, (r.stdout.strip().splitlines() or [''])[-1][:120])
+    check('L25', 'old stacked trend' not in r.stdout, 'קו מגמה לכל שכבה בגרף מוערם')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
