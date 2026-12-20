@@ -67,10 +67,7 @@ hb=hb.replace('למעלה מופיעות הבדיקות, ומתחתן הסיכו
 assert 'ובתחתית הדף' in hb
 SRCALL=open('srcall.html',encoding='utf8').read()
 CONCL=open('concl.html',encoding='utf8').read();CONCLCSS=open('concl.css',encoding='utf8').read()
-ANCH=('<p class="sub anch" style="margin:6px 0 0">להמחשת סדר הגודל: הוצאות הממשלה של ישראל ב-2025 היו ₪650.4 מיליארד (משרד האוצר, נטו, '
- '<a href="government.html">דשבורד ממשלה והכנסת</a>). המדדים בדף מחושבים לפי ההגדרות של ה-OECD, ולא מהסכום הזה.</p>')
-hb=hb.replace('<span>ב-5 המקומות הראשונים</span></div></div>','<span>ב-5 המקומות הראשונים</span></div></div>'+ANCH,1)
-assert '₪650.4' in hb
+# 21.12.2026: the illustrative ₪ line was removed at Assaf's decision (OECD tile has no ₪ figure)
 hscript=re.search(r'<script>(.*?)</script>',hub,re.S).group(1)
 # --- market switcher order by categories (from hub CAT)
 CAT=[('מדינה וחברה',['health','state-revenue','education','government','police']),('נדל״ן ובנייה',['realestate']),('פיננסים',['banks','insurance','capital-markets']),('צרכנות ומסחר',['food','tourism','entertainment']),('תחבורה, אנרגיה ומים',['cars','water','logistics-imports']),('תעשייה וייצור',['hitech','defense','food-producers']),('תקשורת ושירותים עסקיים',['telecom'])]

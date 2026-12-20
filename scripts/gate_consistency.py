@@ -132,14 +132,17 @@ if not cov_i or not cov_h or cov_i.group(1) != cov_h.group(1): fail(f'card-spend
 # ---------- 4. index cards ----------
 def nums(s): return re.findall(r'\d[\d,]*\.?\d*', num(s))
 TYPES = ('גודל השוק:', 'עוגן כספי:', 'זרם כספי:')
+NO_MONEY = {'oecd.html'}  # Israel-vs-OECD comparison: counted as a dashboard, but it measures no market, so its card shows the indicator count
 for href, b in tiles:
     f = href.split('?')[0]
     ks = [(html.unescape(re.sub('<[^>]+>', '', v)).strip(), html.unescape(re.sub('<[^>]+>', '', l)).strip()) for v, l in re.findall(r'<div class="k[^"]*"><b class="n">(.*?)</b><span>(.*?)</span>', b, re.S)]
     if len(ks) != 3: fail(f'card {href}: {len(ks)} figures'); continue
     v1, l1 = ks[0]
-    if not l1.startswith(TYPES): fail(f'card {href}: main figure not typed: "{l1}"')
-    if '₪' not in v1: fail(f'card {href}: main figure not in ₪: {v1}')
-    if '?' not in href:
+    if f in NO_MONEY:  # comparison dashboards, not markets: no ₪ main figure (Assaf, 21.12.2026); the figures must still be in the page
+        if not (S.get(f, {}).get('sizeT') or '').startswith(v1): fail(f'card {href}: {v1} vs hub sizeT {S.get(f, {}).get("sizeT")}')
+    if f not in NO_MONEY and not l1.startswith(TYPES): fail(f'card {href}: main figure not typed: "{l1}"')
+    if f not in NO_MONEY and '₪' not in v1: fail(f'card {href}: main figure not in ₪: {v1}')
+    if '?' not in href and f not in NO_MONEY:
         hs = S.get(f, {})
         if num(hs.get('sizeT') or '').replace('עד ', '') != num(v1).replace('עד ', ''): fail(f'card {href}: {v1} vs hub sizeT {hs.get("sizeT")}')
         if hs.get('conf') and hs['conf'] not in l1: fail(f'card {href}: confidence {l1[-1]} vs hub {hs["conf"]}')

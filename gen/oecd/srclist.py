@@ -23,6 +23,5 @@ for d in sorted(D,key=lambda x:NAME[x]):
     url=f'https://sdmx.oecd.org/public/rest/dataflow/all/{first}/latest'
     li.append(f'<li><a href="{url}" target="_blank" rel="noopener">OECD: {html.escape(NAME[d])}</a> · <code>{d}</code> ({", ".join(dfs)}) · שווקים: {html.escape(", ".join(TITLE[x] for x in v["m"]))} · sdmx.oecd.org · נמשך 20.12.2026</li>')
 li.append('<li><a href="https://www.oecd.org/en/publications/consumption-tax-trends-2026_1597a636-en/full-report.html" target="_blank" rel="noopener">OECD: Consumption Tax Trends 2026</a>, טבלה 2.A.1, שיעורי המע״מ נכון ל-1.1.2026 · שווקים: הכנסות המדינה · פורסם 12.2026</li>')
-li.append('<li>משרד האוצר: הוצאות הממשלה 2025, נטו, ₪650.4 מיליארד · מוצג להמחשה בסיכום, כמו ב<a href="government.html">דשבורד ממשלה והכנסת</a> · 2026</li>')
-out=f'<section class="srcall" id="s-srcall"><h2>כל המקורות של הדשבורד</h2><p class="sub">{len(D)} מאגרים של ה-OECD, ועוד פרסום אחד. כל הסדרות נמשכו מה-API הציבורי ב-20.12.2026.</p><ol class="src">{"".join(li)}</ol></section>'
+out=f'<section class="srcall" id="s-srcall"><h2>כל המקורות של הדשבורד</h2><p class="sub">{len(D)} מאגרים של ה-OECD ופרסום אחד שלו. כל הסדרות נמשכו מה-API הציבורי ב-20.12.2026.</p><ol class="src">{"".join(li)}</ol></section>'
 open('srcall.html','w',encoding='utf8').write(out);print(len(D),len(li))

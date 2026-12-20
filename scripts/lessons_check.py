@@ -125,4 +125,17 @@ for f in glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, 
     t = _h.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)))
     bad30 += [os.path.basename(f) + ': ' + t[max(0, m.start() - 20):m.end() + 10] for m in _KW.finditer(t)]
 check('L30', not bad30, '; '.join(bad30[:3]) or 'אין הערות גרסה או פיתוח בטקסט הגלוי של האתר')
+
+# L31 (21.12.2026): the site is for outside readers only — no text about how the site is built or maintained
+_IN = re.compile(r'שכבת (ה)?בסיס|SECTORS|בקוד הדף|קוד הדף|הסקריפט|\b[\w-]+\.(py|cjs|sh)\b|\bgen/|\bscripts/|נוספה ב-\d|שנוספ(ה|ו) ב-\d|עוד לא נבנה|שייבנה|בגל \d|גל \d+ של|לפי החלטת אסף|באישור אסף')
+_INJS = re.compile(r'[\'"][^\'"]*(שכבת (ה)?בסיס|עוד לא נבנה|בקוד הדף|באישור אסף)[^\'"]*[\'"]')
+bad31 = []
+for f in glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, 'car', '*.html')) + glob.glob(os.path.join(ROOT, 'police', '*.html')):
+    raw = open(f, encoding='utf8').read()
+    t = re.sub(r'<script.*?</script>|<style.*?</style>|<!--.*?-->', '', raw, flags=re.S)
+    t = _h.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)))
+    bad31 += [os.path.basename(f) + ': ' + t[max(0, m.start() - 20):m.end() + 10] for m in _IN.finditer(t)]
+    js = ''.join(re.findall(r'<script[^>]*>(.*?)</script>', raw, re.S))
+    bad31 += [os.path.basename(f) + ' (js): ' + m.group(0)[:60] for m in _INJS.finditer(js)]
+check('L31', not bad31, '; '.join(bad31[:3]) or 'אין בדף מלל פנימי על בניית האתר או תחזוקתו')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
