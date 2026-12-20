@@ -28,6 +28,7 @@ JS = r'''(sel)=>{document.querySelectorAll('.sl-pub').forEach(a=>a.remove());con
 # ---------- classification ----------
 CATS = [  # id, label, colour (distinct, non-bronze)
     ('gov', 'רשמי: בנק ישראל, ממשלה ורגולטורים', '#0E69E6'),
+    ('oecd', 'בין-לאומי: מאגרי ה-OECD', '#0B9C8F'),  # 21.12.2026: OECD sources counted apart, own colour
     ('co',  'דוחות ותוצאות חברות', '#33BF46'),
     ('res', 'מחקר, דירוגים ונתוני ענף', '#4B1FBC'),
     ('med', 'משני: תקשורת, פורטלים וממסרים', '#E37B12'),
@@ -65,6 +66,8 @@ def classify(t):
     # secondary first: a portal, or any source read through a media relay ("דרך כלכליסט"), is counted as media/portal
     if re.search(PORTALS, p, re.I) or re.search(RELAY, t, re.I):
         return 'med'
+    if re.search(r'^(OECD|ITF)\b', p):
+        return 'oecd'
     if re.search(OFFICIAL, p) or re.search(OFFICIAL_ANY, t):
         return 'gov'
     if re.search(RESEARCH, p, re.I):
@@ -188,7 +191,7 @@ def main():
         errors.append('category sum does not reconcile with total')
     refs = sum(d['n'] for d in dash)
     dated = {q: sum(1 for v in site.values() if v['dq'] == q) for q in ('day', 'month', 'api', 'year')}
-    prim = bycat['gov'] + bycat['co']
+    prim = bycat['gov'] + bycat['oecd'] + bycat['co']
     # coverage from the source registry (phase 5, 09.12.2026): how many unique sources were checked against the source
     cov = None
     rp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'registry.json')

@@ -55,7 +55,7 @@
       <div><div class="sc-h4">לפי סוג מקור</div><div class="sc-u">לחיצה מסננת גם את פסי המקורות בכרטיסי הדשבורדים · אפשר לבחור כמה</div><div class="sc-lg" id="sc-lg" role="group" aria-label="סינון לפי סוג מקור"></div></div>
       <div class="sc-stats" id="sc-stats" aria-label="המספרים הכוללים"></div>
     </div>
-    <p class="sc-cap">איך נספר: בכל עדכון של האתר הסקריפט <bdi dir="ltr">gen/sources_census.py</bdi> פותח כל דשבורד שמקושר מהדף הזה וקורא את רשימת המקורות שלו. יחידת הספירה היא מסמך אחד או מאגר נתונים אחד: אותה סדרה של בנק ישראל ששישה דשבורדים משתמשים בה נספרת פעם אחת. <b>הסך בראש הדף והסיווג לפי סוג הם של מקורות ייחודיים בלבד.</b> הפס בכל כרטיס מראה את המקורות של אותו דשבורד, ולכן סכום הכרטיסים גדול מהסך (<span id="sc-refs"></span> הפניות). מקור שנקרא דרך פורטל או עיתון ("דרך כלכליסט", Bizportal) מסווג כמשני גם כשהמספר עצמו רשמי. "ראשוניים" = רשמי + דוחות החברות עצמן. <span id="sc-dated"></span> <span id="sc-cov"></span> ספירה (חישוב) 🟢 · סיווג אוטומטי 🟡 · נכון ל-@@ASOF@@.</p>
+    <p class="sc-cap">איך נספר: בכל עדכון של האתר הסקריפט <bdi dir="ltr">gen/sources_census.py</bdi> פותח כל דשבורד שמקושר מהדף הזה וקורא את רשימת המקורות שלו. יחידת הספירה היא מסמך אחד או מאגר נתונים אחד: אותה סדרה של בנק ישראל ששישה דשבורדים משתמשים בה נספרת פעם אחת. <b>הסך בראש הדף והסיווג לפי סוג הם של מקורות ייחודיים בלבד.</b> הפס בכל כרטיס מראה את המקורות של אותו דשבורד, ולכן סכום הכרטיסים גדול מהסך (<span id="sc-refs"></span> הפניות). מקור שנקרא דרך פורטל או עיתון ("דרך כלכליסט", Bizportal) מסווג כמשני גם כשהמספר עצמו רשמי. "ראשוניים" = רשמי + OECD + דוחות החברות עצמן. <span id="sc-dated"></span> <span id="sc-cov"></span> ספירה (חישוב) 🟢 · סיווג אוטומטי 🟡 · נכון ל-@@ASOF@@.</p>
     <div class="sc-tip" id="sc-tip" role="tooltip"></div>
   </div>
   <script>/* source census v2 */
@@ -64,7 +64,7 @@ const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'
 const CAT=D.cats.map(([id,l,c])=>({id,l,c})),CM=Object.fromEntries(CAT.map(c=>[c.id,c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let shown=RM,sort='desc',sel=new Set(),open=new Set();
 const act=()=>sel.size?CAT.filter(c=>sel.has(c.id)):CAT,cnt=d=>act().reduce((a,c)=>a+d.cnt[c.id],0);
-const SH={gov:'רשמי',co:'חברות',res:'מחקר',med:'משני'};const fmt=n=>n.toLocaleString('he-IL'),pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'0%';
+const SH={gov:'רשמי',oecd:'OECD',co:'חברות',res:'מחקר',med:'משני'};const fmt=n=>n.toLocaleString('he-IL'),pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'0%';
 const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 const count=(el,to)=>{if(RM||!shown){el.textContent=fmt(to);el.dataset.v=to;return}const t0=performance.now(),fr=+el.dataset.v||0;el.dataset.v=to;const st=t=>{const k=Math.min(1,(t-t0)/800);el.textContent=fmt(Math.round(fr+(to-fr)*(1-Math.pow(1-k,4))));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
 $('#sc-refs').textContent=fmt(D.refs);{const q=D.dated,t=D.total,P=x=>Math.round(x/t*100)+'%';$('#sc-dated').textContent=`תאריך פרסום: ${P(q.day)} ביום מדויק, ${P(q.month)} בחודש, ${P(q.api)} מאגרים וטבלאות חיים (מוצגים תאריך המשיכה ותקופת הנתונים), ${P(q.year)} בשנה בלבד.`}

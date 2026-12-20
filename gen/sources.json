@@ -1,5 +1,5 @@
 {
- "asOf": "20.12.2026",
+ "asOf": "21.12.2026",
  "coverage": {
   "n": 671,
   "src90": 130,
@@ -13,6 +13,11 @@
    "gov",
    "רשמי: בנק ישראל, ממשלה ורגולטורים",
    "#0E69E6"
+  ],
+  [
+   "oecd",
+   "בין-לאומי: מאגרי ה-OECD",
+   "#0B9C8F"
   ],
   [
    "co",
@@ -34,11 +39,12 @@
  "unique": 668,
  "refs": 695,
  "publishers": 157,
- "primary": 242,
+ "primary": 272,
  "bycat": {
   "gov": 177,
+  "oecd": 30,
   "co": 65,
-  "res": 85,
+  "res": 55,
   "med": 341
  },
  "dated": {
@@ -57,6 +63,7 @@
    "n": 10,
    "cnt": {
     "gov": 9,
+    "oecd": 0,
     "co": 0,
     "res": 0,
     "med": 1
@@ -127,6 +134,7 @@
    "n": 69,
    "cnt": {
     "gov": 2,
+    "oecd": 0,
     "co": 1,
     "res": 20,
     "med": 46
@@ -557,6 +565,7 @@
    "n": 79,
    "cnt": {
     "gov": 4,
+    "oecd": 0,
     "co": 24,
     "res": 2,
     "med": 49
@@ -1047,6 +1056,7 @@
    "n": 42,
    "cnt": {
     "gov": 1,
+    "oecd": 0,
     "co": 1,
     "res": 3,
     "med": 37
@@ -1315,6 +1325,7 @@
    "n": 4,
    "cnt": {
     "gov": 3,
+    "oecd": 0,
     "co": 0,
     "res": 0,
     "med": 1
@@ -1355,6 +1366,7 @@
    "n": 32,
    "cnt": {
     "gov": 16,
+    "oecd": 0,
     "co": 0,
     "res": 4,
     "med": 12
@@ -1557,6 +1569,7 @@
    "n": 15,
    "cnt": {
     "gov": 1,
+    "oecd": 0,
     "co": 3,
     "res": 0,
     "med": 11
@@ -1663,6 +1676,7 @@
    "n": 16,
    "cnt": {
     "gov": 8,
+    "oecd": 0,
     "co": 0,
     "res": 0,
     "med": 8
@@ -1775,6 +1789,7 @@
    "n": 13,
    "cnt": {
     "gov": 6,
+    "oecd": 0,
     "co": 0,
     "res": 0,
     "med": 7
@@ -1869,6 +1884,7 @@
    "n": 38,
    "cnt": {
     "gov": 15,
+    "oecd": 0,
     "co": 6,
     "res": 1,
     "med": 16
@@ -2113,6 +2129,7 @@
    "n": 21,
    "cnt": {
     "gov": 7,
+    "oecd": 0,
     "co": 0,
     "res": 1,
     "med": 13
@@ -2255,6 +2272,7 @@
    "n": 23,
    "cnt": {
     "gov": 12,
+    "oecd": 0,
     "co": 2,
     "res": 0,
     "med": 9
@@ -2373,6 +2391,7 @@
    "n": 11,
    "cnt": {
     "gov": 4,
+    "oecd": 0,
     "co": 5,
     "res": 0,
     "med": 2
@@ -2455,6 +2474,7 @@
    "n": 6,
    "cnt": {
     "gov": 2,
+    "oecd": 0,
     "co": 1,
     "res": 1,
     "med": 2
@@ -2507,6 +2527,7 @@
    "n": 15,
    "cnt": {
     "gov": 9,
+    "oecd": 0,
     "co": 0,
     "res": 1,
     "med": 5
@@ -2601,6 +2622,7 @@
    "n": 15,
    "cnt": {
     "gov": 6,
+    "oecd": 0,
     "co": 1,
     "res": 4,
     "med": 4
@@ -2707,8 +2729,9 @@
    "n": 15,
    "cnt": {
     "gov": 5,
+    "oecd": 1,
     "co": 0,
-    "res": 4,
+    "res": 3,
     "med": 6
    },
    "excl": 0,
@@ -2744,7 +2767,7 @@
      "month"
     ],
     [
-     "res",
+     "oecd",
      "OECD דרך FRED, PRINTO01ILA657S | מדד הייצור התעשייתי, שינוי שנתי | 2021–2025 | 16.03.2026",
      1,
      "day"
@@ -2813,6 +2836,7 @@
    "n": 3,
    "cnt": {
     "gov": 2,
+    "oecd": 0,
     "co": 0,
     "res": 0,
     "med": 1
@@ -2847,6 +2871,7 @@
    "n": 4,
    "cnt": {
     "gov": 1,
+    "oecd": 0,
     "co": 0,
     "res": 0,
     "med": 3
@@ -2887,6 +2912,7 @@
    "n": 5,
    "cnt": {
     "gov": 4,
+    "oecd": 0,
     "co": 0,
     "res": 0,
     "med": 1
@@ -2927,6 +2953,7 @@
    "n": 12,
    "cnt": {
     "gov": 2,
+    "oecd": 0,
     "co": 0,
     "res": 0,
     "med": 10
@@ -3015,6 +3042,7 @@
    "n": 67,
    "cnt": {
     "gov": 14,
+    "oecd": 0,
     "co": 5,
     "res": 5,
     "med": 43
@@ -3433,6 +3461,7 @@
    "n": 7,
    "cnt": {
     "gov": 3,
+    "oecd": 0,
     "co": 0,
     "res": 1,
     "med": 3
@@ -3479,6 +3508,7 @@
    "n": 8,
    "cnt": {
     "gov": 4,
+    "oecd": 0,
     "co": 0,
     "res": 0,
     "med": 4
@@ -3543,6 +3573,7 @@
    "n": 10,
    "cnt": {
     "gov": 3,
+    "oecd": 0,
     "co": 0,
     "res": 0,
     "med": 7
@@ -3619,6 +3650,7 @@
    "n": 27,
    "cnt": {
     "gov": 4,
+    "oecd": 0,
     "co": 11,
     "res": 1,
     "med": 11
@@ -3797,6 +3829,7 @@
    "n": 9,
    "cnt": {
     "gov": 2,
+    "oecd": 0,
     "co": 0,
     "res": 0,
     "med": 7
@@ -3867,6 +3900,7 @@
    "n": 13,
    "cnt": {
     "gov": 2,
+    "oecd": 0,
     "co": 0,
     "res": 4,
     "med": 7
@@ -3961,182 +3995,183 @@
    "n": 30,
    "cnt": {
     "gov": 1,
+    "oecd": 29,
     "co": 0,
-    "res": 29,
+    "res": 0,
     "med": 0
    },
    "excl": 0,
    "items": [
     [
-     "res",
+     "oecd",
      "OECD: Education at a Glance: הוצאה על חינוך · DSD_EAG_UOE_FIN (DF_UOE_FIN_INDIC_SOURCE_NATURE) · שווקים: חינוך · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: Education at a Glance: השכלה ותעסוקה · DSD_EAG_LSO_EA (DF_LSO_NEAC_DISTR_EA, DF_LSO_NEAC_EMP, DF_LSO_TRANS_ALL) · שווקים: חינוך · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: Education at a Glance: כיתות וצוות · DSD_EAG_UOE_NON_FIN_PERS (DF_UOE_NF_PERS_CLS) · שווקים: חינוך · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: Education at a Glance: שיעורי רישום · DSD_EAG_UOE_NON_FIN_STUD (DF_UOE_NF_ENRL_RATE) · שווקים: חינוך · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: Government at a Glance: כספים ציבוריים ורכש · DSD_GOV (DF_GOV_PF_2025, DF_GOV_PPROC_YU) · שווקים: ממשלה והכנסת · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: ITF: מגמות בתחבורת נוסעים · DSD_TRENDS (DF_TRENDSPASS) · שווקים: תחבורה · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: ITF: מדדי תחבורה · DSD_INDICATORS (DF_TRANSPORTINDICATORS) · שווקים: תחבורה, לוגיסטיקה ויבוא · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: Revenue Statistics: הכנסות ממסים · DSD_REV_COMP_OECD (DF_RSOECD) · שווקים: הכנסות המדינה · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: Tax Database: דמי ביטוח לאומי · DSD_TAX_SSC (DF_SSC_EMPLOYEE) · שווקים: הכנסות המדינה · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: Tax Database: מס הכנסה אישי · DSD_TAX_PIT (DF_PIT_CENT) · שווקים: הכנסות המדינה · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: בריאות: אחיות ובוגרים · DSD_HEALTH_REAC_EMP (DF_GRAD, DF_NURSE) · שווקים: בריאות · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: בריאות: מיטות אשפוז · DSD_HEALTH_REAC_HOSP (DF_BEDS_FUNC) · שווקים: בריאות · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: בריאות: רופאים · DSD_HEALTH_EMP_REAC (DF_PHYS) · שווקים: בריאות · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: חשבונאות לאומית: אוכלוסייה והוצאה לצריכה · DSD_NAMAIN10 (DF_TABLE3, DF_TABLE5_T501) · שווקים: תחבורה, בידור, תרבות וספורט · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: חשבונאות לאומית: הוצאות הממשלה לפי תפקיד (COFOG) · DSD_NASEC10 (DF_TABLE11) · שווקים: תעשייה ביטחונית, משטרה · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: חשבונות בריאות (SHA) · DSD_SHA (DF_SHA) · שווקים: בריאות · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: לוח המחוונים הפיננסי: נכסים וחוב של משקי הבית · DSD_FIN_DASH (DF_FIN_DASH_S1M) · שווקים: בנקאות, שוק ההון וקרנות · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: מדדי מדיניות חקלאית: תמיכה ביצרנים (PSE) · DSD_AGR_POLIND (DF_PSE) · שווקים: יצרני מזון וחקלאות · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: מדדי מדע, טכנולוגיה ומו״פ (MSTI) · DSD_MSTI (DF_MSTI) · שווקים: הייטק ויצוא · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: מדדי תיירות · DSD_TOURISM_KEY (DF_KEY_IND_PC) · שווקים: תיירות ותעופה · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: מחירי דיור · DSD_AN_HOUSE_PRICES (DF_HOUSE_PRICES) · שווקים: נדל״ן · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: מחירים לצרכן · DSD_PRICES (DF_PRICES_ALL) · שווקים: מזון · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: מים: טיהור שפכים · DSD_WATER_TREAT (DF_WATER_TREAT) · שווקים: מים וסביבה · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: מים: שאיבה · DSD_WATER_ABSTRACT (DF_WATER_ABSTRACT) · שווקים: מים וסביבה · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: מים: שימושים · DSD_WATER_USE (DF_WATER_USE) · שווקים: מים וסביבה · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: סטטיסטיקה של קרנות פנסיה · DSD_FP (DF_FPS) · שווקים: שוק ההון וקרנות · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: סטטיסטיקת ביטוח · DSD_INS (DF_IND) · שווקים: ביטוח ופיננסים · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: פס רחב וטלקום · DSD_BB_DATABASE (DF_BB_TEL_DATABASE) · שווקים: תקשורת וסלולר · sdmx.oecd.org · נמשך 20.12.2026",
      1,
      "api"
     ],
     [
-     "res",
+     "oecd",
      "OECD: Consumption Tax Trends 2026, טבלה 2.A.1, שיעורי המע״מ נכון ל-1.1.2026 · שווקים: הכנסות המדינה · פורסם 12.2026",
      1,
      "day"
@@ -4157,6 +4192,7 @@
    "n": 13,
    "cnt": {
     "gov": 11,
+    "oecd": 0,
     "co": 0,
     "res": 0,
     "med": 2
@@ -4251,6 +4287,7 @@
    "n": 9,
    "cnt": {
     "gov": 7,
+    "oecd": 0,
     "co": 2,
     "res": 0,
     "med": 0
@@ -4321,6 +4358,7 @@
    "n": 14,
    "cnt": {
     "gov": 9,
+    "oecd": 0,
     "co": 0,
     "res": 2,
     "med": 3
@@ -4421,6 +4459,7 @@
    "n": 25,
    "cnt": {
     "gov": 9,
+    "oecd": 0,
     "co": 3,
     "res": 0,
     "med": 13
@@ -4587,6 +4626,7 @@
    "n": 15,
    "cnt": {
     "gov": 13,
+    "oecd": 0,
     "co": 0,
     "res": 2,
     "med": 0

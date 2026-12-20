@@ -46,20 +46,20 @@ def family(t, cat, dq, url=''):
     if re.search(r'Bizportal', t) and re.search(r'טבלאות הדוחות|capitalmarket/quote/reports', t + ' ' + (url or '')): return 'company'
     # a newspaper writing about a company's results is press, not a filing (lesson 09.12.2026)
     if re.search(PRESS, C.first_seg(t).strip()) and not re.search(r'maya\.tase', url or ''): return 'press'
-    if re.search(r'אין API', t): return {'gov': 'gov', 'res': 'research'}.get(cat, 'gov')
+    if re.search(r'אין API', t): return {'gov': 'gov', 'res': 'research', 'oecd': 'research'}.get(cat, 'gov')
     if dq == 'api' or re.search(r'\bAPI\b|SDMX|data\.gov\.il|CKAN|api\.cbs|apis\.cbs', t): return 'api'
     if cat == 'co': return 'company'
     if re.search(r'/news/|/article/|/articles/', url or '') and not re.search(r'capitalmarket/quote/reports|maya\.tase', url or ''):
-        return {'gov': 'gov', 'res': 'research'}.get(cat, 'press')
+        return {'gov': 'gov', 'res': 'research', 'oecd': 'research'}.get(cat, 'press')
     if re.search(FILING, t) or re.search(r'capitalmarket/quote/reports|maya\.tase|/investors', url or ''): return 'company'
-    return {'gov': 'gov', 'res': 'research', 'med': 'press'}.get(cat, 'press')
+    return {'gov': 'gov', 'res': 'research', 'oecd': 'research', 'med': 'press'}.get(cat, 'press')
 
 def tier(t, cat, fam):
     pub = C.first_seg(t)
     if re.search(T1, pub) or (fam == 'api' and re.search(T1, t)): return 1
     if cat == 'gov' or fam == 'api': return 2
     if fam == 'company': return 3
-    if cat == 'res' or fam == 'research': return 4
+    if cat in ('res', 'oecd') or fam == 'research': return 4
     return 5
 
 def cadence(t, fam):
