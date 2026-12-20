@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OECD · ישראל מול המדינות החברות · טיוטה</title>
+<meta name="claude:search" content="Entry page of draft OECD comparison pages for an Israeli market research site: how every indicator was tested, a summary of Israel against OECD members, and links to each market's comparison page. Light editorial look.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F1EFE8;--card:#fff;--ink:#1E1D1B;--mut:#4E4C47;--bd:#E2DFD6;--isr:#1859C9;--oecd:#8E36C9;--up:#0E8A5F;--dn:#C93A20;--hub:#E6EEF8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Hebrew",Arial,sans-serif;font-variant-numeric:lining-nums}
+main{max-width:1200px;margin:0 auto;padding:22px 20px 60px}
+a{color:inherit}
+.draft{display:flex;flex-wrap:wrap;gap:6px 14px;background:#1E1D1B;color:#fff;border-radius:8px;padding:8px 14px;font-size:14px;margin-bottom:16px}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed var(--ink);background:var(--hub);border-radius:999px;padding:2px 14px;font-weight:700;letter-spacing:.04em;font-size:15px}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.12;margin:10px 0 8px;font-weight:700;text-wrap:balance}
+.kick{font-size:17px;margin:-4px 0 8px;color:var(--ink)}.kick b{font-weight:700}
+.lede{color:var(--mut);max-width:75ch;margin:0 0 18px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.top{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px}
+.panel h2{font-size:21px;margin:0 0 4px;font-weight:700}
+.panel .sub{color:var(--mut);font-size:14px;margin:0 0 10px}
+.meth{background:var(--hub);border:1.5px dashed var(--ink)}
+.meth ol{list-style:none;padding:0;margin:0;counter-reset:c;display:grid;gap:8px}
+.meth li{counter-increment:c;display:grid;grid-template-columns:30px 1fr;gap:0 10px;background:#fff;border-radius:8px;padding:9px 12px}
+.meth li::before{content:counter(c);grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.meth li b{font-size:15px}
+.meth li span{font-size:14px;color:var(--mut)}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+@media(max-width:520px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kp div{background:#F7F6F2;border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.kp b{display:block;font-size:28px;line-height:1.15}
+.kp span{font-size:13px;color:var(--mut)}
+.kp .up b{color:var(--up)}.kp .dn b{color:var(--dn)}
+.sum p{margin:6px 0}
+.interp{background:#EAF3FB;border-radius:8px;padding:8px 12px;font-size:14.5px;margin:10px 0}
+.top{grid-template-columns:minmax(0,1fr)!important}
+.meth{padding:14px 16px!important}
+.meth h2{font-size:19px!important}
+.meth .sub{margin:0 0 8px!important}
+.meth ol{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+.meth li{display:block!important;position:relative;padding:8px 10px 8px 10px!important;padding-inline-start:36px!important;border:1px solid var(--bd);min-height:0}
+.meth li::before{position:absolute;inset-inline-start:8px;top:8px;width:20px!important;height:20px!important;font-size:11px!important}
+.meth li b{display:block;font-size:13.5px!important;line-height:1.3}
+.meth li span{display:block;font-size:12px!important;line-height:1.45;margin-top:2px}
+@media(min-width:760px){.meth ol{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(min-width:1100px){.meth ol{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+.xb{display:grid;gap:5px;border-top:1px dashed var(--bd);padding-top:7px}
+.xh{display:grid;grid-template-columns:auto 1fr auto;gap:0 7px;align-items:center;font-size:13px}
+.xa{font-size:11px;color:var(--up)}.xh.lo .xa{color:var(--dn)}
+.xt{line-height:1.35}.xt small{display:block;font-size:11.5px;color:var(--mut)}
+.xr{white-space:nowrap;font-size:12.5px;padding:2px 7px;border-radius:999px}
+.xr.up{color:var(--up);background:#E3F2EC}.xr.dn{color:var(--dn);background:#F8E6E1}
+.tth{font-size:15.5px;margin:14px 0 6px}
+.t th{padding:0}
+.t .srt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;padding:7px 8px;cursor:pointer;font-weight:700}
+.t th.n .srt{justify-content:flex-end}
+.t .srt:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+@media(max-width:520px){.t .srt{padding:6px 4px;gap:3px;font-size:12.5px;flex-wrap:wrap}.t th.n .srt{justify-content:flex-end}.t td{padding-inline:5px}}
+.t .sa{display:inline-grid;place-items:center;min-width:20px;height:18px;padding:0 4px;border-radius:999px;background:#E1EEFA;color:#1D5C99;font-size:11px;font-weight:700}
+.t th[aria-sort="ascending"] .sa,.t th[aria-sort="descending"] .sa{background:#1D5C99;color:#fff}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media(max-width:620px){.lists{grid-template-columns:1fr}}
+.lists h3{font-size:15.5px;margin:0 0 6px}
+.lists ul{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.lists a{display:grid;grid-template-columns:1fr auto;gap:0 8px;text-decoration:none;border:1px solid var(--bd);border-radius:8px;padding:6px 10px;background:#fff}
+.lists a:hover,.lists a:focus-visible{border-color:var(--ink);outline:none}
+.lists .ln{font-size:14px;font-weight:600}
+.lists .lm{grid-column:1;font-size:12.5px;color:var(--mut)}
+.lists .rk{grid-row:1/span 2;grid-column:2;align-self:center;font-size:13px;white-space:nowrap}
+.hi .rk{color:var(--up)}.lo .rk{color:var(--dn)}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:12px}
+table.t th,table.t td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:right}
+table.t th{font-weight:600;font-size:13.5px;color:var(--mut)}
+table.t .n{text-align:left;font-variant-numeric:tabular-nums}
+table.t td.up{color:var(--up)}table.t td.dn{color:var(--dn)}
+table.t tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+.mk-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:34px 0 4px}
+.mk-h h2{font-size:26px;margin:0}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px;align-items:stretch}
+@media(max-width:1099px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:819px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:539px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.mgrid .mk{height:100%}
+.ck{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);font-weight:600}
+.ck .k{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;border:1px solid var(--bd);border-radius:4px;padding:0 4px;color:var(--ink)}
+.mgrid .mk>p{min-height:calc(1.45em*4)}
+@media(max-width:539px){.mgrid .mk>p{min-height:0}}
+
+.rjt{background:#F6F4EF;border-style:dashed}
+.rjt ul{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.rjt li{font-size:13px;border:1px solid #9A968D;border-radius:999px;padding:1px 10px;color:var(--mut);text-decoration:line-through;text-decoration-color:#9A968D}
+.cat{margin-top:18px}
+.cat h3{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 8px}
+.cat .k{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;border:1px solid var(--ink);border-radius:4px;padding:0 5px}
+.cat .cn{font-size:13px;color:var(--mut);font-weight:400}
+.mks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.mk{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;text-decoration:none;min-height:44px;transition:border-color .15s,transform .15s}
+.mk:hover,.mk:focus-visible{border-color:var(--ink);outline:none;transform:translateY(-1px)}
+.mh{display:flex;justify-content:space-between;align-items:center}
+.mh b{font-size:19px}
+.go{font-size:18px}
+.mk p{margin:0;color:var(--mut);font-size:14px;line-height:1.45}
+.bar{display:flex;height:20px;border-radius:5px;overflow:hidden;background:#ECEAE4}
+.bar i{display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;color:#fff;font-style:normal;font-size:11.5px;font-weight:700;height:100%;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.bar i.u{background:var(--up)}.bar i.d{background:var(--dn)}
+.in .bar i{width:var(--w)}
+.xv{display:block;font-size:12px;color:var(--mut);margin-top:1px}.xv b{color:var(--ink)}
+.mf{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px}
+.mf .up{color:var(--up)}.mf .dn{color:var(--dn)}
+.mb{font-size:13px;border-top:1px dashed var(--bd);padding-top:6px}
+.pend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.pl{font-size:13px;color:var(--mut)}
+.pd.rj{border-style:solid;text-decoration:line-through;text-decoration-color:#9A968D}
+.pd{font-size:13px;border:1px dashed #9A968D;border-radius:999px;padding:1px 10px;color:var(--mut)}
+.reveal{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.bar i{transition:none}}
+.legal{margin-top:30px;font-size:12.5px;color:var(--mut);border-top:1px solid var(--bd);padding-top:10px}
+</style></head>
+<body><main>
+<div class="draft"><b>טיוטה לבדיקה · לא באתר</b><span>דף הכניסה של דשבורד OECD · נתונים מה-API של OECD, נמשכו 20.12.2026</span></div>
+<span class="badge">OECD</span>
+<h1>ישראל מול שאר מדינות ה-OECD</h1>
+<p class="kick"><b>__N__</b> מדדים · <b>__M__</b> שווקים · <b>38</b> מדינות חברות בארגון, ישראל ביניהן</p>
+<p class="lede">כל מדד כאן עבר 9 בדיקות לפני שנכנס. למעלה מופיעות הבדיקות, ומתחתן הסיכום של ישראל. אחריהם יש קישור לכל שוק, עם הדירוג המלא של כל המדינות.</p>
+
+<div class="top">
+<section class="panel meth reveal" aria-labelledby="mh"><h2 id="mh">איך נבחנו המדדים</h2><p class="sub">מדד שלא עבר אחת מהבדיקות לא מוצג.</p><ol>__CRIT__</ol></section>
+
+<section class="panel sum reveal" aria-labelledby="sh"><h2 id="sh">ישראל מול ה-OECD: סיכום</h2><p class="sub">לפי כל המדדים שעברו את הבדיקות, נכון ל-20.12.2026.</p>
+<div class="kp"><div><b class="cnt" data-n="__N__">__N__</b><span>מדדים מדורגים</span></div><div class="up"><b class="cnt" data-n="__UP__">__UP__</b><span>ישראל מעל הממוצע</span></div><div class="dn"><b class="cnt" data-n="__DN__">__DN__</b><span>ישראל מתחת לממוצע</span></div><div><b class="cnt" data-n="__TOP5__">__TOP5__</b><span>ב-5 המקומות הראשונים</span></div></div><p class="sub" style="margin:6px 0 0">מדד שמופיע בשני שווקים נספר פעם אחת__DUPC__.</p>
+<p>ישראל מעל הממוצע ב-<b>__UP__</b> מתוך __N__ המדדים, ומתחתיו ב-<b>__DN__</b>. ב-8 מדדים היא במקום הראשון. שניים מהם הם החלק של הביטחון בהוצאה הממשלתית, ב-2023 וב-2024. שלושה הם מדדי מו״פ: ההוצאה, המו״פ העסקי והמימון מחו״ל. שניים בחינוך: ההוצאה הכוללת על חינוך והרישום לחינוך בגיל 3. האחרון הוא שאיבת המים ביחס למשאבים המתחדשים.</p>
+<p>במקומות הנמוכים שלה: חלק התיירות בתעסוקה (26 מתוך 28), ההוצאה על בריאות (33 מתוך 38), ביטוח לאומי של המעסיק וטריז המס על עבודה (32 מתוך 37), וחוב ופיקדונות של משקי הבית ביחס לנכסים שלהם (31 מתוך 36).</p>
+<div class="interp"><b>פרשנות:</b> אותו דפוס חוזר בכמה שווקים. ישראל היא מדינה צעירה. היא משקיעה בחינוך ובמו״פ יותר מרוב המדינות, ובבריאות פחות מרובן. הביטחון לוקח חלק גדול מהתקציב, ובשנות המלחמה החלק הזה גדל עוד. על עבודה גובים בה פחות מס וביטוח לאומי, ומשקי הבית חוסכים בעיקר דרך הפנסיה ופחות בבנק.</div>
+</section>
+</div>
+
+<div class="mk-h"><h2>בחר שוק</h2><span class="lede" style="margin:0">כל שוק נפתח עם הדירוג של 38 המדינות בכל מדד, ההסבר לפער ורשימת המדדים שנפסלו.</span></div>
+__CATS__
+<div class="legal">הבהרה: הדף מציג מידע כללי בלבד, ואינו ייעוץ מכל סוג. "מעל הממוצע" לא תמיד טוב יותר: בכל מדד מוסבר מה המשמעות שלו.</div>
+</main>
+<script>
+(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const els=[...document.querySelectorAll('.reveal,.mk,.cat')];els.forEach(e=>e.classList.add('reveal'));
+const count=el=>{const n=+el.dataset.n;if(rm||!n){el.textContent=n;return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/800);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};el.textContent=0;requestAnimationFrame(f)};
+if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const e=en.target;e.classList.add('in');e.querySelectorAll('.cnt').forEach(count);io.unobserve(e)}),{threshold:.12});
+els.forEach(e=>io.observe(e));})();
+</script>
+</body></html>

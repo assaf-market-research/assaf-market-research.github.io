@@ -1,11 +1,11 @@
 {
  "asOf": "20.12.2026",
  "coverage": {
-  "n": 641,
-  "src90": 101,
+  "n": 671,
+  "src90": 130,
   "publist": 19,
   "closed": 344,
-  "last": "19.12.2026",
+  "last": "20.12.2026",
   "next": "17 בכל חודש"
  },
  "cats": [
@@ -30,24 +30,24 @@
    "#E37B12"
   ]
  ],
- "total": 638,
- "unique": 638,
- "refs": 665,
+ "total": 668,
+ "unique": 668,
+ "refs": 695,
  "publishers": 157,
- "primary": 241,
+ "primary": 242,
  "bycat": {
-  "gov": 176,
+  "gov": 177,
   "co": 65,
-  "res": 56,
+  "res": 85,
   "med": 341
  },
  "dated": {
-  "day": 215,
+  "day": 216,
   "month": 141,
-  "api": 52,
-  "year": 230
+  "api": 80,
+  "year": 231
  },
- "dashboards": 32,
+ "dashboards": 33,
  "excluded": 3,
  "dash": [
   {
@@ -3953,6 +3953,202 @@
     ]
    ],
    "shared": 2
+  },
+  {
+   "file": "oecd.html",
+   "name": "OECD: ישראל מול המדינות החברות",
+   "color": "#1E1D1B",
+   "n": 30,
+   "cnt": {
+    "gov": 1,
+    "co": 0,
+    "res": 29,
+    "med": 0
+   },
+   "excl": 0,
+   "items": [
+    [
+     "res",
+     "OECD: Education at a Glance: הוצאה על חינוך · DSD_EAG_UOE_FIN (DF_UOE_FIN_INDIC_SOURCE_NATURE) · שווקים: חינוך · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: Education at a Glance: השכלה ותעסוקה · DSD_EAG_LSO_EA (DF_LSO_NEAC_DISTR_EA, DF_LSO_NEAC_EMP, DF_LSO_TRANS_ALL) · שווקים: חינוך · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: Education at a Glance: כיתות וצוות · DSD_EAG_UOE_NON_FIN_PERS (DF_UOE_NF_PERS_CLS) · שווקים: חינוך · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: Education at a Glance: שיעורי רישום · DSD_EAG_UOE_NON_FIN_STUD (DF_UOE_NF_ENRL_RATE) · שווקים: חינוך · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: Government at a Glance: כספים ציבוריים ורכש · DSD_GOV (DF_GOV_PF_2025, DF_GOV_PPROC_YU) · שווקים: ממשלה והכנסת · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: ITF: מגמות בתחבורת נוסעים · DSD_TRENDS (DF_TRENDSPASS) · שווקים: תחבורה · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: ITF: מדדי תחבורה · DSD_INDICATORS (DF_TRANSPORTINDICATORS) · שווקים: תחבורה, לוגיסטיקה ויבוא · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: Revenue Statistics: הכנסות ממסים · DSD_REV_COMP_OECD (DF_RSOECD) · שווקים: הכנסות המדינה · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: Tax Database: דמי ביטוח לאומי · DSD_TAX_SSC (DF_SSC_EMPLOYEE) · שווקים: הכנסות המדינה · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: Tax Database: מס הכנסה אישי · DSD_TAX_PIT (DF_PIT_CENT) · שווקים: הכנסות המדינה · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: בריאות: אחיות ובוגרים · DSD_HEALTH_REAC_EMP (DF_GRAD, DF_NURSE) · שווקים: בריאות · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: בריאות: מיטות אשפוז · DSD_HEALTH_REAC_HOSP (DF_BEDS_FUNC) · שווקים: בריאות · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: בריאות: רופאים · DSD_HEALTH_EMP_REAC (DF_PHYS) · שווקים: בריאות · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: חשבונאות לאומית: אוכלוסייה והוצאה לצריכה · DSD_NAMAIN10 (DF_TABLE3, DF_TABLE5_T501) · שווקים: תחבורה, בידור, תרבות וספורט · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: חשבונאות לאומית: הוצאות הממשלה לפי תפקיד (COFOG) · DSD_NASEC10 (DF_TABLE11) · שווקים: תעשייה ביטחונית, משטרה · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: חשבונות בריאות (SHA) · DSD_SHA (DF_SHA) · שווקים: בריאות · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: לוח המחוונים הפיננסי: נכסים וחוב של משקי הבית · DSD_FIN_DASH (DF_FIN_DASH_S1M) · שווקים: בנקאות, שוק ההון וקרנות · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: מדדי מדיניות חקלאית: תמיכה ביצרנים (PSE) · DSD_AGR_POLIND (DF_PSE) · שווקים: יצרני מזון וחקלאות · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: מדדי מדע, טכנולוגיה ומו״פ (MSTI) · DSD_MSTI (DF_MSTI) · שווקים: הייטק ויצוא · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: מדדי תיירות · DSD_TOURISM_KEY (DF_KEY_IND_PC) · שווקים: תיירות ותעופה · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: מחירי דיור · DSD_AN_HOUSE_PRICES (DF_HOUSE_PRICES) · שווקים: נדל״ן · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: מחירים לצרכן · DSD_PRICES (DF_PRICES_ALL) · שווקים: מזון · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: מים: טיהור שפכים · DSD_WATER_TREAT (DF_WATER_TREAT) · שווקים: מים וסביבה · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: מים: שאיבה · DSD_WATER_ABSTRACT (DF_WATER_ABSTRACT) · שווקים: מים וסביבה · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: מים: שימושים · DSD_WATER_USE (DF_WATER_USE) · שווקים: מים וסביבה · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: סטטיסטיקה של קרנות פנסיה · DSD_FP (DF_FPS) · שווקים: שוק ההון וקרנות · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: סטטיסטיקת ביטוח · DSD_INS (DF_IND) · שווקים: ביטוח ופיננסים · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: פס רחב וטלקום · DSD_BB_DATABASE (DF_BB_TEL_DATABASE) · שווקים: תקשורת וסלולר · sdmx.oecd.org · נמשך 20.12.2026",
+     1,
+     "api"
+    ],
+    [
+     "res",
+     "OECD: Consumption Tax Trends 2026, טבלה 2.A.1, שיעורי המע״מ נכון ל-1.1.2026 · שווקים: הכנסות המדינה · פורסם 12.2026",
+     1,
+     "day"
+    ],
+    [
+     "gov",
+     "משרד האוצר: הוצאות הממשלה 2025, נטו, ₪650.4 מיליארד · מוצג להמחשה בסיכום, כמו בדשבורד ממשלה והכנסת · 2026",
+     1,
+     "year"
+    ]
+   ],
+   "shared": 0
   },
   {
    "file": "government.html",

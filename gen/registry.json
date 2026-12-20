@@ -1,8 +1,8 @@
 {
  "meta": {
-  "built": "19.12.2026",
+  "built": "20.12.2026",
   "cycle_day": 17,
-  "count": 641,
+  "count": 671,
   "doc": "One entry per unique source (census unit). family: api/gov/company/research/press. tier 1=BoI+CBS, 2=other official, 3=company filings, 4=research, 5=press. importance 3 headline (hub or ≥2 dashboards), 2 body, 1 context. check_kind: מול המקור / מלוח הפרסומים / לא נבדק."
  },
  "sources": [
@@ -3811,6 +3811,790 @@
    "status": "closed",
    "url": "",
    "label": "OECD, מגמות ומדיניות בתיירות 2026, דרך mako"
+  },
+  {
+   "id": "1eb822f0",
+   "unit": "OECD::oecd: consumption tax trends 2026, טבלה 2.a.1, שיעורי המע מ נכון ל- · שווקים: הכנסות המדינה · פורסם 12.2026",
+   "family": "research",
+   "tier": 4,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "10.12.2026",
+   "pub_date_quality": "day",
+   "last_period": "2026-12",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.04.2027",
+   "status": "current",
+   "url": "https://www.oecd.org/en/publications/consumption-tax-trends-2026_1597a636-en/full-report.html",
+   "label": "OECD: Consumption Tax Trends 2026, טבלה 2.A.1, שיעורי המע״מ נכון ל-1.1.2026 · שווקים: הכנסות המדינה · פורסם 12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור",
+    "pub_date": "10.12.2026"
+   },
+   "fetch": "OECD publication, biennial: Consumption Tax Trends, table 2.A.1 (VAT rates as of 1 January). Next edition expected 12.2028."
+  },
+  {
+   "id": "9c49d884",
+   "unit": "OECD::oecd: education at a glance: הוצאה על חינוך · dsd_eag_uoe_fin (df_uoe_fin_indic_source_nature) · שווקים: חינוך · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_EAG_UOE_FIN@DF_UOE_FIN_INDIC_SOURCE_NATURE/latest",
+   "label": "OECD: Education at a Glance: הוצאה על חינוך · DSD_EAG_UOE_FIN (DF_UOE_FIN_INDIC_SOURCE_NATURE) · שווקים: חינוך · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "1034e770",
+   "unit": "OECD::oecd: education at a glance: השכלה ותעסוקה · dsd_eag_lso_ea (df_lso_neac_distr_ea, df_lso_neac_emp, df_lso_trans_all) · שווקים: חינוך · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_EAG_LSO_EA@DF_LSO_NEAC_DISTR_EA/latest",
+   "label": "OECD: Education at a Glance: השכלה ותעסוקה · DSD_EAG_LSO_EA (DF_LSO_NEAC_DISTR_EA, DF_LSO_NEAC_EMP, DF_LSO_TRANS_ALL) · שווקים: חינוך · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "a1b4e03b",
+   "unit": "OECD::oecd: education at a glance: כיתות וצוות · dsd_eag_uoe_non_fin_pers (df_uoe_nf_pers_cls) · שווקים: חינוך · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_EAG_UOE_NON_FIN_PERS@DF_UOE_NF_PERS_CLS/latest",
+   "label": "OECD: Education at a Glance: כיתות וצוות · DSD_EAG_UOE_NON_FIN_PERS (DF_UOE_NF_PERS_CLS) · שווקים: חינוך · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "08d0e1b1",
+   "unit": "OECD::oecd: education at a glance: שיעורי רישום · dsd_eag_uoe_non_fin_stud (df_uoe_nf_enrl_rate) · שווקים: חינוך · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_EAG_UOE_NON_FIN_STUD@DF_UOE_NF_ENRL_RATE/latest",
+   "label": "OECD: Education at a Glance: שיעורי רישום · DSD_EAG_UOE_NON_FIN_STUD (DF_UOE_NF_ENRL_RATE) · שווקים: חינוך · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "94fccb0f",
+   "unit": "OECD::oecd: government at a glance: כספים ציבוריים ורכש · dsd_gov (df_gov_pf_2025, df_gov_pproc_yu) · שווקים: ממשלה והכנסת · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_GOV@DF_GOV_PF_2025/latest",
+   "label": "OECD: Government at a Glance: כספים ציבוריים ורכש · DSD_GOV (DF_GOV_PF_2025, DF_GOV_PPROC_YU) · שווקים: ממשלה והכנסת · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "96f3d772",
+   "unit": "OECD::oecd: itf: מגמות בתחבורת נוסעים · dsd_trends (df_trendspass) · שווקים: תחבורה · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_TRENDS@DF_TRENDSPASS/latest",
+   "label": "OECD: ITF: מגמות בתחבורת נוסעים · DSD_TRENDS (DF_TRENDSPASS) · שווקים: תחבורה · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "204e1b0f",
+   "unit": "OECD::oecd: itf: מדדי תחבורה · dsd_indicators (df_transportindicators) · שווקים: תחבורה, לוגיסטיקה ויבוא · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_INDICATORS@DF_TRANSPORTINDICATORS/latest",
+   "label": "OECD: ITF: מדדי תחבורה · DSD_INDICATORS (DF_TRANSPORTINDICATORS) · שווקים: תחבורה, לוגיסטיקה ויבוא · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "736bf548",
+   "unit": "OECD::oecd: revenue statistics: הכנסות ממסים · dsd_rev_comp_oecd (df_rsoecd) · שווקים: הכנסות המדינה · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_REV_COMP_OECD@DF_RSOECD/latest",
+   "label": "OECD: Revenue Statistics: הכנסות ממסים · DSD_REV_COMP_OECD (DF_RSOECD) · שווקים: הכנסות המדינה · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "14bd589d",
+   "unit": "OECD::oecd: tax database: דמי ביטוח לאומי · dsd_tax_ssc (df_ssc_employee) · שווקים: הכנסות המדינה · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_TAX_SSC@DF_SSC_EMPLOYEE/latest",
+   "label": "OECD: Tax Database: דמי ביטוח לאומי · DSD_TAX_SSC (DF_SSC_EMPLOYEE) · שווקים: הכנסות המדינה · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "1c19f7b7",
+   "unit": "OECD::oecd: tax database: מס הכנסה אישי · dsd_tax_pit (df_pit_cent) · שווקים: הכנסות המדינה · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_TAX_PIT@DF_PIT_CENT/latest",
+   "label": "OECD: Tax Database: מס הכנסה אישי · DSD_TAX_PIT (DF_PIT_CENT) · שווקים: הכנסות המדינה · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "eaf24964",
+   "unit": "OECD::oecd: בריאות: אחיות ובוגרים · dsd_health_reac_emp (df_grad, df_nurse) · שווקים: בריאות · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_HEALTH_REAC_EMP@DF_GRAD/latest",
+   "label": "OECD: בריאות: אחיות ובוגרים · DSD_HEALTH_REAC_EMP (DF_GRAD, DF_NURSE) · שווקים: בריאות · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "e4b4ba34",
+   "unit": "OECD::oecd: בריאות: מיטות אשפוז · dsd_health_reac_hosp (df_beds_func) · שווקים: בריאות · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_HEALTH_REAC_HOSP@DF_BEDS_FUNC/latest",
+   "label": "OECD: בריאות: מיטות אשפוז · DSD_HEALTH_REAC_HOSP (DF_BEDS_FUNC) · שווקים: בריאות · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "46e15097",
+   "unit": "OECD::oecd: בריאות: רופאים · dsd_health_emp_reac (df_phys) · שווקים: בריאות · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_HEALTH_EMP_REAC@DF_PHYS/latest",
+   "label": "OECD: בריאות: רופאים · DSD_HEALTH_EMP_REAC (DF_PHYS) · שווקים: בריאות · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "4da351a8",
+   "unit": "OECD::oecd: חשבונאות לאומית: אוכלוסייה והוצאה לצריכה · dsd_namain10 (df_table3, df_table5_t501) · שווקים: תחבורה, בידור, תרבות וספורט · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_NAMAIN10@DF_TABLE3/latest",
+   "label": "OECD: חשבונאות לאומית: אוכלוסייה והוצאה לצריכה · DSD_NAMAIN10 (DF_TABLE3, DF_TABLE5_T501) · שווקים: תחבורה, בידור, תרבות וספורט · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "af103189",
+   "unit": "OECD::oecd: חשבונאות לאומית: הוצאות הממשלה לפי תפקיד (cofog) · dsd_nasec10 (df_table11) · שווקים: תעשייה ביטחונית, משטרה · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_NASEC10@DF_TABLE11/latest",
+   "label": "OECD: חשבונאות לאומית: הוצאות הממשלה לפי תפקיד (COFOG) · DSD_NASEC10 (DF_TABLE11) · שווקים: תעשייה ביטחונית, משטרה · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "7b3757ef",
+   "unit": "OECD::oecd: חשבונות בריאות (sha) · dsd_sha (df_sha) · שווקים: בריאות · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_SHA@DF_SHA/latest",
+   "label": "OECD: חשבונות בריאות (SHA) · DSD_SHA (DF_SHA) · שווקים: בריאות · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "0e9059ab",
+   "unit": "OECD::oecd: לוח המחוונים הפיננסי: נכסים וחוב של משקי הבית · dsd_fin_dash (df_fin_dash_s1m) · שווקים: בנקאות, שוק ההון וקרנות · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_FIN_DASH@DF_FIN_DASH_S1M/latest",
+   "label": "OECD: לוח המחוונים הפיננסי: נכסים וחוב של משקי הבית · DSD_FIN_DASH (DF_FIN_DASH_S1M) · שווקים: בנקאות, שוק ההון וקרנות · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "5d844d94",
+   "unit": "OECD::oecd: מדדי מדיניות חקלאית: תמיכה ביצרנים (pse) · dsd_agr_polind (df_pse) · שווקים: יצרני מזון וחקלאות · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_AGR_POLIND@DF_PSE/latest",
+   "label": "OECD: מדדי מדיניות חקלאית: תמיכה ביצרנים (PSE) · DSD_AGR_POLIND (DF_PSE) · שווקים: יצרני מזון וחקלאות · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "dd426c6c",
+   "unit": "OECD::oecd: מדדי מדע, טכנולוגיה ומו פ (msti) · dsd_msti (df_msti) · שווקים: הייטק ויצוא · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_MSTI@DF_MSTI/latest",
+   "label": "OECD: מדדי מדע, טכנולוגיה ומו״פ (MSTI) · DSD_MSTI (DF_MSTI) · שווקים: הייטק ויצוא · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "c202ac2e",
+   "unit": "OECD::oecd: מדדי תיירות · dsd_tourism_key (df_key_ind_pc) · שווקים: תיירות ותעופה · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_TOURISM_KEY@DF_KEY_IND_PC/latest",
+   "label": "OECD: מדדי תיירות · DSD_TOURISM_KEY (DF_KEY_IND_PC) · שווקים: תיירות ותעופה · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "b210128c",
+   "unit": "OECD::oecd: מחירי דיור · dsd_an_house_prices (df_house_prices) · שווקים: נדל ן · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES/latest",
+   "label": "OECD: מחירי דיור · DSD_AN_HOUSE_PRICES (DF_HOUSE_PRICES) · שווקים: נדל״ן · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "d246867b",
+   "unit": "OECD::oecd: מחירים לצרכן · dsd_prices (df_prices_all) · שווקים: מזון · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_PRICES@DF_PRICES_ALL/latest",
+   "label": "OECD: מחירים לצרכן · DSD_PRICES (DF_PRICES_ALL) · שווקים: מזון · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "94fb1103",
+   "unit": "OECD::oecd: מים: טיהור שפכים · dsd_water_treat (df_water_treat) · שווקים: מים וסביבה · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_WATER_TREAT@DF_WATER_TREAT/latest",
+   "label": "OECD: מים: טיהור שפכים · DSD_WATER_TREAT (DF_WATER_TREAT) · שווקים: מים וסביבה · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "8a15b75a",
+   "unit": "OECD::oecd: מים: שאיבה · dsd_water_abstract (df_water_abstract) · שווקים: מים וסביבה · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_WATER_ABSTRACT@DF_WATER_ABSTRACT/latest",
+   "label": "OECD: מים: שאיבה · DSD_WATER_ABSTRACT (DF_WATER_ABSTRACT) · שווקים: מים וסביבה · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "ac1edfdb",
+   "unit": "OECD::oecd: מים: שימושים · dsd_water_use (df_water_use) · שווקים: מים וסביבה · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_WATER_USE@DF_WATER_USE/latest",
+   "label": "OECD: מים: שימושים · DSD_WATER_USE (DF_WATER_USE) · שווקים: מים וסביבה · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "e10e03b0",
+   "unit": "OECD::oecd: סטטיסטיקה של קרנות פנסיה · dsd_fp (df_fps) · שווקים: שוק ההון וקרנות · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_FP@DF_FPS/latest",
+   "label": "OECD: סטטיסטיקה של קרנות פנסיה · DSD_FP (DF_FPS) · שווקים: שוק ההון וקרנות · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "fa291a92",
+   "unit": "OECD::oecd: סטטיסטיקת ביטוח · dsd_ins (df_ind) · שווקים: ביטוח ופיננסים · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_INS@DF_IND/latest",
+   "label": "OECD: סטטיסטיקת ביטוח · DSD_INS (DF_IND) · שווקים: ביטוח ופיננסים · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "a8e50458",
+   "unit": "OECD::oecd: פס רחב וטלקום · dsd_bb_database (df_bb_tel_database) · שווקים: תקשורת וסלולר · sdmx.oecd.org ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "20.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_BB_DATABASE@DF_BB_TEL_DATABASE/latest",
+   "label": "OECD: פס רחב וטלקום · DSD_BB_DATABASE (DF_BB_TEL_DATABASE) · שווקים: תקשורת וסלולר · sdmx.oecd.org · נמשך 20.12.2026",
+   "manual": {
+    "last_checked": "20.12.2026",
+    "check_kind": "מול המקור"
+   },
+   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
   },
   {
    "id": "2899ade3",
@@ -13594,6 +14378,28 @@
     "government.html: הכנסות המדינה 2025 ₪551.8 מיליארד +13.8% מ-2024 (משרד האוצר) 🟢",
     "government.html: גירעון תקציבי 2025 (משרד האוצר) 4.7% מהתוצר ~₪98.6 מיליארד; 6.8% ב-2024. גירעון הממשלה הרחבה (בנק ישראל): 6.5%, הגדרה אחרת 🟢"
    ]
+  },
+  {
+   "id": "dbe9e31d",
+   "unit": "משרד האוצר::משרד האוצר: הוצאות הממשלה 2025, נטו, ₪650.4 מיליארד · מוצג להמחשה בסיכום, כמו בדשבורד ממשלה והכנסת · 2026",
+   "family": "gov",
+   "tier": 2,
+   "publisher": "משרד האוצר",
+   "dashboards": [
+    "oecd.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "17.01.2027",
+   "status": "needs_date",
+   "url": "",
+   "label": "משרד האוצר: הוצאות הממשלה 2025, נטו, ₪650.4 מיליארד · מוצג להמחשה בסיכום, כמו בדשבורד ממשלה והכנסת · 2026"
   },
   {
    "id": "f57e8470",

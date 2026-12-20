@@ -7,7 +7,7 @@ Usage: python3 scripts/test_frame.py [site_dir]"""
 import asyncio, glob, os, sys
 from playwright.async_api import async_playwright
 site = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-NO_TABS = {'police.html'}
+NO_TABS = {'police.html', 'oecd.html'}  # oecd: one consolidated view with a market selector, by Assaf's decision 20.12.2026
 SKIP = {'index.html', 'enter.html', 'plans-map.html'}
 JS = r"""()=>{const l=document.querySelector('main .lead h2');const k=[...document.querySelectorAll('main .band .kpi, main .okpis .kpi')];
  const kb=k.filter(x=>{const c=getComputedStyle(x);return parseFloat(c.borderTopWidth)>=1&&parseFloat(c.borderRadius)>=8}).length;

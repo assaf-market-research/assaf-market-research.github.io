@@ -2,6 +2,7 @@
 # Release gate for Assaf Market Research. Run from the repo root on the built site folder (default: repo root).
 set -e
 SITE=${1:-/home/claude/site}  # build_uni.py and gate_all.py work on /home/claude/site
+python3 scripts/picker_oecd.py --check   # OECD comparison dashboard in every market picker
 python3 scripts/build_ties.py
 python3 scripts/build_uni.py
 python3 scripts/stamp_release.py ${STAMP_PAGES:+--pages "$STAMP_PAGES"}   # L16: version, "עודכן", "עדכון הבא", README, and as-of lines of the pages whose data changed (STAMP_PAGES=page.html:dd.mm.yyyy,...)
