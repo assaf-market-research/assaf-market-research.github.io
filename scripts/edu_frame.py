@@ -5,7 +5,7 @@ buttons without .tab, .secnav, h1 + p.lead, .kpis, .card h2) that none of the si
 the statement headline, KPI squares, sharp numbered tabs, numbered nav chips with scrollspy or numbered sections.
 This rewrites the markup to the house names (police.html / food.html) and adds the small CSS + tab script they need.
 Content and data are untouched. Idempotent (marker id="edu-frame"). Usage: python3 scripts/edu_frame.py [education.html]"""
-import os, re, sys
+import json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 F = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'education.html')
 s = open(F, encoding='utf8').read()
@@ -79,6 +79,17 @@ old_show = re.search(r"function showTab\(id\)\{.*?\n", s).group(0)
 s = s.replace(old_show, "function showTab(id){document.querySelectorAll('main > .panel[id^=t]').forEach(function(p){p.hidden=p.id!==id;});document.querySelectorAll('nav.tabs button[data-tab]').forEach(function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-tab')===id));});document.querySelectorAll('nav.lk[data-for]').forEach(function(n){n.hidden=n.getAttribute('data-for')!==id;});if(window.MV&&MV.scan)MV.scan();window.dispatchEvent(new Event('resize'));}\n", 1)
 s = s.replace('.tab{display:none}\n.tab.on{display:block}', '', 1)
 
+# wave 3: bagrut eligibility as a 100-square waffle per stream, last five years, values read from the page's own data
+yrs = json.loads(re.search(r"bagYears:(\[[^\]]*\])", s).group(1).replace("'", '"'))
+bag = re.search(r"bag:\{mm:\[([^\]]*)\],md:\[([^\]]*)\],hr:\[([^\]]*)\],ar:\[([^\]]*)\]\}", s)
+ROWS = [('ממלכתי', '#196CD2'), ('ממלכתי-דתי', '#33C14A'), ('חרדי', '#972EC3'), ('ערבי', '#E25D12')]
+cfg = {'years': yrs[-5:], 'pol': 'up', 'rows': [{'n': n, 'c': c, 'v': [float(x) for x in bag.group(k + 1).split(',')][-5:]} for k, (n, c) in enumerate(ROWS)]}
+wf = ('<h4 class="owt">כמה חסר עד בגרות לכולם: 100 משבצות לכל שנה</h4><p class="sub">כל משבצת היא אחוז אחד מתלמידי י"ב. משבצת מלאה: זכאי לבגרות. '
+      'השינוי מול השנה הקודמת בנקודות אחוז, עלייה בירוק.</p><div class="owaf" data-cfg="' + json.dumps(cfg, ensure_ascii=False).replace('"', '&quot;') + '"></div>')
+anchor = '<div id="tbBag" style="margin-top:10px"></div>'
+assert s.count(anchor) == 1
+s = s.replace(anchor, wf + anchor, 1)
+
 CSS = '''<style id="edu-frame">/* house frame for education (scripts/edu_frame.py, 20.12.2026) */
 header.top{min-height:0!important}/* the page measured the header into its own min-height (--top-h), so it grew on every resize */
 .top .tr1,.top .top-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:1500px;margin:0 auto}
@@ -102,6 +113,7 @@ nav.lk a i{font-style:normal;display:inline-grid;place-items:center;min-width:18
 .band>.kpi{background:#F7F6F2!important;border:1px solid #DAD7CE!important;border-radius:12px!important;margin:0!important;padding:16px 18px!important}
 .band>.kpi:hover{border-color:#111110!important}.band>.kpi .kv{white-space:normal!important;overflow:visible!important}
 .osh{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:clamp(20px,2vw,26px);font-weight:400;letter-spacing:-.015em;margin:0 0 2px}
+.owt{font-size:15px;font-weight:600;margin:16px 0 2px}
 .osh2{display:flex;align-items:center;gap:10px}
 .osh .no,.osh2 .no{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:999px;background:#111110;color:#fff;font-size:13px;font-weight:700;flex:none}
 @media (max-width:700px){header.top{position:static!important}:root{--top-h:0px!important}}/* like police: on phones the header scrolls away, so it never takes over a quarter of the screen */

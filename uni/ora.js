@@ -87,3 +87,53 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  soon();addEventListener('load',soon);
  try{new MutationObserver(function(m){if(m.some(function(x){return x.type==='childList'}))soon()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 })();
+/* wave 3 (20.12.2026): 100-square waffle, ported from the police "trust" chart. Any <div class="owaf" data-cfg='{...}'>:
+   {"years":["2020/21",...],"rows":[{"n":"ממלכתי","c":"#196CD2","v":[83.9,...]}],"pol":"up"|"down","unit":"%"}.
+   Each square = one percent; a row per group, a grid per year, value + what is missing + change vs the year before
+   (green when better, by pol). Builds square by square when it comes into view. */
+(function(){
+ function f1(v){return (Math.round(v*10)/10).toLocaleString('he-IL')}
+ function grid(v,c){var o='<div class="owf">';for(var r=9;r>=0;r--)for(var k=0;k<10;k++){var n=r*10+k+1,f=n<=Math.floor(v)?1:(n===Math.ceil(v)&&v%1?.5:0);o+='<i style="background:'+(f===1?c:f?'linear-gradient(90deg,'+c+' 50%,rgba(19,18,17,.07) 50%)':'rgba(19,18,17,.07)')+';transition-delay:'+((9-r)*40)+'ms"></i>'}return o+'</div>'}
+ function build(w){var c;try{c=JSON.parse(w.getAttribute('data-cfg'))}catch(e){return}var Y=c.years,up=c.pol!=='down';
+  var h='<div class="owr owh" style="--n:'+Y.length+'"><div></div>'+Y.map(function(y){return '<div>'+y+'</div>'}).join('')+'</div>';
+  c.rows.forEach(function(r){h+='<div class="owr" style="--n:'+Y.length+'"><div class="owl"><i style="background:'+r.c+'"></i>'+r.n+'</div>'+r.v.map(function(v,i){if(v==null)return '<div class="owc"><div class="owv">—</div></div>';var p=i?r.v[i-1]:null,d=p==null?null:v-p,g=d==null?'':((d>0)===up?'pc-pos':'pc-neg');
+   return '<div class="owc" title="'+r.n+' · '+Y[i]+': '+f1(v)+'%">'+grid(v,r.c)+'<div class="owv">'+f1(v)+'%</div><div class="ows">חסר '+f1(100-v)+'% · '+(d==null?'בסיס':'<span class="'+g+'">'+(d>0?'▲ +':'▼ ')+f1(Math.abs(d))+" נק'</span>")+'</div></div>'}).join('')+'</div>'});
+  w.innerHTML=h;
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){w.classList.add('go');io.disconnect()}})},{threshold:.15});io.observe(w)}else w.classList.add('go')}
+ function all(){[].forEach.call(document.querySelectorAll('.owaf[data-cfg]:not([data-done])'),function(w){w.setAttribute('data-done','1');build(w)})}
+ all();addEventListener('load',all);
+})();
+/* wave 3 (20.12.2026): business-ties network, after the cars "קבוצה ← פעילות" view. On every engine page the section
+   "קשרים לשווקים אחרים" (G.sections type links) gets a three-column map: this market → kind of link → the other market.
+   Line colour = kind of link; hover or click a node to light its lines; market nodes open that dashboard. Labels are HTML. */
+(function(){
+ if(typeof G==='undefined'||!G||!G.sections)return;
+ var PAL=['#1F5FBF','#E8590C','#2B9E44','#C92A2A','#7048E8','#0FA3C7','#B5338A','#D4A017','#5B6B2F','#8C5A2B','#1F3F8F','#E0457B','#2BA59A','#7A4FD1','#4E4C47'];
+ var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ function draw(sc,box){var it=sc.items,types=[];it.forEach(function(x){if(types.indexOf(x.t)<0)types.push(x.t)});
+  var col={};types.forEach(function(t,i){col[t]=PAL[i%PAL.length]});
+  var W=box.clientWidth;if(W<560){box.hidden=true;return}box.hidden=false;
+  var rows=Math.max(it.length,types.length),RH=40,H=rows*RH+8,nw=Math.min(190,W*.26),tw=Math.min(150,W*.2);
+  var xr=W-nw,xm=(W-tw)/2,xl=0;var ym=function(i,n){return 4+(H-8)*(i+.5)/n};
+  var hubY=H/2,html='',svg='<svg class="onet-s" width="'+W+'" height="'+H+'" aria-hidden="true">';
+  types.forEach(function(t,i){var n=it.filter(function(x){return x.t===t}).length,y=ym(i,types.length);
+   svg+='<path data-t="'+esc(t)+'" d="M'+xr+' '+hubY+' C'+(xr-80)+' '+hubY+' '+(xm+tw+80)+' '+y+' '+(xm+tw)+' '+y+'" stroke="'+col[t]+'" stroke-width="'+(2+n*1.6)+'" fill="none" stroke-opacity=".55"/>';
+   html+='<button type="button" class="onet-n onet-t" data-t="'+esc(t)+'" style="left:'+xm+'px;top:'+(y-15)+'px;width:'+tw+'px;border-color:'+col[t]+'"><i style="background:'+col[t]+'"></i>'+esc(t)+' · '+n+'</button>'});
+  it.forEach(function(x,i){var y=ym(i,it.length),yt=ym(types.indexOf(x.t),types.length);
+   svg+='<path data-t="'+esc(x.t)+'" data-m="'+i+'" d="M'+xm+' '+yt+' C'+(xm-70)+' '+yt+' '+(xl+nw+70)+' '+y+' '+(xl+nw)+' '+y+'" stroke="'+col[x.t]+'" stroke-width="2.2" fill="none" stroke-opacity=".75"><title>'+esc(x.s+' · '+x.t+': '+(x.d||''))+'</title></path>';
+   html+='<a class="onet-n onet-m" data-t="'+esc(x.t)+'" data-m="'+i+'" href="'+esc(x.href||'#')+'" title="'+esc((x.w||'')+' · '+(x.d||''))+'" style="left:'+xl+'px;top:'+(y-15)+'px;width:'+nw+'px">'+esc(x.s)+'</a>'});
+  html+='<div class="onet-n onet-h" style="left:'+xr+'px;top:'+(hubY-18)+'px;width:'+nw+'px">'+esc(G.navLabel||G.h1||'השוק')+'</div>';
+  box.innerHTML=svg+'</svg>'+html;box.style.height=H+'px';
+  function lit(t,m){[].forEach.call(box.querySelectorAll('path'),function(p){var on=(t==null||p.getAttribute('data-t')===t)&&(m==null||p.getAttribute('data-m')==null||p.getAttribute('data-m')===m);p.style.opacity=on?1:.12});
+   [].forEach.call(box.querySelectorAll('.onet-t,.onet-m'),function(n){var on=(t==null||n.getAttribute('data-t')===t)&&(m==null||!n.hasAttribute('data-m')||n.getAttribute('data-m')===m);n.style.opacity=on?1:.35})}
+  var pin=null;
+  [].forEach.call(box.querySelectorAll('.onet-t,.onet-m'),function(n){var t=n.getAttribute('data-t'),m=n.getAttribute('data-m');
+   n.addEventListener('mouseenter',function(){if(!pin)lit(t,m)});n.addEventListener('mouseleave',function(){if(!pin)lit(null,null)});
+   if(n.tagName==='BUTTON')n.addEventListener('click',function(){pin=pin===t?null:t;lit(pin,null)})})}
+ G.sections.forEach(function(sc){if(sc.type!=='links'||!sc.items||sc.items.length<3)return;
+  var a=document.getElementById('fl-'+sc.id)||document.getElementById('tb-'+sc.id);if(!a||document.getElementById('onet-'+sc.id))return;
+  var w=document.createElement('div');w.className='onet-w';w.innerHTML='<h4>מפת הקשרים: השוק ← סוג הקשר ← השוק השני</h4><div class="u">צבע הקו = סוג הקשר · עובי הקו = מספר הקשרים · ריחוף או לחיצה על סוג מדגישים את הקווים שלו · לחיצה על שוק פותחת את הדשבורד שלו</div><div class="onet" id="onet-'+sc.id+'"></div>';
+  a.parentNode.insertBefore(w,a);var box=w.querySelector('.onet');
+  var go=function(){draw(sc,box)};go();var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(go,150)});
+  [].forEach.call(document.querySelectorAll('.tabs .tab'),function(t){t.addEventListener('click',function(){setTimeout(go,60)})})});
+})();
