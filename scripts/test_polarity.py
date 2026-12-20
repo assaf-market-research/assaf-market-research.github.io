@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Regression test for colour by meaning (Ora wave 2, 20.12.2026; lesson L24).
+"""Regression test for colour by meaning (Ora wave 2, 20.12.2026; lesson L26).
 Old behaviour: every +% was green and every −% red, so a rise in road deaths showed green and a price rise showed green.
 Builds a test page from a real built page's colouring scripts (num-colors + the Ora site layer) and checks, in Chromium:
   rise in a worse-when-up metric (הרוגים, נטישה) -> red; fall -> green
   rise in a neutral metric (מחירים, הוצאה, תקציב) -> ink
   rise in a better-when-up or unknown metric -> green (unchanged)
   data-pol on a table overrides the words.
-Also fails if any page lacks the layer, or if a page still carries the old single thin stacked trend (lesson L25).
+Also fails if any page lacks the layer, or if a page still carries the old single thin stacked trend (lesson L27).
 Usage: python3 scripts/test_polarity.py [site_dir]"""
 import asyncio, glob, os, re, sys, tempfile
 from playwright.async_api import async_playwright
@@ -17,7 +17,7 @@ pages = [f for f in glob.glob(os.path.join(site, '*.html')) if os.path.basename(
 for f in pages:
     s = open(f, encoding='utf8').read()
     if 'id="ora-site-js"' not in s or 'data-op' not in s: bad.append('no colour-by-meaning layer: ' + os.path.basename(f))
-    if OLD_TREND in s: bad.append('old stacked trend line (L25): ' + os.path.basename(f))
+    if OLD_TREND in s: bad.append('old stacked trend line (L27): ' + os.path.basename(f))
 src = open(os.path.join(site, 'energy.html'), encoding='utf8').read()
 def take(rx):
     m = re.search(rx, src, re.S)
