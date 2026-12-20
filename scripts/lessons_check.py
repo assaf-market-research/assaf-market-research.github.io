@@ -137,4 +137,7 @@ if site:
     r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'test_polarity.py'), site], capture_output=True, text=True)
     check('L26', r.returncode == 0, (r.stdout.strip().splitlines() or [''])[-1][:120])
     check('L27', 'old stacked trend' not in r.stdout, 'קו מגמה לכל שכבה בגרף מוערם')
+if site:
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'test_frame.py'), site], capture_output=True, text=True)
+    check('L28', r.returncode == 0, (r.stdout.strip().splitlines() or [''])[-1][:120])
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
