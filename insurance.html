@@ -226,8 +226,8 @@ bdi{unicode-bidi:isolate}
 <style>
 .qnet{position:relative;margin-top:10px}.qnet svg{position:absolute;inset:0}
 .qn{position:absolute;height:22px;font:inherit;font-size:12px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:5px}
-.qg{background:var(--card2);border:1px solid var(--bd);color:var(--ink);text-align:right;padding:0 8px;cursor:pointer}.qg.on{border-color:var(--br);box-shadow:0 0 0 1px var(--br)}
-.qa{text-align:left;color:var(--ink2);direction:rtl}.qa i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}
+.qg{background:var(--card2);border:1px solid var(--bd);color:var(--ink);text-align:right;padding:0 10px;cursor:pointer;border-radius:999px}.qg.on{border-color:var(--br);box-shadow:0 0 0 1px var(--br)}
+.qa{text-align:right;color:var(--ink);direction:rtl;background:#fff;border:1px solid #DAD7CE;padding:0 8px;border-radius:999px}/* 20.12.2026: the label sits against the lines, as a pill like the group */.qa i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}
 @media(max-width:1200px){.tab .cnt{display:none}}
 .cf{font-size:.85em}#t-accpop{width:100%;table-layout:fixed;font-size:12px}#t-accpop th,#t-accpop td{white-space:normal;overflow-wrap:anywhere;padding:5px 5px}#t-accpop td.num{white-space:nowrap;overflow-wrap:normal}#t-imps small.p2,#t-accpop small.p2{display:block;font-size:.82em;color:var(--mut);font-weight:400}table.qt small.p2,#t-tbrand small.p2,#t-qfleet small.p2{display:block;font-size:.82em;color:var(--mut);font-weight:400}.qcard{margin-top:10px;padding:10px 12px;border:1px solid var(--br);border-radius:8px;background:var(--band)}.qcard ul{margin:6px 0;padding-inline-start:18px}.qcard li{margin:3px 0}
 table.qt{width:100%;table-layout:fixed;font-size:12px}table.qt td,table.qt th{white-space:normal;overflow-wrap:anywhere;vertical-align:top;padding:5px 5px}table.qt td:first-child,table.qt th:first-child{width:9.5em}
@@ -2183,6 +2183,19 @@ main table td[data-op=n].pc-pos,main table td[data-op=n].pc-pos *,main table td[
 .onet-n{position:absolute;height:30px;display:flex;align-items:center;gap:6px;padding:0 10px;border:1px solid #DAD7CE;border-radius:999px;background:#fff;font:500 12.5px/1 inherit;color:#111110;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;transition:opacity .2s;cursor:pointer}
 .onet-n i{width:9px;height:9px;border-radius:50%;flex:none}.onet-h{background:#111110;color:#fff;border-color:#111110;font-weight:600;height:36px;justify-content:center;cursor:default}
 .onet-m:hover{border-color:#111110}.onet-t{border-width:1.5px}
+/* 20.12.2026 (Assaf, insurance): a word or number never breaks in the middle ("201|6", "ממו|צע"). Cells wrap only between words. */
+html body main table td:not(#_a#_b),html body main table th:not(#_a#_b){overflow-wrap:normal!important;word-break:normal!important}
+html body .ytab td:first-child:not(#_a#_b),html body .ytab th:first-child:not(#_a#_b){width:5.4em}
+/* 20.12.2026: in phone cards (table.cardify) the label above a number wraps between words instead of running over its neighbour */
+html body table.cardify td[data-l]::before{white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important}
+/* 20.12.2026: text in phone cards wraps between words (numbers keep their own nowrap span) */
+html body table.cardify td:not(#_a#_b){white-space:normal!important}
+html body table.cardify td.num:not(#_a#_b){overflow-wrap:normal!important}
+/* a fixed-layout table whose whole words do not fit its columns switches to auto layout (ora.js) */
+html body main table.oauto:not(#_a#_b){table-layout:auto!important}
+/* 20.12.2026: a number in a bdi never breaks (−₪18.8), and a tag chip inside a narrow card may wrap between words */
+html body main bdi:not(#_a){white-space:nowrap}
+html body table.cardify td .stag:not(#_a#_b){white-space:normal!important;max-width:100%;height:auto;text-align:start}
 </style><script id="ora-site-js">/* Ora site layer v1 (19.12.2026): approved decisions from the preview, for every dashboard. One table per block, chart beside a narrow table, sharp tabs, numbered and tracked section nav, "פרשנות:" label, sort marks, in-cell bars, KPI squares. */
 (function(){
  function sbsWrap(){try{if(typeof G==='undefined'||!G.sections)return;G.sections.forEach(function(x){if(x.type!=='chart'||!x.series||x.series.length>3||x.table==='none')return;var lg=document.getElementById('lg-'+x.id),ch=document.getElementById('ch-'+x.id),tb=document.getElementById('tb-'+x.id);if(!lg||!ch||!tb||lg.parentNode!==tb.parentNode||lg.closest('.osbs'))return;var g=document.createElement('div');g.className='osbs';var a=document.createElement('div');lg.parentNode.insertBefore(g,lg);a.appendChild(lg);a.appendChild(ch);g.appendChild(a);g.appendChild(tb);try{if(typeof CH!=='undefined'&&CH[x.id])CH[x.id].sel.cb()}catch(e){}})}catch(e){}}
@@ -2321,6 +2334,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   a.parentNode.insertBefore(w,a);var box=w.querySelector('.onet');
   var go=function(){draw(sc,box)};go();var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(go,150)});
   [].forEach.call(document.querySelectorAll('.tabs .tab'),function(t){t.addEventListener('click',function(){setTimeout(go,60)})})});
+})();
+/* 20.12.2026: a word never breaks and never spills into the next column. A fixed-layout table where a cell's whole word is
+   wider than its column switches to auto layout, so each column is at least as wide as its longest word. */
+(function(){
+ function fix(){[].forEach.call(document.querySelectorAll('main table'),function(t){if(!t.offsetParent||t.classList.contains('oauto'))return;if(getComputedStyle(t).tableLayout!=='fixed')return;
+  var over=[].some.call(t.querySelectorAll('td,th'),function(c){return c.offsetParent&&c.scrollWidth>c.clientWidth+2&&getComputedStyle(c).overflow!=='hidden'});if(over)t.classList.add('oauto')})}
+ var h;function soon(){clearTimeout(h);h=setTimeout(fix,500)}
+ soon();addEventListener('load',soon);addEventListener('resize',soon);
+ [].forEach.call(document.querySelectorAll('.tabs .tab, nav.tabs button'),function(b){b.addEventListener('click',function(){setTimeout(fix,700)})});
 })();
 </script><!--uni-end--></body>
 </html>

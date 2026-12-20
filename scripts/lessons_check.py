@@ -115,4 +115,6 @@ if site:
 if site:
     r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'test_frame.py'), site], capture_output=True, text=True)
     check('L28', r.returncode == 0, (r.stdout.strip().splitlines() or [''])[-1][:120])
+oc = open(os.path.join(ROOT, 'uni', 'ora.css'), encoding='utf8').read()
+check('L29', 'overflow-wrap:normal!important;word-break:normal!important' in oc and 'table.cardify td[data-l]::before' in oc and not re.search(r'\.qa\{text-align:left', ''.join(open(f, encoding='utf8').read() for f in glob.glob(os.path.join(ROOT, '*.html')))), 'מילה לא נשברת; התוויות ברשת צמודות לקווים (הבדיקה המלאה: test_wordbreak.py ב-release.sh)')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)

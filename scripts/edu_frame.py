@@ -90,6 +90,17 @@ anchor = '<div id="tbBag" style="margin-top:10px"></div>'
 assert s.count(anchor) == 1
 s = s.replace(anchor, wf + anchor, 1)
 
+# 20.12.2026: the ministry budget table was year blocks side by side (columns crushed to 22px). One table, a row per year,
+# change vs the year before, and the CAGR line kept; placed beside its chart.
+mo = re.search(r"function moeTable\(\)\{.*?\nmoeTable\(\);var mt;.*?\n", s, re.S)
+assert mo, 'moeTable not found'
+s = s.replace(mo.group(0), r"""function moeTable(){var c=$('tbMoe');var ys=D.moeYears,v=D.moe;var h='<table class="moe1"><thead><tr><th>שנה</th><th class="num">מיליארד ₪</th><th class="num">שינוי משנה קודמת</th></tr></thead><tbody>';
+ ys.forEach(function(y,i){var x=v[i],p=i?v[i-1]:null;h+='<tr class="mv"><td>'+y+'</td><td class="num n">'+fmt(x,1)+'</td><td class="num">'+(p?(x>=p?'+':'−')+fmt(Math.abs((x/p-1)*100),1)+'%':'—')+'</td></tr>';});
+ var cagr=(Math.pow(v[v.length-1]/v[0],1/(v.length-1))-1)*100;h+='</tbody><tfoot><tr class="tot"><td>'+ys[0]+'–'+ys[ys.length-1]+'</td><td class="num n">פי '+fmt(v[v.length-1]/v[0],1)+'</td><td class="num">'+fmt(cagr,1)+'% בשנה</td></tr></tfoot></table>';
+ h+='<div class="read"><b>סיכום:</b> צמיחה שנתית ממוצעת 2000–2025 (נומינלי) '+fmt(cagr,1)+'%, פי '+fmt(v[v.length-1]/v[0],1)+' בסך הכל. סכום תקציבים של שנים שונות אינו משמעותי, ולכן השורה התחתונה היא שינוי וקצב שנתי ולא סכום.</div>';c.innerHTML=h;c.querySelectorAll('.mv').forEach(function(m){m.classList.add('in');});}
+moeTable();
+""", 1)
+
 CSS = '''<style id="edu-frame">/* house frame for education (scripts/edu_frame.py, 20.12.2026) */
 header.top{min-height:0!important}/* the page measured the header into its own min-height (--top-h), so it grew on every resize */
 .top .tr1,.top .top-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:1500px;margin:0 auto}
@@ -117,6 +128,7 @@ nav.lk a i{font-style:normal;display:inline-grid;place-items:center;min-width:18
 .osh2{display:flex;align-items:center;gap:10px}
 .osh .no,.osh2 .no{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:999px;background:#111110;color:#fff;font-size:13px;font-weight:700;flex:none}
 @media (max-width:700px){header.top{position:static!important}:root{--top-h:0px!important}}/* like police: on phones the header scrolls away, so it never takes over a quarter of the screen */
+@media (min-width:901px){#s-moe{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4px 22px;align-items:start}#s-moe>h2,#s-moe>.sub,#s-moe>.read{grid-column:1/-1}#s-moe>#lnMoe{grid-column:1;position:sticky;top:210px}#s-moe>#tbMoe{grid-column:2;margin-top:0!important}}
 @media (min-width:901px){#s-x_w2_edu_teachers .amrx{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4px 22px;align-items:start}
  #s-x_w2_edu_teachers .amrx>.amrx-lg,#s-x_w2_edu_teachers .amrx>.amrx-rd{grid-column:1}#s-x_w2_edu_teachers .amrx>.amrx-ch{grid-column:1}
  #s-x_w2_edu_teachers .amrx>.amrx-tb{grid-column:2;grid-row:1/span 3}}

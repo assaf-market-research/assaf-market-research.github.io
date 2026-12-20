@@ -137,3 +137,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var go=function(){draw(sc,box)};go();var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(go,150)});
   [].forEach.call(document.querySelectorAll('.tabs .tab'),function(t){t.addEventListener('click',function(){setTimeout(go,60)})})});
 })();
+/* 20.12.2026: a word never breaks and never spills into the next column. A fixed-layout table where a cell's whole word is
+   wider than its column switches to auto layout, so each column is at least as wide as its longest word. */
+(function(){
+ function fix(){[].forEach.call(document.querySelectorAll('main table'),function(t){if(!t.offsetParent||t.classList.contains('oauto'))return;if(getComputedStyle(t).tableLayout!=='fixed')return;
+  var over=[].some.call(t.querySelectorAll('td,th'),function(c){return c.offsetParent&&c.scrollWidth>c.clientWidth+2&&getComputedStyle(c).overflow!=='hidden'});if(over)t.classList.add('oauto')})}
+ var h;function soon(){clearTimeout(h);h=setTimeout(fix,500)}
+ soon();addEventListener('load',soon);addEventListener('resize',soon);
+ [].forEach.call(document.querySelectorAll('.tabs .tab, nav.tabs button'),function(b){b.addEventListener('click',function(){setTimeout(fix,700)})});
+})();
