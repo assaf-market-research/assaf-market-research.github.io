@@ -262,3 +262,7 @@ html body main table.owrap:not(#_a#_b) td,html body main table.owrap:not(#_a#_b)
 html body .tabs .tab:not(#_a#_b){padding:7px 16px!important;min-height:38px}
 html body .tabs:has(.tab:nth-child(6)) .tab:not(#_a#_b){padding:5px 10px!important;min-height:32px;font-size:13px!important}
 html body .tabs:has(.tab:nth-child(6)) .tn{display:none}
+/* wave 2: colour by meaning (see ora.js). Rise is bad: + red, − green. Neutral: ink. */
+main table td[data-op=i].pc-pos,main table td[data-op=i].pc-pos *,main table td[data-op=i] .pc-pos{color:#C44024!important}
+main table td[data-op=i].pc-neg,main table td[data-op=i].pc-neg *,main table td[data-op=i] .pc-neg{color:#23803A!important}
+main table td[data-op=n].pc-pos,main table td[data-op=n].pc-pos *,main table td[data-op=n] .pc-pos,main table td[data-op=n].pc-neg,main table td[data-op=n].pc-neg *,main table td[data-op=n] .pc-neg{color:#111110!important}

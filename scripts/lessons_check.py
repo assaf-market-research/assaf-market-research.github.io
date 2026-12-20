@@ -133,4 +133,8 @@ for f in glob.glob(os.path.join(ROOT, '*.html')):
         for sct in G.get('sections', []):
             if sct.get('type') == 'map' and sct.get('ramp', '#3CCBB6') != '#3CCBB6': bad24.append(b + ':engine ramp')
 check('L24', not bad24, ','.join(bad24[:6]) or 'מפות המחוזות במראה אחד')
+if site:
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'test_polarity.py'), site], capture_output=True, text=True)
+    check('L26', r.returncode == 0, (r.stdout.strip().splitlines() or [''])[-1][:120])
+    check('L27', 'old stacked trend' not in r.stdout, 'קו מגמה לכל שכבה בגרף מוערם')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)

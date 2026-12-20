@@ -1593,7 +1593,7 @@ function lineChart(host,cfg){
    if(sg.length===1||n<=14)sg.forEach(function(i){var c=document.createElementNS(ns,'circle');c.setAttribute('cx',pts[i][0]);c.setAttribute('cy',pts[i][1]);c.setAttribute('r','3');c.setAttribute('fill',s.c);gp.appendChild(c);});});
   if(cfg.trend&&!cfg.stacked){var tv=s.v.slice();if(cfg.trendSkipLast)tv[tv.length-1]=null;var fit=trendFit(tv);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke',s.c);tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');tl.setAttribute('stroke-opacity','.8');gp.appendChild(tl);}}
  });
- if(cfg.stacked&&cfg.trend){var tot=[];for(var i=0;i<n;i++){var s0=null;cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null)s0=(s0||0)+s.v[i];});tot.push(s0);}var fit=trendFit(tot);if(fit){var tl=document.createElementNS(ns,'line');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke','#201F1D');tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3');gp.appendChild(tl);}}
+ if(cfg.stacked&&cfg.trend){var tot=[],cum=[];for(var i=0;i<n;i++){cum.push(0);var s0=null;cfg.series.forEach(function(s,si){if(vis[si]&&s.v[i]!=null)s0=(s0||0)+s.v[i];});tot.push(s0);}cfg.series.forEach(function(s,si){if(!vis[si])return;var cv=[];for(var i=0;i<n;i++){if(s.v[i]==null){cv.push(null);continue;}cum[i]+=s.v[i];cv.push(cum[i]);}var f=trendFit(cv);if(!f)return;var l=document.createElementNS(ns,'line');l.setAttribute('class','otr-l');l.setAttribute('x1',X(0));l.setAttribute('x2',X(n-1));l.setAttribute('y1',Y(f.a));l.setAttribute('y2',Y(f.a+f.b*(n-1)));l.setAttribute('stroke',s.c);l.setAttribute('stroke-dasharray','5 4');l.setAttribute('stroke-width','1.4');gp.appendChild(l);});var fit=trendFit(tot);if(fit){['#fff','#111110'].forEach(function(c,k){var tl=document.createElementNS(ns,'line');tl.setAttribute('class','otr-t');tl.setAttribute('x1',X(0));tl.setAttribute('x2',X(n-1));tl.setAttribute('y1',Y(fit.a));tl.setAttribute('y2',Y(fit.a+fit.b*(n-1)));tl.setAttribute('stroke',c);if(k)tl.setAttribute('stroke-dasharray','9 5');tl.setAttribute('stroke-width',k?'2.4':'4.8');tl.setAttribute('stroke-linecap','round');if(!k)tl.setAttribute('stroke-opacity','.85');gp.appendChild(tl);});}}
  host.insertBefore(bg,host.firstChild);host.appendChild(fg);
  var cur=document.createElementNS(ns,'line');cur.setAttribute('stroke','#111111');cur.setAttribute('y1',pt);cur.setAttribute('y2',pt+ih);cur.style.display='none';fg.appendChild(cur);
  var hit=el('div',{cls:'hit',tabindex:'0','aria-label':'גרף: העבירו עכבר או חיצים לקריאת ערכים'}),tip=el('div',{cls:'tip'});tip.style.display='none';host.appendChild(hit);host.appendChild(tip);
@@ -2198,6 +2198,10 @@ html body main table.owrap:not(#_a#_b) td,html body main table.owrap:not(#_a#_b)
 html body .tabs .tab:not(#_a#_b){padding:7px 16px!important;min-height:38px}
 html body .tabs:has(.tab:nth-child(6)) .tab:not(#_a#_b){padding:5px 10px!important;min-height:32px;font-size:13px!important}
 html body .tabs:has(.tab:nth-child(6)) .tn{display:none}
+/* wave 2: colour by meaning (see ora.js). Rise is bad: + red, − green. Neutral: ink. */
+main table td[data-op=i].pc-pos,main table td[data-op=i].pc-pos *,main table td[data-op=i] .pc-pos{color:#C44024!important}
+main table td[data-op=i].pc-neg,main table td[data-op=i].pc-neg *,main table td[data-op=i] .pc-neg{color:#23803A!important}
+main table td[data-op=n].pc-pos,main table td[data-op=n].pc-pos *,main table td[data-op=n] .pc-pos,main table td[data-op=n].pc-neg,main table td[data-op=n].pc-neg *,main table td[data-op=n] .pc-neg{color:#111110!important}
 </style><script id="ora-site-js">/* Ora site layer v1 (19.12.2026): approved decisions from the preview, for every dashboard. One table per block, chart beside a narrow table, sharp tabs, numbered and tracked section nav, "פרשנות:" label, sort marks, in-cell bars, KPI squares. */
 (function(){
  function sbsWrap(){try{if(typeof G==='undefined'||!G.sections)return;G.sections.forEach(function(x){if(x.type!=='chart'||!x.series||x.series.length>3||x.table==='none')return;var lg=document.getElementById('lg-'+x.id),ch=document.getElementById('ch-'+x.id),tb=document.getElementById('tb-'+x.id);if(!lg||!ch||!tb||lg.parentNode!==tb.parentNode||lg.closest('.osbs'))return;var g=document.createElement('div');g.className='osbs';var a=document.createElement('div');lg.parentNode.insertBefore(g,lg);a.appendChild(lg);a.appendChild(ch);g.appendChild(a);g.appendChild(tb);try{if(typeof CH!=='undefined'&&CH[x.id])CH[x.id].sel.cb()}catch(e){}})}catch(e){}}
@@ -2259,5 +2263,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* site v1.1: compact tables only where there is room; inside a narrow box (a chart card, a half-width column) the table fills its box */
 (function(){function fit(){[].forEach.call(document.querySelectorAll('main table'),function(t){var p=t.parentElement;if(!p)return;var w=p.clientWidth;t.classList.toggle('ofull',w>0&&w<760);t.classList.remove('owrap');if(t.offsetParent&&t.scrollWidth>p.clientWidth+1)t.classList.add('owrap')})}
  fit();addEventListener('load',fit);addEventListener('resize',function(){clearTimeout(fit._t);fit._t=setTimeout(fit,150)});setTimeout(fit,800)})();
+/* wave 2 (20.12.2026): colour by meaning, not by sign. Green = better, red = worse, black = a change with no good or bad side.
+   Each signed % cell takes the metric it belongs to from (1) data-pol on the cell, row, column or table (up|down|none),
+   else (2) a known exception by heading (OVR), else (3) the words of its column header, row label and heading, in that order:
+   the first that names a known metric decides (in one text: worse-when-up, then prices, then better-when-up, then neutral). Unknown metrics keep the sign colours (up = green). Sets data-op="i" (rise is bad) or "n" (neutral). */
+(function(){
+ var BAD=/נרצח|רצח|הרוג|נפגע|פצוע|תאונ|עביר|פשיע|אלימות|אבטל|מובטל|דורשי עבודה|נטישה|churn|פיגור|חדלות|נשיר|תמותה|פטיר|המתנה|תלונ|פליט|זיהום|נסגר/i;
+ var NEP=/שכר דירה|מחיר|מדד כללי|מדד המחירים|תשומ/;
+ var NEU=/הוצא|תקציב|יבוא|ייבוא|אוכלוסי|תלמיד|משקי בית \(|חוב|גירעון|הפסד|תשלום|התחייבות|גמלא|מחזיקים|מס בריאות|פער|תיקים/;
+ var OVR=[[/השינוי לפי תוכנית/,'n']];
+ var GOOD=/הכנס|רווח|מכיר|צמיח|יצוא|ייצוא|תייר|פענוח|אמון|תשוא|פריון|ייצור|תפוק|מנוי|EBITDA|ARPU|מועסק|תעסוקה|פדיון|שכר|כתב אישום/;
+ var T=function(e){return e?(e.textContent||'').replace(/\s+/g,' ').trim():''};
+ function head(t){var e=t;for(var k=0;k<8&&e&&e.tagName!=='MAIN';k++){var s=e.previousElementSibling;while(s){if(/^(H2|H3|H4|SUMMARY)$/.test(s.tagName))return T(s);var q=s.querySelector&&s.querySelector('h2,h3,h4');if(q&&!s.querySelector('table'))return T(q);s=s.previousElementSibling}e=e.parentElement;if(e&&/^(SECTION|DETAILS)$/.test(e.tagName)){var h=e.querySelector('h2,h3,h4,summary');if(h)return T(h)}}return ''}
+ function cls(x){if(!x)return '';if(BAD.test(x))return 'i';if(NEP.test(x))return 'n';if(GOOD.test(x))return 'g';if(NEU.test(x))return 'n';return ''}
+ var EX={up:'g',down:'i',none:'n'};
+ function run(){[].forEach.call(document.querySelectorAll('main table'),function(tb){
+   var cells=tb.querySelectorAll('td.pc-pos,td.pc-neg,td .pc-pos,td .pc-neg');if(!cells.length)return;
+   var hd=tb._oraHd;if(hd==null)hd=tb._oraHd=head(tb);
+   var hr=tb.tHead&&tb.tHead.rows[tb.tHead.rows.length-1];
+   [].forEach.call(cells,function(x){var td=x.closest('td'),tr=td.parentElement,ci=[].indexOf.call(tr.children,td);
+     var d=td.closest('[data-pol]')||(hr&&hr.children[ci]&&hr.children[ci].getAttribute('data-pol')?hr.children[ci]:null),r='';
+     if(d)r=EX[d.getAttribute('data-pol')]||'';
+     else{var th=hr&&hr.children[ci]?T(hr.children[ci]):'',rl=ci>0?T(tr.children[0]):'';
+       for(var o=0;o<OVR.length&&!r;o++)if(OVR[o][0].test(hd))r=OVR[o][1];var ss=[th,rl,hd];for(var k=0;k<3&&!r;k++)r=cls(ss[k])}
+     if(r==='i'||r==='n')td.setAttribute('data-op',r);else td.removeAttribute('data-op')})})}
+ var h=0;function soon(){clearTimeout(h);h=setTimeout(run,450)}
+ soon();addEventListener('load',soon);
+ try{new MutationObserver(function(m){if(m.some(function(x){return x.type==='childList'}))soon()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+})();
 </script><!--uni-end--></body>
 </html>
