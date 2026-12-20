@@ -23,7 +23,7 @@ def check(ok, msg):
 
 sw = re.search(r"const VERSION = 'amr-([0-9.]+[a-z]?)'", rd('sw.js')).group(1)
 ix = rd('index.html')
-m_ix = re.search(r'<span>גרסה <b><bdi dir="ltr">([^<]+)</bdi></b></span>', ix)
+m_ix = re.search(r'<!--amr-version ([^ ]+)-->', ix)  # the version is not shown on the site (20.12.2026); it lives in a comment
 m_rm = re.search(r'גרסה נוכחית: ([0-9.]+[a-z]?)', rd('README.md'))
 m_cl = re.search(r'^## ([0-9]{4}\.[0-9]{2}\.[0-9]{2}[a-z]?)\s*$', rd('CHANGELOG.md'), re.M)
 vers = {'sw.js': sw, 'index.html': m_ix and m_ix.group(1), 'README.md': m_rm and m_rm.group(1), 'CHANGELOG.md': m_cl and m_cl.group(1)}

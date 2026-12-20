@@ -42,7 +42,7 @@ def main():
     d = dt.datetime.strptime(a.date, '%d.%m.%Y').date()
     v = version(); nxt = next_cycle(d).strftime('%d.%m.%Y')
     ix = rd('index.html')
-    ix = sub1(ix, r'(<span>גרסה <b><bdi dir="ltr">)[^<]+(</bdi></b></span>)', r'\g<1>' + v + r'\g<2>', 'version span')
+    ix = sub1(ix, r'(<!--amr-version )[^ ]+(-->)', r'\g<1>' + v + r'\g<2>', 'version marker')
     ix = sub1(ix, r'(<span>עדכון הבא <b>)' + D + r'(</b></span>)', r'\g<1>' + nxt + r'\g<2>', '"עדכון הבא"')
     ix = sub1(ix, r'(© \d{4} Assaf Shachar · עודכן )' + D, r'\g<1>' + a.date, 'footer "עודכן"')
     wr('index.html', ix)
