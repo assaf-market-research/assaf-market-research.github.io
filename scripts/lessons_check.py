@@ -140,4 +140,14 @@ if site:
 if site:
     r = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'test_frame.py'), site], capture_output=True, text=True)
     check('L28', r.returncode == 0, (r.stdout.strip().splitlines() or [''])[-1][:120])
+oc = open(os.path.join(ROOT, 'uni', 'ora.css'), encoding='utf8').read()
+check('L29', 'overflow-wrap:normal!important;word-break:normal!important' in oc and 'table.cardify td[data-l]::before' in oc and not re.search(r'\.qa\{text-align:left', ''.join(open(f, encoding='utf8').read() for f in glob.glob(os.path.join(ROOT, '*.html')))), 'מילה לא נשברת; התוויות ברשת צמודות לקווים (הבדיקה המלאה: test_wordbreak.py ב-release.sh)')
+import html as _h
+_KW = re.compile(r'גרסת (בדיקה|ניסיון|טיוטה|פיתוח|בטא)|גרסה \d|אפיון גרסה|יתחבר לאפליקציה|בבנייה (הנוכחית|הזו)|TODO|FIXME|טיוטה|\bv\d+\.\d+\b|changelog|תיקוני גרסה|release notes', re.I)
+bad30 = []
+for f in glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, 'car', '*.html')):
+    t = re.sub(r'<script.*?</script>|<style.*?</style>|<!--.*?-->', '', open(f, encoding='utf8').read(), flags=re.S)
+    t = _h.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)))
+    bad30 += [os.path.basename(f) + ': ' + t[max(0, m.start() - 20):m.end() + 10] for m in _KW.finditer(t)]
+check('L30', not bad30, '; '.join(bad30[:3]) or 'אין הערות גרסה או פיתוח בטקסט הגלוי של האתר')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)

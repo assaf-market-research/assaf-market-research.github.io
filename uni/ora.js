@@ -103,37 +103,79 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function all(){[].forEach.call(document.querySelectorAll('.owaf[data-cfg]:not([data-done])'),function(w){w.setAttribute('data-done','1');build(w)})}
  all();addEventListener('load',all);
 })();
-/* wave 3 (20.12.2026): business-ties network, after the cars "קבוצה ← פעילות" view. On every engine page the section
-   "קשרים לשווקים אחרים" (G.sections type links) gets a three-column map: this market → kind of link → the other market.
-   Line colour = kind of link; hover or click a node to light its lines; market nodes open that dashboard. Labels are HTML. */
+/* wave 3, widened 20.12.2026: business-ties network on every dashboard. Data: window.ORA_TIES (uni/ora-ties.js, built by
+   scripts/build_ties.py from the connected.html LINKS registry + each engine page's links section). Three columns: this market
+   → kind of link → the other market (one node per market). Line colour = kind; hover or click a kind lights its lines; a market
+   node opens that dashboard. Engine pages: inside the "קשרים לשווקים אחרים" section. Hand-built pages: a numbered section of its
+   own at the end of the market tab (before sources), with a chip in that tab's nav. Labels are HTML. */
 (function(){
- if(typeof G==='undefined'||!G||!G.sections)return;
+ var T=window.ORA_TIES;if(!T||!T.sectors)return;
+ var file=(location.pathname.split('/').pop()||'').split('?')[0];var me=T.sectors[file];if(!me)return;
+ var items=[];T.links.forEach(function(l){var o=l.a===me.id?l.b:(l.b===me.id?l.a:null);if(!o)return;var os=null;for(var k in T.sectors)if(T.sectors[k].id===o)os=T.sectors[k];if(!os)return;items.push({o:os,t:l.t||'קשר',g:l.g||'',d:l.d||''})});
+ if(items.length<2)return;
  var PAL=['#1F5FBF','#E8590C','#2B9E44','#C92A2A','#7048E8','#0FA3C7','#B5338A','#D4A017','#5B6B2F','#8C5A2B','#1F3F8F','#E0457B','#2BA59A','#7A4FD1','#4E4C47'];
  var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
- function draw(sc,box){var it=sc.items,types=[];it.forEach(function(x){if(types.indexOf(x.t)<0)types.push(x.t)});
-  var col={};types.forEach(function(t,i){col[t]=PAL[i%PAL.length]});
-  var W=box.clientWidth;if(W<560){box.hidden=true;return}box.hidden=false;
-  var rows=Math.max(it.length,types.length),RH=40,H=rows*RH+8,nw=Math.min(190,W*.26),tw=Math.min(150,W*.2);
-  var xr=W-nw,xm=(W-tw)/2,xl=0;var ym=function(i,n){return 4+(H-8)*(i+.5)/n};
-  var hubY=H/2,html='',svg='<svg class="onet-s" width="'+W+'" height="'+H+'" aria-hidden="true">';
-  types.forEach(function(t,i){var n=it.filter(function(x){return x.t===t}).length,y=ym(i,types.length);
-   svg+='<path data-t="'+esc(t)+'" d="M'+xr+' '+hubY+' C'+(xr-80)+' '+hubY+' '+(xm+tw+80)+' '+y+' '+(xm+tw)+' '+y+'" stroke="'+col[t]+'" stroke-width="'+(2+n*1.6)+'" fill="none" stroke-opacity=".55"/>';
+ var types=[];items.forEach(function(x){if(types.indexOf(x.t)<0)types.push(x.t)});types.sort(function(a,b){return items.filter(function(x){return x.t===b}).length-items.filter(function(x){return x.t===a}).length});
+ var col={};types.forEach(function(t,i){col[t]=PAL[i%PAL.length]});
+ var mk=[];types.forEach(function(t){items.forEach(function(x){if(x.t===t&&mk.indexOf(x.o.href)<0)mk.push(x.o.href)})});
+ var mN={};items.forEach(function(x){mN[x.o.href]=x.o.n});
+ function draw(box){var W=box.clientWidth;if(!W)return;if(W<560){box.hidden=true;return}box.hidden=false;
+  var rows=Math.max(mk.length,types.length),RH=36,H=rows*RH+8,nw=Math.min(240,W*.26),tw=Math.min(150,W*.18);
+  var xr=W-nw,xm=(W-tw)/2,xl=0,ym=function(i,n){return 4+(H-8)*(i+.5)/n},hubY=H/2,html='',svg='<svg class="onet-s" width="'+W+'" height="'+H+'" aria-hidden="true">';
+  types.forEach(function(t,i){var n=items.filter(function(x){return x.t===t}).length,y=ym(i,types.length);
+   svg+='<path data-t="'+esc(t)+'" d="M'+xr+' '+hubY+' C'+(xr-80)+' '+hubY+' '+(xm+tw+80)+' '+y+' '+(xm+tw)+' '+y+'" stroke="'+col[t]+'" stroke-width="'+Math.min(14,2+n*1.4)+'" fill="none" stroke-opacity=".55"/>';
    html+='<button type="button" class="onet-n onet-t" data-t="'+esc(t)+'" style="left:'+xm+'px;top:'+(y-15)+'px;width:'+tw+'px;border-color:'+col[t]+'"><i style="background:'+col[t]+'"></i>'+esc(t)+' · '+n+'</button>'});
-  it.forEach(function(x,i){var y=ym(i,it.length),yt=ym(types.indexOf(x.t),types.length);
-   svg+='<path data-t="'+esc(x.t)+'" data-m="'+i+'" d="M'+xm+' '+yt+' C'+(xm-70)+' '+yt+' '+(xl+nw+70)+' '+y+' '+(xl+nw)+' '+y+'" stroke="'+col[x.t]+'" stroke-width="2.2" fill="none" stroke-opacity=".75"><title>'+esc(x.s+' · '+x.t+': '+(x.d||''))+'</title></path>';
-   html+='<a class="onet-n onet-m" data-t="'+esc(x.t)+'" data-m="'+i+'" href="'+esc(x.href||'#')+'" title="'+esc((x.w||'')+' · '+(x.d||''))+'" style="left:'+xl+'px;top:'+(y-15)+'px;width:'+nw+'px">'+esc(x.s)+'</a>'});
-  html+='<div class="onet-n onet-h" style="left:'+xr+'px;top:'+(hubY-18)+'px;width:'+nw+'px">'+esc(G.navLabel||G.h1||'השוק')+'</div>';
+  items.forEach(function(x){var y=ym(mk.indexOf(x.o.href),mk.length),yt=ym(types.indexOf(x.t),types.length);
+   svg+='<path data-t="'+esc(x.t)+'" data-m="'+esc(x.o.href)+'" d="M'+xm+' '+yt+' C'+(xm-70)+' '+yt+' '+(xl+nw+70)+' '+y+' '+(xl+nw)+' '+y+'" stroke="'+col[x.t]+'" stroke-width="2.2" fill="none" stroke-opacity=".75"><title>'+esc(x.o.n+' · '+x.t+(x.g?' · '+x.g:'')+(x.d?': '+x.d:''))+'</title></path>'});
+  mk.forEach(function(h,i){var y=ym(i,mk.length),tips=items.filter(function(x){return x.o.href===h}).map(function(x){return x.t+(x.g?' · '+x.g:'')+(x.d?': '+x.d:'')}).join(' | ');
+   html+='<a class="onet-n onet-m" data-m="'+esc(h)+'" href="'+esc(h)+'" title="'+esc(tips)+'" style="left:'+xl+'px;top:'+(y-15)+'px;width:'+nw+'px">'+esc(mN[h])+'</a>'});
+  html+='<div class="onet-n onet-h" style="left:'+xr+'px;top:'+(hubY-18)+'px;width:'+nw+'px">'+esc(me.n)+'</div>';
   box.innerHTML=svg+'</svg>'+html;box.style.height=H+'px';
-  function lit(t,m){[].forEach.call(box.querySelectorAll('path'),function(p){var on=(t==null||p.getAttribute('data-t')===t)&&(m==null||p.getAttribute('data-m')==null||p.getAttribute('data-m')===m);p.style.opacity=on?1:.12});
-   [].forEach.call(box.querySelectorAll('.onet-t,.onet-m'),function(n){var on=(t==null||n.getAttribute('data-t')===t)&&(m==null||!n.hasAttribute('data-m')||n.getAttribute('data-m')===m);n.style.opacity=on?1:.35})}
+  function lit(t,m){[].forEach.call(box.querySelectorAll('path'),function(p){var on=(t==null||p.getAttribute('data-t')===t)&&(m==null||p.getAttribute('data-m')===m||(p.getAttribute('data-m')==null&&items.some(function(x){return x.o.href===m&&x.t===p.getAttribute('data-t')})));p.style.opacity=on?1:.1});
+   [].forEach.call(box.querySelectorAll('.onet-t'),function(n){var tt=n.getAttribute('data-t');n.style.opacity=(t==null||tt===t)&&(m==null||items.some(function(x){return x.o.href===m&&x.t===tt}))?1:.35});
+   [].forEach.call(box.querySelectorAll('.onet-m'),function(n){var mm=n.getAttribute('data-m');n.style.opacity=(m==null||mm===m)&&(t==null||items.some(function(x){return x.o.href===mm&&x.t===t}))?1:.35})}
   var pin=null;
-  [].forEach.call(box.querySelectorAll('.onet-t,.onet-m'),function(n){var t=n.getAttribute('data-t'),m=n.getAttribute('data-m');
-   n.addEventListener('mouseenter',function(){if(!pin)lit(t,m)});n.addEventListener('mouseleave',function(){if(!pin)lit(null,null)});
-   if(n.tagName==='BUTTON')n.addEventListener('click',function(){pin=pin===t?null:t;lit(pin,null)})})}
- G.sections.forEach(function(sc){if(sc.type!=='links'||!sc.items||sc.items.length<3)return;
-  var a=document.getElementById('fl-'+sc.id)||document.getElementById('tb-'+sc.id);if(!a||document.getElementById('onet-'+sc.id))return;
-  var w=document.createElement('div');w.className='onet-w';w.innerHTML='<h4>מפת הקשרים: השוק ← סוג הקשר ← השוק השני</h4><div class="u">צבע הקו = סוג הקשר · עובי הקו = מספר הקשרים · ריחוף או לחיצה על סוג מדגישים את הקווים שלו · לחיצה על שוק פותחת את הדשבורד שלו</div><div class="onet" id="onet-'+sc.id+'"></div>';
-  a.parentNode.insertBefore(w,a);var box=w.querySelector('.onet');
-  var go=function(){draw(sc,box)};go();var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(go,150)});
-  [].forEach.call(document.querySelectorAll('.tabs .tab'),function(t){t.addEventListener('click',function(){setTimeout(go,60)})})});
+  [].forEach.call(box.querySelectorAll('.onet-t'),function(n){var t=n.getAttribute('data-t');n.addEventListener('mouseenter',function(){if(!pin)lit(t,null)});n.addEventListener('mouseleave',function(){if(!pin)lit(null,null)});n.addEventListener('click',function(){pin=pin===t?null:t;lit(pin,null)})});
+  [].forEach.call(box.querySelectorAll('.onet-m'),function(n){var m=n.getAttribute('data-m');n.addEventListener('mouseenter',function(){if(!pin)lit(null,m)});n.addEventListener('mouseleave',function(){if(!pin)lit(null,null)})})}
+ var head='<h4>מפת הקשרים: '+esc(me.n)+' ← סוג הקשר ← השוק השני</h4><div class="u">'+items.length+' קשרים עם '+mk.length+' שווקים · צבע הקו = סוג הקשר · ריחוף על סוג או שוק מדגיש את הקווים שלו · לחיצה על שוק פותחת את הדשבורד שלו · מקור: רשימת הקשרים בתמונה המחוברת ובדשבורדים</div>';
+ var host=null;
+ if(typeof G!=='undefined'&&G&&G.sections){G.sections.forEach(function(sc){if(host||sc.type!=='links')return;var a=document.getElementById('fl-'+sc.id)||document.getElementById('tb-'+sc.id);if(!a)return;var w=document.createElement('div');w.className='onet-w';w.innerHTML=head+'<div class="onet"></div>';a.parentNode.insertBefore(w,a);host=w.querySelector('.onet')})}
+ if(!host){
+  var cand=[].filter.call(document.querySelectorAll('main > .panel, main > [role=tabpanel]'),function(x){return !x.hidden});
+  var panel=cand[0]||document.querySelector('main');
+  var secs=[].slice.call(panel.querySelectorAll(':scope > section'));
+  /* a page with its own "קשרים" section gets the map there */
+  var own=secs.filter(function(x){var h=x.querySelector('h2,h3');return h&&/קשרים לשווקים|^\s*\d*\s*ה?קשרים(\s*$|:)/.test(h.textContent)})[0];
+  if(own){var w=document.createElement('div');w.className='box onet-w';w.innerHTML=head+'<div class="onet"></div>';var hh=own.querySelector('.sub')||own.querySelector('h2,h3');hh.insertAdjacentElement('afterend',w);host=w.querySelector('.onet')}
+  else if(!document.getElementById('s-ties')){
+   var before=null;for(var i=Math.max(0,secs.length-3);i<secs.length;i++){var h=secs[i].querySelector('h2,h3');if(h&&/מקורות|בקרת|בקרה|נאותות|פערים/.test(h.textContent)){before=secs[i];break}}
+   var sec=document.createElement('section');sec.id='s-ties';sec.className='oties';
+   sec.innerHTML='<h3><span class="no">0</span>קשרים לשווקים אחרים</h3><p class="sub">מי מחזיק במי, מי מממן את מי, ומי הלקוח של מי: כל הקשרים המתועדים של '+esc(me.n)+' עם שווקים אחרים באתר.</p><div class="box onet-w">'+head+'<div class="onet"></div></div>';
+   if(before)panel.insertBefore(sec,before);else panel.appendChild(sec);host=sec.querySelector('.onet');
+   /* renumber whole-number section badges in order (keeps "8ב"-style sub-numbers) */
+   var others=[].filter.call(panel.querySelectorAll('h3 .no, h2 .no'),function(x){return !sec.contains(x)}).length;
+   if(!others){var b0=sec.querySelector('.no');b0.parentNode.removeChild(b0)}
+   var k=0,num={};[].forEach.call(panel.querySelectorAll(':scope > section'),function(x){var no=x.querySelector('h3 .no, h2 .no');if(!no)return;if(/^\d+$/.test(no.textContent.trim())||x===sec){k++;no.textContent=String(k)}num[x.id]=no.textContent.trim()});
+   var nav=[].filter.call(document.querySelectorAll('nav.lk'),function(x){return !x.hidden})[0];
+   if(nav&&!nav.querySelector('a[href="#s-ties"]')){var a2=document.createElement('a');a2.href='#s-ties';var sample=nav.querySelector('a i, a .ora-n');
+    a2.innerHTML=(sample?(sample.tagName==='I'?'<i></i>':'<span class="ora-n"></span>'):'')+'קשרים';
+    var bl=before&&before.id?nav.querySelector('a[href="#'+before.id+'"]'):null;if(bl)nav.insertBefore(a2,bl);else nav.appendChild(a2);
+    var idx=0;[].forEach.call(nav.querySelectorAll('a'),function(x){var id=(x.getAttribute('href')||'').slice(1),b=x.querySelector('i, .ora-n');idx++;if(!b)return;
+     if(b.classList.contains('ora-n')){b.textContent=(idx<10?'0':'')+idx;return}/* ora-n numbers follow the nav order */
+     if(id in num)b.textContent=num[id];else if(x===a2)b.textContent=String(idx)})}}}
+ if(!host)return;
+ var go=function(){draw(host)};go();requestAnimationFrame(go);var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(go,150)});addEventListener('load',go);
+ [].forEach.call(document.querySelectorAll('.tabs .tab, nav.tabs button'),function(t){t.addEventListener('click',function(){setTimeout(go,60)})});
+})();
+/* 20.12.2026: a word never breaks and never spills into the next column. A fixed-layout table where a cell's whole word is
+   wider than its column switches to auto layout, so each column is at least as wide as its longest word. */
+(function(){
+ function fix(){[].forEach.call(document.querySelectorAll('main table'),function(t){if(!t.offsetParent)return;if(t.classList.contains('oauto')){var bx=t.parentElement;if(t.scrollWidth>bx.clientWidth+1){t.classList.add('ocomp');if(t.scrollWidth>bx.clientWidth+1)t.classList.add('ocomp2')}return}if(getComputedStyle(t).tableLayout!=='fixed')return;
+  var over=[].some.call(t.querySelectorAll('td,th'),function(c){return c.offsetParent&&c.scrollWidth>c.clientWidth+2&&getComputedStyle(c).overflow!=='hidden'});if(!over)return;t.classList.add('oauto');
+  /* auto layout may make it wider than its box: tighten in two steps rather than break a word */
+  var box=t.parentElement,wide=function(){return t.scrollWidth>box.clientWidth+1};if(wide())t.classList.add('ocomp');if(wide())t.classList.add('ocomp2')})}
+ var h;function soon(){clearTimeout(h);h=setTimeout(fix,60)}
+ fix();requestAnimationFrame(fix);addEventListener('load',fix);addEventListener('resize',soon);
+ try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var k=0;k<a.length;k++){var n=a[k];if(n.nodeType===1&&(n.tagName==='TABLE'||n.tagName==='TR'||n.querySelector&&n.querySelector('table'))){soon();return}}}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+ [].forEach.call(document.querySelectorAll('.tabs .tab, nav.tabs button'),function(b){b.addEventListener('click',function(){fix();setTimeout(fix,120)})});
 })();

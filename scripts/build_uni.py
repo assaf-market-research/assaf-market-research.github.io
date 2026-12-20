@@ -5,7 +5,7 @@ U=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','uni')
 if not os.path.isfile(os.path.join(U,'uni.js')): U='/home/claude/uni'
 rd=lambda n: open(os.path.join(U,n),encoding='utf8').read()
 J=rd('uni.js')+'\n'+rd('srclink.js');C=rd('uni.css');H=rd('head.css')
-OC=rd('ora.css');OJ=rd('ora.js')  # Ora site layer: decisions approved in the preview, 19.12.2026
+OC=rd('ora.css');OJ=rd('ora.js');OT=rd('ora-ties.js')  # OT: market ties data (scripts/build_ties.py)  # Ora site layer: decisions approved in the preview, 19.12.2026
 L=rd('legal.html').strip()  # legal line on every dashboard: no advice, decisions are the user's responsibility
 SW='<script>'+rd('split.js')+'</script>'
 OLD={'banks','cars','fashion','food','insurance','realestate','restaurants','telecom'}
@@ -22,6 +22,6 @@ for f in files:
     sw+=1
   css=C+(H if n in OLD else '')
   extra=SW if sw==0 else ''
-  blk=f'<!--uni-start-->{L}{extra}<style id="uni-css">{css}</style><script id="uni-js">{J}</script><style id="ora-site-css">{OC}</style><script id="ora-site-js">{OJ}</script><!--uni-end-->'
+  blk=f'<!--uni-start-->{L}{extra}<style id="uni-css">{css}</style><script id="uni-js">{J}</script><style id="ora-site-css">{OC}</style><script id="ora-ties-js">{OT}</script><script id="ora-site-js">{OJ}</script><!--uni-end-->'
   i=s.rfind('</body>'); s=s[:i]+blk+s[i:]
   open(f,'w',encoding='utf8').write(s); print(n,'split-fixed' if sw else '', 'head' if n in OLD else '')
