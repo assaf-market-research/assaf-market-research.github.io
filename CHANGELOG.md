@@ -1,5 +1,9 @@
 # CHANGELOG · Assaf Market Research
 
+## 2026.12.21h
+- Claude desktop app install: the page sets the new logo as the installed app's icon (icon-256.png via the desktop capability), so the app no longer gets a letter tile. Entry pages (site, car, police) show the logo instead of the text wordmark.
+- sw.js cache bumped to amr-2026.12.21h.
+
 ## 2026.12.21g
 - Site name replaced by the logo in headings too: index main heading (logo-horizontal-lg.png, 64px), the brand meta line under every dashboard title, the OECD lead line, the plans-map back link and the education footer (40 places). Prose sentences keep the name as text.
 - sw.js cache bumped to amr-2026.12.21g; logo-horizontal-lg.png added to the core cache.
