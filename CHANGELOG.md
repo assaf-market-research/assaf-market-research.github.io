@@ -1,5 +1,9 @@
 # CHANGELOG · Assaf Market Research
 
+## 2026.12.21g
+- Site name replaced by the logo in headings too: index main heading (logo-horizontal-lg.png, 64px), the brand meta line under every dashboard title, the OECD lead line, the plans-map back link and the education footer (40 places). Prose sentences keep the name as text.
+- sw.js cache bumped to amr-2026.12.21g; logo-horizontal-lg.png added to the core cache.
+
 ## 2026.12.21f
 - New Assaf Market Research logo: app icons (192, 512, maskable, apple-touch), favicon-32 and favicon.ico replaced; manifest icon URLs versioned so installed apps pick up the new icon; manifest theme/background set to the light paper colour.
 - Header brand text replaced by the horizontal logo (logo-horizontal.png) on 36 pages plus the car and police dashboards; favicon links unified on 41 pages.
