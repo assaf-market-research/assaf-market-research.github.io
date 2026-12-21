@@ -8,7 +8,7 @@ or home-screen icon and the Claude desktop-app icon all show the current brand.
 - check_folder(): fails when a page names an icon or logo file that is not next to it, when an
   icon link lacks the site's version, or when a page has no icon link or no logo.
 """
-import os, re, shutil
+import os, re, shutil, hashlib
 
 ASSETS = ['favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-256.png',
           'logo-horizontal.png', 'logo-horizontal-lg.png']
@@ -20,9 +20,18 @@ def _enter(root):
 
 
 def site_version(root):
-    m = re.search(r'href="favicon-32\.png\?v=([^"]+)"', _enter(root))
-    assert m, 'icon version not found in enter.html'
-    return m.group(1)
+    """Icon version for editions: a hash of the icon files, not the site's date stamp. A browser that once
+    got a 404 for an icon URL keeps showing no icon for that exact URL (car/, 21.12.2026), so the edition's
+    icon URLs must change whenever the files change and differ from any URL that was ever missing."""
+    h = hashlib.sha256()
+    for a in ASSETS:
+        h.update(open(os.path.join(root, a), 'rb').read())
+    return 'h' + h.hexdigest()[:10]
+
+
+def version_icons(html, root):
+    v = site_version(root)
+    return re.sub(r'((?:favicon(?:-32)?|apple-touch-icon|icon-\d+)\.(?:png|ico))\?v=[^"\'\s)]*', lambda m: m.group(1) + '?v=' + v, html)
 
 
 def head_icons(root):
@@ -39,7 +48,7 @@ def set_head_icons(html, root):
     """Replace any icon links in a page head with the site's current set."""
     html = re.sub(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', '', html)
     html = re.sub(r'<script id="amr-desktop-icon">.*?</script>', '', html, flags=re.S)
-    return html.replace('</head>', head_icons(root) + '</head>', 1)
+    return version_icons(html.replace('</head>', head_icons(root) + '</head>', 1), root)
 
 
 def copy_assets(root, out):

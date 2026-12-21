@@ -13,7 +13,7 @@ Usage: python3 scripts/build_car_standalone.py [repo_root]
 """
 import os, re, sys, asyncio
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from edition_assets import copy_assets, set_head_icons, check_folder
+from edition_assets import copy_assets, set_head_icons, check_folder, version_icons
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..'))
 SITE = 'https://assaf-market-research.github.io/'
@@ -61,6 +61,7 @@ def build_dashboard():
     left = [l for l in left if not l.startswith('dashboard.html')]
     assert not left, f'links to other pages remain: {left}'
     assert "'index.html']" not in s, 'script-built link to the index remains'
+    s = version_icons(s, ROOT)
     open(os.path.join(OUT, 'dashboard.html'), 'w', encoding='utf8').write(s)
     copy_assets(ROOT, OUT)
     # the importers tab loads its data file next to the page

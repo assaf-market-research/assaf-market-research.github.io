@@ -14,7 +14,7 @@ Usage: python3 scripts/build_nadlan_standalone.py [repo_root]
 """
 import os, re, sys, asyncio, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from edition_assets import copy_assets, set_head_icons, check_folder
+from edition_assets import copy_assets, set_head_icons, check_folder, version_icons
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..'))
 SITE = 'https://assaf-market-research.github.io/'
@@ -77,6 +77,7 @@ def build_page(name):
     assert not left, f'links to other pages remain in {name}: {left}'
     assert "'index.html']" not in s, f'script-built link to the index remains in {name}'
     assert 'data-goatcounter' in s, f'visit counter missing in {name}'
+    s = version_icons(s, ROOT)
     open(os.path.join(OUT, name), 'w', encoding='utf8').write(s)
     print(f'nadlan/{name} built from {name} · {len(s):,} bytes')
 
