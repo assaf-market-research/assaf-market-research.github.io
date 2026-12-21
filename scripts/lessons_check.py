@@ -147,4 +147,13 @@ if 'gate_semantic.py' not in _rel: bad32.append('release.sh בלי gate_semantic
 if "tabFmt:v=>nf(v,1),tab:[{name:'מדד מחירי הדירות (1993=100)'" not in _rs: bad32.append('realestate: מדד המחירים חזר לפורמט אחוזים')
 if '"hitech_wage": [20117,' not in _mx: bad32.append('connected: שכר בהייטק לא מאותה סדרה כמו דשבורד ההייטק (CLS11_AW_HITECH_M_SA)')
 check('L32', not bad32, '; '.join(bad32) or 'השכבה הסמנטית בשער; מדד לא מוצג כאחוז; שכר הייטק מסדרה אחת')
+# L33 (21.12.2026): one table per year series; the summary row covers the whole body (no year blocks, no half-period totals)
+import glob as _g
+bad33 = []
+for f in _g.glob(os.path.join(ROOT, '*.html')):
+    raw = open(f, encoding='utf8').read()
+    if 'var B=blocksOf(rows.length);' in raw or 'if(labels.length>10&&opts.split){' in raw or 'Math.ceil(rows.length/2)],[Math.ceil' in raw or 'var half=Math.ceil(rows.length/2),blocks=' in raw:
+        bad33.append(os.path.basename(f))
+if 'D19' not in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gate_semantic.py'), encoding='utf8').read(): bad33.append('gate_semantic בלי D19')
+check('L33', not bad33, 'בלוקי שנים חזרו: ' + ', '.join(bad33[:4]) if bad33 else 'טבלת שנים אחת לכל סדרה, ושורת סיכום על כל השנים המלאות')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)

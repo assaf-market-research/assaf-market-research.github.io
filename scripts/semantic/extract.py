@@ -14,6 +14,7 @@ JS = r"""()=>{
    if(!h){let p=e;while(p&&!h){let q=p.previousElementSibling;while(q&&!h){if(/^H[23]$/.test(q.tagName))h=q;else h=q.querySelector&&[...q.querySelectorAll('h2,h3')].pop()||null;q=q.previousElementSibling}p=p.parentElement}}
    return [id,h?h.innerText.trim().slice(0,160):'']};
  const out=[];const seen=new Set();
+ out.push({kind:'meta',sec:'',h:'',t:[...document.querySelectorAll('.eyebrow,header .pill,.lead .eyebrow,#perbar,.perbar,.per-bar,[data-asof]')].filter(vis).map(e=>e.innerText.trim()).join(' · ').slice(0,400)});
  document.querySelectorAll('.kpi,.k,.stat,.tile').forEach(e=>{if(!vis(e)||seen.has(e))return;seen.add(e);const [id,h]=secOf(e);out.push({kind:'kpi',sec:id,h,t:e.innerText.trim().slice(0,400)})});
  document.querySelectorAll('table').forEach(tb=>{if(!vis(tb))return;const [id,h]=secOf(tb);
    const cap=(tb.closest('figure,section,div')||tb).querySelector('figcaption,.cap,.sub,p.note');

@@ -1,7 +1,7 @@
 """Semantic audit, step 2: rule-based detectors over gen/semantic/corpus.json -> gen/semantic/findings.json.
 D1 totals · D2 share/index semantics · D3 verb vs sign · D4 heading year vs data · D5 change columns
 D6 inline year-on-year % · D7 same label, different value (page and cross-page) · D8 key macro facts across pages"""
-import json, re, os, collections
+import json, re, os, collections, itertools
 H = os.path.join(os.path.dirname(__file__), '..', '..', 'gen', 'semantic')
 C = json.load(open(os.path.join(H, 'corpus.json')))
 F = []
@@ -304,5 +304,22 @@ for page, blocks in C.items():
                 if not okr:
                     F.append(dict(code='D17', sev='לבדיקה', page=page, tab=b.get('tab',''), sec=b.get('sec',''), h=(b.get('h') or '')[:90],
                         msg=f'"פי {m.group(1)}" לא יוצא משני מספרים באותו משפט: "{sx[:200]}"'))
+# ---- D19 one table per year series: no year blocks, and a summary row that covers the whole body
+for page, blocks in C.items():
+    seen = {}
+    for b in blocks:
+        if b['kind'] != 'table' or not b['rows'] or not b['head']: continue
+        ys = [int(r[0][:4]) for r in b['rows'] if re.match(r'(19|20)\d\d', r[0] or '')]
+        if len(ys) < 3: continue
+        seen.setdefault((b.get('tab',''), b['sec'], tuple(b['head'][-1])), []).append(frozenset(ys))
+        if b['foot'] and b['foot'][0]:
+            m = re.search(r'((?:19|20)\d\d)\s*[–-]\s*\D{0,8}((?:19|20)\d\d)', b['foot'][0][0].translate(CLEAN))
+            if m and not re.search(r'שינוי', b['foot'][0][0]) and (int(m.group(1)) > min(ys) + 1 or int(m.group(2)) + 1 < max(ys)):
+                F.append(dict(code='D19', sev='גבוה', page=page, tab=b.get('tab',''), sec=b['sec'], h=(b.get('h') or '')[:90],
+                    msg=f'שורת הסיכום "{b["foot"][0][0][:50]}" מכסה רק חלק מהשנים בטבלה ({min(ys)}–{max(ys)})'))
+    for k, sets in seen.items():
+        n = len(sets)
+        if n > 1 and any(not (a & c) for a, c in itertools.combinations(sets, 2)):  # blocks of one series cover different years
+            F.append(dict(code='D19', sev='גבוה', page=page, tab=k[0], sec=k[1], h='', msg=f'טבלת שנים מפוצלת ל-{n} בלוקים עם אותה כותרת'))
 print('D11 claims checked:', len(D11), 'flagged:', sum(1 for f in F if f['code'] == 'D11'))
 json.dump(F, open(os.path.join(H, 'findings_all.json'), 'w'), ensure_ascii=False, indent=1)

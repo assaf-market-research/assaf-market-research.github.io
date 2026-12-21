@@ -26,13 +26,16 @@ def unit_of(v):
 def items(C):
     out = {}
     for page, blocks in C.items():
+        meta = {}
+        for b in blocks:
+            if b['kind'] == 'meta': meta[b.get('tab','')] = b['t']
         for b in blocks:
             if b['kind'] == 'kpi':
                 lines = [x.strip() for x in b['t'].split('\n') if x.strip()]
                 if len(lines) < 2 or not re.search(r'\d', lines[1]): continue
                 lab, val, note = lines[0], lines[1], ' '.join(lines[2:])
                 key = f"{page}|{b.get('tab','').split(chr(10))[0]}|kpi|{lab}"
-                ctx = ' '.join([lab, val, note, b.get('h') or '', b.get('tab') or ''])
+                ctx = ' '.join([lab, val, note, b.get('h') or '', b.get('tab') or '', meta.get(b.get('tab',''), '')])
                 out[key] = dict(page=page, kind='kpi', label=lab, value=val, unit=unit_of(val),
                                 period=bool(PERIOD.search(ctx)), note=note[:160])
             elif b['kind'] == 'table':
@@ -43,7 +46,7 @@ def items(C):
                 h = (b.get('h') or '').strip().replace('\n', ' ')
                 sig = '·'.join(x for x in head[:4])
                 key = f"{page}|{b.get('sec','')}|table|{sig}"
-                ctx = ' '.join([h, b.get('sub') or '', b.get('cap') or '', ' '.join(head), ' '.join(r[0] for r in b['rows'][:40]), b.get('tab') or ''])
+                ctx = ' '.join([h, b.get('sub') or '', b.get('cap') or '', ' '.join(head), ' '.join(' '.join(r) for r in b['rows'][:60]), ' '.join(' '.join(r) for r in b['foot']), b.get('tab') or '', meta.get(b.get('tab',''), '')])
                 out[key] = dict(page=page, kind='table', label=h[:120], value=f"{len(b['rows'])} rows",
                                 unit=unit_of(' '.join(head) + ' ' + ' '.join(' '.join(r[1:3]) for r in b['rows'][:3])),
                                 period=bool(PERIOD.search(ctx)))

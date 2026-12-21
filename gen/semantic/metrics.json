@@ -314,9 +314,9 @@
    "kind": "table",
    "label": "8 תקרות בנק ישראל מול הפעילות",
    "page": "banks.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "5 rows"
   },
@@ -672,9 +672,9 @@
    "label": "שכר ממוצע, ניהול ותמיכה",
    "note": "למשרה; חציון ₪5,744, מהנמוכים בין הענפים הגדולים 🟢",
    "page": "business-services.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ ",
    "value": "₪7,608"
   },
@@ -684,9 +684,9 @@
    "label": "שכר ממוצע, שירותים מקצועיים",
    "note": "למשרה; חציון ₪12,035 🟢",
    "page": "business-services.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ ",
    "value": "₪17,644"
   },
@@ -786,9 +786,9 @@
    "kind": "table",
    "label": "10אשראי ומיסוי",
    "page": "business-services.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "3 rows"
   },
@@ -919,9 +919,9 @@
    "label": "גודל השוק: כסף מנוהל",
    "note": "מוסדיים + קרנות + סל + תיקים; כולל חפיפה 🟠",
    "page": "capital-markets.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ טריליון",
    "value": "~₪4.9 טריליון"
   },
@@ -1075,9 +1075,9 @@
    "label": "נכסים מנוהלים, ארבעה בתי השקעות",
    "note": "תאריכים שונים; איביאי לא נכלל 🟡",
    "page": "capital-markets.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליארד",
    "value": "~₪986 מיליארד"
   },
@@ -1087,9 +1087,9 @@
    "label": "סך רווח נקי",
    "note": "כולל זכויות מיעוט 🟢",
    "page": "capital-markets.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליון",
    "value": "₪1,312 מיליון"
   },
@@ -1099,9 +1099,9 @@
    "label": "שולי רווח נקי",
    "note": "חישוב",
    "page": "capital-markets.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "22.4%"
   },
@@ -1111,9 +1111,9 @@
    "label": "בתי השקעות",
    "note": "23 גופים מנהלים 🟢",
    "page": "capital-markets.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מספר",
    "value": "17"
   },
@@ -1123,9 +1123,9 @@
    "label": "מסלולי השקעה",
    "note": "פתוחים לציבור 🟢",
    "page": "capital-markets.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מספר",
    "value": "993"
   },
@@ -1213,9 +1213,9 @@
    "kind": "table",
    "label": "03רשימת בתי ההשקעות והגופים המנהלים",
    "page": "capital-markets.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליארד",
    "value": "17 rows"
   },
@@ -1250,7 +1250,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "capital-markets.html|s-etf|table|סוף·מניות חו\"ל·מניות ישראל·אג\"ח קונצרני": {
    "definition": "",
@@ -1261,7 +1261,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "5 rows"
+   "value": "9 rows"
   },
   "capital-markets.html|s-flow|table|שנה·כספיות·אג\"ח קונצרני·אג\"ח ממשלתי": {
    "definition": "",
@@ -1272,7 +1272,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "מספר",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "capital-markets.html|s-inst|table|סוף·פנסיה חדשות·פוליסות משתתפות·קופות גמל": {
    "definition": "",
@@ -1283,7 +1283,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "capital-markets.html|s-map|table|ערוץ·מיליארד ₪·מקור": {
    "definition": "",
@@ -1305,7 +1305,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "capital-markets.html|s-mm|table|שנה·יתרה, מיליארד ₪·צבירה נטו·ריבית סוף שנה": {
    "definition": "",
@@ -1316,7 +1316,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "capital-markets.html|s-src|table|מקור·מה נמשך·תקופה·פורסם / נמשך": {
    "definition": "",
@@ -1400,9 +1400,9 @@
    "kind": "table",
    "label": "3 מימון, ביטוח, איתור ושירותים",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליארד",
    "value": "6 rows"
   },
@@ -1488,9 +1488,9 @@
    "kind": "table",
    "label": "11 משאיות, אוטובוסים, מוניות וצמ\"ה",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "8 rows"
   },
@@ -1499,9 +1499,9 @@
    "kind": "table",
    "label": "11 משאיות, אוטובוסים, מוניות וצמ\"ה",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "8 rows"
   },
@@ -1510,9 +1510,9 @@
    "kind": "table",
    "label": "11 משאיות, אוטובוסים, מוניות וצמ\"ה",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "12 rows"
   },
@@ -1521,9 +1521,9 @@
    "kind": "table",
    "label": "11 משאיות, אוטובוסים, מוניות וצמ\"ה",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "3 rows"
   },
@@ -1532,9 +1532,9 @@
    "kind": "table",
    "label": "11 משאיות, אוטובוסים, מוניות וצמ\"ה",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "7 rows"
   },
@@ -1543,9 +1543,9 @@
    "kind": "table",
    "label": "11 משאיות, אוטובוסים, מוניות וצמ\"ה",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "7 rows"
   },
@@ -1554,9 +1554,9 @@
    "kind": "table",
    "label": "11 משאיות, אוטובוסים, מוניות וצמ\"ה",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "7 rows"
   },
@@ -1576,9 +1576,9 @@
    "kind": "table",
    "label": "12 אופנועים, קטנועים, אופניים וקורקינטים",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "8 rows"
   },
@@ -1598,9 +1598,9 @@
    "kind": "table",
    "label": "12 אופנועים, קטנועים, אופניים וקורקינטים",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "12 rows"
   },
@@ -1609,9 +1609,9 @@
    "kind": "table",
    "label": "12 אופנועים, קטנועים, אופניים וקורקינטים",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "5 rows"
   },
@@ -1642,9 +1642,9 @@
    "kind": "table",
    "label": "13 מפה ארצית",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "7 rows"
   },
@@ -1653,9 +1653,9 @@
    "kind": "table",
    "label": "14 עלות החזקה, ביטוח וירידת ערך: הרכב כמקור הפסד",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "6 rows"
   },
@@ -2453,9 +2453,9 @@
    "label": "עם ביטוח בבית",
    "note": "שלוש סוכנויות של יבואנים וחברת ביטוח אחת",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מספר",
    "value": "4"
   },
@@ -2465,9 +2465,9 @@
    "label": "עם זרוע ליסינג או השכרה",
    "note": "כמעט כל יבואן גדול מחזיק צי משלו",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מספר",
    "value": "14"
   },
@@ -2489,9 +2489,9 @@
    "label": "עם ערוץ יד שנייה",
    "note": "טרייד-אין ומכירה מהצי",
    "page": "cars.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מספר",
    "value": "9"
   },
@@ -2537,9 +2537,9 @@
    "label": "כיסוי הדשבורדים",
    "note": "99.9% עם שכבות הבסיס (חישוב) 🟠",
    "page": "connected.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "99.9%"
   },
@@ -2705,9 +2705,9 @@
    "label": "חשיפה לנדל״ן",
    "note": "כמחצית מהתיק 🟡",
    "page": "connected.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליארד",
    "value": "כ-₪40 מיליארד"
   },
@@ -2789,9 +2789,9 @@
    "label": "מה נשאר בארץ",
    "note": "צריכה פחות יבוא (חישוב) 🟠",
    "page": "connected.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליארד",
    "value": "₪124.5 מיליארד"
   },
@@ -3005,9 +3005,9 @@
    "label": "שכר ממוצע בבריאות ורווחה",
    "note": "71% מהשכר הממוצע 🟢",
    "page": "connected.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ ",
    "value": "₪9,816"
   },
@@ -3017,9 +3017,9 @@
    "label": "שכר ממוצע בהייטק",
    "note": "פי 2.38 מהשכר הממוצע 🟢",
    "page": "connected.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ ",
    "value": "₪33,088"
   },
@@ -3067,7 +3067,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "מספר",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "connected.html|g-cm|table|מה·הנתון·מקור": {
    "definition": "",
@@ -3089,7 +3089,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "connected.html|g-cm|table|שנה·קרנות נאמנות·מזה כספיות·קרנות סל": {
    "definition": "",
@@ -3100,7 +3100,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "מספר",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "connected.html|g-df|table|שנה·צריכה ציבורית לביטחון·מזה יבוא ביטחוני": {
    "definition": "",
@@ -3111,7 +3111,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "מספר",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "connected.html|g-el|table|שנה·חשמל ואלקטרוניקה (כולל כלבו)·מחשבים ותוכנה·סך הכול": {
    "definition": "",
@@ -3122,7 +3122,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "3 rows"
+   "value": "7 rows"
   },
   "connected.html|g-en|table|מה·הנתון·מקור": {
    "definition": "",
@@ -3144,7 +3144,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "מספר",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "connected.html|g-gv|table|מה·הנתון·מקור": {
    "definition": "",
@@ -3166,7 +3166,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "connected.html|g-he|table|מה·הנתון·מקור": {
    "definition": "",
@@ -3188,7 +3188,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "מספר",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "connected.html|g-hi|table|שנה·יצוא הייטק, סך·מזה שירותים": {
    "definition": "",
@@ -3199,7 +3199,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "מספר",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "connected.html|g-lg|table|שנה·יבוא מוצרי צריכה·פדיון הקמעונאות": {
    "definition": "",
@@ -3210,7 +3210,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "מספר",
-   "value": "5 rows"
+   "value": "11 rows"
   },
   "connected.html|g-nb|table|מה·הנתון·מקור": {
    "definition": "",
@@ -3232,7 +3232,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "connected.html|s-debt|table|סוף·עסקי, סך·מזה לבנקים·משקי בית, סך": {
    "definition": "",
@@ -3243,7 +3243,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "connected.html|s-ind|table|ענף·2015·2019·Q1 2026": {
    "definition": "",
@@ -3283,9 +3283,9 @@
    "kind": "table",
    "label": "01כמה גדול כל שוק, ומה בדיוק נמדד",
    "page": "connected.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "32 rows"
   },
@@ -3320,7 +3320,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "connected.html|s-src|table|מקור·מה נמשך·תקופה·נמשך": {
    "definition": "",
@@ -3748,9 +3748,9 @@
    "label": "מזה עסקאות ממשלה מול ממשלה",
    "note": "מעל מחצית (משרד הביטחון) 🟡",
    "page": "defense.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "$ מיליארד",
    "value": "~$10 מיליארד"
   },
@@ -3760,9 +3760,9 @@
    "label": "צבר שלוש הגדולות",
    "note": "תע\"א, רפאל, אלביט (כלכליסט) 🟡",
    "page": "defense.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "$ מיליארד",
    "value": "~$90 מיליארד"
   },
@@ -4341,9 +4341,9 @@
    "label": "משקי בית עם טלוויזיה בתשלום",
    "note": "HOT, yes, סלקום, פרטנר; ונטפליקס מעל מיליון (הערכה) 🟡",
    "page": "entertainment.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מיליון",
    "value": "1.76 מיליון"
   },
@@ -4564,9 +4564,9 @@
    "kind": "table",
    "label": "05השחקנים הגדולים שאינם נסחרים",
    "page": "entertainment.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליארד",
    "value": "6 rows"
   },
@@ -4575,9 +4575,9 @@
    "kind": "table",
    "label": "07כמה עולה יציאה אחת",
    "page": "entertainment.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ ",
    "value": "7 rows"
   },
@@ -4740,9 +4740,9 @@
    "kind": "table",
    "label": "4 טבלאות נתונים",
    "page": "fashion.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליון",
    "value": "5 rows"
   },
@@ -4891,9 +4891,9 @@
    "label": "חמש קבוצות מובילות",
    "note": "סכום נתחי גלובס: 25+14+9+5+5 🟡",
    "page": "fashion.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "58%"
   },
@@ -4927,9 +4927,9 @@
    "label": "נתח אונליין",
    "note": "מסך ההוצאה, 70% בחנויות · גלובס 🟡",
    "page": "fashion.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "~30%"
   },
@@ -5047,9 +5047,9 @@
    "label": "שוק המזון לצרכן (צד הביקוש)",
    "note": "דשבורד המזון; לא לחבר לעוגן של היצרנים 🟠",
    "page": "food-producers.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליארד",
    "value": "₪75–80 מיליארד"
   },
@@ -5395,9 +5395,9 @@
    "label": "אטליזים וקצביות",
    "note": "218 אטליז + 34 קצבייה ב-D&B; חסר ברור 🔴",
    "page": "food.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מספר",
    "value": "252"
   },
@@ -5443,9 +5443,9 @@
    "label": "נתח הרשתות",
    "note": "ממוצע משוקלל של שלוש הקטגוריות · חישוב שלי 🟠",
    "page": "food.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "~61%"
   },
@@ -5467,9 +5467,9 @@
    "label": "סניפי 6 הרשתות",
    "note": "סכום הדיווחים האחרונים 🟢",
    "page": "food.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מספר",
    "value": "~838"
   },
@@ -5491,9 +5491,9 @@
    "label": "פירות וירקות",
    "note": "רשומים ב-D&B, בתוך ה-7,463 🟡",
    "page": "food.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מספר",
    "value": "1,314"
   },
@@ -6288,9 +6288,9 @@
    "kind": "table",
    "label": "06איזו ועדה הכינה את החוקים, הכנסת ה-25",
    "page": "government.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "10 rows"
   },
@@ -6299,9 +6299,9 @@
    "kind": "table",
    "label": "03משפך החקיקה: איפה נעצרו 7,491 הצעות",
    "page": "government.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "4 rows"
   },
@@ -6310,9 +6310,9 @@
    "kind": "table",
    "label": "04מי מחוקק: ממשלה, חברי כנסת וועדות",
    "page": "government.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "3 rows"
   },
@@ -6321,9 +6321,9 @@
    "kind": "table",
    "label": "11קשרים לדשבורדים של הענפים",
    "page": "government.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "הצעות בענף",
    "value": "8 rows"
   },
@@ -6332,9 +6332,9 @@
    "kind": "table",
    "label": "02סיכוי לחוק לפי ענף, הכנסת ה-25",
    "page": "government.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "18 rows"
   },
@@ -6343,9 +6343,9 @@
    "kind": "table",
    "label": "01הצעות החוק בכנסת ה-25 לפי ענף",
    "page": "government.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "10 rows"
   },
@@ -6603,9 +6603,9 @@
    "label": "מימון פרטי לבריאות",
    "note": "34.8% מההוצאה; ישיר ₪31.1 + ביטוחים ₪23.6 (חישוב) 🟡",
    "page": "health.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליארד",
    "value": "₪54.7 מיליארד"
   },
@@ -6882,9 +6882,9 @@
    "kind": "table",
    "label": "כמה עולה טיפול: מחירון משרד הבריאות",
    "page": "health.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ ",
    "value": "6 rows"
   },
@@ -7589,6 +7589,18 @@
    "unit": "₪ מיליארד",
    "value": "יצוא ביטחוני 2025; ~₪66.3 מיליארד בשער 3.453 🟢"
   },
+  "index.html|_|kpi|$26.3 מיליארד": {
+   "definition": "",
+   "kind": "kpi",
+   "label": "$26.3 מיליארד",
+   "note": "",
+   "page": "index.html",
+   "period": true,
+   "since": "21.12.2026",
+   "status": "ok",
+   "unit": "₪ מיליארד",
+   "value": "יבוא מוצרי צריכה 2025; ~₪90.8 מיליארד בשער 3.453 🟡"
+  },
   "index.html|_|kpi|$54.3 מיליארד": {
    "definition": "",
    "kind": "kpi",
@@ -7703,11 +7715,11 @@
    "label": "10.7 מיליון מ״ר",
    "note": "",
    "page": "index.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "חברות",
-   "value": "שטח מניב, 13 חברות 🟡"
+   "value": "שטח מניב, 13 חברות, 30.09.2026 🟡"
   },
   "index.html|_|kpi|26%": {
    "definition": "",
@@ -7907,11 +7919,11 @@
    "label": "70",
    "note": "",
    "page": "index.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "שווקים",
-   "value": "מדדים מול המדינות החברות, ב-19 שווקים 🟢"
+   "value": "מדדים מול המדינות החברות, ב-19 שווקים, נכון ל-20.12.2026 🟢"
   },
   "index.html|_|kpi|80,010": {
    "definition": "",
@@ -7997,18 +8009,6 @@
    "unit": "מספר",
    "value": "הפקת מים, 2024 🟢"
   },
-  "index.html|_|kpi|~54%": {
-   "definition": "",
-   "kind": "kpi",
-   "label": "~54%",
-   "note": "",
-   "page": "index.html",
-   "period": false,
-   "since": "21.12.2026",
-   "status": "legacy-no-period",
-   "unit": "ספקי המזון",
-   "value": "נתח 10 ספקי המזון הגדולים 🟢"
-  },
   "index.html|_|kpi|~73%": {
    "definition": "",
    "kind": "kpi",
@@ -8027,11 +8027,11 @@
    "label": "~8%",
    "note": "",
    "page": "index.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "הרשתות",
-   "value": "נקודות ההסעדה של 26 הרשתות (אומדן) 🟠"
+   "value": "נקודות ההסעדה של 26 הרשתות, רשימות 06.2026 (אומדן) 🟠"
   },
   "index.html|_|kpi|~₪156 מיליארד": {
    "definition": "",
@@ -8747,9 +8747,9 @@
    "label": "בעל שליטה משפחתי",
    "note": "הראל, מנורה, מגדל 🟢",
    "page": "insurance.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מספר",
    "value": "3"
   },
@@ -8759,9 +8759,9 @@
    "label": "החזקת מתחרות בהפניקס",
    "note": "מנורה 6.31% + הראל 6.86% (גמל וקרנות) 🟢",
    "page": "insurance.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "13.2%"
   },
@@ -8783,9 +8783,9 @@
    "label": "מבטחות בלי בעל שליטה",
    "note": "הפניקס, כלל 🟢",
    "page": "insurance.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מספר",
    "value": "2"
   },
@@ -8795,9 +8795,9 @@
    "label": "עסקאות שליטה פתוחות",
    "note": "וובי, אלטשולר שחם, כאל 🟢",
    "page": "insurance.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מספר",
    "value": "3"
   },
@@ -8850,9 +8850,9 @@
    "kind": "table",
    "label": "4 כמה עולה סוכן: עמלה כאחוז מהפרמיה, לפי מבטח",
    "page": "insurance.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "17 rows"
   },
@@ -8894,9 +8894,9 @@
    "kind": "table",
    "label": "2 החזקות צולבות: המבטחות מחזיקות זו בזו",
    "page": "insurance.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "6 rows"
   },
@@ -9180,9 +9180,9 @@
    "kind": "table",
    "label": "8 מפה: איפה נוצרות התביעות בביטוח רכב",
    "page": "insurance.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "7 rows"
   },
@@ -9191,9 +9191,9 @@
    "kind": "table",
    "label": "9 מה מתחבר למה, ומלכודות קריאה",
    "page": "insurance.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "6 rows"
   },
@@ -9248,9 +9248,9 @@
    "label": "מבטחות בגמל והשתלמות",
    "note": "השאר: בתי השקעות וקרנות ענפיות 🟢",
    "page": "insurance.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "38.5%"
   },
@@ -9512,9 +9512,9 @@
    "label": "נתח הנמלים הפרטיים החדשים",
    "note": "HCT ו-SIPG, 1.52 מיליון TEU (חישוב) 🟡",
    "page": "logistics-imports.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "44%"
   },
@@ -9888,9 +9888,9 @@
    "kind": "table",
    "label": "08אשראי לתעשייה",
    "page": "manufacturing.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "5 rows"
   },
@@ -10216,9 +10216,9 @@
    "kind": "table",
    "label": "09מבנה התחרות",
    "page": "media.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "5 rows"
   },
@@ -10238,9 +10238,9 @@
    "kind": "table",
    "label": "10עובדים ושכר",
    "page": "media.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ ",
    "value": "2 rows"
   },
@@ -10260,9 +10260,9 @@
    "kind": "table",
    "label": "11כסף ציבורי ורגולציה",
    "page": "media.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליון",
    "value": "4 rows"
   },
@@ -10304,9 +10304,9 @@
    "kind": "table",
    "label": "08רייטינג ממוצע לפי ערוץ, עונת תשפ\"ו",
    "page": "media.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "4 rows"
   },
@@ -10395,9 +10395,9 @@
    "label": "חשיפה לבינוי ונדל״ן",
    "note": "כמחצית מהתיק (דוח הממונה) 🟡",
    "page": "nonbank-credit.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליארד",
    "value": "~₪40 מיליארד"
   },
@@ -10656,9 +10656,9 @@
    "label": "15",
    "note": "",
    "page": "oecd.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "המקומות הראשונים",
    "value": "ב-5 המקומות הראשונים"
   },
@@ -10811,9 +10811,9 @@
    "label": "צמיחה בהכנסות מול אשתקד",
    "note": "רק חברות עם נתון בשתי התקופות",
    "page": "payments.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "+2.9%"
   },
@@ -10823,9 +10823,9 @@
    "label": "רווח נקי (כולל מיעוט)",
    "note": "שולי רווח 6.6%",
    "page": "payments.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליון",
    "value": "₪251 מיליון"
   },
@@ -10926,7 +10926,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "8 rows"
+   "value": "17 rows"
   },
   "payments.html|s-cash|table|סכום הקנייה·חלק המזומן": {
    "definition": "",
@@ -10999,9 +10999,9 @@
    "kind": "table",
    "label": "06מועדוני לקוחות: מי מנהל, מי מנפיק, מי משלם",
    "page": "payments.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מספר",
    "value": "10 rows"
   },
@@ -11010,9 +11010,9 @@
    "kind": "table",
    "label": "06מועדוני לקוחות: מי מנהל, מי מנפיק, מי משלם",
    "page": "payments.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מספר",
    "value": "15 rows"
   },
@@ -11102,7 +11102,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "11 rows"
+   "value": "35 rows"
   },
   "payments.html|s-month|table|תקופה·משיכות מזומן·שיקים שנסלקו·סך הכול": {
    "definition": "",
@@ -11113,7 +11113,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "11 rows"
+   "value": "35 rows"
   },
   "payments.html|s-more|table|שוק·מה זה ומי פועל·גודל, רגולציה ומקור": {
    "definition": "",
@@ -11403,9 +11403,9 @@
    "kind": "table",
    "label": "12 פערי נתונים",
    "page": "police.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "כלים",
    "value": "8 rows"
   },
@@ -11491,9 +11491,9 @@
    "kind": "table",
    "label": "3 פריסת תחנות וצי רכב",
    "page": "police.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "8 rows"
   },
@@ -11601,9 +11601,9 @@
    "kind": "table",
    "label": "7 הרשעות והסדרי טיעון",
    "page": "police.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "9 rows"
   },
@@ -12360,9 +12360,9 @@
    "kind": "table",
    "label": "7 חברות נסחרות",
    "page": "realestate.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "קנדה גלובל",
    "value": "33 rows"
   },
@@ -12371,9 +12371,9 @@
    "kind": "table",
    "label": "7 חברות נסחרות",
    "page": "realestate.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מניב",
    "value": "103 rows"
   },
@@ -12505,9 +12505,9 @@
    "label": "אותו סכום, מוצמד למדד",
    "note": "🟢 ⁦+40%⁩ מצטבר",
    "page": "realestate.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ ",
    "value": "1,401,021 ₪"
   },
@@ -12697,9 +12697,9 @@
    "label": "אותו סכום, מוצמד למדד",
    "note": "🟢 ⁦+40%⁩ מצטבר",
    "page": "realestate.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ ",
    "value": "1,401,021 ₪"
   },
@@ -12982,9 +12982,9 @@
    "kind": "table",
    "label": "8 אוכל רחוב מול הושבה",
    "page": "restaurants.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליארד",
    "value": "7 rows"
   },
@@ -12993,9 +12993,9 @@
    "kind": "table",
    "label": "12 טבלאות נתונים",
    "page": "restaurants.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "12 rows"
   },
@@ -13143,9 +13143,9 @@
    "label": "בזיכיון (מודל ידוע)",
    "note": "זיכיון-על או רשת מזכה, מתוך הסניפים · 🟡",
    "page": "restaurants.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "48%"
   },
@@ -13167,9 +13167,9 @@
    "label": "חלק מנקודות ההסעדה",
    "note": "מתוך ~22,873 נקודות במודל 🟠",
    "page": "restaurants.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "8.1%"
   },
@@ -13179,9 +13179,9 @@
    "label": "מחזור משוער",
    "note": "סניפים × מחזור לסניף · אומדן 🟠",
    "page": "restaurants.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליארד",
    "value": "₪5.1–8.0 מיליארד"
   },
@@ -13191,9 +13191,9 @@
    "label": "סניפים",
    "note": "26 רשתות עם ספירה 🟢",
    "page": "restaurants.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מספר",
    "value": "1,858"
   },
@@ -13427,7 +13427,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "8 rows"
+   "value": "16 rows"
   },
   "state-revenue.html|s-mon|table|חודש·2025·2026·שינוי נומינלי": {
    "definition": "",
@@ -13449,7 +13449,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "8 rows"
+   "value": "16 rows"
   },
   "state-revenue.html|s-tax|table|סעיף·סוג·2024·2025": {
    "definition": "",
@@ -13522,9 +13522,9 @@
    "kind": "table",
    "label": "1 נתחי שוק",
    "page": "telecom.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "5 rows"
   },
@@ -13533,9 +13533,9 @@
    "kind": "table",
    "label": "1 נתחי שוק",
    "page": "telecom.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "8 rows"
   },
@@ -13544,9 +13544,9 @@
    "kind": "table",
    "label": "2 מנויים מדווחים",
    "page": "telecom.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "5 rows"
   },
@@ -13566,9 +13566,9 @@
    "kind": "table",
    "label": "4 דור 5",
    "page": "telecom.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "סך מנויים",
    "value": "2 rows"
   },
@@ -13588,9 +13588,9 @@
    "kind": "table",
    "label": "1 יצרניות ציוד ותקשורת לוויינית",
    "page": "telecom.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "4 rows"
   },
@@ -13599,9 +13599,9 @@
    "kind": "table",
    "label": "3 תשתיות פסיביות ושותפויות",
    "page": "telecom.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "מיליון דירות",
    "value": "5 rows"
   },
@@ -13654,9 +13654,9 @@
    "kind": "table",
    "label": "1 ספקי אינטרנט ביתי",
    "page": "telecom.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "5 rows"
   },
@@ -13665,9 +13665,9 @@
    "kind": "table",
    "label": "4 כבלים תת-ימיים ודאטה סנטרים",
    "page": "telecom.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליון",
    "value": "4 rows"
   },
@@ -13764,9 +13764,9 @@
    "kind": "table",
    "label": "5 חוב, השקעות וחלוקה",
    "page": "telecom.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליארד",
    "value": "4 rows"
   },
@@ -13775,9 +13775,9 @@
    "kind": "table",
    "label": "1 בעלי שליטה ומחזיקים מהותיים",
    "page": "telecom.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "10 rows"
   },
@@ -13830,9 +13830,9 @@
    "kind": "table",
    "label": "3 זמני המתנה למענה אנושי",
    "page": "telecom.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "סלולר",
    "value": "8 rows"
   },
@@ -13841,9 +13841,9 @@
    "kind": "table",
    "label": "1 מנויי טלוויזיה",
    "page": "telecom.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "4 rows"
   },
@@ -14015,9 +14015,9 @@
    "label": "משקי בית מנויים",
    "note": "4 ספקים 🟡",
    "page": "telecom.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "אלף",
    "value": "~1,756 אלף"
   },
@@ -14075,9 +14075,9 @@
    "label": "דור 5 מול דור 4",
    "note": "חציון, 100GB+ 🟡",
    "page": "telecom.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ ",
    "value": "₪49.90 / ₪30.90"
   },
@@ -14411,9 +14411,9 @@
    "label": "צמיחה בהכנסות מול אשתקד",
    "note": "רק חברות עם נתון בשתי התקופות",
    "page": "tourism.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "+5.0%"
   },
@@ -14423,9 +14423,9 @@
    "label": "רווח נקי (כולל מיעוט)",
    "note": "שולי רווח 13.6%",
    "page": "tourism.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ מיליון",
    "value": "₪1,158 מיליון"
   },
@@ -14592,7 +14592,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "מספר",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "tourism.html|s-three|table|שנה·יוצאת ($ מיליון)·נכנסת ($ מיליון)": {
    "definition": "",
@@ -14603,7 +14603,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "$ מיליון",
-   "value": "6 rows"
+   "value": "12 rows"
   },
   "tourism.html|x-fc|table|תרחיש · הוצאה בכרטיסים על תיירות·2027·2028·2029": {
    "definition": "",
@@ -14806,9 +14806,9 @@
    "kind": "table",
    "label": "08מבנה התחרות",
    "page": "transport.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "5 rows"
   },
@@ -14839,9 +14839,9 @@
    "kind": "table",
    "label": "10משקי בית, מיסוי וכסף ציבורי",
    "page": "transport.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "6 rows"
   },
@@ -14850,9 +14850,9 @@
    "kind": "table",
    "label": "07עובדים ושכר",
    "page": "transport.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "₪ ",
    "value": "6 rows"
   },
@@ -15374,9 +15374,9 @@
    "kind": "table",
    "label": "05מבנה התחרות ברשת האספקה",
    "page": "wholesale.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "6 rows"
   },
@@ -15396,9 +15396,9 @@
    "kind": "table",
    "label": "08אשראי לענף המסחר",
    "page": "wholesale.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "3 rows"
   },
@@ -15407,9 +15407,9 @@
    "kind": "table",
    "label": "09שקל חזק, מחיר שלא יורד",
    "page": "wholesale.html",
-   "period": false,
+   "period": true,
    "since": "21.12.2026",
-   "status": "legacy-no-period",
+   "status": "ok",
    "unit": "%",
    "value": "3 rows"
   },

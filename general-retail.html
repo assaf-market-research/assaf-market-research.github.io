@@ -579,14 +579,15 @@ function table(host,cols,rows,tot,opts){opts=opts||{};host.innerHTML='';
 
 /* year table under a time chart: rows = periods, cols = series + total, with % small line */
 function yearTable(host,labels,series,opts){opts=opts||{};var cols=[{h:opts.first||'שנה',key:'y'}],rows=[],totals={y:opts.totLabel||'סך הכול'};
- series.forEach(function(s,i){cols.push({h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '<span class="na">אין נתון</span>';var t=r.t;return (opts.fmt||f0)(v)+(series.length>1&&t?'<small>'+pc(v,t)+'</small>':'');}});});
- if(series.length>1)cols.push({h:'סך הכול',key:'t',num:true,fmt:function(v){return v==null?'—':(opts.fmt||f0)(v);}});
+ series.forEach(function(s,i){cols.push({h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(r&&r._chg)return v==null?'—':(v>=0?'+':'−')+Math.abs(v).toFixed(1)+'%';if(v==null)return '<span class="na">אין נתון</span>';var t=r.t;return (opts.fmt||f0)(v)+(series.length>1&&t?'<small>'+pc(v,t)+'</small>':'');}});});
+ if(series.length>1)cols.push({h:'סך הכול',key:'t',num:true,fmt:function(v,r){if(r&&r._chg)return v==null?'—':(v>=0?'+':'−')+Math.abs(v).toFixed(1)+'%';return v==null?'—':(opts.fmt||f0)(v);}});
  labels.forEach(function(l,j){var r={y:String(l)},t=null;series.forEach(function(s,i){r['s'+i]=s.v[j];if(s.v[j]!=null)t=(t||0)+s.v[j];});r.t=t;rows.push(r);});
  series.forEach(function(s,i){totals['s'+i]=opts.avg?(sum(s.v)/s.v.filter(function(v){return v!=null;}).length):sum(s.v);});
  totals.t=series.length>1?sum(rows.map(function(r){return r.t;})):null;
  if(opts.avg)totals.y='ממוצע'+(opts.avgWhy?' ('+opts.avgWhy+')':'');
+ if(opts.stock){var F0=rows[0],L0=rows[rows.length-1];totals={y:'שינוי '+F0.y+' → '+L0.y,_chg:1};series.forEach(function(s,i){var a=F0['s'+i],z=L0['s'+i];totals['s'+i]=(a&&z!=null)?(z/a-1)*100:null;});totals.t=(F0.t&&L0.t)?(L0.t/F0.t-1)*100:null;}
  var cardify=labels.length>6;
- if(labels.length>10&&opts.split){host.innerHTML='';var blocks=opts.split(labels);blocks.forEach(function(bk){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},esc(bk.t)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+ if(opts.split&&opts.split.keep){host.innerHTML='';var blocks=opts.split(labels);blocks.forEach(function(bk){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},esc(bk.t)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
    var rr=rows.slice(bk.a,bk.b),tt={y:'סך '+bk.t};series.forEach(function(s,i){tt['s'+i]=sum(rr.map(function(r){return r['s'+i];}));});tt.t=series.length>1?sum(rr.map(function(r){return r.t;})):null;table(sub,cols,rr,tt,{cardify:true});});return;}
  table(host,cols,rows,totals,{cardify:cardify});}
 
@@ -677,14 +678,14 @@ function rChart(s){var sel=new Sel(s.series.length,draw);if(s.sel)sel.on=s.sel.s
  var cols=[{h:s.first||'שנה',key:'y'}].concat(s.series.map(function(x,i){return {h:x.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '<span class="na">—</span>';if(r&&r._tot)return r._fmt(v);return (mode==='flow'?sgv(v,d):f(v))+(showT&&r.t&&r.pos&&s.series.length>1?'<small>'+pc(v,r.t)+'</small>':'');}};}));
  if(showT)cols.push({h:s.totName||'סך',key:'t',num:true,fmt:function(v,r){if(v==null)return '—';if(r&&r._tot)return r._fmt(v);return mode==='flow'?sgv(v,d):f(v);}});
  var rows=s.labels.map(function(l,j){var r={y:l},t=0,any=false;s.series.forEach(function(x,i){r['s'+i]=x.v[j];if(x.v[j]!=null){t+=x.v[j];any=true;}});r.t=any?Math.round(t*1000)/1000:null;r.pos=s.series.every(function(x){return x.v[j]==null||x.v[j]>=0;});return r;}).filter(function(r){return s.series.some(function(x,i){return r['s'+i]!=null;});});
- host.innerHTML='';var B=blocksOf(rows.length);
+ host.innerHTML='';var B=[[0,rows.length]],full=function(r){return !/[*(]|Q\d|H\d|^\d{1,2}\./.test(String(r.y));};
  B.forEach(function(b,bi){var dv=el('div',{style:'margin-top:10px'});dv.appendChild(el('div',{cls:'colh'},esc((s.unit||'')+' · '+rows[b[0]].y+'–'+rows[b[1]-1].y)));var sub=el('div');dv.appendChild(sub);host.appendChild(dv);
-  var rr=rows.slice(b[0],b[1]),tt=null;
-  if(mode==='flow'){tt={y:'סך '+rr[0].y+'–'+rr[rr.length-1].y,_tot:1,_fmt:function(v){return sgv(v,d);}};s.series.forEach(function(x,i){tt['s'+i]=sum(rr.map(function(r){return r['s'+i]||0;}));});tt.t=sum(rr.map(function(r){return r.t||0;}));}
-  else if(mode==='avg'){tt={y:'ממוצע '+rr[0].y+'–'+rr[rr.length-1].y+(s.avgWhy?' ('+s.avgWhy+')':''),_tot:1,_fmt:f};s.series.forEach(function(x,i){var vv=rr.map(function(r){return r['s'+i];}).filter(function(v){return v!=null;});tt['s'+i]=vv.length?sum(vv)/vv.length:null;});var tv=rr.map(function(r){return r.t;}).filter(function(v){return v!=null;});tt.t=tv.length?sum(tv)/tv.length:null;}
+  var rr=rows.slice(b[0],b[1]),tt=null,rf=rr.filter(full);if(!rf.length)rf=rr;var px=rf.length===rr.length?'':' (בלי שנה חלקית)';
+  if(mode==='flow'){tt={y:'סך '+rf[0].y+'–'+rf[rf.length-1].y+px,_tot:1,_fmt:function(v){return sgv(v,d);}};s.series.forEach(function(x,i){tt['s'+i]=sum(rf.map(function(r){return r['s'+i]||0;}));});tt.t=sum(rf.map(function(r){return r.t||0;}));}
+  else if(mode==='avg'){tt={y:'ממוצע '+rf[0].y+'–'+rf[rf.length-1].y+px+(s.avgWhy?' ('+s.avgWhy+')':''),_tot:1,_fmt:f};s.series.forEach(function(x,i){var vv=rf.map(function(r){return r['s'+i];}).filter(function(v){return v!=null;});tt['s'+i]=vv.length?sum(vv)/vv.length:null;});var tv=rf.map(function(r){return r.t;}).filter(function(v){return v!=null;});tt.t=tv.length?sum(tv)/tv.length:null;}
   else if(bi===B.length-1){var F0=rows[0],L=rows[rows.length-1];tt={y:'שינוי '+F0.y+' → '+L.y,_tot:1,_fmt:sgn};s.series.forEach(function(x,i){var a=null,z=null;rows.forEach(function(r){if(r['s'+i]!=null){if(a==null)a=r['s'+i];z=r['s'+i];}});tt['s'+i]=(a&&z!=null&&a>0)?(z/a-1)*100:null;});tt.t=(F0.t&&L.t)?(L.t/F0.t-1)*100:null;}
   table(sub,cols,rr,tt);});
- host.appendChild(el('div',{cls:'note'},s.tnote||(mode==='stock'?'ערכים לנקודת זמן אינם מצטברים, ולכן שורת הסיכום היא השינוי מהתקופה הראשונה לאחרונה'+(showT?'; ה-% מתחת לכל ערך הוא נתח השוק שלו באותה תקופה.':'.'):mode==='flow'?'זרם שנתי: שורת הסיכום היא סכום התקופות בכל בלוק.':'שורת הסיכום היא ממוצע, כי הסדרה לא מצטברת.')));}
+ host.appendChild(el('div',{cls:'note'},s.tnote||(mode==='stock'?'ערכים לנקודת זמן אינם מצטברים, ולכן שורת הסיכום היא השינוי מהתקופה הראשונה לאחרונה'+(showT?'; ה-% מתחת לכל ערך הוא נתח השוק שלו באותה תקופה.':'.'):mode==='flow'?'זרם שנתי: שורת הסיכום היא סכום השנים המלאות; שנה חלקית לא נכללת בה.':'שורת הסיכום היא ממוצע, כי הסדרה לא מצטברת.')));}
 function rTm(s){var tot=sum(s.items.map(function(x){return x.v;})),f=F(s.dec==null?1:s.dec);
  if(s.pie)donut($('#tm-'+s.id),s.items,{fmt:function(v){return (s.pre||'')+f(v)+(s.post||'');},label:s.pieLabel||''});
  else treemap($('#tm-'+s.id),s.items.map(function(x){return {n:x.n,v:x.v,c:x.c,tip:x.tip||((s.pre||'')+f(x.v)+(s.post||''))};}),{fmt:function(v){return (s.pre||'')+f(v)+(s.post||'');}});

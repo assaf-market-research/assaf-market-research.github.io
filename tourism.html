@@ -1086,14 +1086,15 @@ function table(host,cols,rows,tot,opts){opts=opts||{};host.innerHTML='';
 
 /* year table under a time chart: rows = periods, cols = series + total, with % small line */
 function yearTable(host,labels,series,opts){opts=opts||{};var cols=[{h:opts.first||'שנה',key:'y'}],rows=[],totals={y:opts.totLabel||'סך הכול'};
- series.forEach(function(s,i){cols.push({h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '<span class="na">אין נתון</span>';var t=r.t;return (opts.fmt||f0)(v)+(series.length>1&&t?'<small>'+pc(v,t)+'</small>':'');}});});
- if(series.length>1)cols.push({h:'סך הכול',key:'t',num:true,fmt:function(v){return v==null?'—':(opts.fmt||f0)(v);}});
+ series.forEach(function(s,i){cols.push({h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(r&&r._chg)return v==null?'—':(v>=0?'+':'−')+Math.abs(v).toFixed(1)+'%';if(v==null)return '<span class="na">אין נתון</span>';var t=r.t;return (opts.fmt||f0)(v)+(series.length>1&&t?'<small>'+pc(v,t)+'</small>':'');}});});
+ if(series.length>1)cols.push({h:'סך הכול',key:'t',num:true,fmt:function(v,r){if(r&&r._chg)return v==null?'—':(v>=0?'+':'−')+Math.abs(v).toFixed(1)+'%';return v==null?'—':(opts.fmt||f0)(v);}});
  labels.forEach(function(l,j){var r={y:String(l)},t=null;series.forEach(function(s,i){r['s'+i]=s.v[j];if(s.v[j]!=null)t=(t||0)+s.v[j];});r.t=t;rows.push(r);});
  series.forEach(function(s,i){totals['s'+i]=opts.avg?(sum(s.v)/s.v.filter(function(v){return v!=null;}).length):sum(s.v);});
  totals.t=series.length>1?sum(rows.map(function(r){return r.t;})):null;
  if(opts.avg)totals.y='ממוצע'+(opts.avgWhy?' ('+opts.avgWhy+')':'');
+ if(opts.stock){var F0=rows[0],L0=rows[rows.length-1];totals={y:'שינוי '+F0.y+' → '+L0.y,_chg:1};series.forEach(function(s,i){var a=F0['s'+i],z=L0['s'+i];totals['s'+i]=(a&&z!=null)?(z/a-1)*100:null;});totals.t=(F0.t&&L0.t)?(L0.t/F0.t-1)*100:null;}
  var cardify=labels.length>6;
- if(labels.length>10&&opts.split){host.innerHTML='';var blocks=opts.split(labels);blocks.forEach(function(bk){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},esc(bk.t)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+ if(opts.split&&opts.split.keep){host.innerHTML='';var blocks=opts.split(labels);blocks.forEach(function(bk){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},esc(bk.t)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
    var rr=rows.slice(bk.a,bk.b),tt={y:'סך '+bk.t};series.forEach(function(s,i){tt['s'+i]=sum(rr.map(function(r){return r['s'+i];}));});tt.t=series.length>1?sum(rr.map(function(r){return r.t;})):null;table(sub,cols,rr,tt,{cardify:true});});return;}
  table(host,cols,rows,totals,{cardify:cardify});}
 
@@ -1268,7 +1269,7 @@ var selM=new Sel(2,drawMoney);
 function drawMoney(){var s=[{n:'הוצאת ישראלים בחו"ל',c:C.coral,v:TT.out},{n:'הכנסות מתיירות נכנסת',c:C.blue,v:TT.inc}];legend($('#lg-money'),s,selM);
  lineChart($('#ch-money'),{labels:TT.y,series:s,sel:selM,trend:true,fmt:f0,totLabel:'סך התנועה',events:[{i:6,t:'קורונה'},{i:9,t:'אוק׳ 23'}]});
  var host=$('#tb-money');var rows=TT.y.map(function(y,i){return {y:String(y)+(y===2025?' 🟡':''),o:TT.out[i],n:TT.inc[i],g:TT.out[i]-TT.inc[i],r:TT.out[i]/TT.inc[i]};});
- var blocks=[[0,6,'2014–2019'],[6,12,'2020–2025']];host.innerHTML='';blocks.forEach(function(bk){var d=el('div',{style:'margin-top:8px'});host.appendChild(d);var rr=rows.slice(bk[0],bk[1]);var so=sum(rr.map(function(x){return x.o;})),sn=sum(rr.map(function(x){return x.n;}));
+ var blocks=[[0,12,'2014–2025']];host.innerHTML='';blocks.forEach(function(bk){var d=el('div',{style:'margin-top:8px'});host.appendChild(d);var rr=rows.slice(bk[0],bk[1]);var so=sum(rr.map(function(x){return x.o;})),sn=sum(rr.map(function(x){return x.n;}));
   table(d,[{h:'שנה',key:'y'},{h:'יוצאת ($ מיליון)',key:'o',num:true,fmt:f0},{h:'נכנסת ($ מיליון)',key:'n',num:true,fmt:f0},{h:'גירעון התיירות',key:'g',num:true,fmt:function(v){return '<span style="color:var(--bad)">'+f0(-v)+'</span>';}},{h:'יחס יוצאת/נכנסת',key:'r',num:true,fmt:function(v){return f1(v);}}],rr,{y:'סך '+bk[2],o:so,n:sn,g:so-sn,r:so/sn});});}
 drawMoney();onResize(drawMoney);
 var TSA=[{n:'לינה',v:15213,c:C.green},{n:'טיסות, נמלי ים ותעופה',v:9729,c:C.sky},{n:'סוכנויות ומארגני טיולים',v:5536,c:C.sand},{n:'מזון ומשקאות',v:4882,c:C.coral},{n:'רכב פרטי ושכור',v:4067,c:C.violet},{n:'תחבורה יבשתית ציבורית',v:2043,c:C.teal},{n:'פנאי, תרבות ובידור',v:1570,c:C.rose},{n:'בריאות וביטוח',v:1284,c:C.lime},{n:'מוצרים ושירותים אחרים',v:10290,c:C.steel,calc:false}];
@@ -1575,14 +1576,15 @@ function table(host,cols,rows,tot,opts){opts=opts||{};host.innerHTML='';
 
 /* year table under a time chart: rows = periods, cols = series + total, with % small line */
 function yearTable(host,labels,series,opts){opts=opts||{};var cols=[{h:opts.first||'שנה',key:'y'}],rows=[],totals={y:opts.totLabel||'סך הכול'};
- series.forEach(function(s,i){cols.push({h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '<span class="na">אין נתון</span>';var t=r.t;return (opts.fmt||f0)(v)+(series.length>1&&t?'<small>'+pc(v,t)+'</small>':'');}});});
- if(series.length>1)cols.push({h:'סך הכול',key:'t',num:true,fmt:function(v){return v==null?'—':(opts.fmt||f0)(v);}});
+ series.forEach(function(s,i){cols.push({h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(r&&r._chg)return v==null?'—':(v>=0?'+':'−')+Math.abs(v).toFixed(1)+'%';if(v==null)return '<span class="na">אין נתון</span>';var t=r.t;return (opts.fmt||f0)(v)+(series.length>1&&t?'<small>'+pc(v,t)+'</small>':'');}});});
+ if(series.length>1)cols.push({h:'סך הכול',key:'t',num:true,fmt:function(v,r){if(r&&r._chg)return v==null?'—':(v>=0?'+':'−')+Math.abs(v).toFixed(1)+'%';return v==null?'—':(opts.fmt||f0)(v);}});
  labels.forEach(function(l,j){var r={y:String(l)},t=null;series.forEach(function(s,i){r['s'+i]=s.v[j];if(s.v[j]!=null)t=(t||0)+s.v[j];});r.t=t;rows.push(r);});
  series.forEach(function(s,i){totals['s'+i]=opts.avg?(sum(s.v)/s.v.filter(function(v){return v!=null;}).length):sum(s.v);});
  totals.t=series.length>1?sum(rows.map(function(r){return r.t;})):null;
  if(opts.avg)totals.y='ממוצע'+(opts.avgWhy?' ('+opts.avgWhy+')':'');
+ if(opts.stock){var F0=rows[0],L0=rows[rows.length-1];totals={y:'שינוי '+F0.y+' → '+L0.y,_chg:1};series.forEach(function(s,i){var a=F0['s'+i],z=L0['s'+i];totals['s'+i]=(a&&z!=null)?(z/a-1)*100:null;});totals.t=(F0.t&&L0.t)?(L0.t/F0.t-1)*100:null;}
  var cardify=labels.length>6;
- if(labels.length>10&&opts.split){host.innerHTML='';var blocks=opts.split(labels);blocks.forEach(function(bk){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},esc(bk.t)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+ if(opts.split&&opts.split.keep){host.innerHTML='';var blocks=opts.split(labels);blocks.forEach(function(bk){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},esc(bk.t)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
    var rr=rows.slice(bk.a,bk.b),tt={y:'סך '+bk.t};series.forEach(function(s,i){tt['s'+i]=sum(rr.map(function(r){return r['s'+i];}));});tt.t=series.length>1?sum(rr.map(function(r){return r.t;})):null;table(sub,cols,rr,tt,{cardify:true});});return;}
  table(host,cols,rows,totals,{cardify:cardify});}
 

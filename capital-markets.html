@@ -711,14 +711,15 @@ function table(host,cols,rows,tot,opts){opts=opts||{};host.innerHTML='';
 
 /* year table under a time chart: rows = periods, cols = series + total, with % small line */
 function yearTable(host,labels,series,opts){opts=opts||{};var cols=[{h:opts.first||'שנה',key:'y'}],rows=[],totals={y:opts.totLabel||'סך הכול'};
- series.forEach(function(s,i){cols.push({h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '<span class="na">אין נתון</span>';var t=r.t;return (opts.fmt||f0)(v)+(series.length>1&&t?'<small>'+pc(v,t)+'</small>':'');}});});
- if(series.length>1)cols.push({h:'סך הכול',key:'t',num:true,fmt:function(v){return v==null?'—':(opts.fmt||f0)(v);}});
+ series.forEach(function(s,i){cols.push({h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(r&&r._chg)return v==null?'—':(v>=0?'+':'−')+Math.abs(v).toFixed(1)+'%';if(v==null)return '<span class="na">אין נתון</span>';var t=r.t;return (opts.fmt||f0)(v)+(series.length>1&&t?'<small>'+pc(v,t)+'</small>':'');}});});
+ if(series.length>1)cols.push({h:'סך הכול',key:'t',num:true,fmt:function(v,r){if(r&&r._chg)return v==null?'—':(v>=0?'+':'−')+Math.abs(v).toFixed(1)+'%';return v==null?'—':(opts.fmt||f0)(v);}});
  labels.forEach(function(l,j){var r={y:String(l)},t=null;series.forEach(function(s,i){r['s'+i]=s.v[j];if(s.v[j]!=null)t=(t||0)+s.v[j];});r.t=t;rows.push(r);});
  series.forEach(function(s,i){totals['s'+i]=opts.avg?(sum(s.v)/s.v.filter(function(v){return v!=null;}).length):sum(s.v);});
  totals.t=series.length>1?sum(rows.map(function(r){return r.t;})):null;
  if(opts.avg)totals.y='ממוצע'+(opts.avgWhy?' ('+opts.avgWhy+')':'');
+ if(opts.stock){var F0=rows[0],L0=rows[rows.length-1];totals={y:'שינוי '+F0.y+' → '+L0.y,_chg:1};series.forEach(function(s,i){var a=F0['s'+i],z=L0['s'+i];totals['s'+i]=(a&&z!=null)?(z/a-1)*100:null;});totals.t=(F0.t&&L0.t)?(L0.t/F0.t-1)*100:null;}
  var cardify=labels.length>6;
- if(labels.length>10&&opts.split){host.innerHTML='';var blocks=opts.split(labels);blocks.forEach(function(bk){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},esc(bk.t)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+ if(opts.split&&opts.split.keep){host.innerHTML='';var blocks=opts.split(labels);blocks.forEach(function(bk){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},esc(bk.t)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
    var rr=rows.slice(bk.a,bk.b),tt={y:'סך '+bk.t};series.forEach(function(s,i){tt['s'+i]=sum(rr.map(function(r){return r['s'+i];}));});tt.t=series.length>1?sum(rr.map(function(r){return r.t;})):null;table(sub,cols,rr,tt,{cardify:true});});return;}
  table(host,cols,rows,totals,{cardify:cardify});}
 
@@ -829,8 +830,8 @@ drawMF();onResize(drawMF);
 function stockTable(host,labels,series,note,blocks){var cols=[{h:'סוף',key:'y'}].concat(series.map(function(s,i){return {h:s.n,key:'s'+i,num:true,fmt:function(v,r){if(v==null)return '<span class="na">—</span>';return f1(v)+(r.t?'<small>'+pc(v,r.t)+'</small>':'');}};})).concat([{h:'סך',key:'t',num:true,fmt:function(v){return v==null?'—':f1(v);}}]);
  var rows=labels.map(function(l,j){var r={y:l},t=0,any=false;series.forEach(function(s,i){r['s'+i]=s.v[j];if(s.v[j]!=null){t+=s.v[j];any=true;}});r.t=any?t:null;return r;}).filter(function(r){return r.t!=null;});
  host.innerHTML='';var L=rows.length-1,F=0;
- (blocks||[[0,Math.ceil(rows.length/2)],[Math.ceil(rows.length/2),rows.length]]).forEach(function(b,bi){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},'מיליארדי ₪ · '+esc(rows[b[0]].y)+'–'+esc(rows[b[1]-1].y)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
-  var tt=null;if(bi===1||blocks&&bi===blocks.length-1){tt={y:'שינוי '+rows[F].y+' → '+rows[L].y};series.forEach(function(s,i){var a=rows[F]['s'+i],z=rows[L]['s'+i];tt['s'+i]=(a&&z)?(z/a-1)*100:null;});tt.t=(rows[L].t/rows[F].t-1)*100;}
+ [[0,rows.length]].forEach(function(b,bi){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},'מיליארדי ₪ · '+esc(rows[b[0]].y)+'–'+esc(rows[b[1]-1].y)));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+  var tt=null;if(bi===0){tt={y:'שינוי '+rows[F].y+' → '+rows[L].y};series.forEach(function(s,i){var a=rows[F]['s'+i],z=rows[L]['s'+i];tt['s'+i]=(a&&z)?(z/a-1)*100:null;});tt.t=(rows[L].t/rows[F].t-1)*100;}
   var cc=cols.map(function(c,ci){if(!ci)return c;var o=Object.assign({},c),f=c.fmt;o.fmt=function(v,r){return tt&&r&&r.y===tt.y?(v==null?'—':sgn(v)):f(v,r);};return o;});
   table(sub,cc,rows.slice(b[0],b[1]),tt);});
  host.appendChild(el('div',{cls:'note'},note||'יתרות סוף שנה אינן מצטברות, ולכן שורת הסיכום היא השינוי מהשנה הראשונה לאחרונה; ה-% מתחת לכל ערך הוא חלקו מהסך באותה שנה.'));}
@@ -843,8 +844,8 @@ function drawMM(){legend($('#lg-mm'),MMS,selMM);lineChart($('#ch-mm'),{labels:YL
 drawMM();onResize(drawMM);
 (function(){var rows=YL.map(function(y,j){return {y:y,b:D.mf.MM_IGMMFC[j],n:D.mf_net.MM[j],r:D.rate_end[j],ra:D.rate_avg[j],s:D.mf.MM_IGMMFC[j]/D.mf_total[j]*100};});
  var cols=[{h:'שנה',key:'y'},{h:'יתרה, מיליארד ₪',key:'b',num:true,fmt:f1},{h:'צבירה נטו',key:'n',num:true,fmt:function(v,r){return r&&r.y==='ממוצע / סך'?f1(v)+'<small>סך 2015–10.2026</small>':sgv(v);}},{h:'ריבית סוף שנה',key:'r',num:true,fmt:function(v){return f2(v)+'%';}},{h:'% מכל הקרנות',key:'s',num:true,fmt:function(v){return f1(v)+'%';}}];
- var host=$('#tb-mm');host.innerHTML='';[[0,6],[6,12]].forEach(function(b,bi){var d=el('div',{style:'margin-top:10px'}),sub=el('div');d.appendChild(sub);host.appendChild(d);
-  table(sub,cols,rows.slice(b[0],b[1]),bi?{y:'ממוצע / סך',b:sum(rows.map(function(r){return r.b;}))/12,n:sum(rows.map(function(r){return r.n;})),r:sum(rows.map(function(r){return r.r;}))/12,s:sum(rows.map(function(r){return r.s;}))/12}:null);});
+ var host=$('#tb-mm');host.innerHTML='';[[0,12]].forEach(function(b,bi){var d=el('div',{style:'margin-top:10px'}),sub=el('div');d.appendChild(sub);host.appendChild(d);
+  table(sub,cols,rows.slice(b[0],b[1]),bi===0?{y:'ממוצע / סך',b:sum(rows.map(function(r){return r.b;}))/12,n:sum(rows.map(function(r){return r.n;})),r:sum(rows.map(function(r){return r.r;}))/12,s:sum(rows.map(function(r){return r.s;}))/12}:null);});
  host.appendChild(el('div',{cls:'note'},'שורת הסיכום: יתרה, ריבית ונתח הם ממוצע 12 התקופות (יתרות ושיעורים לא מצטברים); הצבירה נטו היא סכום.'));})();
 
 /* ===================== 4. NET FLOWS ===================== */
@@ -854,7 +855,7 @@ function drawFL(){legend($('#lg-fl'),FLS,selFL);lineChart($('#ch-fl'),{labels:YL
 drawFL();onResize(drawFL);
 (function(){var cols=[{h:'שנה',key:'y'}].concat(FLS.map(function(s,i){return {h:s.n,key:'s'+i,num:true,fmt:sgv};})).concat([{h:'סך נטו',key:'t',num:true,fmt:sgv}]);
  var rows=YL.map(function(y,j){var r={y:y},t=0;FLS.forEach(function(s,i){r['s'+i]=s.v[j];t+=s.v[j];});r.t=Math.round(t*10)/10;return r;});
- var host=$('#tb-fl');host.innerHTML='';[[0,6,'2015–2020'],[6,12,'2021–10.2026']].forEach(function(b,bi){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},'מיליארדי ₪ · '+b[2]));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+ var host=$('#tb-fl');host.innerHTML='';[[0,12,'2015 עד 10.2026']].forEach(function(b,bi){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},'מיליארדי ₪ · '+b[2]));var sub=el('div');d.appendChild(sub);host.appendChild(d);
   var rr=rows.slice(b[0],b[1]),tt={y:'סך '+b[2]};FLS.forEach(function(s,i){tt['s'+i]=Math.round(sum(rr.map(function(r){return r['s'+i];}))*10)/10;});tt.t=Math.round(sum(rr.map(function(r){return r.t;}))*10)/10;table(sub,cols,rr,tt);});})();
 
 /* ===================== 5. ETF ===================== */
@@ -880,7 +881,7 @@ function drawBO(){legend($('#lg-bond'),BOS,selBO);lineChart($('#ch-bond'),{label
 drawBO();onResize(drawBO);
 (function(){var cols=[{h:'שנה',key:'y'}].concat(BOS.map(function(s,i){return {h:s.n,key:'s'+i,num:true,fmt:function(v,r){return f1(v)+'<small>'+pc(v,r.t)+'</small>';}};})).concat([{h:'סך',key:'t',num:true,fmt:f1}]);
  var rows=BL.map(function(y,j){var r={y:y},t=0;BOS.forEach(function(s,i){r['s'+i]=s.v[j];t+=s.v[j];});r.t=Math.round(t*100)/100;return r;});
- var host=$('#tb-bond');host.innerHTML='';[[0,6,'2015–2020'],[6,12,'2021–H1 2026']].forEach(function(b){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},'מיליארדי ₪ · '+b[2]));var sub=el('div');d.appendChild(sub);host.appendChild(d);
+ var host=$('#tb-bond');host.innerHTML='';[[0,12,'2015 עד H1 2026']].forEach(function(b){var d=el('div',{style:'margin-top:10px'});d.appendChild(el('div',{cls:'colh'},'מיליארדי ₪ · '+b[2]));var sub=el('div');d.appendChild(sub);host.appendChild(d);
   var rr=rows.slice(b[0],b[1]),tt={y:'סך '+b[2]};BOS.forEach(function(s,i){tt['s'+i]=sum(rr.map(function(r){return r['s'+i];}));});tt.t=sum(rr.map(function(r){return r.t;}));table(sub,cols,rr,tt);});
  window.__BONDCHK=rows.map(function(r,j){return Math.abs(r.t-D.bonds.bond_total[j]);});})();
 
