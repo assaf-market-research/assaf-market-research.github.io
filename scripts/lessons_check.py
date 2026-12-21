@@ -156,4 +156,8 @@ for f in _g.glob(os.path.join(ROOT, '*.html')):
         bad33.append(os.path.basename(f))
 if 'D19' not in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gate_semantic.py'), encoding='utf8').read(): bad33.append('gate_semantic בלי D19')
 check('L33', not bad33, 'בלוקי שנים חזרו: ' + ', '.join(bad33[:4]) if bad33 else 'טבלת שנים אחת לכל סדרה, ושורת סיכום על כל השנים המלאות')
+# L34 (21.12.2026): no dollar rate and no date in the site chrome (the bar showed "דולר יציג 3.2690 · 08.12.2026" weeks later)
+bad34 = [os.path.basename(f) for f in _g.glob(os.path.join(ROOT, '*.html')) + _g.glob(os.path.join(ROOT, '*', '*.html'))
+         if 'דולר יציג' in open(f, encoding='utf8').read() or 'hb-fx' in open(f, encoding='utf8').read()]
+check('L34', not bad34, 'שער דולר או תאריך בסרגל: ' + ', '.join(bad34[:5]) if bad34 else 'אין שער דולר ותאריך בסרגל העליון')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
