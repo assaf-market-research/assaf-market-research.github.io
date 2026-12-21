@@ -759,7 +759,7 @@ if(P){var Q=P.Q,PER=P.per||[{t:Q[Q.length-1],ix:[Q.length-1]},{t:'4 רבעוני
 function agg(c,k){var v=per.ix.map(function(i){return c[k][i];});if(v.some(function(x){return x==null;}))return null;return sum(v);}
 function drawP(){var on=P.co.filter(function(c,i){return selC.has(i);});legend($('#flt-co'),P.co,selC);
  var withR=on.filter(function(c){return agg(c,'rev')!=null;}),tr=sum(withR.map(function(c){return agg(c,'rev');})),tn=sum(withR.map(function(c){return agg(c,'net');}));
- kpis($('#kpiP'),[{l:'הכנסות, '+per.t,v:P.cur+f0(tr)+' '+P.unitS,n:withR.length+' חברות עם נתון מלא 🟢'},{l:'סך רווח נקי',v:P.cur+f0(tn)+' '+P.unitS,n:'כולל זכויות מיעוט 🟢'},{l:'שולי רווח נקי',v:tr?pct1(tn,tr):'—',n:'חישוב'}].concat(P.kpiExtra||[]));
+ kpis($('#kpiP'),[{l:'הכנסות, '+per.t,v:P.cur+f0(tr)+' '+P.unitS,n:withR.length+' חברות עם נתון מלא 🟢'},{l:'סך רווח נקי',v:P.cur+f0(tn)+' '+P.unitS,n:per.t+', כולל זכויות מיעוט 🟢'},{l:'שולי רווח נקי',v:tr?pct1(tn,tr):'—',n:per.t+', חישוב'}].concat(P.kpiExtra||[]));
  donut($('#dn-rev'),withR.map(function(c){return {n:c.n,v:agg(c,'rev'),c:c.c};}),{fmt:function(v){return P.cur+f0(v)+' '+P.unitS;},label:per.t});
  table($('#tb-mg'),[{h:'חברה',key:'n'},{h:'הכנסות',key:'r',num:true,fmt:f0},{h:'רווח',key:'t',num:true,fmt:f0},{h:'שולי רווח',key:'m',num:true,fmt:function(v){return v==null?'—':f1(v)+'%';}}],withR.map(function(c){var r=agg(c,'rev'),t=agg(c,'net');return {n:c.n,r:r,t:t,m:t/r*100};}),{n:'סך',r:tr,t:tn,m:tr?tn/tr*100:null});
  var S1=P.co.map(function(c){return {n:c.n,c:c.c,v:c.rev};}),S2=P.co.map(function(c){return {n:c.n,c:c.c,v:c.net};});

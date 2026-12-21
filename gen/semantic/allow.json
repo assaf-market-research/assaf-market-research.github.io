@@ -1,0 +1,110 @@
+{
+ "_doc": "Reviewed findings that are not errors. Each entry: id (from gate_semantic output), code, page, reason. Never add a real error here.",
+ "findings": [
+  {
+   "id": "b10d7cfffc23",
+   "code": "D1",
+   "page": "construction.html",
+   "reason": "שורות \"מזה\" ופירוקים מקוננים (הריסה, תוספות, דירות שנהרסו) אינן חלק מהסכום; הסה\"כ = למכירה + לא למכירה, כתוב בשורה",
+   "reviewed": "21.12.2026"
+  },
+  {
+   "id": "a71217b39a22",
+   "code": "D1",
+   "page": "realestate.html",
+   "reason": "סה\"כ הרווח סופר רק 100 חברות עם Q3/2026, כתוב בשורה; 3 חברות בתקופה אחרת",
+   "reviewed": "21.12.2026"
+  },
+  {
+   "id": "99c8efa93dc4",
+   "code": "D1",
+   "page": "realestate.html",
+   "reason": "סה\"כ העובדים = 7 החברות עם נתון, כתוב בשורה; השאר מוצגים בלי יחס",
+   "reviewed": "21.12.2026"
+  },
+  {
+   "id": "063a1c2d4519",
+   "code": "D7",
+   "page": "connected.html, wholesale.html",
+   "reason": "שני מדדים שונים: מדד יבוא מוצרי צריכה (% שינוי 2015–2025) מול ערך היבוא ב-$ מיליארד 2025",
+   "reviewed": "21.12.2026"
+  },
+  {
+   "id": "1533b2911d21",
+   "code": "D7",
+   "page": "fashion.html, food.html",
+   "reason": "תווית מנוע זהה בשני שווקים שונים",
+   "reviewed": "21.12.2026"
+  },
+  {
+   "id": "70bdc1f84a80",
+   "code": "D7",
+   "page": "food.html, restaurants.html",
+   "reason": "נתח הרשתות בשני שווקים שונים (מזון מול מסעדנות)",
+   "reviewed": "21.12.2026"
+  },
+  {
+   "id": "b6201a118ea5",
+   "code": "D7",
+   "page": "payments.html, tourism.html",
+   "reason": "תווית מנוע זהה של לשונית החברות, שווקים שונים",
+   "reviewed": "21.12.2026"
+  },
+  {
+   "id": "82e5b2d28ac8",
+   "code": "D7",
+   "page": "payments.html, tourism.html",
+   "reason": "תווית מנוע זהה של לשונית החברות, שווקים שונים",
+   "reviewed": "21.12.2026"
+  },
+  {
+   "id": "cd2eccf079ee",
+   "code": "D9",
+   "page": "fashion.html ↔ telecom.html",
+   "reason": "תבנית כיתוב מקור, קודי סדרה שונים לפי שוק",
+   "reviewed": "21.12.2026"
+  },
+  {
+   "id": "253112af4ff8",
+   "code": "D9",
+   "page": "fashion.html ↔ water.html",
+   "reason": "תבנית כיתוב מקור, קודי סדרה שונים לפי שוק",
+   "reviewed": "21.12.2026"
+  },
+  {
+   "id": "9bc4268e1dca",
+   "code": "D9",
+   "page": "telecom.html ↔ water.html",
+   "reason": "תבנית כיתוב מקור, קודי סדרה שונים לפי שוק",
+   "reviewed": "21.12.2026"
+  },
+  {
+   "id": "deeb25fb5328",
+   "code": "D9",
+   "page": "food-producers.html ↔ logistics-imports.html",
+   "reason": "אותה תבנית, ענפים שונים",
+   "reviewed": "21.12.2026"
+  },
+  {
+   "id": "b54781fdc04c",
+   "code": "D9",
+   "page": "index.html ↔ oecd.html",
+   "reason": "דף הבית: 70 מדדים בכל השווקים; דף ה-OECD: 7 מדדים בשוק אחד",
+   "reviewed": "21.12.2026"
+  },
+  {
+   "id": "6011b34200c2",
+   "code": "D1",
+   "page": "banks.html",
+   "reason": "תאים מורכבים (יתרה ונתח בתא אחד), שורות חופפות; כתוב בשורת הסה\"כ",
+   "reviewed": "21.12.2026"
+  },
+  {
+   "id": "ebaf324516f5",
+   "code": "D1",
+   "page": "cars.html",
+   "reason": "רשימה חלקית מסומנת \"97.8% מוצג\"; \"עצמאי/אחר\" הוא סוג מפעיל, לא שארית",
+   "reviewed": "21.12.2026"
+  }
+ ]
+}

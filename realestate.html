@@ -1248,7 +1248,7 @@ function yearTable(el,opt,S,iso){
   const per=src.map(s=>{const by={};s.data.forEach(([k,v])=>{if(v==null)return;(by[yrOf(k)]=by[yrOf(k)]||[]).push(v)});const exp=Math.max(...Object.values(by).map(x=>x.length));
     const out={};Object.entries(by).forEach(([y,v])=>{const A=agg(s);out[y]={v:A==='sum'?sum(v):A==='avg'?sum(v)/v.length:v[v.length-1],part:v.length<exp}});return out});
   const years=[...new Set(per.flatMap(o=>Object.keys(o)))].sort();
-  const W0=Math.max(300,(el.clientWidth||el.parentElement.clientWidth||600));const fv0=opt.tFmt||opt.yFmt||(v=>nf(v));const fv=W0<520?(v=>Math.abs(v)>=10000?'\u2066'+nf(v/1000,1)+'K\u2069':fv0(v)):fv0;
+  const W0=Math.max(300,(el.clientWidth||el.parentElement.clientWidth||600));const fv0=opt.tabFmt||opt.tFmt||opt.yFmt||(v=>nf(v));/* L32: a raw-series table (opt.tab) sets tabFmt when the chart axis is in % */const fv=W0<520?(v=>Math.abs(v)>=10000?'\u2066'+nf(v/1000,1)+'K\u2069':fv0(v)):fv0;
   const chg=(c,p,mode)=>{if(!c||!p||c.part||p.part||!p.v)return null;return mode==='pp'?c.v-p.v:(c.v/p.v-1)*100};
   const chTxt=(ch,mode)=>ch==null?'':(mode==='pp'?'⁦'+(ch>0?'+':'')+nf(ch,2)+' נ״א⁩':pct(ch));
   const cell=(o,y,mode)=>{const c=o[y];if(!c)return '<td class="num">—</td>';const ch=chg(c,o[String(+y-1)],mode);
@@ -1335,7 +1335,7 @@ function kpi(l,v,n,klass,date,cu){return `<div class="kpi ${klass||''}"><div cla
     kpi('ריבית בנק ישראל',nf(br[1],2)+'%',`<b class="cg">●</b> לפני שנה: ${nf(br12[1],2)}%`,'info',ymLabel(br[0])),
     kpi('החזר מההכנסה, משכנתא חדשה',nf(pti[1],1)+'%','<b class="cg">●</b> ממוצע בהלוואות חדשות','',ymLabel(pti[0]))
   ].join('');arm($('kpis'));
-  lineChart($('c-hpiyoy'),{series:[{name:'שינוי שנתי',color:'#38CBBD',data:yoy(hpi)}],yFmt:v=>nf(v,0)+'%',tFmt:v=>nf(v,1)+'%',legend:false,agg:'last',pct:'pp',tab:[{name:'מדד מחירי הדירות (1993=100)',color:'#38CBBD',data:hpi,agg:'last',pct:'chg'}]});
+  lineChart($('c-hpiyoy'),{series:[{name:'שינוי שנתי',color:'#38CBBD',data:yoy(hpi)}],yFmt:v=>nf(v,0)+'%',tFmt:v=>nf(v,1)+'%',legend:false,agg:'last',pct:'pp',tabFmt:v=>nf(v,1),tab:[{name:'מדד מחירי הדירות (1993=100)',color:'#38CBBD',data:hpi,agg:'last',pct:'chg'}]});
   const sn=ma(D.cons.sales_new['ישראל']),s2=ma(D.cons.sales_2nd['ישראל']);
   lineChart($('c-sales'),{ttTotal:true,series:[{name:'חדשות',color:'#0E69E6',data:sn},{name:'יד שנייה',color:'#E7B80D',data:s2}],zero:true,agg:'sum',tab:[{name:'חדשות',color:'#0E69E6',data:D.cons.sales_new['ישראל']},{name:'יד שנייה',color:'#E7B80D',data:D.cons.sales_2nd['ישראל']}]});
 })();

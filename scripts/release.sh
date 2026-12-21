@@ -13,6 +13,7 @@ python3 gen/sources_census.py "$SITE"
 python3 gen/conclusions_digest.py "$SITE"
 python3 scripts/gate_light.py "$SITE"
 python3 scripts/gate_consistency.py "$SITE"
+python3 scripts/gate_semantic.py "$SITE"   # L32: semantic layer — every figure has a visible unit and period, new figures are registered, no meaning errors (21.12.2026)
 python3 scripts/gate_stamps.py   # L16: one version everywhere, dates not stale
 node scripts/fetch/test_core.cjs
 python3 scripts/lessons_check.py "$SITE"

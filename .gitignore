@@ -1,2 +1,5 @@
 __pycache__/
 gen/fetch_result.partial.json
+gen/semantic/corpus.json
+gen/semantic/findings*.json
+gen/semantic/facts_multi.json

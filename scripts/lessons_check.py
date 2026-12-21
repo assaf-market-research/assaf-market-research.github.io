@@ -138,4 +138,13 @@ for f in glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, 
     js = ''.join(re.findall(r'<script[^>]*>(.*?)</script>', raw, re.S))
     bad31 += [os.path.basename(f) + ' (js): ' + m.group(0)[:60] for m in _INJS.finditer(js)]
 check('L31', not bad31, '; '.join(bad31[:3]) or 'אין בדף מלל פנימי על בניית האתר או תחזוקתו')
+# L32 (21.12.2026): meaning errors — an index shown as %, one name for two series, a claim computed to a partial year
+_rs = open(os.path.join(ROOT, 'realestate.html'), encoding='utf8').read()
+_rel = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'release.sh'), encoding='utf8').read()
+_mx = open(os.path.join(ROOT, 'connected.html'), encoding='utf8').read()
+bad32 = []
+if 'gate_semantic.py' not in _rel: bad32.append('release.sh בלי gate_semantic')
+if "tabFmt:v=>nf(v,1),tab:[{name:'מדד מחירי הדירות (1993=100)'" not in _rs: bad32.append('realestate: מדד המחירים חזר לפורמט אחוזים')
+if '"hitech_wage": [20117,' not in _mx: bad32.append('connected: שכר בהייטק לא מאותה סדרה כמו דשבורד ההייטק (CLS11_AW_HITECH_M_SA)')
+check('L32', not bad32, '; '.join(bad32) or 'השכבה הסמנטית בשער; מדד לא מוצג כאחוז; שכר הייטק מסדרה אחת')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
