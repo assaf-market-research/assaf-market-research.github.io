@@ -807,6 +807,8 @@ table.ir-t th[aria-sort=ascending]::after{content:" ▲"}table.ir-t th[aria-sort
 .ir-per{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:7;display:none;gap:4px;align-items:center;max-width:min(calc(100vw - 24px),760px);flex-wrap:wrap;justify-content:center;padding:4px 7px;background:#F7F6F2;border:1px solid #111110;border-radius:999px;box-shadow:0 8px 24px -10px rgba(17,17,16,.35);direction:rtl}
 .ir-per.on{display:flex}
 @media(min-width:701px){.ir-per{flex-wrap:nowrap;max-width:calc(100vw - 24px)}.ir-per .chips{flex-wrap:nowrap}.ir-per .chip{white-space:nowrap}.ir-per #ir-perlab{order:1;flex:0 1 auto;min-width:0}.ir-per #ir-anchor{order:2;flex:none}}
+/* a range with no matching earlier period: comparison columns hidden (prior period, change, monthly change) */
+#ir-tab.nob th:nth-child(4),#ir-tab.nob td:nth-child(4),#ir-tab.nob th:nth-child(5),#ir-tab.nob td:nth-child(5),#ir-tab.nob th:nth-child(7),#ir-tab.nob td:nth-child(7){display:none}
 .ir-per #ir-mode-s,.ir-per #ir-mode,.ir-per #ir-anchor{display:none!important}
 .ir-rng{display:inline-flex;gap:4px;align-items:center}.ir-rng[hidden]{display:none}@media(min-width:701px){.ir-per .ir-rng{order:2;flex:none}}@media(max-width:700px){.ir-per .ir-rng{flex:1 1 60%}.ir-per .ir-rng .lab{display:inline;font-size:12px}.ir-per .ir-rng select{flex:1 1 50%;min-width:0}}
 .ir-per .lab{font-size:12.5px;color:#4E4C47;padding-inline:2px}
@@ -1300,7 +1302,7 @@ th.sth{cursor:pointer;user-select:none}th.sth::after{content:" ⇅";opacity:.4}t
  <div class="ir-row"><span class="fiL">מתחרים</span><span class="chips" id="ir-comp-t" role="group" aria-label="מתחרים בגרף המגמה"></span><span class="ir-addw"><input type="search" id="ir-add-t" class="ir-q" placeholder="+ הוסף מתחרה: הקלד שם" aria-label="הוסף מתחרה לגרף המגמה" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ir-add-l-t"><span class="ir-addl" id="ir-add-l-t" role="listbox" hidden></span></span><button type="button" class="chip rst" id="ir-auto-t">הצע מתחרים מחדש</button><button type="button" class="chip rst" id="ir-clrc-t">הסר את כל המתחרים</button></div>
 </div>
 <p class="sub" id="ir-trnote"></p>
-<div class="ir-row"><span class="fiL">מדד</span><span class="chips" id="ir-trm" role="group" aria-label="מדד"></span><span class="fiL">טווח</span><span class="chips" id="ir-trr" role="group" aria-label="טווח"></span><span class="fiL">תצוגה</span><span class="chips" id="ir-trg" role="group" aria-label="תצוגה"></span></div>
+<div class="ir-row"><span class="fiL">מדד</span><span class="chips" id="ir-trm" role="group" aria-label="מדד"></span><span class="chips" id="ir-trr" role="group" aria-label="טווח" hidden></span><span class="fiL">תצוגה</span><span class="chips" id="ir-trg" role="group" aria-label="תצוגה"></span></div>
 <div class="box"><div class="ir-leg" id="ir-leg"></div><div class="ir-chart" id="ir-chart"></div></div>
 <table id="ir-trtab" class="ir-t"></table>
 </section>
@@ -2683,9 +2685,9 @@ function renderShare(){const el=$('ir-sh');if(!el)return;el.classList.add('ir-no
 /* ---------- trend ---------- */
 function renderTrend(){const ids=[S.me,...S.comp].filter(x=>x!=null);
  radio($('ir-trm'),[['u','כלים'],['s','נתח שוק (%)']],S.trm,id=>{S.trm=id;render()});
- radio($('ir-trr'),[[12,'12 חודשים'],[24,'24 חודשים'],[0,'מ-2019']],S.trr,id=>{S.trr=id;render()});
  radio($('ir-trg'),[['m','חודשי'],['q','רבעוני'],['h','חצי שנתי']],S.trg,id=>{S.trg=id;render()});
- const end=S.a,start=S.trr?Math.max(0,end-S.trr+1):0;
+ /* the trend follows the period bar's range (21.12.2026), not a fixed window */
+ const start=Math.min(S.r0,S.r1),end=Math.max(S.r0,S.r1);
  // buckets
  const bk=[];for(let i=start;i<=end;i++){const y=M[i].slice(0,4),m=+M[i].slice(5);const lab=S.trg==='m'?mls(i):S.trg==='q'?'Q'+Math.ceil(m/3)+' '+y:'H'+(m<=6?1:2)+' '+y;if(!bk.length||bk[bk.length-1].l!==lab)bk.push({l:lab,ms:[]});bk[bk.length-1].ms.push(i)}
  const mi2b=new Map();bk.forEach((b,j)=>b.ms.forEach(i=>mi2b.set(i,j)));
@@ -2825,7 +2827,7 @@ function renderTable(){radio($('ir-dim'),DIML,S.dim,id=>{S.dim=id;S.drill=[];S.m
   let why='';if(d==='imp'&&/^(ללא יבואן במאגר|לא זמין במאגר)/.test(r.n)){const kk={},bb={};rows.forEach(v=>{if(v[1]!==r.k||!keep(v)||!v._a)return;kk[v[0]]=(kk[v[0]]||0)+v._a;bb[v[3]]=(bb[v[3]]||0)+v._a});const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);why='<span class="ir-why">זו לא חברה אחת: במאגרי משרד התחבורה של סוגי הכלים האלה אין שדה יבואן. בתקופה: '+top(kk).map(x=>esc(DIMS.kind[x[0]])+' '+fmt(x[1])).join(' · ')+'. מותגים מובילים: '+top(bb).slice(0,3).map(x=>esc(DIMS.br[x[0]])+' '+fmt(x[1])).join(' · ')+'. לחיצה על השורה מציגה את כל המותגים.</span>'}
   h+='<tr class="'+(me?'me ':'')+(ci>=0&&!me?'cp ':'')+(canDr?'dr':'')+'" style="--c:'+PAL[(ci+1)%PAL.length]+'"'+(canDr?' data-k="'+(d==='ver'?'':r.k)+'"':'')+'><td>'+esc(r.n)+why+'</td><td class="hm'+(H[1][2].includes('ir-x')?' ir-x':'')+'">'+esc(r.p)+'</td><td class="num">'+fmt(r.a)+'</td><td class="num hm">'+fmt(r.b)+'</td><td class="num '+(r.g>0?'pc-up':r.g<0?'pc-dn':'')+'">'+(!per.nB?'—':r.g==null?(r.a?'חדש':'—'):pct(r.g))+'</td><td class="num">'+r.s.toFixed(1)+'%</td><td class="num hm '+((r.dm||0)>0.5?'pc-up':(r.dm||0)<-0.5?'pc-dn':'')+'">'+(per.nB?sgnU(r.dm):'—')+'</td><td class="num">'+(r.pr?'₪'+fmt(r.pr):'—')+'</td><td class="num hm '+(r.pc<0?'pc-up':r.pc>0?'pc-dn':'')+'">'+(r.pc==null||!isFinite(r.pc)?'—':pct(r.pc))+'</td></tr>'});
  h+='</tbody><tfoot><tr class="amr-tot"><td>סה"כ ('+fmt(L.length)+' שורות)</td><td class="hm'+(H[1][2].includes('ir-x')?' ir-x':'')+'"></td><td class="num">'+fmt(L.reduce((s,r)=>s+r.a,0))+'</td><td class="num hm">'+fmt(L.reduce((s,r)=>s+r.b,0))+'</td><td class="num">'+(TB?pct((TA/TB-1)*100):'—')+'</td><td class="num">'+(TA?(L.reduce((s,r)=>s+r.a,0)/TA*100).toFixed(1):'0')+'%</td><td class="hm"></td><td class="num">'+(()=>{const u=L.reduce((s,r)=>s+r.ua,0);return u?'₪'+fmt(L.reduce((s,r)=>s+r.pa,0)/u):'—'})()+'<span class="sm">ממוצע משוקלל</span></td><td class="hm"></td></tr></tfoot>';
- const t=$('ir-tab');t.innerHTML=h;
+ const t=$('ir-tab');t.innerHTML=h;t.classList.toggle('nob',!per.nB);
  t.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:(k==='n'||k==='p')?1:-1};renderTable()});
  t.querySelectorAll('tr.dr').forEach(tr=>tr.onclick=()=>{const k=+tr.dataset.k;if(d==='imp'){S.focus=new Set([k]);S.dim='br';S.qt='';$('ir-q-t').value=''}else if(d==='br'){S.br=new Set([k]);S.dim='md'}else if(d==='md'){S.md=new Set([k]);S.dim='ver'}S.more=false;S.autoC=true;render()});
  const mb=$('ir-more');mb.style.display=L.length>30?'':'none';mb.textContent=S.more?'הצג רק 30 הראשונים':'הצג את כל '+fmt(L.length)+' השורות';mb.onclick=()=>{S.more=!S.more;renderTable()};
