@@ -1,5 +1,9 @@
 # CHANGELOG · Assaf Market Research
 
+## 2026.12.21i
+- הסרגל העליון בכל הדשבורדים: הוסרו שער הדולר היציג והתאריך ("דולר יציג 3.2690 · 08.12.2026"). לקח L34 עוצר עלייה אם יחזרו.
+- sw.js cache bumped to amr-2026.12.21i.
+
 ## 2026.12.21h
 - Claude desktop app install: the page sets the new logo as the installed app's icon (icon-256.png via the desktop capability), so the app no longer gets a letter tile. Entry pages (site, car, police) show the logo instead of the text wordmark.
 - sw.js cache bumped to amr-2026.12.21h.
@@ -12,9 +16,6 @@
 - New Assaf Market Research logo: app icons (192, 512, maskable, apple-touch), favicon-32 and favicon.ico replaced; manifest icon URLs versioned so installed apps pick up the new icon; manifest theme/background set to the light paper colour.
 - Header brand text replaced by the horizontal logo (logo-horizontal.png) on 36 pages plus the car and police dashboards; favicon links unified on 41 pages.
 - sw.js cache bumped to amr-2026.12.21f; favicon.ico and logo-horizontal.png added to the core cache.
-
-## 2026.12.21f
-- הסרגל העליון בכל הדשבורדים: הוסרו שער הדולר היציג והתאריך ("דולר יציג 3.2690 · 08.12.2026"). לקח L34 עוצר עלייה אם יחזרו.
 
 ## 2026.12.21e
 - טבלת שנים אחת לכל סדרה (L33): המנוע, yearTable ושש טבלאות ידניות (התמונה המחוברת, שוק ההון, הכנסות המדינה, תיירות, תשלומים) בונים טבלה אחת במקום בלוקים. שורת הסיכום מכסה את כל השנים המלאות; שנה חלקית מסומנת ולא נכנסת לסכום; יתרות מקבלות שינוי מההתחלה לסוף. תוקנו 22 שורות סיכום שכיסו רק את הבלוק האחרון ("סך 2021–2025" מתחת לטבלה של 2015–2025) ו-28 טבלאות מפוצלות.
