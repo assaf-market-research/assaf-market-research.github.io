@@ -807,7 +807,8 @@ table.ir-t th[aria-sort=ascending]::after{content:" ▲"}table.ir-t th[aria-sort
 .ir-per{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:7;display:none;gap:4px;align-items:center;max-width:min(calc(100vw - 24px),760px);flex-wrap:wrap;justify-content:center;padding:4px 7px;background:#F7F6F2;border:1px solid #111110;border-radius:999px;box-shadow:0 8px 24px -10px rgba(17,17,16,.35);direction:rtl}
 .ir-per.on{display:flex}
 @media(min-width:701px){.ir-per{flex-wrap:nowrap;max-width:calc(100vw - 24px)}.ir-per .chips{flex-wrap:nowrap}.ir-per .chip{white-space:nowrap}.ir-per #ir-perlab{order:1;flex:0 1 auto;min-width:0}.ir-per #ir-anchor{order:2;flex:none}}
-.ir-per #ir-mode-s{display:none}
+.ir-per #ir-mode-s,.ir-per #ir-mode,.ir-per #ir-anchor{display:none!important}
+.ir-rng{display:inline-flex;gap:4px;align-items:center}.ir-rng[hidden]{display:none}@media(min-width:701px){.ir-per .ir-rng{order:2;flex:none}}@media(max-width:700px){.ir-per .ir-rng{flex:1 1 60%}.ir-per .ir-rng .lab{display:inline;font-size:12px}.ir-per .ir-rng select{flex:1 1 50%;min-width:0}}
 .ir-per .lab{font-size:12.5px;color:#4E4C47;padding-inline:2px}
 .ir-per .chips{margin:0;gap:3px}.ir-per .chip{min-height:28px;padding:1px 9px;font-size:13.2px;line-height:1.3}
 #panel-ir .ir-per .ir-sel.ir-sm{min-height:28px;padding:1px 7px;font-size:13.2px;border-radius:999px}
@@ -1325,7 +1326,7 @@ th.sth{cursor:pointer;user-select:none}th.sth::after{content:" ⇅";opacity:.4}t
 <section id="ir7"><h3><span class="no">7</span>שיטה ומקורות</h3>
 <div class="ir-src" id="ir-src"></div>
 </section>
-<div class="ir-per" id="ir-per" role="group" aria-label="תקופה"><span class="lab">תקופה</span><span class="chips" id="ir-mode"></span><select id="ir-mode-s" class="ir-sel ir-sm" aria-label="סוג השוואה"></select><select id="ir-anchor" class="ir-sel ir-sm" aria-label="חודש עוגן"></select><span class="lab" id="ir-perlab"></span></div>
+<div class="ir-per" id="ir-per" role="group" aria-label="תקופה"><span class="lab">תקופה</span><span class="chips" id="ir-mode" hidden></span><select id="ir-mode-s" class="ir-sel ir-sm" aria-label="סוג השוואה" hidden></select><select id="ir-anchor" class="ir-sel ir-sm" aria-label="חודש עוגן" hidden></select><span class="ir-rng" id="ir-rng"><span class="lab">מ</span><select id="ir-r0" class="ir-sel ir-sm" aria-label="מחודש"></select><span class="lab">עד</span><select id="ir-r1" class="ir-sel ir-sm" aria-label="עד חודש"></select></span><span class="lab" id="ir-perlab"></span></div>
 </div><!--ir-end-->
 <!--xc-start--><!--ora-done--><div class="panel" id="panel-xc" role="tabpanel" aria-labelledby="tab-xc" hidden>
 <div class="lead"><h2>שוק הרכב עובר לסין ולחשמל מהר מכל שוק בעולם, והרווח זז מהיבואן לליסינג, למימון ולביטוח</h2><p>מסקנות מהדשבורד, זוויות נסתרות, תחזית בשלושה תרחישים ל-2027–2029, מרשם סיכונים וסיכויים ותוכנית עבודה ל-3 שנים. התחזית והתוכנית הן אומדן ופרשנות (🟠).</p><div class="eyebrow" style="margin-top:8px">מסקנות ותחזית · 05.12.2026</div><div class="conf"><span>🟢 נתון רשמי מדווח</span><span>🟡 משני, מעוגל או מומר</span><span>🟠 אומדן או מודל</span><span>🔴 ניחוש</span></div></div>
@@ -2431,7 +2432,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const HEM=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 let D=null,DIMS,M,V,loaded=false,loading=false;
 /* each tab (importers, models) keeps its own state: filters, me, competitors, table; only the period is shared */
-const S0=u=>Object.assign({unit:'imp',me:null,comp:[],autoC:true,kind:new Set(),ch:new Set(),imp:new Set(),tx:'all',sg:new Set(),fu:new Set(),bd:new Set(),co:new Set(),br:new Set(),md:new Set(),sf:new Set(),zh:new Set(),tr:new Set(),pr:null,hp:null,mode:'ytd',a:0,trm:'u',trr:24,trg:'m',dim:'imp',drill:[],sort:{k:'a',d:-1},more:false,pf:'all',pmore:false,iso:null,qbr:'',qmd:'',qimp:'',qt:'',qp:''},{unit:u,dim:u});
+const S0=u=>Object.assign({unit:'imp',me:null,comp:[],autoC:true,kind:new Set(),ch:new Set(),imp:new Set(),tx:'all',sg:new Set(),fu:new Set(),bd:new Set(),co:new Set(),br:new Set(),md:new Set(),sf:new Set(),zh:new Set(),tr:new Set(),pr:null,hp:null,mode:'rng',a:0,r0:null,r1:null,trm:'u',trr:24,trg:'m',dim:'imp',drill:[],sort:{k:'a',d:-1},more:false,pf:'all',pmore:false,iso:null,qbr:'',qmd:'',qimp:'',qt:'',qp:''},{unit:u,dim:u});
 let S=S0('imp');const ST={imp:S};
 const UL=()=>S.unit==='imp'?'יבואן':S.unit==='md'?'דגם':'מותג',ULP=()=>S.unit==='imp'?'יבואנים':S.unit==='md'?'דגמים':'מותגים';
 
@@ -2444,7 +2445,7 @@ const SFL={8:'8 מתוך 8 · הגבוהה ביותר',7:'7',6:'6',5:'5',4:'4',3
 const ZHL={0:'קבוצות 1–3 · נקי מאוד',1:'קבוצות 4–6 · נקי',2:'קבוצות 7–9 · בינוני',3:'קבוצות 10–12 · מזהם',4:'קבוצות 13–15 · מזהם מאוד',[-1]:'לא ידוע במאגר'};
 const TRL={0:'בסיסי',1:'פלוס',2:'פרימיום',[-1]:'לא ידוע במאגר'};
 const HPB=[['עד 150 כ״ס',0,150],['150 עד 250 כ״ס',150,250],['250 עד 400 כ״ס',250,400],['מעל 400 כ״ס',400,1e9]];
-const MODES=[['mom','חודש מול חודש קודם'],['yom','חודש מול אותו חודש אשתקד'],['ytd','מתחילת השנה מול אשתקד'],['yr','שנה מול שנה'],['r12','12 חודשים נעים']];
+const MODES=[['mom','חודש מול חודש קודם'],['yom','חודש מול אותו חודש אשתקד'],['ytd','מתחילת השנה מול אשתקד'],['yr','שנה מול שנה'],['r12','12 חודשים נעים'],['rng','טווח חופשי']];
 const ml=i=>{const [y,m]=M[i].split('-');return HEM[+m-1]+' '+y};
 const mls=i=>{const [y,m]=M[i].split('-');return m+'/'+y.slice(2)};
 
@@ -2458,6 +2459,9 @@ function periods(){const a=S.a,y=+M[a].slice(0,4),mo=+M[a].slice(5);let A,B,la,l
  else if(S.mode==='yom'){A=[a];B=rng(a-12,a-12);la=ml(a);lb=a>=12?ml(a-12):'—'}
  else if(S.mode==='ytd'){A=rng(a-mo+1,a);B=rng(a-mo-11,a-12);la=(mo>1?'ינואר–'+HEM[mo-1]:HEM[0])+' '+y;lb=(mo>1?'ינואר–'+HEM[mo-1]:HEM[0])+' '+(y-1)}
  else if(S.mode==='yr'){const s=a-mo+1,e=Math.min(s+11,M.length-1),n=e-s;A=rng(s,e);B=rng(s-12,s-12+n);const full=n===11;la=y+(full?'':' (ינואר–'+HEM[n]+')');lb=(y-1)+(full?'':' (ינואר–'+HEM[n]+')')}
+ else if(S.mode==='rng'){const s=Math.min(S.r0,S.r1),e=Math.max(S.r0,S.r1),one=s===e;A=rng(s,e);B=rng(s-12,e-12);
+  /* free range (21.12.2026): any month to any month; compared with the same months a year earlier, when the data has them */
+  la=one?ml(s):ml(s)+' עד '+ml(e);lb=s<12?'—':one?ml(s-12):ml(s-12)+' עד '+ml(e-12);if(B.length<A.length)B=[]}
  else {A=rng(a-11,a);B=rng(a-23,a-12);la='12 חודשים עד '+ml(a);lb='12 חודשים עד '+(a>=12?ml(a-12):'—')}
  const yA=+M[A[A.length-1]].slice(0,4),yB=B.length?+M[B[B.length-1]].slice(0,4):yA-1;
  return {A:new Set(A),B:new Set(B),la,lb,yA,yB,nB:B.length}}
@@ -2539,7 +2543,7 @@ function totals(){const t={};rows.forEach(v=>{const k=keyOf(v);(t[k]=t[k]||{a:0,
  const pa=priceExact(v,per.yA)||price(v,per.yA),pb=priceExact(v,per.yB);if(pa&&v._a){r.pa+=pa*v._a;r.ua+=v._a}if(pa&&pb&&v._a){r.pb+=pb*v._a;r.p2+=pa*v._a;r.ub+=v._a}});return t}
 
 function renderWho(){
- document.querySelectorAll('#ir-utabs button').forEach(b=>{const on=b.dataset.u===S.unit;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;b.onclick=()=>{const u=b.dataset.u;if(u===S.unit)return;const p={mode:S.mode,a:S.a};S=ST[u]||(ST[u]=S0(u));Object.assign(S,p);render()}});
+ document.querySelectorAll('#ir-utabs button').forEach(b=>{const on=b.dataset.u===S.unit;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;b.onclick=()=>{const u=b.dataset.u;if(u===S.unit)return;const p={mode:S.mode,a:S.a,r0:S.r0,r1:S.r1};S=ST[u]||(ST[u]=Object.assign(S0(u),{r0:S.r0,r1:S.r1}));Object.assign(S,p);render()}});
  {const tx=$('ir-v-tx');const dd=tx&&tx.closest('details');if(dd)dd.hidden=S.unit!=='imp';if(S.unit!=='imp')S.tx='all';}
  {const vm=$('ir-v-md');const dm=vm&&vm.closest('details');if(dm)dm.hidden=S.unit==='imp';if(S.unit==='imp'&&S.md.size)S.md.clear();}
  {const imp=S.unit==='imp';['tr','sf','zh','hp'].forEach(f=>{const e=$('ir-v-'+f),d=e&&e.closest('details');if(d){d.hidden=imp;d.style.display=imp?'none':''}});if(imp){S.tr.clear();S.sf.clear();S.zh.clear();S.hp=null}}
@@ -2610,7 +2614,7 @@ function renderKpis(){const t=totals();let TA=0,TB=0;Object.values(t).forEach(r=
  $('ir-kpis').innerHTML=ids.map((k,i)=>{const r=t[k]||{a:0,b:0,pa:0,ua:0,pb:0,p2:0,ub:0};const sa=TA?r.a/TA*100:0,sb=TB?r.b/TB*100:0;const g=r.b?(r.a/r.b-1)*100:null;const pa=r.ua?r.pa/r.ua:0;
   const pchg=r.ub&&per.yA!==per.yB?(r.p2/r.pb-1)*100:null;
   return '<div class="ir-k" style="--c:'+PAL[i%PAL.length]+'"><h5><span>'+esc(nameOf(k))+'</span><em>'+(i?'מתחרה':'אתה')+'</em></h5><div class="big n" data-n="'+r.a+'">'+fmt(r.a)+'</div><div class="u">כלים · '+esc(per.la)+'</div><dl>'+
-  '<dt>'+esc(per.lb)+'</dt><dd>'+fmt(r.b)+'</dd><dt>שינוי</dt><dd class="'+(g>0?'pc-up':g<0?'pc-dn':'')+'">'+(g==null?'חדש':pct(g))+'</dd>'+
+  (per.nB?'<dt>'+esc(per.lb)+'</dt><dd>'+fmt(r.b)+'</dd><dt>שינוי</dt><dd class="'+(g>0?'pc-up':g<0?'pc-dn':'')+'">'+(g==null?'חדש':pct(g))+'</dd>':'<dt>השוואה</dt><dd class="sm2">אין נתונים לתקופה מקבילה</dd>')+
   '<dt>נתח שוק</dt><dd>'+sa.toFixed(1)+'%'+(per.nB?'<span class="sm2">'+fromTo(sb,sa)+'</span>':'')+'</dd><dt>שינוי בחודש ממוצע</dt><dd class="'+((mchg(r.a,r.b)||0)>0.5?'pc-up':(mchg(r.a,r.b)||0)<-0.5?'pc-dn':'')+'">'+(per.nB?sgnU(mchg(r.a,r.b))+' כלים':'—')+'</dd>'+
   '<dt>מחיר מחירון ממוצע</dt><dd>'+(pa?'₪'+fmt(pa):'אין במאגר')+'</dd><dt>שינוי מחיר</dt><dd class="'+(pchg<0?'pc-up':pchg>0?'pc-dn':'')+'">'+(pchg==null||!isFinite(pchg)?'—':pct(pchg))+'</dd></dl></div>'}).join('');
  const sumC=ids.reduce((s,k)=>s+((t[k]||{}).a||0),0),oth=Object.keys(t).filter(k=>!ids.includes(+k)&&t[k].a>0).length;$('ir-kpinote').textContent='סה"כ בחיתוך: '+fmt(TA)+' כלים ב'+per.la+' מול '+fmt(TB)+' ב'+per.lb+(TB?' ('+pct((TA/TB-1)*100)+')':'')+'. הכרטיסים מסתכמים ל-'+fmt(sumC)+' ('+(TA?(sumC/TA*100).toFixed(1):'0')+'%), השאר אצל '+fmt(oth)+' '+ULP()+' אחרים. הנתח מחושב מתוך כל השוק בחיתוך, בלי פילטר היבואנים.'+(S.unit!=='imp'?' '+UL()+' כולל גם את היבוא המקביל והאישי שלו, ולכן הוא יכול להיות גדול מהיבואן הרשמי שלו.':'')+' מחיר מחירון ממוצע משוקלל לפי מספר הכלים שנרשמו. שינוי המחיר משווה את אותן גרסאות בין שנות הדגם של שתי התקופות.';}
@@ -2819,7 +2823,7 @@ function renderTable(){radio($('ir-dim'),DIML,S.dim,id=>{S.dim=id;S.drill=[];S.m
  show.forEach(r=>{const me=r.own.has(S.me)&&(d==='imp'||d==='br'||d==='md'||d==='ver')&&r.own.size===1;const ci=S.comp.findIndex(c=>r.own.has(c)&&r.own.size===1);
   const canDr=d==='imp'||d==='br'||d==='md';
   let why='';if(d==='imp'&&/^(ללא יבואן במאגר|לא זמין במאגר)/.test(r.n)){const kk={},bb={};rows.forEach(v=>{if(v[1]!==r.k||!keep(v)||!v._a)return;kk[v[0]]=(kk[v[0]]||0)+v._a;bb[v[3]]=(bb[v[3]]||0)+v._a});const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);why='<span class="ir-why">זו לא חברה אחת: במאגרי משרד התחבורה של סוגי הכלים האלה אין שדה יבואן. בתקופה: '+top(kk).map(x=>esc(DIMS.kind[x[0]])+' '+fmt(x[1])).join(' · ')+'. מותגים מובילים: '+top(bb).slice(0,3).map(x=>esc(DIMS.br[x[0]])+' '+fmt(x[1])).join(' · ')+'. לחיצה על השורה מציגה את כל המותגים.</span>'}
-  h+='<tr class="'+(me?'me ':'')+(ci>=0&&!me?'cp ':'')+(canDr?'dr':'')+'" style="--c:'+PAL[(ci+1)%PAL.length]+'"'+(canDr?' data-k="'+(d==='ver'?'':r.k)+'"':'')+'><td>'+esc(r.n)+why+'</td><td class="hm'+(H[1][2].includes('ir-x')?' ir-x':'')+'">'+esc(r.p)+'</td><td class="num">'+fmt(r.a)+'</td><td class="num hm">'+fmt(r.b)+'</td><td class="num '+(r.g>0?'pc-up':r.g<0?'pc-dn':'')+'">'+(r.g==null?(r.a?'חדש':'—'):pct(r.g))+'</td><td class="num">'+r.s.toFixed(1)+'%</td><td class="num hm '+((r.dm||0)>0.5?'pc-up':(r.dm||0)<-0.5?'pc-dn':'')+'">'+(per.nB?sgnU(r.dm):'—')+'</td><td class="num">'+(r.pr?'₪'+fmt(r.pr):'—')+'</td><td class="num hm '+(r.pc<0?'pc-up':r.pc>0?'pc-dn':'')+'">'+(r.pc==null||!isFinite(r.pc)?'—':pct(r.pc))+'</td></tr>'});
+  h+='<tr class="'+(me?'me ':'')+(ci>=0&&!me?'cp ':'')+(canDr?'dr':'')+'" style="--c:'+PAL[(ci+1)%PAL.length]+'"'+(canDr?' data-k="'+(d==='ver'?'':r.k)+'"':'')+'><td>'+esc(r.n)+why+'</td><td class="hm'+(H[1][2].includes('ir-x')?' ir-x':'')+'">'+esc(r.p)+'</td><td class="num">'+fmt(r.a)+'</td><td class="num hm">'+fmt(r.b)+'</td><td class="num '+(r.g>0?'pc-up':r.g<0?'pc-dn':'')+'">'+(!per.nB?'—':r.g==null?(r.a?'חדש':'—'):pct(r.g))+'</td><td class="num">'+r.s.toFixed(1)+'%</td><td class="num hm '+((r.dm||0)>0.5?'pc-up':(r.dm||0)<-0.5?'pc-dn':'')+'">'+(per.nB?sgnU(r.dm):'—')+'</td><td class="num">'+(r.pr?'₪'+fmt(r.pr):'—')+'</td><td class="num hm '+(r.pc<0?'pc-up':r.pc>0?'pc-dn':'')+'">'+(r.pc==null||!isFinite(r.pc)?'—':pct(r.pc))+'</td></tr>'});
  h+='</tbody><tfoot><tr class="amr-tot"><td>סה"כ ('+fmt(L.length)+' שורות)</td><td class="hm'+(H[1][2].includes('ir-x')?' ir-x':'')+'"></td><td class="num">'+fmt(L.reduce((s,r)=>s+r.a,0))+'</td><td class="num hm">'+fmt(L.reduce((s,r)=>s+r.b,0))+'</td><td class="num">'+(TB?pct((TA/TB-1)*100):'—')+'</td><td class="num">'+(TA?(L.reduce((s,r)=>s+r.a,0)/TA*100).toFixed(1):'0')+'%</td><td class="hm"></td><td class="num">'+(()=>{const u=L.reduce((s,r)=>s+r.ua,0);return u?'₪'+fmt(L.reduce((s,r)=>s+r.pa,0)/u):'—'})()+'<span class="sm">ממוצע משוקלל</span></td><td class="hm"></td></tr></tfoot>';
  const t=$('ir-tab');t.innerHTML=h;
  t.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:(k==='n'||k==='p')?1:-1};renderTable()});
@@ -2857,10 +2861,15 @@ function renderPrices(){radio($('ir-pf'),[['all','כל הגרסאות'],['mine',
  $('ir-pnote').textContent=sameYear?'שתי התקופות באותה שנת דגם ('+per.yA+'), ולכן אין שינוי מחירון ביניהן. המאגר הממשלתי מחזיק מחיר אחד לכל גרסה ושנת דגם.':'מחיר המחירון שהיבואן דיווח למשרד התחבורה לכל גרסה, בשנת הדגם '+per.yA+' מול '+per.yB+'. "ירד מחיר" = אותה גרסה במחיר נמוך יותר בשנת הדגם החדשה. מחיר מחירון, לא מחיר עסקה.'}
 
 /* ---------- period bar ---------- */
-function renderPer(){radio($('ir-mode'),MODES,S.mode,id=>{S.mode=id;S.autoC=true;render()});
- const ms=$('ir-mode-s');if(!ms.options.length){ms.innerHTML=MODES.map(m=>'<option value="'+m[0]+'">'+m[1]+'</option>').join('');ms.onchange=()=>{S.mode=ms.value;S.autoC=true;render()}}ms.value=S.mode;
+function renderPer(){const toRng=()=>{if(S.r0==null){const A=[...per.A];S.r0=Math.min(...A);S.r1=Math.max(...A)}};
+ radio($('ir-mode'),MODES,S.mode,id=>{if(id==='rng')toRng();S.mode=id;S.autoC=true;render()});
+ const ms=$('ir-mode-s');if(!ms.options.length){ms.innerHTML=MODES.map(m=>'<option value="'+m[0]+'">'+m[1]+'</option>').join('');ms.onchange=()=>{if(ms.value==='rng')toRng();S.mode=ms.value;S.autoC=true;render()}}ms.value=S.mode;
  const a=$('ir-anchor');if(!a.options.length){a.innerHTML=M.map((m,i)=>'<option value="'+i+'">'+ml(i)+'</option>').reverse().join('');a.onchange=()=>{S.a=+a.value;S.autoC=true;render()}}a.value=String(S.a);
- $('ir-perlab').textContent=per.la+' מול '+per.lb}
+ const isR=S.mode==='rng';a.hidden=isR;a.style.display=isR?'none':'';$('ir-rng').hidden=!isR;
+ ['ir-r0','ir-r1'].forEach((id,j)=>{const e=$(id);if(!e.options.length){e.innerHTML=M.map((m,i)=>'<option value="'+i+'">'+ml(i)+'</option>').reverse().join('');
+  e.onchange=()=>{const v=+e.value;if(j===0){S.r0=v;if(S.r1<v)S.r1=v}else{S.r1=v;if(S.r0>v)S.r0=v}S.a=S.r1;S.autoC=true;render()}}if(isR)e.value=String(j?S.r1:S.r0)});
+ if(isR)S.a=Math.max(S.r0,S.r1);
+ $('ir-perlab').textContent=per.la+(per.nB?' מול '+per.lb:'')}
 function perVis(){$('ir-per').classList.toggle('on',!P.hidden)}
 
 function renderSrc(){const s=D.src;
@@ -2879,7 +2888,7 @@ function renderSrc(){const s=D.src;
  '<li><b>מחירים:</b> מחיר אחד לכל גרסה ושנת דגם. שינוי מחיר מוצג בין שנות דגם. מדצמבר 2026 נשמר צילום חודשי של המחירון, ושינויים בתוך השנה יתווספו כשיצטברו שני צילומים.</li>'+
  '<li><b>גרסאות:</b> שם הדגם מאוחד בלי תלות ברווחים (JAECOO7 ו-JAECOO 7 הם אותו דגם). כל גרסה מוצגת עם ההנעה ורמת הגימור מקטלוג הדגמים, למשל LUXURY או PREMIUM. "בטיחות x/8" היא רמת האיבזור הבטיחותי של משרד התחבורה. "איבזור x/6" סופר שישה פריטים שמופיעים בקטלוג: חלון גג, חישוקי סגסוגת, מצלמת רוורס, בקרת שיוט אדפטיבית, 4 חלונות חשמל ו-7 כריות אוויר ומעלה. מאגר משרד התחבורה לא כולל פירוט של איבזור פנים (ריפוד, מסכים, מערכת שמע). 🟢</li>'+'<li>אופניים וקורקינטים חשמליים לא נרשמים במשרד התחבורה ולכן אינם כאן.</li></ul>'}
 
-function init(){S.a=M.length-1;
+function init(){S.a=M.length-1;S.r1=S.a;S.r0=S.a-(+M[S.a].slice(5))+1;
  $('ir-q-imp').oninput=e=>{S.qimp=e.target.value;renderFilters()};$('ir-q-br').oninput=e=>{S.qbr=e.target.value;renderFilters()};$('ir-q-md').oninput=e=>{S.qmd=e.target.value;renderFilters()};
  $('ir-q-t').oninput=e=>{S.qt=e.target.value;S.more=false;renderTable()};$('ir-q-p').oninput=e=>{S.qp=e.target.value;S.pp=0;renderPrices()};
  renderSrc();render();perVis()}
