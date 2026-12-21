@@ -66,6 +66,17 @@ def build_dashboard():
     print(f'car/dashboard.html built from cars.html · {len(s):,} bytes')
 
 
+
+def require_logo(path):
+    """Every built page carries the brand logo (rule of 21.12.2026): the entry shows logo-horizontal-lg.png,
+    the dashboards logo-horizontal.png, and the file sits next to the page."""
+    s = open(path, encoding='utf8').read()
+    imgs = re.findall(r'<img class="amr-logo" src="(logo-horizontal(?:-lg)?\.png)', s)
+    assert imgs, f'brand logo missing in {path}'
+    for f in set(imgs):
+        assert os.path.exists(os.path.join(os.path.dirname(path), f)), f'logo file {f} missing next to {path}'
+
+
 def car_facts():
     """Scope counts read from the rendered car dashboard (what was collected, not what it shows),
     so the entry page always matches it and reveals no finding."""
@@ -133,6 +144,9 @@ def build_entry():
     assert '%' not in re.sub(r'<style.*?</style>|<script.*?</script>', '', t, flags=re.S).replace('100%', ''), 'a share (%) leaked into the entry page'
     assert not re.search(r'href="(?!https://|#|dashboard\.html)[^"]+"', t), 'entry links outside the car folder'
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf8').write(t)
+    import shutil
+    for lf in ('logo-horizontal-lg.png', 'logo-horizontal.png'):
+        shutil.copyfile(os.path.join(ROOT, lf), os.path.join(OUT, lf))
     print(f'car/index.html built · records {recs:,} · deliveries {f["deliv"]:,} since {f["y0"]} · used {used:,} · importers {f["imp"]}+{f["small"]} · '
           f'brands {f["brands"]} · vehicle types {f["types"]} {f["typesList"]} · propulsion {f["prop"]} {f["propList"]} · sections {f["sections"]} · '
           f'years {f["years"]} · sources {f["srcs"]} · public cos {f["pub"]} · market ₪{mkt}B')
@@ -163,4 +177,6 @@ def check_entry():
 os.makedirs(OUT, exist_ok=True)
 build_dashboard()
 build_entry()
+for p in ('dashboard.html', 'index.html'): require_logo(os.path.join(OUT, p))
+print('logo present on every page of car/')
 check_entry()
