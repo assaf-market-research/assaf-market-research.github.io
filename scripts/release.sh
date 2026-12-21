@@ -8,7 +8,8 @@ python3 scripts/build_uni.py
 python3 scripts/stamp_release.py ${STAMP_PAGES:+--pages "$STAMP_PAGES"}   # L16: version, "עודכן", "עדכון הבא", README, and as-of lines of the pages whose data changed (STAMP_PAGES=page.html:dd.mm.yyyy,...)
 python3 scripts/fetch/car_segments.py --page cars.html   # importer-room group columns cover every segment label
 python3 scripts/build_car_standalone.py   # car/index.html is derived from cars.html, never edited by hand
-missing=$(grep -L "data-goatcounter" *.html car/*.html); if [ -n "$missing" ]; then echo "visit counter missing in: $missing"; exit 1; fi
+python3 scripts/build_nadlan_standalone.py   # nadlan/ (נדל״ן ובנייה only) is derived from realestate, construction and plans-map, never edited by hand
+missing=$(grep -L "data-goatcounter" *.html car/*.html nadlan/*.html); if [ -n "$missing" ]; then echo "visit counter missing in: $missing"; exit 1; fi
 python3 gen/sources_census.py "$SITE"
 python3 gen/conclusions_digest.py "$SITE"
 python3 scripts/gate_light.py "$SITE"
