@@ -12,6 +12,8 @@ No manifest and no service worker, so the folder also works as a claude.ai artif
 Usage: python3 scripts/build_car_standalone.py [repo_root]
 """
 import os, re, sys, asyncio
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from edition_assets import copy_assets, set_head_icons, check_folder
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..'))
 SITE = 'https://assaf-market-research.github.io/'
@@ -60,6 +62,7 @@ def build_dashboard():
     assert not left, f'links to other pages remain: {left}'
     assert "'index.html']" not in s, 'script-built link to the index remains'
     open(os.path.join(OUT, 'dashboard.html'), 'w', encoding='utf8').write(s)
+    copy_assets(ROOT, OUT)
     # the importers tab loads its data file next to the page
     import shutil
     shutil.copyfile(os.path.join(ROOT, 'cars-ir.json'), os.path.join(OUT, 'cars-ir.json'))
@@ -143,6 +146,7 @@ def build_entry():
     assert '{{' not in t, 'template placeholder left'
     assert '%' not in re.sub(r'<style.*?</style>|<script.*?</script>', '', t, flags=re.S).replace('100%', ''), 'a share (%) leaked into the entry page'
     assert not re.search(r'href="(?!https://|#|dashboard\.html)[^"]+"', t), 'entry links outside the car folder'
+    t = set_head_icons(t, ROOT)
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf8').write(t)
     import shutil
     for lf in ('logo-horizontal-lg.png', 'logo-horizontal.png'):
@@ -179,4 +183,5 @@ build_dashboard()
 build_entry()
 for p in ('dashboard.html', 'index.html'): require_logo(os.path.join(OUT, p))
 print('logo present on every page of car/')
+check_folder(OUT, ['index.html', 'dashboard.html'], ROOT)
 check_entry()

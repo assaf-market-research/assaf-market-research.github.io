@@ -13,6 +13,8 @@ stay the only copy. No manifest and no service worker, so the folder also works 
 Usage: python3 scripts/build_nadlan_standalone.py [repo_root]
 """
 import os, re, sys, asyncio, shutil
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from edition_assets import copy_assets, set_head_icons, check_folder
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..'))
 SITE = 'https://assaf-market-research.github.io/'
@@ -59,9 +61,6 @@ def build_page(name):
     s = re.sub(r'nav\.sector\.sbd a\[href="([^"]+)"\] i\{[^}]*\}', lambda m: m.group(0) if m.group(1) in PAGES else '', s)
     s = s.replace(",[/^\\d+ הדשבורדים|^דשבורד /,'index.html']", '')
     s = re.sub(r'<span class="hb-home">.*?<span>דף הבית</span></span>(<span class="hb-sep"[^>]*>[^<]*</span>)?', '', s, count=1, flags=re.S)
-    # icons and logo are copied next to the pages, so the folder works on the site and as an artifact
-    for asset in set(re.findall(r'(?:href|src)="((?:favicon|apple-touch-icon|icon|logo)[a-z0-9-]*\.(?:png|ico))', s)):
-        shutil.copyfile(os.path.join(ROOT, asset), os.path.join(OUT, asset))
     s = s.replace('</head>', '<style id="nadlan-sa">.hb-home{pointer-events:none}</style></head>', 1)
     # links built at run time (business-ties map and the like): keep the text, drop links outside the category
     keep = '|'.join(re.escape(p) for p in PAGES)
@@ -166,6 +165,7 @@ def build_entry():
     assert '{{' not in t, 'template placeholder left'
     assert '%' not in re.sub(r'<style.*?</style>|<script.*?</script>', '', t, flags=re.S).replace('100%', ''), 'a share (%) leaked into the entry page'
     assert not re.search(r'href="(?!https://|#)[^"]+"', t), 'entry links outside the folder'
+    t = set_head_icons(t, ROOT)
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf8').write(t)
     shutil.copyfile(os.path.join(ROOT, 'logo-horizontal-lg.png'), os.path.join(OUT, 'logo-horizontal-lg.png'))
     print(f'nadlan/index.html built · as of {r["d"]} · years {r["y0"]}–{y1} · tx {tx:,} · starts {starts:,} · unsold {unsold:,} · '
@@ -193,8 +193,10 @@ def check_entry():
 
 
 os.makedirs(OUT, exist_ok=True)
+copy_assets(ROOT, OUT)
 for p in PAGES: build_page(p)
 build_entry()
 for p in PAGES + ['index.html']: require_logo(os.path.join(OUT, p))
 print('logo present on every page of nadlan/')
+check_folder(OUT, PAGES + ['index.html'], ROOT)
 check_entry()
