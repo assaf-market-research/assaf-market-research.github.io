@@ -1,7 +1,7 @@
-const VERSION = 'amr-2026.12.21e';
+const VERSION = 'amr-2026.12.21f';
 const CORE = ['./', './index.html', './enter.html', './fashion.html', './food.html', './restaurants.html', './realestate.html', './cars.html', './cars-ir.json', './banks.html', './insurance.html', './telecom.html', './tourism.html', './payments.html', './connected.html', './defense.html', './entertainment.html', './food-producers.html', './logistics-imports.html', './home-electronics.html', './general-retail.html', './government.html', './police.html', './health.html', './hitech.html', './energy.html', './nonbank-credit.html', './capital-markets.html', './education.html', './state-revenue.html', './manufacturing.html', './construction.html', './wholesale.html', './business-services.html', './media.html', './transport.html', './water.html', './plans-map.html', './oecd.html',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png',
-  './apple-touch-icon.png', './favicon-32.png'];
+  './apple-touch-icon.png', './favicon-32.png', './favicon.ico', './logo-horizontal.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
