@@ -1,8 +1,9 @@
 # Monthly read-only fetch of the public APIs: Bank of Israel, CBS, data.gov.il, Eurostat Comext and BIS.
 # Runs twice in the night before the cycle of the 17th (01:17 and 06:37 Israel winter time). GitHub may delay a scheduled run:
 # on 17.12.2026 the 06:00 UTC run started at 12:22 UTC, after the 10:41 cycle that needs its report. Two early, off-the-hour runs cover that.
-# It fetches, compares and uploads a report as a build artifact.
-# It does not edit pages, does not commit and does not push. Changes to the site wait for approval in the monthly report.
+# It fetches, compares and saves the report twice: as a build artifact, and on the branch `fetch-report` (one commit, replaced every
+# run), because the cloud session of the monthly cycle can read the repository but cannot download build artifacts.
+# It never touches main or the pages: the site is published from main only. Changes to the site wait for approval in the monthly report.
 name: monthly-fetch
 on:
   schedule:
@@ -46,3 +47,26 @@ jobs:
             gen/fetch_compare.json
             gen/ext_pull.json
             gen/ext_check.json
+  report:
+    needs: fetch
+    if: always() && needs.fetch.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write   # only for the branch fetch-report below
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: 'fetch-report-${{ github.run_id }}', path: report }
+      - name: Save the report on the branch fetch-report
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd report
+          gzip -9 ext_pull.json 2>/dev/null || true
+          echo "{\"run_id\": ${{ github.run_id }}, \"event\": \"${{ github.event_name }}\", \"saved_at\": \"$(date -u +%FT%TZ)\", \"commit\": \"${{ github.sha }}\"}" > run.json
+          git init -q -b fetch-report
+          git config user.name 'monthly-fetch'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -A
+          git commit -qm "Fetch report $(date -u +%F)"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" fetch-report

@@ -39,14 +39,16 @@
   const validPeriod = p => PERIOD.test(String(p || '').trim());
   const cmpPeriod = (a, b) => String(a).localeCompare(String(b));
 
+  const TIMEOUT = 60000;
   async function get(url, as) {
     let last;
     for (let k = 0; k < 2; k++) {
       try {
-        const r = await fetch(url);
+        // 22.12.2026: a server that accepts and never answers held a trial run for 7 minutes; the limit covers the body too
+        const r = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT) });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return as === 'json' ? await r.json() : await r.text();
-      } catch (e) { last = e; }
+      } catch (e) { last = e.name === 'TimeoutError' ? new Error('אין תשובה תוך ' + TIMEOUT / 1000 + ' שניות') : new Error(e.message + (e.cause && e.cause.code ? ' (' + e.cause.code + ')' : '')); }
     }
     throw last;
   }
@@ -217,7 +219,10 @@
   async function runAll(cfg, only) {
     const list = cfg.series.filter(s => !only || only.includes(s.id));
     const results = [];
-    for (const s of list) results.push(await runOne(s));   // sequential: polite to government servers
+    for (const s of list) {   // sequential: polite to government servers
+      const r = await runOne(s); results.push(r);
+      if (typeof window === 'undefined') console.log((r.ok ? 'ok   ' : 'FAIL ') + s.id + ' ' + r.ms + 'ms' + (r.ok ? '' : ' ' + r.error));
+    }
     return { ran_at: new Date().toISOString(), runtime: typeof window === 'undefined' ? 'node' : 'browser', results };
   }
 
