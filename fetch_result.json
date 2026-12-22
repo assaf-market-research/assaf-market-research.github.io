@@ -1,0 +1,1566 @@
+{
+ "ran_at": "2026-12-22T11:52:27.556Z",
+ "runtime": "node",
+ "results": [
+  {
+   "id": "boi_ps_tax_m",
+   "ok": true,
+   "ms": 1042,
+   "last_period": "2026-11",
+   "n_series": 2,
+   "values": {
+    "I_TAX_TOT_M_CSYTD": {
+     "period": "2026-11",
+     "value": 537280
+    },
+    "I_TAX_TOT_M": {
+     "period": "2026-11",
+     "value": 49127
+    }
+   },
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PS/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_ps_q",
+   "ok": true,
+   "ms": 199,
+   "last_period": "2026-Q3",
+   "n_series": 21,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PS/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_na",
+   "ok": true,
+   "ms": 208,
+   "last_period": "2026-Q3",
+   "n_series": 351,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/NA/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_debt_agg",
+   "ok": true,
+   "ms": 203,
+   "last_period": "2026-Q2",
+   "n_series": 248,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/DEBT_AGG/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_pri_cpi",
+   "ok": true,
+   "ms": 594,
+   "last_period": "2026-11",
+   "n_series": 1423,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_lbm",
+   "ok": true,
+   "ms": 203,
+   "last_period": "2026-11",
+   "n_series": 348,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_insinv",
+   "ok": true,
+   "ms": 196,
+   "last_period": "2026-12",
+   "n_series": 44,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/INSINV/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_exr",
+   "ok": true,
+   "ms": 195,
+   "last_period": "2026-12-21",
+   "n_series": 30,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_mf",
+   "ok": true,
+   "ms": 194,
+   "last_period": "2026-10",
+   "n_series": 125,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/MF/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_br",
+   "ok": true,
+   "ms": 193,
+   "last_period": "2026-12-22",
+   "n_series": 5,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BR/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_bop",
+   "ok": true,
+   "ms": 198,
+   "last_period": "2026-09",
+   "n_series": 26,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BOP/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_payments",
+   "ok": true,
+   "ms": 195,
+   "last_period": "2026-11",
+   "n_series": 12,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ZAHAV/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_masav",
+   "ok": true,
+   "ms": 198,
+   "last_period": "2026-11",
+   "n_series": 12,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/MASAV/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_cheques",
+   "ok": true,
+   "ms": 197,
+   "last_period": "2026-11",
+   "n_series": 4,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/CHEQUES/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_cards",
+   "ok": true,
+   "ms": 199,
+   "last_period": "2026-11",
+   "n_series": 6,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/CARDS/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_atm",
+   "ok": true,
+   "ms": 198,
+   "last_period": "2026-11",
+   "n_series": 2,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ATM/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_bkn",
+   "ok": true,
+   "ms": 195,
+   "last_period": "2026-11",
+   "n_series": 27,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BKN/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_mortgage_rates",
+   "ok": true,
+   "ms": 197,
+   "last_period": "2026-11",
+   "n_series": 113,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BIR_MRTG_99/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_credit_by_industry",
+   "ok": true,
+   "ms": 211,
+   "last_period": "2026-Q2",
+   "n_series": 1402,
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/BFR_99/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "boi_econ_ind_retail",
+   "ok": true,
+   "ms": 196,
+   "last_period": "2026-05",
+   "n_series": 2,
+   "values": {
+    "MDD13_REV_MISHAR_M": {
+     "period": "2026-03",
+     "value": 99.01958
+    },
+    "MDD13_IMP_C_M": {
+     "period": "2026-05",
+     "value": 128.7111
+    }
+   },
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/ECON_IND/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "cbs_price",
+   "ok": true,
+   "ms": 2856,
+   "last_period": "2026-11",
+   "n_series": 6,
+   "values": {
+    "40010": {
+     "period": "2026-09",
+     "value": 588.8
+    },
+    "120010": {
+     "period": "2026-11",
+     "value": 105
+    },
+    "120460": {
+     "period": "2026-11",
+     "value": 108
+    },
+    "200010": {
+     "period": "2026-11",
+     "value": 104.8
+    },
+    "240010": {
+     "period": "2026-11",
+     "value": 153
+    },
+    "800010": {
+     "period": "2026-11",
+     "value": 137.1
+    }
+   },
+   "url": "https://api.cbs.gov.il/index/data/price"
+  },
+  {
+   "id": "cbs_gov_ops",
+   "ok": true,
+   "ms": 1324,
+   "last_period": "2026-Q2",
+   "source_updated": "2026-10-22",
+   "n_series": 3,
+   "values": {
+    "58957": {
+     "period": "2026-Q2",
+     "value": 216596,
+     "updated": "2026-10-22"
+    },
+    "58958": {
+     "period": "2026-Q2",
+     "value": 161496,
+     "updated": "2026-10-22"
+    },
+    "58962": {
+     "period": "2026-Q2",
+     "value": 231424,
+     "updated": "2026-10-22"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=58957,58958,58962&format=json&download=false&last=1"
+  },
+  {
+   "id": "cbs_construction",
+   "ok": true,
+   "ms": 1103,
+   "last_period": "2026-Q3",
+   "source_updated": "2026-12-09",
+   "n_series": 3,
+   "values": {
+    "552070": {
+     "period": "2026-Q3",
+     "value": 4418,
+     "updated": "2026-12-09"
+    },
+    "552073": {
+     "period": "2026-Q3",
+     "value": 4691,
+     "updated": "2026-12-09"
+    },
+    "553828": {
+     "period": "2026-Q3",
+     "value": 5051,
+     "updated": "2026-12-09"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=552073,552070,553828&format=json&download=false&last=1"
+  },
+  {
+   "id": "cbs_retail_sales",
+   "ok": true,
+   "ms": 775,
+   "last_period": "2026-10",
+   "source_updated": "2026-12-13",
+   "n_series": 3,
+   "values": {
+    "3972": {
+     "period": "2026-10",
+     "value": 102,
+     "updated": "2026-12-13"
+    },
+    "3973": {
+     "period": "2026-09",
+     "value": 246.1,
+     "updated": "2026-12-13"
+    },
+    "3979": {
+     "period": "2026-10",
+     "value": 129.2,
+     "updated": "2026-12-13"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=3979,3972,3973&format=json&download=false&last=1"
+  },
+  {
+   "id": "ckan_la_reports",
+   "ok": true,
+   "ms": 506,
+   "last_period": "2025",
+   "modified": "2026-12-15",
+   "n_resources": 6,
+   "url": "https://data.gov.il/api/3/action/package_show?id=local-authorities"
+  },
+  {
+   "id": "ckan_la_tax_2025_sum",
+   "ok": true,
+   "ms": 636,
+   "last_period": "2025",
+   "value": 44960210.8,
+   "n_records": 259,
+   "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=8cf35c58-1df5-44c6-82b4-1b171d29299a&limit=5000&filters=%7B%22%D7%A7%D7%95%D7%93%22%3A1330%2C%22%D7%A9%D7%A0%D7%AA_%D7%A0%D7%AA%D7%95%D7%A0%D7%99%D7%9D%22%3A2025%7D"
+  },
+  {
+   "id": "ckan_accidents_municipal",
+   "ok": true,
+   "ms": 409,
+   "last_period": "2026-09",
+   "n_records": 1174,
+   "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=b17b1634-c001-4d37-96c6-a661b2ecd98c&limit=1&sort=YEARMONTH%20desc"
+  },
+  {
+   "id": "ckan_new_cars_monthly",
+   "ok": true,
+   "ms": 603,
+   "last_period": "2026-11",
+   "n_records": 248123,
+   "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=602ac32d-19c0-4b41-88e0-e3ce8a7e80b7&limit=1&sort=sgira_month%20desc"
+  },
+  {
+   "id": "ckan_gemel",
+   "ok": true,
+   "ms": 412,
+   "last_period": "2026-11",
+   "n_records": 25343,
+   "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=a30dcbea-a1d2-482c-ae29-8f781f5025fb&limit=1&sort=REPORT_PERIOD%20desc"
+  },
+  {
+   "id": "ckan_pensia",
+   "ok": true,
+   "ms": 515,
+   "last_period": "2026-11",
+   "n_records": 9895,
+   "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=6d47d6b5-cb08-488b-b333-f1e717b1e1bd&limit=1&sort=REPORT_PERIOD%20desc"
+  },
+  {
+   "id": "ckan_bituah",
+   "ok": true,
+   "ms": 379,
+   "last_period": "2026-11",
+   "n_records": 6907,
+   "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=c6c62cc7-fe02-4b18-8f3e-813abfbb4647&limit=1&sort=REPORT_PERIOD%20desc"
+  },
+  {
+   "id": "ckan_vehicles_registry",
+   "ok": true,
+   "ms": 270,
+   "last_period": null,
+   "modified": "2026-12-22",
+   "n_resources": 2,
+   "url": "https://data.gov.il/api/3/action/package_show?id=private-and-commercial-vehicles"
+  },
+  {
+   "id": "ckan_motorcycle",
+   "ok": true,
+   "ms": 295,
+   "last_period": null,
+   "modified": "2026-12-22",
+   "n_resources": 1,
+   "url": "https://data.gov.il/api/3/action/package_show?id=motorcycle"
+  },
+  {
+   "id": "ckan_vehicle_history",
+   "ok": true,
+   "ms": 250,
+   "last_period": null,
+   "modified": "2026-12-22",
+   "n_resources": 2,
+   "url": "https://data.gov.il/api/3/action/package_show?id=shinui_mivne"
+  },
+  {
+   "id": "ckan_importer_prices",
+   "ok": true,
+   "ms": 253,
+   "last_period": null,
+   "modified": "2026-12-22",
+   "n_resources": 1,
+   "url": "https://data.gov.il/api/3/action/package_show?id=mehir_yevuan"
+  },
+  {
+   "id": "ckan_scrapped",
+   "ok": true,
+   "ms": 292,
+   "last_period": null,
+   "modified": "2026-12-22",
+   "n_resources": 3,
+   "url": "https://data.gov.il/api/3/action/package_show?id=reshev_bitul_sofi"
+  },
+  {
+   "id": "ckan_ev",
+   "ok": true,
+   "ms": 349,
+   "last_period": null,
+   "modified": "2026-12-22",
+   "n_resources": 1,
+   "url": "https://data.gov.il/api/3/action/package_show?id=rechavim_hashmalim"
+  },
+  {
+   "id": "ckan_wltp",
+   "ok": true,
+   "ms": 272,
+   "last_period": null,
+   "modified": "2026-12-22",
+   "n_resources": 2,
+   "url": "https://data.gov.il/api/3/action/package_show?id=degem-rechev-wltp"
+  },
+  {
+   "id": "ckan_accidents_blank_district",
+   "ok": true,
+   "ms": 746,
+   "last_period": null,
+   "blanks": [
+    "חוף השרון",
+    "יהודה ושומרון"
+   ],
+   "mapped": [
+    "חוף השרון→M",
+    "יהודה ושומרון→JS"
+   ],
+   "n_records": 1174,
+   "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=b17b1634-c001-4d37-96c6-a661b2ecd98c&limit=5000&fields=MUNICIPAL%2CDISTRICT"
+  },
+  {
+   "id": "add_w1_bs_unemployed_vs_vacancies_boi_lbm",
+   "ok": true,
+   "ms": 23894,
+   "last_period": "2026-10",
+   "n_series": 1,
+   "values": {
+    "UE_M_SA": {
+     "period": "2026-10",
+     "value": 140.04
+    }
+   },
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/LBM/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "add_w1_bs_unemployed_vs_vacancies_cbs_series",
+   "ok": true,
+   "ms": 1120,
+   "last_period": "2026-11",
+   "source_updated": "2026-12-13",
+   "n_series": 1,
+   "values": {
+    "91018": {
+     "period": "2026-11",
+     "value": 144579,
+     "updated": "2026-12-13"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=91018&format=json&download=false&last=1"
+  },
+  {
+   "id": "add_w1_bs_vacancies_by_industry_cbs_series",
+   "ok": true,
+   "ms": 2360,
+   "last_period": "2026-11",
+   "source_updated": "2026-12-13",
+   "n_series": 12,
+   "values": {
+    "91018": {
+     "period": "2026-11",
+     "value": 144579,
+     "updated": "2026-12-13"
+    },
+    "643916": {
+     "period": "2026-11",
+     "value": 20533,
+     "updated": "2026-12-13"
+    },
+    "643917": {
+     "period": "2026-11",
+     "value": 21580,
+     "updated": "2026-12-13"
+    },
+    "643918": {
+     "period": "2026-11",
+     "value": 7074,
+     "updated": "2026-12-13"
+    },
+    "643919": {
+     "period": "2026-11",
+     "value": 23175,
+     "updated": "2026-12-13"
+    },
+    "643920": {
+     "period": "2026-11",
+     "value": 12498,
+     "updated": "2026-12-13"
+    },
+    "643921": {
+     "period": "2026-11",
+     "value": 3021,
+     "updated": "2026-12-13"
+    },
+    "643922": {
+     "period": "2026-11",
+     "value": 20825,
+     "updated": "2026-12-13"
+    },
+    "643923": {
+     "period": "2026-11",
+     "value": 2672,
+     "updated": "2026-12-13"
+    },
+    "643924": {
+     "period": "2026-11",
+     "value": 12643,
+     "updated": "2026-12-13"
+    },
+    "643925": {
+     "period": "2026-11",
+     "value": 4789,
+     "updated": "2026-12-13"
+    },
+    "664788": {
+     "period": "2026-11",
+     "value": 15769,
+     "updated": "2026-12-13"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=91018,643916,643917,643918,643919,643920,643921,643922,643923,643924,643925,664788&format=json&download=false&last=1"
+  },
+  {
+   "id": "add_w1_bs_vacancies_by_occupation_cbs_series",
+   "ok": true,
+   "ms": 1180,
+   "last_period": "2026-11",
+   "source_updated": "2026-12-13",
+   "n_series": 9,
+   "values": {
+    "631611": {
+     "period": "2026-07",
+     "value": 0,
+     "updated": "2023-08-10"
+    },
+    "631626": {
+     "period": "2026-11",
+     "value": 4325,
+     "updated": "2026-12-13"
+    },
+    "631641": {
+     "period": "2026-11",
+     "value": 1897,
+     "updated": "2026-12-13"
+    },
+    "631656": {
+     "period": "2026-11",
+     "value": 2598,
+     "updated": "2026-12-13"
+    },
+    "631671": {
+     "period": "2026-11",
+     "value": 5633,
+     "updated": "2026-12-13"
+    },
+    "631701": {
+     "period": "2026-11",
+     "value": 839,
+     "updated": "2026-12-13"
+    },
+    "631716": {
+     "period": "2026-11",
+     "value": 0,
+     "updated": "2026-12-13"
+    },
+    "631731": {
+     "period": "2026-11",
+     "value": 4079,
+     "updated": "2026-12-13"
+    },
+    "643922": {
+     "period": "2026-11",
+     "value": 20825,
+     "updated": "2026-12-13"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=631611,631626,631641,631656,631671,631701,631716,631731,643922&format=json&download=false&last=1"
+  },
+  {
+   "id": "add_w1_construction_sales_cbs_series",
+   "ok": true,
+   "ms": 962,
+   "last_period": "2026-10",
+   "source_updated": "2026-12-03",
+   "n_series": 6,
+   "values": {
+    "574064": {
+     "period": "2026-10",
+     "value": 3771,
+     "updated": "2026-12-03"
+    },
+    "574069": {
+     "period": "2025",
+     "value": 56123,
+     "updated": "2026-12-03"
+    },
+    "574361": {
+     "period": "2026-10",
+     "value": 3155,
+     "updated": "2026-12-03"
+    },
+    "574362": {
+     "period": "2026-10",
+     "value": 84585,
+     "updated": "2026-12-03"
+    },
+    "574500": {
+     "period": "2026-10",
+     "value": 24.59,
+     "updated": "2026-12-03"
+    },
+    "674361": {
+     "period": "2025",
+     "value": 33711,
+     "updated": "2026-12-03"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=574064,574069,574361,574362,574500,674361&format=json&download=false&last=1"
+  },
+  {
+   "id": "add_w1_construction_sales_map_cbs_series",
+   "ok": true,
+   "ms": 4088,
+   "last_period": "2026-10",
+   "source_updated": "2026-12-03",
+   "n_series": 28,
+   "values": {
+    "574070": {
+     "period": "2026-10",
+     "value": 343,
+     "updated": "2026-12-03"
+    },
+    "574071": {
+     "period": "2026-10",
+     "value": 452,
+     "updated": "2026-12-03"
+    },
+    "574072": {
+     "period": "2026-10",
+     "value": 626,
+     "updated": "2026-12-03"
+    },
+    "574073": {
+     "period": "2026-10",
+     "value": 887,
+     "updated": "2026-12-03"
+    },
+    "574074": {
+     "period": "2026-10",
+     "value": 557,
+     "updated": "2026-12-03"
+    },
+    "574075": {
+     "period": "2026-10",
+     "value": 784,
+     "updated": "2026-12-03"
+    },
+    "574076": {
+     "period": "2026-10",
+     "value": 122,
+     "updated": "2026-12-03"
+    },
+    "574078": {
+     "period": "2025",
+     "value": 5435,
+     "updated": "2026-12-03"
+    },
+    "574367": {
+     "period": "2026-10",
+     "value": 180,
+     "updated": "2026-12-03"
+    },
+    "574368": {
+     "period": "2026-10",
+     "value": 620,
+     "updated": "2026-12-03"
+    },
+    "574369": {
+     "period": "2026-10",
+     "value": 468,
+     "updated": "2026-12-03"
+    },
+    "574370": {
+     "period": "2026-10",
+     "value": 755,
+     "updated": "2026-12-03"
+    },
+    "574371": {
+     "period": "2026-10",
+     "value": 486,
+     "updated": "2026-12-03"
+    },
+    "574372": {
+     "period": "2026-10",
+     "value": 527,
+     "updated": "2026-12-03"
+    },
+    "574373": {
+     "period": "2026-10",
+     "value": 119,
+     "updated": "2026-12-03"
+    },
+    "574401": {
+     "period": "2025",
+     "value": 6614,
+     "updated": "2026-12-03"
+    },
+    "574402": {
+     "period": "2025",
+     "value": 9495,
+     "updated": "2026-12-03"
+    },
+    "574403": {
+     "period": "2025",
+     "value": 12763,
+     "updated": "2026-12-03"
+    },
+    "574404": {
+     "period": "2025",
+     "value": 8389,
+     "updated": "2026-12-03"
+    },
+    "574405": {
+     "period": "2025",
+     "value": 11486,
+     "updated": "2026-12-03"
+    },
+    "574406": {
+     "period": "2025",
+     "value": 1937,
+     "updated": "2026-12-03"
+    },
+    "674367": {
+     "period": "2025",
+     "value": 2591,
+     "updated": "2026-12-03"
+    },
+    "674368": {
+     "period": "2025",
+     "value": 3561,
+     "updated": "2026-12-03"
+    },
+    "674369": {
+     "period": "2025",
+     "value": 3653,
+     "updated": "2026-12-03"
+    },
+    "674370": {
+     "period": "2025",
+     "value": 9437,
+     "updated": "2026-12-03"
+    },
+    "674371": {
+     "period": "2025",
+     "value": 6107,
+     "updated": "2026-12-03"
+    },
+    "674372": {
+     "period": "2025",
+     "value": 7907,
+     "updated": "2026-12-03"
+    },
+    "674373": {
+     "period": "2025",
+     "value": 452,
+     "updated": "2026-12-03"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=574070,574071,574072,574073,574074,574075,574076,574078,574367,574368,574369,574370,574371,574372,574373,574401,574402,574403,574404,574405,574406,674367,674368,674369,674370,674371,674372,674373&format=json&download=false&last=1"
+  },
+  {
+   "id": "add_w1_fashion_margin_cbs_price",
+   "ok": true,
+   "ms": 1740,
+   "last_period": "2026-11",
+   "n_series": 3,
+   "values": {
+    "120010": {
+     "period": "2026-11",
+     "value": 105
+    },
+    "120850": {
+     "period": "2026-11",
+     "value": 89.3
+    },
+    "180370": {
+     "period": "2026-11",
+     "value": 119.3
+    }
+   },
+   "url": "https://api.cbs.gov.il/index/data/price"
+  },
+  {
+   "id": "add_w1_hitech_monthly_cbs_series",
+   "ok": true,
+   "ms": 739,
+   "last_period": "2026-05",
+   "source_updated": "2026-08-13",
+   "n_series": 3,
+   "values": {
+    "84371": {
+     "period": "2026-05",
+     "value": 9242,
+     "updated": "2026-08-13"
+    },
+    "84383": {
+     "period": "2026-05",
+     "value": 5882,
+     "updated": "2026-08-13"
+    },
+    "84386": {
+     "period": "2026-05",
+     "value": 175,
+     "updated": "2026-08-13"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=84371,84383,84386&format=json&download=false&last=1"
+  },
+  {
+   "id": "add_w1_logistics_use_cbs_series",
+   "ok": true,
+   "ms": 1402,
+   "last_period": "2026-11",
+   "source_updated": "2026-12-09",
+   "n_series": 7,
+   "values": {
+    "271301": {
+     "period": "2026-11",
+     "value": 290,
+     "updated": "2026-12-09"
+    },
+    "271302": {
+     "period": "2026-11",
+     "value": 704.2,
+     "updated": "2026-12-09"
+    },
+    "271304": {
+     "period": "2026-11",
+     "value": 2229.5,
+     "updated": "2026-12-09"
+    },
+    "271307": {
+     "period": "2026-11",
+     "value": 1965.7,
+     "updated": "2026-12-09"
+    },
+    "271309": {
+     "period": "2026-11",
+     "value": 580.4,
+     "updated": "2026-12-09"
+    },
+    "271311": {
+     "period": "2026-11",
+     "value": 1111.8,
+     "updated": "2026-12-09"
+    },
+    "271314": {
+     "period": "2026-11",
+     "value": 6244,
+     "updated": "2026-12-09"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=271301,271302,271304,271307,271309,271311,271314&format=json&download=false&last=1"
+  },
+  {
+   "id": "add_w1_media_adprice_cbs_price",
+   "ok": true,
+   "ms": 823,
+   "last_period": "2026-11",
+   "n_series": 3,
+   "values": {
+    "120010": {
+     "period": "2026-11",
+     "value": 105
+    },
+    "190900": {
+     "period": "2026-11",
+     "value": 61.9
+    },
+    "194270": {
+     "period": "2026-09",
+     "value": 107.1
+    }
+   },
+   "url": "https://api.cbs.gov.il/index/data/price"
+  },
+  {
+   "id": "add_w1_media_by_channel_cbs_price",
+   "ok": true,
+   "ms": 1465,
+   "last_period": "2026-09",
+   "n_series": 5,
+   "values": {
+    "194275": {
+     "period": "2026-09",
+     "value": 105.8
+    },
+    "194280": {
+     "period": "2026-09",
+     "value": 97.8
+    },
+    "194285": {
+     "period": "2026-09",
+     "value": 110.4
+    },
+    "194290": {
+     "period": "2026-09",
+     "value": 104
+    },
+    "194295": {
+     "period": "2026-09",
+     "value": 103.6
+    }
+   },
+   "url": "https://api.cbs.gov.il/index/data/price"
+  },
+  {
+   "id": "add_w1_telecom_prices_cbs_price",
+   "ok": true,
+   "ms": 1218,
+   "last_period": "2026-11",
+   "n_series": 4,
+   "values": {
+    "120010": {
+     "period": "2026-11",
+     "value": 105
+    },
+    "121410": {
+     "period": "2026-11",
+     "value": 99.2
+    },
+    "140635": {
+     "period": "2026-11",
+     "value": 101.4
+    },
+    "140637": {
+     "period": "2026-11",
+     "value": 105.9
+    }
+   },
+   "url": "https://api.cbs.gov.il/index/data/price"
+  },
+  {
+   "id": "add_w1_transport_cost_cbs_price",
+   "ok": true,
+   "ms": 1698,
+   "last_period": "2026-11",
+   "n_series": 6,
+   "values": {
+    "120010": {
+     "period": "2026-11",
+     "value": 105
+    },
+    "121335": {
+     "period": "2026-11",
+     "value": 117.2
+    },
+    "140665": {
+     "period": "2026-11",
+     "value": 124.5
+    },
+    "140680": {
+     "period": "2026-11",
+     "value": 115.2
+    },
+    "140685": {
+     "period": "2026-11",
+     "value": 103.8
+    },
+    "451010": {
+     "period": "2026-11",
+     "value": 148.9
+    }
+   },
+   "url": "https://api.cbs.gov.il/index/data/price"
+  },
+  {
+   "id": "add_w1_water_price_cbs_price",
+   "ok": true,
+   "ms": 858,
+   "last_period": "2026-11",
+   "n_series": 3,
+   "values": {
+    "120010": {
+     "period": "2026-11",
+     "value": 105
+    },
+    "120620": {
+     "period": "2026-11",
+     "value": 106.1
+    },
+    "260280": {
+     "period": "2026-11",
+     "value": 112.9
+    }
+   },
+   "url": "https://api.cbs.gov.il/index/data/price"
+  },
+  {
+   "id": "add_w1_wholesale_monthly_cbs_series",
+   "ok": true,
+   "ms": 1359,
+   "last_period": "2026-11",
+   "source_updated": "2026-12-09",
+   "n_series": 4,
+   "values": {
+    "271307": {
+     "period": "2026-11",
+     "value": 1965.7,
+     "updated": "2026-12-09"
+    },
+    "271309": {
+     "period": "2026-11",
+     "value": 580.4,
+     "updated": "2026-12-09"
+    },
+    "271311": {
+     "period": "2026-11",
+     "value": 1111.8,
+     "updated": "2026-12-09"
+    },
+    "271314": {
+     "period": "2026-11",
+     "value": 6244,
+     "updated": "2026-12-09"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=271307,271309,271311,271314&format=json&download=false&last=1"
+  },
+  {
+   "id": "add_w2_business_debt_by_industry_boi_debt_agg",
+   "ok": true,
+   "ms": 16138,
+   "last_period": "2026-Q1",
+   "n_series": 14,
+   "values": {
+    "CRA_OUT_0654": {
+     "period": "2026-Q1",
+     "value": 8.690713022
+    },
+    "CRA_OUT_0659": {
+     "period": "2026-Q1",
+     "value": 564.447918932
+    },
+    "CRA_OUT_0656": {
+     "period": "2026-Q1",
+     "value": 126.7593916159
+    },
+    "CRA_OUT_0660": {
+     "period": "2026-Q1",
+     "value": 151.454512813
+    },
+    "CRA_OUT_0667": {
+     "period": "2026-Q1",
+     "value": 102.404319389
+    },
+    "CRA_OUT_0661": {
+     "period": "2026-Q1",
+     "value": 58.138267689
+    },
+    "CRA_OUT_0666": {
+     "period": "2026-Q1",
+     "value": 21.487996252
+    },
+    "CRA_OUT_0655": {
+     "period": "2026-Q1",
+     "value": 27.696041868
+    },
+    "CRA_OUT_0664": {
+     "period": "2026-Q1",
+     "value": 262.387178849
+    },
+    "CRA_OUT_0663": {
+     "period": "2026-Q1",
+     "value": 43.4509717193
+    },
+    "CRA_OUT_0665": {
+     "period": "2026-Q1",
+     "value": 104.9778095
+    },
+    "CRA_OUT_0662": {
+     "period": "2026-Q1",
+     "value": 22.974206117
+    },
+    "CRA_OUT_0657": {
+     "period": "2026-Q1",
+     "value": 79.273626143
+    },
+    "CRA_OUT_0658": {
+     "period": "2026-Q1",
+     "value": 19.196412377
+    }
+   },
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/DEBT_AGG/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "add_w2_edu_teachers_cbs_series",
+   "ok": true,
+   "ms": 1095,
+   "last_period": "2025",
+   "source_updated": "2026-12-02",
+   "n_series": 3,
+   "values": {
+    "616046": {
+     "period": "2025",
+     "value": 13884,
+     "updated": "2026-12-02"
+    },
+    "616874": {
+     "period": "2025",
+     "value": 8801,
+     "updated": "2026-12-02"
+    },
+    "800533": {
+     "period": "2024",
+     "value": 17053,
+     "updated": "2026-08-13"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=616046,616874,800533&format=json&download=false&last=1"
+  },
+  {
+   "id": "add_w2_energy_by_sector_cbs_series",
+   "ok": true,
+   "ms": 1222,
+   "last_period": "2025",
+   "source_updated": "2026-11-02",
+   "n_series": 5,
+   "values": {
+    "650256": {
+     "period": "2025",
+     "value": 15497.7,
+     "updated": "2026-11-02"
+    },
+    "650389": {
+     "period": "2025",
+     "value": 243.5,
+     "updated": "2026-11-02"
+    },
+    "650390": {
+     "period": "2025",
+     "value": 6362.7,
+     "updated": "2026-11-02"
+    },
+    "650774": {
+     "period": "2025",
+     "value": 191.2,
+     "updated": "2026-11-02"
+    },
+    "650777": {
+     "period": "2025",
+     "value": 2156.9,
+     "updated": "2026-11-02"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=650256,650389,650390,650774,650777&format=json&download=false&last=1"
+  },
+  {
+   "id": "add_w2_energy_final_cbs_series",
+   "ok": true,
+   "ms": 779,
+   "last_period": "2025",
+   "source_updated": "2026-11-02",
+   "n_series": 4,
+   "values": {
+    "650265": {
+     "period": "2025",
+     "value": 905.4,
+     "updated": "2026-11-02"
+    },
+    "650267": {
+     "period": "2025",
+     "value": 5669.5,
+     "updated": "2026-11-02"
+    },
+    "650268": {
+     "period": "2025",
+     "value": 445.4,
+     "updated": "2026-11-02"
+    },
+    "650388": {
+     "period": "2025",
+     "value": 8415,
+     "updated": "2026-11-02"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=650265,650267,650268,650388&format=json&download=false&last=1"
+  },
+  {
+   "id": "add_w2_energy_per_household_cbs_series",
+   "ok": true,
+   "ms": 1029,
+   "last_period": "2025",
+   "source_updated": "2026-11-02",
+   "n_series": 4,
+   "values": {
+    "650774": {
+     "period": "2025",
+     "value": 191.2,
+     "updated": "2026-11-02"
+    },
+    "650777": {
+     "period": "2025",
+     "value": 2156.9,
+     "updated": "2026-11-02"
+    },
+    "650778": {
+     "period": "2025",
+     "value": 434.3,
+     "updated": "2026-11-02"
+    },
+    "924476": {
+     "period": "2025",
+     "value": 3029.3,
+     "updated": "2026-04-26"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=650774,650777,650778,924476&format=json&download=false&last=1"
+  },
+  {
+   "id": "add_w2_gov_debt_cbs_series",
+   "ok": true,
+   "ms": 615,
+   "last_period": "2026-Q2",
+   "source_updated": "2026-10-22",
+   "n_series": 2,
+   "values": {
+    "59001": {
+     "period": "2026-Q2",
+     "value": 1224347,
+     "updated": "2026-10-22"
+    },
+    "59016": {
+     "period": "2026-Q2",
+     "value": 235015,
+     "updated": "2026-10-22"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=59001,59016&format=json&download=false&last=1"
+  },
+  {
+   "id": "add_w2_hitech_rnd_cbs_series",
+   "ok": true,
+   "ms": 1263,
+   "last_period": "2024",
+   "source_updated": "2026-10-18",
+   "n_series": 5,
+   "values": {
+    "622434": {
+     "period": "2024",
+     "value": 147826.96,
+     "updated": "2026-10-18"
+    },
+    "622436": {
+     "period": "2024",
+     "value": 9706.17,
+     "updated": "2026-10-18"
+    },
+    "622438": {
+     "period": "2024",
+     "value": 118629.72,
+     "updated": "2026-10-18"
+    },
+    "622439": {
+     "period": "2024",
+     "value": 58472.84,
+     "updated": "2026-10-18"
+    },
+    "622440": {
+     "period": "2024",
+     "value": 57471.3,
+     "updated": "2026-10-18"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=622434,622436,622438,622439,622440&format=json&download=false&last=1"
+  },
+  {
+   "id": "add_w2_nonbank_govdebt_cbs_series",
+   "ok": true,
+   "ms": 474,
+   "last_period": "2026-Q2",
+   "source_updated": "2026-10-22",
+   "n_series": 1,
+   "values": {
+    "58998": {
+     "period": "2026-Q2",
+     "value": 1459362,
+     "updated": "2026-10-22"
+    }
+   },
+   "url": "https://apis.cbs.gov.il/series/data/list?id=58998&format=json&download=false&last=1"
+  },
+  {
+   "id": "add_w2_nonbank_govdebt_boi_debt_agg",
+   "ok": true,
+   "ms": 604,
+   "last_period": "2026-Q2",
+   "n_series": 3,
+   "values": {
+    "CRA_OUT_0186": {
+     "period": "2026-Q2",
+     "value": 1659.56592
+    },
+    "CRA_OUT_0659": {
+     "period": "2026-Q1",
+     "value": 564.447918932
+    },
+    "CRA_OUT_0204": {
+     "period": "2026-Q2",
+     "value": 935.4816509
+    }
+   },
+   "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/DEBT_AGG/1.0?lastNObservations=1&format=csv"
+  },
+  {
+   "id": "ckan_fuel_gate",
+   "ok": true,
+   "ms": 495,
+   "last_period": null,
+   "modified": "2026-12-02",
+   "n_resources": 1,
+   "url": "https://data.gov.il/api/3/action/package_show?id=orl"
+  },
+  {
+   "id": "ckan_fuel_excise",
+   "ok": true,
+   "ms": 275,
+   "last_period": null,
+   "modified": "2026-12-02",
+   "n_resources": 1,
+   "url": "https://data.gov.il/api/3/action/package_show?id=excise"
+  },
+  {
+   "id": "ckan_customs_release",
+   "ok": true,
+   "ms": 243,
+   "last_period": null,
+   "modified": "2026-12-01",
+   "n_resources": 1,
+   "url": "https://data.gov.il/api/3/action/package_show?id=releasespeed"
+  },
+  {
+   "id": "comext_trade",
+   "ok": true,
+   "ms": 681,
+   "last_period": "2026-10",
+   "top_period": "2026-10",
+   "n_series": 2,
+   "values": {
+    "M|EU27_2020|TOTAL|1|VALUE_IN_EUROS": {
+     "2025-10": 1180479947,
+     "2025-11": 1321398339,
+     "2025-12": 1360886882,
+     "2026-01": 1313203385,
+     "2026-02": 1234246603,
+     "2026-03": 1285858859,
+     "2026-04": 1445183734,
+     "2026-05": 1549762824,
+     "2026-06": 1514759384,
+     "2026-07": 1604424850,
+     "2026-08": 1451637034,
+     "2026-09": 1412545138,
+     "2026-10": 1328876290
+    },
+    "M|EU27_2020|TOTAL|2|VALUE_IN_EUROS": {
+     "2025-10": 2361361556,
+     "2025-11": 2444809622,
+     "2025-12": 2526774822,
+     "2026-01": 2348307472,
+     "2026-02": 2427607498,
+     "2026-03": 2395915180,
+     "2026-04": 2387758316,
+     "2026-05": 2474181069,
+     "2026-06": 2758504814,
+     "2026-07": 3426764545,
+     "2026-08": 2516740701,
+     "2026-09": 2743774011,
+     "2026-10": 3206433756
+    }
+   },
+   "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/M.EU27_2020.IL.TOTAL.1+2.VALUE_IN_EUROS?startPeriod=2025-10&format=SDMX-CSV",
+   "source_updated": "2026-12-16"
+  },
+  {
+   "id": "bis_house_prices",
+   "ok": true,
+   "ms": 506,
+   "last_period": "2026-Q2",
+   "top_period": "2026-Q2",
+   "n_series": 2,
+   "values": {
+    "IL|628": {
+     "2025-Q2": 182.6278,
+     "2025-Q3": 179.4153,
+     "2025-Q4": 180.0163,
+     "2026-Q1": 180.7855,
+     "2026-Q2": 176.2878
+    },
+    "IL|771": {
+     "2025-Q2": -0.6275,
+     "2025-Q3": -2.0766,
+     "2025-Q4": -2.6936,
+     "2026-Q1": -3.1572,
+     "2026-Q2": -3.4716
+    }
+   },
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_SPP/1.0/Q.IL.R.628+771?startPeriod=2025-Q2&format=csv"
+  },
+  {
+   "id": "bis_total_credit",
+   "ok": true,
+   "ms": 173,
+   "last_period": "2026-Q2",
+   "top_period": "2026-Q2",
+   "n_series": 3,
+   "values": {
+    "IL|N": {
+     "2025-Q2": 70.2,
+     "2025-Q3": 70.7,
+     "2025-Q4": 72.5,
+     "2026-Q1": 73.7,
+     "2026-Q2": 75.5
+    },
+    "IL|H": {
+     "2025-Q2": 41.9,
+     "2025-Q3": 42.4,
+     "2025-Q4": 42.5,
+     "2026-Q1": 42.5,
+     "2026-Q2": 42.6
+    },
+    "IL|G": {
+     "2025-Q2": 72.8,
+     "2025-Q3": 73.4,
+     "2025-Q4": 73.2,
+     "2026-Q1": 74.4,
+     "2026-Q2": 75.1
+    }
+   },
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0/Q.IL.H+N+G.A.M.770.A?startPeriod=2025-Q2&format=csv"
+  },
+  {
+   "id": "bis_credit_gap",
+   "ok": true,
+   "ms": 167,
+   "last_period": "2026-Q2",
+   "top_period": "2026-Q2",
+   "n_series": 1,
+   "values": {
+    "IL|C": {
+     "2025-Q2": -0.6237,
+     "2025-Q3": 0.4855,
+     "2025-Q4": 2.3112,
+     "2026-Q1": 3.3744,
+     "2026-Q2": 4.9794
+    }
+   },
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q.IL.P.A.C?startPeriod=2025-Q2&format=csv"
+  },
+  {
+   "id": "bis_reer",
+   "ok": true,
+   "ms": 168,
+   "last_period": "2026-11",
+   "top_period": "2026-11",
+   "n_series": 4,
+   "values": {
+    "XM": {
+     "2026-05": 103.36,
+     "2026-06": 102.69,
+     "2026-07": 102.53,
+     "2026-08": 103.3,
+     "2026-09": 103.23,
+     "2026-10": 101.76,
+     "2026-11": 100.6
+    },
+    "US": {
+     "2026-05": 107.19,
+     "2026-06": 107.82,
+     "2026-07": 108.21,
+     "2026-08": 106.68,
+     "2026-09": 107.08,
+     "2026-10": 108.83,
+     "2026-11": 109.43
+    },
+    "GB": {
+     "2026-05": 111.22,
+     "2026-06": 111.05,
+     "2026-07": 112.24,
+     "2026-08": 112.63,
+     "2026-09": 111.85,
+     "2026-10": 112.77,
+     "2026-11": 113.35
+    },
+    "IL": {
+     "2026-05": 115.15,
+     "2026-06": 114.65,
+     "2026-07": 111.67,
+     "2026-08": 112.51,
+     "2026-09": 110.24,
+     "2026-10": 109.03,
+     "2026-11": 104.1
+    }
+   },
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.R.B.IL+US+XM+GB?startPeriod=2026-05&format=csv"
+  },
+  {
+   "id": "bis_policy_rates",
+   "ok": true,
+   "ms": 180,
+   "last_period": "2026-11",
+   "top_period": "2026-11",
+   "n_series": 4,
+   "values": {
+    "GB": {
+     "2026-05": 3.75,
+     "2026-06": 3.75,
+     "2026-07": 3.75,
+     "2026-08": 3.75,
+     "2026-09": 3.75,
+     "2026-10": 3.75,
+     "2026-11": 4
+    },
+    "IL": {
+     "2026-05": 3.75,
+     "2026-06": 3.75,
+     "2026-07": 3.5,
+     "2026-08": 3.5,
+     "2026-09": 3.25,
+     "2026-10": 3.25,
+     "2026-11": 3.25
+    },
+    "US": {
+     "2026-05": 3.625,
+     "2026-06": 3.625,
+     "2026-07": 3.625,
+     "2026-08": 3.625,
+     "2026-09": 3.875,
+     "2026-10": 3.875,
+     "2026-11": 3.875
+    },
+    "XM": {
+     "2026-05": 2,
+     "2026-06": 2.25,
+     "2026-07": 2.25,
+     "2026-08": 2.25,
+     "2026-09": 2.5,
+     "2026-10": 2.5,
+     "2026-11": 2.5
+    }
+   },
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.IL+US+XM+GB?startPeriod=2026-05&format=csv"
+  }
+ ]
+}
