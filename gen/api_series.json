@@ -1121,6 +1121,53 @@
    "registry": [],
    "addition": "w2_nonbank_govdebt",
    "note": "plan B addition, live since 2026.12.18"
+  },
+  {
+   "id": "ckan_fuel_gate",
+   "kind": "ckan",
+   "dataset": "orl",
+   "site_pulled": "2026-12-22",
+   "pages": [
+    "energy.html",
+    "transport.html",
+    "state-revenue.html",
+    "connected.html"
+   ],
+   "registry": [
+    "ed343ded"
+   ],
+   "note": "gen/ext/README.md"
+  },
+  {
+   "id": "ckan_fuel_excise",
+   "kind": "ckan",
+   "dataset": "excise",
+   "site_pulled": "2026-12-22",
+   "pages": [
+    "energy.html",
+    "cars.html",
+    "state-revenue.html"
+   ],
+   "registry": [
+    "1509f621"
+   ],
+   "note": "gen/ext/README.md"
+  },
+  {
+   "id": "ckan_customs_release",
+   "kind": "ckan",
+   "dataset": "releasespeed",
+   "site_pulled": "2026-12-22",
+   "pages": [
+    "logistics-imports.html",
+    "wholesale.html",
+    "general-retail.html",
+    "fashion.html"
+   ],
+   "registry": [
+    "936fda82"
+   ],
+   "note": "gen/ext/README.md"
   }
  ]
 }

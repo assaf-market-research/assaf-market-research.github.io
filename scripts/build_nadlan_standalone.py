@@ -124,6 +124,12 @@ def facts():
     return asyncio.run(run())
 
 
+def census_count(*files):
+    """unique sources by the census rules, so the entry page shows the same number as the home page"""
+    import subprocess
+    return int(subprocess.run([sys.executable, os.path.join(ROOT, 'gen', 'count_sources.py'), *files], check=True, capture_output=True, text=True).stdout.split()[-1])
+
+
 def build_entry():
     F = facts(); r, c = F['realestate.html'], F['construction.html']; k = r['k']
     need = ['עסקאות דירות, 12 חודשים', 'דירות חדשות שלא נמכרו', 'התחלות בנייה, 4 רבעונים', 'משכנתאות חדשות בחודש']
@@ -135,7 +141,7 @@ def build_entry():
     mort = re.search(r'([\d.]+) מיליארד ב-12 חודשים', k['משכנתאות חדשות בחודש']['n']); assert mort, 'mortgage 12-month total not found'
     mort = float(mort.group(1))
     y1 = int(r['d'][-4:]); years = y1 - r['y0'] + 1
-    srcs = len(set(r['src']) | set(c['src'])); secs = r['secs'] + c['secs']
+    srcs = census_count('realestate.html', 'construction.html'); secs = r['secs'] + c['secs']
     assert srcs and secs, f'sources {srcs} sections {secs}'
     ne, ne_t, ne_def, ne_conf = hub_size('ne'); cn, cn_t, cn_def, cn_conf = hub_size('cn')
     cols = ['#D6E2EE', '#E3DCEF', '#D7EAE4', '#EDE1D0', '#E6E3DC', '#DCE6F0', '#EFDCDC']

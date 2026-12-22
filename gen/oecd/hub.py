@@ -50,7 +50,7 @@ for code,name,ks,pend in CAT:
     allrj.extend(REJ.get(code,[]))
 rjt=''.join(f'<li>{e(x)}</li>' for x in allrj)
 cats=f'<div class="mgrid">{cats}<div class="mk rjt"><span class="ck">נבדקו ולא נכנסו</span><div class="mh"><b>תחומים בלי מדד</b></div><p>בתחומים האלה לא נמצא מדד שעובר את כל 9 הבדיקות, ולכן אין להם השוואה.</p><ul>{rjt}</ul></div></div>'
-CRIT=[('מקור אחד','כל המספרים נמשכו ישירות מה-API הציבורי של ה-OECD. ליד כל מדד מופיעים שם הסדרה ותאריך המשיכה. יש חריג אחד: שיעורי המע״מ, שלקוחים מפרסום של ה-OECD.'),
+CRIT=[('מקור אחד','המספרים נמשכו ישירות מה-API הציבורי של ה-OECD. ליד כל מדד מופיעים שם הסדרה ותאריך המשיכה. יש שני חריגים: שיעורי המע״מ, שלקוחים מפרסום של ה-OECD, וארבעה מדדי דיור ואשראי מה-API הציבורי של הבנק להסדרי סליקה בין-לאומיים (BIS), לאותן מדינות.'),
 ('נתון עדכני','נכנס רק מדד שהנתון האחרון של ישראל בו הוא מ-2023 ואילך.'),
 ('אותה שנה לכולם','כל המדינות מושוות באותה שנה או באותו רבעון. נבחרה השנה האחרונה שיש בה נתון לישראל ול-28 מדינות לפחות. כשאין שנה כזו, מספר המדינות כתוב ליד המדד.'),
 ('אותה הגדרה','מדד שהמדינות מודדות בשיטות שונות נפסל. דוגמה: בתי חולים, שבקולומביה יש מהם 207 למיליון תושבים.'),
@@ -65,6 +65,7 @@ out=(T.replace('__N__',str(N)).replace('__UP__',str(UP)).replace('__DN__',str(DN
  .replace('__TOP5__',str(top5)).replace('__BOT5__',str(bot5)).replace('__BEST__',''.join(li(r) for r in best)).replace('__WORST__',''.join(li(r) for r in worst))
  .replace('__ROWS__',rows).replace('__DUPN__',(f'<br><span style="font-weight:400;font-size:12.5px;color:var(--mut)">מדד שמופיע בשני שווקים נספר פעם אחת ({len(allr)-N})</span>' if len(allr)>N else '')).replace('__DUPC__',f' (כאן {len(allr)-N})' if len(allr)>N else '').replace('__CATS__',cats).replace('__CRIT__',crit))
 open('fresh/oecd.html','w',encoding='utf-8').write(out)
+json.dump(dict(n=N,up=UP,dn=DN),open('hubn.json','w'))
 print(N,UP,DN,EQ,top5,bot5)
 for r in best: print('B',r['m'],r['t'],r['rk'],r['n'])
 for r in worst: print('W',r['m'],r['t'],r['rk'],r['n'])

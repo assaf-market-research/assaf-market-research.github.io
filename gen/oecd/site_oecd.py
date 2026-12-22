@@ -42,8 +42,8 @@ lead = lead[:lead.index('<nav class="lk"')]
 s = s[:m.start()] + lead + s[m.end():]
 hdr = re.search(r'<header class="top" id="top">.*?</header>', pol, re.S).group(0)
 contact = re.search(r'<div class="contact".*?</div>\s*(?=<div class="tr1">)', hdr, re.S).group(0)
-header = ('<header class="top" id="top">\n  ' + contact + '\n  <div class="tr1"><div class="brand"><h1>70 מדדים ב-19 שווקים: ישראל מול מדינות ה-OECD</h1></div>'
-          '<span class="pill">מקור: ה-API הציבורי של ה-OECD · נכון ל-20.12.2026</span></div>\n  ' + navlk + '\n</header>\n')
+header = ('<header class="top" id="top">\n  ' + contact + '\n  <div class="tr1"><div class="brand"><h1>' + str(__import__('json').load(open('hubn.json'))['n']) + ' מדדים ב-19 שווקים: ישראל מול מדינות ה-OECD</h1></div>'
+          '<span class="pill">מקורות: ה-API הציבורי של ה-OECD ושל BIS · נכון ל-22.12.2026</span></div>\n  ' + navlk + '\n</header>\n')
 s = s.replace('<main>', header + '<main>', 1)
 hcss = open('/home/claude/oecd-waves/hdr.css', encoding='utf8').read()
 hvars = '#top{--band:rgba(241,239,232,.94);--bd-control:#BDB8AC;--card3:#F3F1EB;--br:#111111;--br2:#111111;position:static!important}'

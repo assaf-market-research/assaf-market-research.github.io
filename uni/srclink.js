@@ -1,6 +1,7 @@
 /* amr-srclink v1: every source entry gets a link. Entries with their own link keep it; the rest get the publisher's site, marked as such. Also: colour dots (cg/cy/co/cr) are shown as the site-wide 🟢🟡🟠🔴 marks. */
 (()=>{const SEL='ol.src, #tb-src, #srcl, #srcs, #src2';
-const PUB=[[/בנק ישראל|edge\.boi|boi\.org/,'https://www.boi.org.il/'],[/ה?למ["״]ס|cbs\.gov|הלשכה המרכזית/,'https://www.cbs.gov.il/'],[/data\.gov\.il|גמל-נט|פנסיה-נט|ביטוח-נט/,'https://data.gov.il/'],
+const PUB=[[/Eurostat/,'https://ec.europa.eu/eurostat/web/international-trade-in-goods/database'],[/WS_SPP/,'https://data.bis.org/topics/RPP'],[/WS_TC/,'https://data.bis.org/topics/TOTAL_CREDIT'],[/WS_CREDIT_GAP/,'https://data.bis.org/topics/CREDIT_GAPS'],[/WS_EER/,'https://data.bis.org/topics/EER'],[/WS_CBPOL/,'https://data.bis.org/topics/CBPOL'],[/ועדת באזל/,'https://www.bis.org/publ/bcbs187.pdf'],
+[/בנק ישראל|edge\.boi|boi\.org/,'https://www.boi.org.il/'],[/ה?למ["״]ס|cbs\.gov|הלשכה המרכזית/,'https://www.cbs.gov.il/'],[/data\.gov\.il|גמל-נט|פנסיה-נט|ביטוח-נט/,'https://data.gov.il/'],
 [/ביטוח לאומי/,'https://www.btl.gov.il/'],[/הכנסת|מרכז המחקר והמידע/,'https://main.knesset.gov.il/'],[/משרד הביטחון|סיבט/,'https://mod.gov.il/'],[/משרד החינוך/,'https://meyda.education.gov.il/'],
 [/משרד האוצר|החשב(ת)? הכללי(ת)?|אגף הכלכלן|^אוצר|רשות המסים|רשות שוק ההון|הממונה על שוק ההון|משרד |רשות |מנהל התכנון|רשם /,'https://www.gov.il/'],
 [/^מאיה|maya\.tase|הבורסה לני/,'https://maya.tase.co.il/'],[/bizportal|ביזפורטל/i,'https://www.bizportal.co.il/'],[/funder/i,'https://www.funder.co.il/'],[/^ice\b|\bice,|אייס/i,'https://www.ice.co.il/'],

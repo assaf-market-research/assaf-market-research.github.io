@@ -56,6 +56,28 @@
    "unit": "%",
    "value": "6 rows"
   },
+  "banks.html|s-x_e_b5|table|רבעון·פער": {
+   "definition": "",
+   "kind": "table",
+   "label": "פער האשראי של ישראל בשיא הסדרה",
+   "page": "banks.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "10 rows"
+  },
+  "banks.html|s-x_e_b7|table|מועד·ישראל·ארצות הברית·גוש היורו": {
+   "definition": "",
+   "kind": "table",
+   "label": "ריבית בנק ישראל נמוכה מארצות הברית ובריטניה וגבוהה מגוש היורו",
+   "page": "banks.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "12 rows"
+  },
   "banks.html|s1|table|בנק·מיליוני ₪·% מהסה\"כ": {
    "definition": "",
    "kind": "table",
@@ -1327,7 +1349,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "יתרות וצבירה",
-   "value": "11 rows"
+   "value": "12 rows"
   },
   "capital-markets.html|s-tase|table|מדד·ערך·מקור ותאריך": {
    "definition": "",
@@ -1339,6 +1361,17 @@
    "status": "ok",
    "unit": "%",
    "value": "7 rows"
+  },
+  "capital-markets.html|s-x_e_b7|table|מועד·ישראל·ארצות הברית·גוש היורו": {
+   "definition": "",
+   "kind": "table",
+   "label": "04ריבית בנק ישראל נמוכה מארצות הברית ובריטניה וגבוהה מגוש היורו",
+   "page": "capital-markets.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "12 rows"
   },
   "capital-markets.html|x-fc|table|תרחיש · נכסי המוסדיים·2027·2028·2029": {
    "definition": "",
@@ -1449,6 +1482,61 @@
    "status": "ok",
    "unit": "%",
    "value": "7 rows"
+  },
+  "cars.html|s-x_e_f2|table|שנה·בנזין 95·סולר·הפרש": {
+   "definition": "",
+   "kind": "table",
+   "label": "הבלו על בנזין חזר לשיא",
+   "page": "cars.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "סולר הפרש",
+   "value": "12 rows"
+  },
+  "cars.html|s-x_e_x5|table|הנעה·2019·2023·2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "יבוא הרכב מאירופה ירד מאז 2023: כל סוגי ההנעה, מלבד ההיברידי",
+   "page": "cars.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מול",
+   "value": "6 rows"
+  },
+  "cars.html|s-x_e_x5|table|תקופה·אותה תקופה ב-2023, €·בפועל, €·הפרש, €": {
+   "definition": "",
+   "kind": "table",
+   "label": "יבוא הרכב מאירופה ירד מאז 2023: כל סוגי ההנעה, מלבד ההיברידי",
+   "page": "cars.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "₪ ",
+   "value": "3 rows"
+  },
+  "cars.html|s-x_e_x6|table|מדינה·מותגים שמיוצרים שם ונמכרו בישראל·רכבים שעלו לכביש ב-2025·2023, €": {
+   "definition": "",
+   "kind": "table",
+   "label": "צ׳כיה היא מקור הרכב הגדול באירופה, גרמניה שנייה",
+   "page": "cars.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "€ ",
+   "value": "10 rows"
+  },
+  "cars.html|s-x_e_x8_cars|table|סל מוצרים·2019·2025·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "יבוא משאיות, חלפים וצמיגים מאירופה",
+   "page": "cars.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "ינו׳ עד",
+   "value": "3 rows"
   },
   "cars.html|s10|table|גיל בגריטה·רכב פרטי שנגרט": {
    "definition": "",
@@ -3331,7 +3419,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "חוב עסקי",
-   "value": "10 rows"
+   "value": "17 rows"
   },
   "connected.html|s-wallet|table|ענף·2019, מיליוני ₪·2025, מיליוני ₪·פי, 2025/2019": {
    "definition": "",
@@ -3343,6 +3431,61 @@
    "status": "ok",
    "unit": "%",
    "value": "16 rows"
+  },
+  "connected.html|s-x_e_b4|table|רבעון·עסקים·ממשלה·משקי בית": {
+   "definition": "",
+   "kind": "table",
+   "label": "החוב הממשלתי כמעט השתווה לחוב העסקי",
+   "page": "connected.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "10 rows"
+  },
+  "connected.html|s-x_e_b5|table|רבעון·פער": {
+   "definition": "",
+   "kind": "table",
+   "label": "פער האשראי של ישראל בשיא הסדרה",
+   "page": "connected.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "10 rows"
+  },
+  "connected.html|s-x_e_b6|table|שנה·שקל·דולר·יורו": {
+   "definition": "",
+   "kind": "table",
+   "label": "השקל הריאלי ירד מהשיא",
+   "page": "connected.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "12 rows"
+  },
+  "connected.html|s-x_e_f4|table|שנה·מדד בדולר·מדד בשקל·שער דולר ממוצע": {
+   "definition": "",
+   "kind": "table",
+   "label": "השקל החזק ספג חלק מעליית הנפט",
+   "page": "connected.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "7 rows"
+  },
+  "connected.html|s-x_e_x1|table|תקופה·לישראל, €·לישראל, ₪·מישראל, €": {
+   "definition": "",
+   "kind": "table",
+   "label": "03היבוא מאירופה זינק ביורו, אבל כמעט לא בשקלים",
+   "page": "connected.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "₪ ",
+   "value": "9 rows"
   },
   "connected.html|s-x_w4_connected_contrib_table|table|קבוצת רכיבים·ספטמבר 2026·אוקטובר 2026·נובמבר 2026": {
    "definition": "",
@@ -3604,7 +3747,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "השקעה גולמית",
-   "value": "15 rows"
+   "value": "16 rows"
   },
   "construction.html|s-starts|table|שנה·היתרים·התחלות בנייה·גמר בנייה": {
    "definition": "",
@@ -3638,6 +3781,17 @@
    "status": "ok",
    "unit": "מספר",
    "value": "7 rows"
+  },
+  "construction.html|s-x_e_x8_construction|table|סל מוצרים·2019·2025·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "09יבוא אריחים ועץ מאירופה",
+   "page": "construction.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "ינו׳ עד",
+   "value": "2 rows"
   },
   "construction.html|s-x_w1_construction_sales_map|table|מחוז·סך 2025·חדשות·יד שנייה": {
    "definition": "",
@@ -4184,7 +4338,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "חוב ענף",
-   "value": "8 rows"
+   "value": "11 rows"
   },
   "energy.html|s-sys|table|מדד·ערך·מקור": {
    "definition": "",
@@ -4196,6 +4350,61 @@
    "status": "ok",
    "unit": "%",
    "value": "8 rows"
+  },
+  "energy.html|s-x_e_f1|table|שנה·סולר·בנזין 95·פער": {
+   "definition": "",
+   "kind": "table",
+   "label": "06סולר יקר מבנזין בשער בית הזיקוק",
+   "page": "energy.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "פער",
+   "value": "7 rows"
+  },
+  "energy.html|s-x_e_f2|table|שנה·בנזין 95·סולר·הפרש": {
+   "definition": "",
+   "kind": "table",
+   "label": "הבלו על בנזין חזר לשיא",
+   "page": "energy.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "סולר הפרש",
+   "value": "12 rows"
+  },
+  "energy.html|s-x_e_f3|table|מרכיב, 12.2026·בנזין 95·סולר": {
+   "definition": "",
+   "kind": "table",
+   "label": "רוב מחיר הבנזין, לפני שיווק ומע\"מ, הוא מס",
+   "page": "energy.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "בנזין",
+   "value": "2 rows"
+  },
+  "energy.html|s-x_e_f4|table|שנה·מדד בדולר·מדד בשקל·שער דולר ממוצע": {
+   "definition": "",
+   "kind": "table",
+   "label": "השקל החזק ספג חלק מעליית הנפט",
+   "page": "energy.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "7 rows"
+  },
+  "energy.html|s-x_e_f5|table|מועד·בלו, ₪ לטון": {
+   "definition": "",
+   "kind": "table",
+   "label": "הבלו על גז בישול ורכב (גפ\"מ) כמעט הוכפל",
+   "page": "energy.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "₪ ",
+   "value": "12 rows"
   },
   "energy.html|s-x_w2_energy_by_sector|table|שנה·תחבורה·תעשייה·משקי בית": {
    "definition": "",
@@ -4757,6 +4966,28 @@
    "unit": "מספר",
    "value": "8 rows"
   },
+  "fashion.html|s-x_e_c1|table|שנה·שנה מלאה·ינואר עד נובמבר·שינוי בינואר עד נובמבר": {
+   "definition": "",
+   "kind": "table",
+   "label": "היבוא האישי ירד מעט מהשיא",
+   "page": "fashion.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "4 rows"
+  },
+  "fashion.html|s-x_e_x8_fashion|table|סל מוצרים·2019·2025·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "יבוא ביגוד, הנעלה ותיקים מאירופה",
+   "page": "fashion.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "ינו׳ עד",
+   "value": "3 rows"
+  },
   "fashion.html|s-x_w1_fashion_margin|table|שנה·לצרכן·במפעל·מדד כללי": {
    "definition": "",
    "kind": "table",
@@ -5198,7 +5429,18 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "חוב החקלאות",
-   "value": "4 rows"
+   "value": "5 rows"
+  },
+  "food-producers.html|s-x_e_x7|table|מוצר·2019·2023·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "03חמאה אירופית הוזלה, בקר מצונן התייקר",
+   "page": "food-producers.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "ינו׳ עד",
+   "value": "11 rows"
   },
   "food-producers.html|x-fc|table|תרחיש · מחירי המזון·2026·2027·2028": {
    "definition": "",
@@ -5331,6 +5573,28 @@
    "status": "ok",
    "unit": "מספר",
    "value": "7 rows"
+  },
+  "food.html|s-x_e_x7|table|מוצר·2019·2023·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "חמאה אירופית הוזלה, בקר מצונן התייקר",
+   "page": "food.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "ינו׳ עד",
+   "value": "11 rows"
+  },
+  "food.html|s-x_e_x8_food|table|סל מוצרים·2019·2025·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "יבוא יין, בירה ומשקאות חריפים מאירופה",
+   "page": "food.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "ינו׳ עד",
+   "value": "1 rows"
   },
   "food.html|x-fc|table|תרחיש · הוצאה בכרטיסים על מזון ומשקאות·2027·2028·2029": {
    "definition": "",
@@ -6022,7 +6286,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "ענפי קמעונאות",
-   "value": "31 rows"
+   "value": "34 rows"
   },
   "general-retail.html|s-ticket|table|שנה·₪ לעסקה ממוצעת": {
    "definition": "",
@@ -6034,6 +6298,28 @@
    "status": "ok",
    "unit": "₪ ",
    "value": "8 rows"
+  },
+  "general-retail.html|s-x_e_c1|table|שנה·שנה מלאה·ינואר עד נובמבר·שינוי בינואר עד נובמבר": {
+   "definition": "",
+   "kind": "table",
+   "label": "18היבוא האישי ירד מעט מהשיא",
+   "page": "general-retail.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "4 rows"
+  },
+  "general-retail.html|s-x_e_x8_general_retail|table|סל מוצרים·2019·2025·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "יבוא קוסמטיקה, רהיטים וצעצועים מאירופה",
+   "page": "general-retail.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "ינו׳ עד",
+   "value": "3 rows"
   },
   "general-retail.html|s-ytd|table|סוג קמעונאות·דשבורד·I–XI 2025·I–XI 2026": {
    "definition": "",
@@ -6413,7 +6699,18 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "הכנסות",
-   "value": "13 rows"
+   "value": "14 rows"
+  },
+  "government.html|s-x_e_b4|table|רבעון·עסקים·ממשלה·משקי בית": {
+   "definition": "",
+   "kind": "table",
+   "label": "07החוב הממשלתי כמעט השתווה לחוב העסקי",
+   "page": "government.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "10 rows"
   },
   "government.html|s-x_w2_gov_debt|table|שנה·מחזיקים מקומיים·מחזיקים זרים·חוב ממשלתי": {
    "definition": "",
@@ -6963,7 +7260,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "הוצאה לאומית",
-   "value": "25 rows"
+   "value": "26 rows"
   },
   "health.html|s-surgs|table|שנה·שב\"ן·ביטוח מסחרי·סך ניתוחים פרטיים": {
    "definition": "",
@@ -7030,6 +7327,17 @@
    "status": "ok",
    "unit": "%",
    "value": "5 rows"
+  },
+  "health.html|s-x_e_x8_health|table|סל מוצרים·2019·2025·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "08יבוא תרופות, חיסונים ומכשור רפואי מאירופה",
+   "page": "health.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "ינו׳ עד",
+   "value": "3 rows"
   },
   "health.html|x-audit|table|מה נבדק·סוג המידע·מקור ואיך·סטטוס": {
    "definition": "",
@@ -7280,7 +7588,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "שער הדולר",
-   "value": "4 rows"
+   "value": "7 rows"
   },
   "hitech.html|s-wage|table|שנה·הייטק·כלל המשק": {
    "definition": "",
@@ -7292,6 +7600,50 @@
    "status": "ok",
    "unit": "מספר",
    "value": "12 rows"
+  },
+  "hitech.html|s-x_e_b6|table|שנה·שקל·דולר·יורו": {
+   "definition": "",
+   "kind": "table",
+   "label": "08השקל הריאלי ירד מהשיא",
+   "page": "hitech.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "12 rows"
+  },
+  "hitech.html|s-x_e_x3|table|ענף·2025·% מהסך·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "03אלקטרוניקה היא הענף הגדול ביצוא הישראלי לאירופה",
+   "page": "hitech.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "%",
+   "value": "13 rows"
+  },
+  "hitech.html|s-x_e_x8_hitech|table|סל מוצרים·2019·2025·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "יבוא מחשבים ושרתים מאירופה",
+   "page": "hitech.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "ינו׳ עד",
+   "value": "1 rows"
+  },
+  "hitech.html|s-x_e_x9|table|שנה·סך שבבים·מזה אירלנד·% אירלנד": {
+   "definition": "",
+   "kind": "table",
+   "label": "כמעט כל השבבים שישראל מוכרת לאירופה נכנסים דרך אירלנד",
+   "page": "hitech.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "%",
+   "value": "7 rows"
   },
   "hitech.html|s-x_w2_hitech_rnd|table|שנה·מחברת האם בחו\"ל·מקורות עצמיים בארץ (כולל גיוסי הון)·פנימי, לא מפורט": {
    "definition": "",
@@ -7530,7 +7882,18 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "מדדי ריהוט",
-   "value": "4 rows"
+   "value": "5 rows"
+  },
+  "home-electronics.html|s-x_e_x8_home_electronics|table|סל מוצרים·2019·2025·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "04יבוא מוצרי חשמל לבית מאירופה",
+   "page": "home-electronics.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "ינו׳ עד",
+   "value": "1 rows"
   },
   "home-electronics.html|x-fc|table|תרחיש · הוצאה בכרטיסים, שני התחומים·2026·2027·2028": {
    "definition": "",
@@ -7913,17 +8276,17 @@
    "unit": "מספר",
    "value": "חוב–תוצר, 2025 🟢"
   },
-  "index.html|_|kpi|70": {
+  "index.html|_|kpi|73": {
    "definition": "",
    "kind": "kpi",
-   "label": "70",
+   "label": "73",
    "note": "",
    "page": "index.html",
    "period": true,
-   "since": "21.12.2026",
+   "since": "22.12.2026",
    "status": "ok",
    "unit": "שווקים",
-   "value": "מדדים מול המדינות החברות, ב-19 שווקים, נכון ל-20.12.2026 🟢"
+   "value": "מדדים מול המדינות החברות, ב-19 שווקים, נכון ל-22.12.2026 🟢"
   },
   "index.html|_|kpi|80,010": {
    "definition": "",
@@ -7983,7 +8346,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "מדדים ב",
-   "value": "70 מדדים ב-19 שווקים מול המדינות החברות, באותה שנה ומאותו מקור. דירוג עם דגלים, הפער מהממוצע, מסקנות, והמדדים שנבדקו ונפסלו."
+   "value": "73 מדדים ב-19 שווקים מול המדינות החברות, באותה שנה ומאותו מקור. דירוג עם דגלים, הפער מהממוצע, מסקנות, והמדדים שנבדקו ונפסלו."
   },
   "index.html|_|kpi|~$90 מיליארד": {
    "definition": "",
@@ -9641,7 +10004,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "מכולות לפי",
-   "value": "5 rows"
+   "value": "11 rows"
   },
   "logistics-imports.html|s-teu|table|נמל·אלפי TEU": {
    "definition": "",
@@ -9664,6 +10027,83 @@
    "status": "ok",
    "unit": "מספר",
    "value": "11 rows"
+  },
+  "logistics-imports.html|s-x_e_b6|table|שנה·שקל·דולר·יורו": {
+   "definition": "",
+   "kind": "table",
+   "label": "השקל הריאלי ירד מהשיא",
+   "page": "logistics-imports.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "12 rows"
+  },
+  "logistics-imports.html|s-x_e_c1|table|שנה·שנה מלאה·ינואר עד נובמבר·שינוי בינואר עד נובמבר": {
+   "definition": "",
+   "kind": "table",
+   "label": "היבוא האישי ירד מעט מהשיא",
+   "page": "logistics-imports.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "4 rows"
+  },
+  "logistics-imports.html|s-x_e_c3|table|שנה·אשדוד·חיפה·נתב\"ג": {
+   "definition": "",
+   "kind": "table",
+   "label": "שחרור מהמכס באשדוד איטי מבחיפה",
+   "page": "logistics-imports.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "4 rows"
+  },
+  "logistics-imports.html|s-x_e_c4|table|שנה·נתב\"ג·אשדוד·חיפה": {
+   "definition": "",
+   "kind": "table",
+   "label": "05נתב\"ג מטפל ברוב ההצהרות המסחריות, אשדוד גדולה מחיפה כמעט פי שלושה",
+   "page": "logistics-imports.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "4 rows"
+  },
+  "logistics-imports.html|s-x_e_x1|table|תקופה·לישראל, €·לישראל, ₪·מישראל, €": {
+   "definition": "",
+   "kind": "table",
+   "label": "03היבוא מאירופה זינק ביורו, אבל כמעט לא בשקלים",
+   "page": "logistics-imports.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "₪ ",
+   "value": "9 rows"
+  },
+  "logistics-imports.html|s-x_e_x2|table|ענף·2025·% מהסך·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "מכונות, אלקטרוניקה ורכב מובילים את היבוא מאירופה",
+   "page": "logistics-imports.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "%",
+   "value": "15 rows"
+  },
+  "logistics-imports.html|s-x_e_x4|table|מדינה·לישראל, 2025·לישראל, ינו׳ עד אוק׳ 2026·שינוי": {
+   "definition": "",
+   "kind": "table",
+   "label": "גרמניה, הולנד ואיטליה הן הספקיות הגדולות באירופה",
+   "page": "logistics-imports.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "לישראל",
+   "value": "27 rows"
   },
   "logistics-imports.html|s-x_w1_logistics_use|table|שנה·כלי תחבורה·ריהוט וחשמל ביתי·בני-קיימא, אחר": {
    "definition": "",
@@ -9980,7 +10420,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "מכירות",
-   "value": "15 rows"
+   "value": "17 rows"
   },
   "manufacturing.html|s-tax|table|מדד·ערך·מקור": {
    "definition": "",
@@ -10014,6 +10454,28 @@
    "status": "ok",
    "unit": "₪ ",
    "value": "4 rows"
+  },
+  "manufacturing.html|s-x_e_x3|table|ענף·2025·% מהסך·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "06אלקטרוניקה היא הענף הגדול ביצוא הישראלי לאירופה",
+   "page": "manufacturing.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "%",
+   "value": "13 rows"
+  },
+  "manufacturing.html|s-x_e_x9|table|שנה·סך שבבים·מזה אירלנד·% אירלנד": {
+   "definition": "",
+   "kind": "table",
+   "label": "כמעט כל השבבים שישראל מוכרת לאירופה נכנסים דרך אירלנד",
+   "page": "manufacturing.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "%",
+   "value": "7 rows"
   },
   "manufacturing.html|x-fc|table|תרחיש · מדד הייצור התעשייתי·2026·2027·2028": {
    "definition": "",
@@ -10582,7 +11044,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "סדרות",
-   "value": "6 rows"
+   "value": "9 rows"
   },
   "nonbank-credit.html|s-sup|table|מדד·ערך·מקור": {
    "definition": "",
@@ -10594,6 +11056,28 @@
    "status": "ok",
    "unit": "₪ מיליארד",
    "value": "11 rows"
+  },
+  "nonbank-credit.html|s-x_e_b4|table|רבעון·עסקים·ממשלה·משקי בית": {
+   "definition": "",
+   "kind": "table",
+   "label": "03החוב הממשלתי כמעט השתווה לחוב העסקי",
+   "page": "nonbank-credit.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "10 rows"
+  },
+  "nonbank-credit.html|s-x_e_b5|table|רבעון·פער": {
+   "definition": "",
+   "kind": "table",
+   "label": "פער האשראי של ישראל בשיא הסדרה",
+   "page": "nonbank-credit.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "10 rows"
   },
   "nonbank-credit.html|s-x_w2_business_debt_by_industry|table|שנה·נדל\"ן·פיננסים וביטוח·מסחר": {
    "definition": "",
@@ -11694,6 +12178,17 @@
    "status": "ok",
    "unit": "מספר",
    "value": "6 rows"
+  },
+  "realestate.html|s-x_e_b1|table|שנה·ישראל·ארה\"ב·בריטניה": {
+   "definition": "",
+   "kind": "table",
+   "label": "בניכוי אינפלציה, מחירי הדירות ירדו מהשיא",
+   "page": "realestate.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "10 rows"
   },
   "realestate.html|s10|table|אופק ↕·מרכז · 36 ח׳ ↕·מרכז · 12 ח׳ ↕·טווח 80% ↕": {
    "definition": "",
@@ -13032,6 +13527,17 @@
    "unit": "₪ מיליון",
    "value": "27 rows"
   },
+  "restaurants.html|s-x_e_x7|table|מוצר·2019·2023·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "חמאה אירופית הוזלה, בקר מצונן התייקר",
+   "page": "restaurants.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "ינו׳ עד",
+   "value": "11 rows"
+  },
   "restaurants.html|x-fc|table|תרחיש · מועסקים בהסעדה ואירוח·2027·2028·2029": {
    "definition": "",
    "kind": "table",
@@ -13484,6 +13990,28 @@
    "unit": "%",
    "value": "3 rows"
   },
+  "state-revenue.html|s-x_e_f2|table|שנה·בנזין 95·סולר·הפרש": {
+   "definition": "",
+   "kind": "table",
+   "label": "04הבלו על בנזין חזר לשיא",
+   "page": "state-revenue.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "סולר הפרש",
+   "value": "12 rows"
+  },
+  "state-revenue.html|s-x_e_f3|table|מרכיב, 12.2026·בנזין 95·סולר": {
+   "definition": "",
+   "kind": "table",
+   "label": "רוב מחיר הבנזין, לפני שיווק ומע\"מ, הוא מס",
+   "page": "state-revenue.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "בנזין",
+   "value": "2 rows"
+  },
   "state-revenue.html|x-fc|table|תרחיש · הכנסות המגזר הממשלתי·2027·2028·2029": {
    "definition": "",
    "kind": "table",
@@ -13791,6 +14319,17 @@
    "status": "ok",
    "unit": "%",
    "value": "8 rows"
+  },
+  "telecom.html|s-x_e_x8_telecom|table|סל מוצרים·2019·2025·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "יבוא ציוד תקשורת וטלפונים מאירופה",
+   "page": "telecom.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "ינו׳ עד",
+   "value": "1 rows"
   },
   "telecom.html|s-x_w1_telecom_prices|table|שנה·כל התקשורת·טלוויזיה רב-ערוצית·אינטרנט ביתי": {
    "definition": "",
@@ -14605,6 +15144,17 @@
    "unit": "$ מיליון",
    "value": "12 rows"
   },
+  "tourism.html|s-x_e_b6|table|שנה·שקל·דולר·יורו": {
+   "definition": "",
+   "kind": "table",
+   "label": "03השקל הריאלי ירד מהשיא",
+   "page": "tourism.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "12 rows"
+  },
   "tourism.html|x-fc|table|תרחיש · הוצאה בכרטיסים על תיירות·2027·2028·2029": {
    "definition": "",
    "kind": "table",
@@ -14898,7 +15448,18 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "נסיעות",
-   "value": "12 rows"
+   "value": "13 rows"
+  },
+  "transport.html|s-x_e_f1|table|שנה·סולר·בנזין 95·פער": {
+   "definition": "",
+   "kind": "table",
+   "label": "06סולר יקר מבנזין בשער בית הזיקוק",
+   "page": "transport.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "פער",
+   "value": "7 rows"
   },
   "transport.html|s-x_w1_transport_cost|table|שנה·נסיעה באוטובוס·תחבורה ציבורית, סך·נסיעה ברכבת": {
    "definition": "",
@@ -15455,7 +16016,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "13 rows"
+   "value": "15 rows"
   },
   "wholesale.html|s-use|table|שימוש·מיליארדי $·הערה": {
    "definition": "",
@@ -15467,6 +16028,28 @@
    "status": "ok",
    "unit": "%",
    "value": "3 rows"
+  },
+  "wholesale.html|s-x_e_c3|table|שנה·אשדוד·חיפה·נתב\"ג": {
+   "definition": "",
+   "kind": "table",
+   "label": "שחרור מהמכס באשדוד איטי מבחיפה",
+   "page": "wholesale.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "מספר",
+   "value": "4 rows"
+  },
+  "wholesale.html|s-x_e_x2|table|ענף·2025·% מהסך·ינו׳ עד אוק׳ 2025": {
+   "definition": "",
+   "kind": "table",
+   "label": "04מכונות, אלקטרוניקה ורכב מובילים את היבוא מאירופה",
+   "page": "wholesale.html",
+   "period": true,
+   "since": "22.12.2026",
+   "status": "ok",
+   "unit": "%",
+   "value": "15 rows"
   },
   "wholesale.html|x-fc|table|תרחיש · יבוא מוצרי צריכה·2026·2027·2028": {
    "definition": "",

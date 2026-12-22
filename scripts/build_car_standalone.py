@@ -107,8 +107,14 @@ def car_facts():
     return asyncio.run(run())
 
 
+def census_count(*files):
+    """unique sources by the census rules, so the entry page shows the same number as the home page"""
+    import subprocess
+    return int(subprocess.run([sys.executable, os.path.join(ROOT, 'gen', 'count_sources.py'), *files], check=True, capture_output=True, text=True).stdout.split()[-1])
+
+
 def build_entry():
-    f = car_facts(); k = f['k']
+    f = car_facts(); f['srcs'] = census_count('cars.html'); k = f['k']
     for n in ['צי פעיל (פרטי+מסחרי)', 'גודל שוק הרכב החדש', 'העברות בעלות ביד שנייה']:
         assert n in k, f'KPI missing on cars.html: {n}'
     for n in ['d', 'y', 'deliv', 'brands', 'imp', 'small', 'types', 'prop', 'sections', 'pub', 'srcs']:

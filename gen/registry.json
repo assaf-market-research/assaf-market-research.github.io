@@ -1,11 +1,156 @@
 {
  "meta": {
-  "built": "20.12.2026",
+  "built": "22.12.2026",
   "cycle_day": 17,
-  "count": 671,
+  "count": 681,
   "doc": "One entry per unique source (census unit). family: api/gov/company/research/press. tier 1=BoI+CBS, 2=other official, 3=company filings, 4=research, 5=press. importance 3 headline (hub or ≥2 dashboards), 2 body, 1 context. check_kind: מול המקור / מלוח הפרסומים / לא נבדק."
  },
  "sources": [
+  {
+   "id": "b1d7eea1",
+   "unit": "BIS::WS_CBPOL",
+   "family": "api",
+   "tier": 2,
+   "publisher": "BIS",
+   "dashboards": [
+    "banks.html",
+    "capital-markets.html"
+   ],
+   "importance": 3,
+   "importance_basis": "hub/≥2 dashboards",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://data.bis.org/topics/CBPOL",
+   "label": "BIS API · WS_CBPOL · ריביות בנקים מרכזיים, סוף חודש"
+  },
+  {
+   "id": "295d6265",
+   "unit": "BIS::WS_CREDIT_GAP",
+   "family": "api",
+   "tier": 2,
+   "publisher": "BIS",
+   "dashboards": [
+    "connected.html",
+    "banks.html",
+    "nonbank-credit.html"
+   ],
+   "importance": 3,
+   "importance_basis": "hub/≥2 dashboards",
+   "cadence": "quarterly",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "2026-Q2",
+   "last_checked": "22.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://data.bis.org/topics/CREDIT_GAPS",
+   "label": "BIS API · WS_CREDIT_GAP | פער האשראי מהמגמה | Q1 2008–Q2 2026 | נמשך 22.12.2026"
+  },
+  {
+   "id": "3ff4de18",
+   "unit": "BIS::WS_EER",
+   "family": "api",
+   "tier": 2,
+   "publisher": "BIS",
+   "dashboards": [
+    "connected.html",
+    "tourism.html",
+    "hitech.html",
+    "logistics-imports.html"
+   ],
+   "importance": 3,
+   "importance_basis": "hub/≥2 dashboards",
+   "cadence": "monthly",
+   "pub_date": "11.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-11",
+   "last_checked": "22.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://data.bis.org/topics/EER",
+   "label": "BIS API · WS_EER | שער חליפין אפקטיבי ריאלי, 64 כלכלות | 01.2015–11.2026 | נמשך 22.12.2026"
+  },
+  {
+   "id": "e14131f0",
+   "unit": "BIS::WS_SPP",
+   "family": "api",
+   "tier": 2,
+   "publisher": "BIS",
+   "dashboards": [
+    "realestate.html",
+    "oecd.html"
+   ],
+   "importance": 3,
+   "importance_basis": "hub/≥2 dashboards",
+   "cadence": "quarterly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "22.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://data.bis.org/topics/RPP",
+   "label": "BIS API · WS_SPP · מחירי דיור ריאליים, רבעוני · נמשך 22.12.2026"
+  },
+  {
+   "id": "8673b216",
+   "unit": "BIS::WS_TC",
+   "family": "api",
+   "tier": 2,
+   "publisher": "BIS",
+   "dashboards": [
+    "connected.html",
+    "banks.html",
+    "nonbank-credit.html",
+    "oecd.html",
+    "government.html"
+   ],
+   "importance": 3,
+   "importance_basis": "hub/≥2 dashboards",
+   "cadence": "quarterly",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "2026-Q2",
+   "last_checked": "22.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://data.bis.org/topics/TOTAL_CREDIT",
+   "label": "BIS API · WS_TC | אשראי למשקי בית, לעסקים ולממשלה, יחס לתמ\"ג | Q1 2008–Q2 2026 | נמשך 22.12.2026"
+  },
+  {
+   "id": "2a1417dd",
+   "unit": "BIS::ועדת באזל, הנחיה לכרית הון נגד-מחזורית",
+   "family": "research",
+   "tier": 4,
+   "publisher": "BIS",
+   "dashboards": [
+    "connected.html",
+    "banks.html",
+    "nonbank-credit.html"
+   ],
+   "importance": 3,
+   "importance_basis": "hub/≥2 dashboards",
+   "cadence": "annual",
+   "pub_date": "16.12.2010",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "17.04.2027",
+   "status": "current",
+   "url": "https://www.bis.org/publ/bcbs187.pdf",
+   "label": "BIS, ועדת באזל, הנחיה לכרית הון נגד-מחזורית | ספי פער האשראי: 2 ו-10 נקודות | 2010 | 16.12.2010"
+  },
   {
    "id": "888db4a6",
    "unit": "Bizportal::bizportal · דוחות אלדן תחבורה",
@@ -2641,6 +2786,42 @@
    ]
   },
   {
+   "id": "12816008",
+   "unit": "Eurostat::COMEXT",
+   "family": "api",
+   "tier": 2,
+   "publisher": "Eurostat",
+   "dashboards": [
+    "connected.html",
+    "fashion.html",
+    "food.html",
+    "restaurants.html",
+    "home-electronics.html",
+    "general-retail.html",
+    "wholesale.html",
+    "construction.html",
+    "manufacturing.html",
+    "food-producers.html",
+    "hitech.html",
+    "cars.html",
+    "logistics-imports.html",
+    "telecom.html",
+    "health.html"
+   ],
+   "importance": 3,
+   "importance_basis": "hub/≥2 dashboards",
+   "cadence": "monthly",
+   "pub_date": "10.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-10",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://ec.europa.eu/eurostat/web/international-trade-in-goods/database",
+   "label": "Eurostat API · COMEXT | סחר בסחורות בין 27 מדינות האיחוד לישראל (מאגר 045409) | 2015–10.2026 | עודכן 16.12.2026"
+  },
+  {
    "id": "b7aa6e6a",
    "unit": "FUNDER::funder · umi רוכשת 65% מהמאגר חלפים ואת המאגר ליסינג,",
    "family": "press",
@@ -5123,6 +5304,80 @@
    "status": "closed",
    "url": "https://www.supermarker.themarker.com/bills/guides/which-cellular-company-is-best",
    "label": "TheMarker: השוואת חבילות סלולר · 22.09.2026"
+  },
+  {
+   "id": "1509f621",
+   "unit": "data.gov.il::EXCISE",
+   "family": "api",
+   "tier": 2,
+   "publisher": "data.gov.il",
+   "dashboards": [
+    "cars.html",
+    "energy.html",
+    "state-revenue.html"
+   ],
+   "importance": 3,
+   "importance_basis": "hub/≥2 dashboards",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://data.gov.il/dataset/excise",
+   "label": "data.gov.il API · EXCISE · משרד האנרגיה: מיסי הדלק (בלו)"
+  },
+  {
+   "id": "ed343ded",
+   "unit": "data.gov.il::ORL",
+   "family": "api",
+   "tier": 2,
+   "publisher": "data.gov.il",
+   "dashboards": [
+    "connected.html",
+    "transport.html",
+    "energy.html",
+    "state-revenue.html"
+   ],
+   "importance": 3,
+   "importance_basis": "hub/≥2 dashboards",
+   "cadence": "monthly",
+   "pub_date": "12.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-12",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://data.gov.il/dataset/orl",
+   "label": "data.gov.il API · ORL | משרד האנרגיה: מחירים תיאורטיים של מוצרי דלק בשער בית הזיקוק | 01.2020–12.2026 | עודכן 02.12.2026"
+  },
+  {
+   "id": "936fda82",
+   "unit": "data.gov.il::RELEASESPEED",
+   "family": "api",
+   "tier": 2,
+   "publisher": "data.gov.il",
+   "dashboards": [
+    "fashion.html",
+    "general-retail.html",
+    "wholesale.html",
+    "logistics-imports.html"
+   ],
+   "importance": 3,
+   "importance_basis": "hub/≥2 dashboards",
+   "cadence": "monthly",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://data.gov.il/dataset/releasespeed",
+   "label": "data.gov.il API · RELEASESPEED · רשות המסים: מהירות השחרור מהמכס · עודכן 01.12.2026"
   },
   {
    "id": "8bbaa013",
@@ -8030,7 +8285,10 @@
    "dashboards": [
     "connected.html",
     "payments.html",
-    "hitech.html"
+    "hitech.html",
+    "cars.html",
+    "logistics-imports.html",
+    "energy.html"
    ],
    "importance": 3,
    "importance_basis": "KPI",
@@ -8046,7 +8304,9 @@
    "label": "בנק ישראל API · INSINV, EXR | נכסי המוסדיים; שער הדולר והאירו | 2015–16.12.2026 | 17.12.2026 (EXR); INSINV 04.12.2026",
    "kpis": [
     "connected.html: הוצאה בכרטיסים 2025 ₪555.6 מיליארד 16 ענפים, בנק ישראל 🟡",
-    "payments.html: זרם התשלומים 2025 ₪12.8 טריליון 6 אמצעים, סכום (חישוב) על נתוני בנק ישראל 🟢"
+    "payments.html: זרם התשלומים 2025 ₪12.8 טריליון 6 אמצעים, סכום (חישוב) על נתוני בנק ישראל 🟢",
+    "logistics-imports.html: עוגן כספי: יבוא סחורות ושירותים 2025 ₪543.4 מיליארד חשבונאות לאומית (בנק ישראל). זה ערך הסחורות שעוברות, לא הכנסות הענף 🟢",
+    "energy.html: גודל השוק: הוצאה על דלק, חשמל וגז ₪37.8 מיליארד בכרטיסים, 2025 (בנק ישראל) 🟡"
    ],
    "fetch_status": "current"
   },
@@ -9465,6 +9725,31 @@
    "status": "closed",
    "url": "https://en.globes.co.il/en/article-1001542209",
    "label": "גלובס, ברגר קינג: 18 סניפים, לפחות 6 חדשים ב-2026, המחזור לא נחשף · 06.05.2026"
+  },
+  {
+   "id": "7ffd2e7a",
+   "unit": "גלובס::גלובס, יצוא השבבים לאירלנד מאחורי הצניחה ביצוא לאיחוד | היצוא לאירלנד לפי הלמ ס, ינואר–אוגוסט 2025",
+   "family": "press",
+   "tier": 5,
+   "publisher": "גלובס",
+   "dashboards": [
+    "connected.html",
+    "manufacturing.html",
+    "hitech.html",
+    "logistics-imports.html"
+   ],
+   "importance": 3,
+   "importance_basis": "hub/≥2 dashboards",
+   "cadence": "once",
+   "pub_date": "28.09.2025",
+   "pub_date_quality": "day",
+   "last_period": "2025",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://en.globes.co.il/en/article-1001522789",
+   "label": "גלובס, יצוא השבבים לאירלנד מאחורי הצניחה ביצוא לאיחוד | היצוא לאירלנד לפי הלמ\"ס, ינואר–אוגוסט 2025 | 2024–2025 | 28.09.2025"
   },
   {
    "id": "47c9c513",
@@ -11183,28 +11468,6 @@
    "note": "לא נמצא תאריך פרסום של לוחות 23 ו-75 בלמ\"ס. נדרש: חיפוש בלוח הפרסומים של הלמ\"ס."
   },
   {
-   "id": "1906d999",
-   "unit": "הלמ\"ס::הלמ ס: אוכלוסייה 10.203 מיליון בסוף 2025, כפי שדווח בהודעת ערב ראש השנה ובעיתונות.",
-   "family": "gov",
-   "tier": 1,
-   "publisher": "הלמ\"ס",
-   "dashboards": [
-    "state-revenue.html"
-   ],
-   "importance": 2,
-   "importance_basis": "family default",
-   "cadence": "annual",
-   "pub_date": "09.09.2026",
-   "pub_date_quality": "day",
-   "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
-   "next_due": "17.01.2027",
-   "status": "current",
-   "url": "",
-   "label": "הלמ\"ס: אוכלוסייה 10.203 מיליון בסוף 2025, כפי שדווח בהודעת ערב ראש השנה (09.09.2026) ובעיתונות. 🟡"
-  },
-  {
    "id": "f5d0a6ca",
    "unit": "הלמ\"ס::הלמ ס: בתי קולנוע וסרטים (דרך bizportal ו-mako); כלכליסט וסינמסקופ | כרטיסי קולנוע",
    "family": "press",
@@ -11313,6 +11576,34 @@
    "status": "needs_date",
    "url": "https://www.cbs.gov.il/he/publications/DocLib/2024/acci22_1914/h_print.pdf",
    "label": "הלמ\"ס: תאונות דרכים עם נפגעים 2022, פרסום 1914 (הצלבה עם רישום הטראומה); נתונים סופיים 2024, הודעה 230/2025 · cbs.gov.il"
+  },
+  {
+   "id": "bef4e0e8",
+   "unit": "הלמ\"ס::ישראל במספרים, ערב ראש השנה תשפ\"ז",
+   "family": "gov",
+   "tier": 1,
+   "publisher": "הלמ\"ס",
+   "dashboards": [
+    "fashion.html",
+    "general-retail.html",
+    "logistics-imports.html",
+    "state-revenue.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "annual",
+   "pub_date": "09.09.2026",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "17.01.2027",
+   "status": "current",
+   "url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2026/282/11_26_282b.pdf",
+   "label": "הלמ\"ס, ישראל במספרים ערב ראש השנה תשפ\"ז · אוכלוסייה בסוף 2025: 10.2 מיליון · 09.09.2026",
+   "kpis": [
+    "general-retail.html: קטגוריות קמעונאות לצרכן 101 ב-18 משפחות, לפי סל מדד המחירים (הלמ\"ס, 01.2025) 🟢"
+   ]
   },
   {
    "id": "02051323",
@@ -14378,28 +14669,6 @@
     "government.html: הכנסות המדינה 2025 ₪551.8 מיליארד +13.8% מ-2024 (משרד האוצר) 🟢",
     "government.html: גירעון תקציבי 2025 (משרד האוצר) 4.7% מהתוצר ~₪98.6 מיליארד; 6.8% ב-2024. גירעון הממשלה הרחבה (בנק ישראל): 6.5%, הגדרה אחרת 🟢"
    ]
-  },
-  {
-   "id": "dbe9e31d",
-   "unit": "משרד האוצר::משרד האוצר: הוצאות הממשלה 2025, נטו, ₪650.4 מיליארד · מוצג להמחשה בסיכום, כמו בדשבורד ממשלה והכנסת · 2026",
-   "family": "gov",
-   "tier": 2,
-   "publisher": "משרד האוצר",
-   "dashboards": [
-    "oecd.html"
-   ],
-   "importance": 2,
-   "importance_basis": "family default",
-   "cadence": "annual",
-   "pub_date": "2026",
-   "pub_date_quality": "year",
-   "last_period": "",
-   "last_checked": "",
-   "check_kind": "לא נבדק",
-   "next_due": "17.01.2027",
-   "status": "needs_date",
-   "url": "",
-   "label": "משרד האוצר: הוצאות הממשלה 2025, נטו, ₪650.4 מיליארד · מוצג להמחשה בסיכום, כמו בדשבורד ממשלה והכנסת · 2026"
   },
   {
    "id": "f57e8470",

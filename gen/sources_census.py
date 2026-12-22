@@ -28,7 +28,7 @@ JS = r'''(sel)=>{document.querySelectorAll('.sl-pub').forEach(a=>a.remove());con
 # ---------- classification ----------
 CATS = [  # id, label, colour (distinct, non-bronze)
     ('gov', 'רשמי: בנק ישראל, ממשלה ורגולטורים', '#0E69E6'),
-    ('oecd', 'בין-לאומי: מאגרי ה-OECD', '#0B9C8F'),  # 21.12.2026: OECD sources counted apart, own colour
+    ('oecd', 'בין-לאומי: OECD, Eurostat ו-BIS', '#0B9C8F'),  # 21.12.2026: OECD sources counted apart, own colour
     ('co',  'דוחות ותוצאות חברות', '#33BF46'),
     ('res', 'מחקר, דירוגים ונתוני ענף', '#4B1FBC'),
     ('med', 'משני: תקשורת, פורטלים וממסרים', '#E37B12'),
@@ -41,6 +41,7 @@ PORTALS = r'^(bizportal|ביזפורטל|funder|stockanalysis|sponser|news1|ice|
 MEDIA = r'JPost|ביזנעס|סרוגים|ויקיפדיה|Wikipedia|Gadgety|גלובס|כלכליסט|TheMarker|דה ?מרקר|\bice\b|אייס|ynet|וואלה|mako|מעריב|ישראל היום|N12|News1|כאן|TV10|Sponser|פואנטה|Moneyplan|אוטו|icar|מלכת הכביש|Times of Israel|Bizportal|ביזפורטל|FUNDER|Funder|PRNewswire|Stockanalysis|דפי זהב|savy|שירות פלוס|יד2|calcalist|globes|walla|bizportal|funder|PORT2PORT|הארץ|דבר|גיקטיים|Geektime|כיפה|בחדרי|JDN|i24|ערוץ|חדשות|Reuters|Bloomberg|CTech|הון|הידברות'
 INTERNAL = r'^(עשרת הדשבורדים|\d+ הדשבורדים|דשבורד |התמונה המחוברת)'
 PUB_ALIAS = [  # canonical publisher, regex on the first segment
+    ('BIS', r'^BIS\b'), ('Eurostat', r'^Eurostat\b'),
     ('בנק ישראל', r'בנק ישראל'), ('הלמ"ס', r'ה?למ["״]ס'), ('data.gov.il', r'data\.gov\.il'),
     ('הכנסת · מרכז המחקר', r'הכנסת|מרכז המחקר'), ('רשות שוק ההון', r'רשות שוק ההון|הממונה'),
     ('D&B / Duns 100', r'Duns|Dun.s|D&B|dunsguide|דנסגייד'), ('Euromonitor', r'Euromonitor'),
@@ -66,7 +67,7 @@ def classify(t):
     # secondary first: a portal, or any source read through a media relay ("דרך כלכליסט"), is counted as media/portal
     if re.search(PORTALS, p, re.I) or re.search(RELAY, t, re.I):
         return 'med'
-    if re.search(r'^(OECD|ITF)\b', p):
+    if re.search(r'^(OECD|ITF|Eurostat|BIS)\b', p):
         return 'oecd'
     if re.search(OFFICIAL, p) or re.search(OFFICIAL_ANY, t):
         return 'gov'
@@ -96,14 +97,22 @@ def date_q(t):
         return 'month'
     return 'year'
 
+SAME = [  # one document that pages cite in different words is one source (22.12.2026)
+    (r'ישראל במספרים ערב ראש השנה|הודעת ערב ראש השנה \(09\.09\.2026\)', 'הלמ"ס::ישראל במספרים, ערב ראש השנה תשפ"ז'),
+    (r'הנחיה לכרית הון נגד-מחזורית', 'BIS::ועדת באזל, הנחיה לכרית הון נגד-מחזורית'),
+]
+
 def units(t):
     """The counting unit is one document or one dataset. A row from a source table ("s | w | p | d") is keyed on
     its source and content columns; an API row is split into one unit per dataset code, so the same Bank of Israel
     dataset used by five dashboards is one source, not five."""
+    for rx, key in SAME:
+        if re.search(rx, t):
+            return [key]
     pub = canon_pub(first_seg(t))
     if re.search(r'API|SDMX', t):
         head = t.split(' | ')[0]
-        codes = re.findall(r'\b[A-Z][A-Z_]{1,}[A-Z0-9_]*\b', re.sub(r'\b(API|SDMX|CKAN|PDF|BOI|CBS|URL)\b', '', head))
+        codes = re.findall(r'\b[A-Z][A-Z_]{1,}[A-Z0-9_]*\b', re.sub(r'\b(API|SDMX|CKAN|PDF|BOI|CBS|URL|BIS)\b', '', head))
         if codes:
             return [pub + '::' + c for c in sorted(set(codes))]
     cols = t.split(' | ')

@@ -3,7 +3,7 @@
 oecd.html is generated, never edited by hand. Built 20.12.2026 in a workspace at /home/claude/oecd-waves; these are the same files.
 
 Order: data (wave1.json, wave2.json, pulled from the OECD SDMX API) → market pages → extract.py → markets.json,
-stats.py → hubstats.json, hub.py + hub.tpl.html → entry block, consolidate.py → oecd-full.html (one page, all markets),
+add_bis.py (four BIS indicators, bis_rank.json) → hs.py → hubstats.json (stats.py when the market pages exist), hub.py + hub.tpl.html → entry block, consolidate.py → oecd-full.html (one page, all markets),
 srclist.py → source list, site_oecd.py → oecd.html in the house frame, then scripts/picker_oecd.py, scripts/picker_tools.py
 and scripts/build_uni.py oecd.html. build_site.sh runs the last steps.
 
