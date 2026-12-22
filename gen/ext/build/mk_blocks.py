@@ -1,9 +1,9 @@
 # builds gen/ext/blocks.json from the reviewed data (review/build.py namespace)
 import sys,os,json,io,contextlib,re,copy
-os.chdir('/home/claude/review'); sys.path.insert(0,'/home/claude/review')
+SRC_DIR=os.environ['AMR_EXT_BUILD']; sys.path.insert(0,SRC_DIR)  # cwd = a work folder, see run.py
 ns={'__name__':'x'}
 with contextlib.redirect_stdout(io.StringIO()):
-    exec(open('build.py').read(),ns)
+    exec(open(SRC_DIR+'/build.py').read(),ns)
 D={x['id']:x for x in json.load(open('data.json'))['items']}
 PAL=['#1859C9','#E0512F','#0E8A5F','#7C4DFF','#D9A400','#0AA5C2','#D42E7F','#8B8779']
 CL4=['#1859C9','#E0512F','#0E8A5F','#F2B705']
@@ -111,10 +111,9 @@ for p,(tag,ttl) in PG.items():
     add(dict(key='x8_'+p.replace('-','_'),item='x8',title='יבוא '+ttl,sub='יצוא האיחוד לישראל, מיליון €, 01.2020 עד 10.2026',conf='🟢',src=['cx'],read=RD[p],how=f'הסלים הורכבו מקודי HS: {hs}. הערך הוא מחיר ביציאה מאירופה. יבוא ממדינות אחרות, כמו סין וארצות הברית, לא נכלל.',nav='יבוא מאירופה',charts=[ch],tables=[table(t,'לפי שנה ותקופה')]))
 for k,w in (('x2','שאר הענפים'),('x3','שאר הענפים'),('x4','שאר המדינות'),('x6','שאר המדינות')):
     B[k]['charts'][0]['items'][-1]['n']=w
-json.dump(B,open('/home/claude/repo/gen/ext/blocks.json','w'),ensure_ascii=False,indent=0)
+json.dump(B,open('blocks.json','w'),ensure_ascii=False,indent=0)
 print(len(B),{k:(len(b['charts']),len(b['tables'])) for k,b in B.items()})
 for k in('f1','c4','c3','b6','f5','x8_health','x6'): print(k,B[k]['tables'][0]['foot'])
 c5=D['x5']['table']; [print(r) for r in c5['rows']]
 for k in PG: print(k,B['x8_'+k.replace('-','_')]['tables'][0]['rows'])
-json.dump({k:ns['BIS'][k] for k in ns['BIS'] if k.startswith('spp') or k.startswith('tc')},open('/tmp/bis.json','w'))
 print(list(ns['BIS']), ns['sel'].keys().__len__())

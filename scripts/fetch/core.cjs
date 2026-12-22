@@ -166,7 +166,42 @@
     return { last_period: null, blanks, mapped: blanks.map(n => n + '→' + s.explicit_map[n]), n_records: j.result.total, url };
   }
 
-  const KINDS = { boi, cbs_price: cbsPrice, cbs_series: cbsSeries, ckan, ckan_blank: ckanBlank };
+  // ---- Eurostat Comext (EU trade in goods, DS-045409) and BIS: last period, the source's own update date, and the
+  // values the site shows (22.12.2026). Both bodies revise old periods, so compare.py reports a revision instead of failing.
+  const COMEXT = 'https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/';
+  const BISAPI = 'https://stats.bis.org/api/v2/data/dataflow/BIS/';
+  function observations(text, dims) {
+    const rows = parseCSV(text).filter(r => r.OBS_VALUE !== '' && r.OBS_VALUE !== undefined && r.OBS_VALUE !== 'NaN');
+    if (!rows.length) throw new Error('תשובה ריקה');
+    const miss = dims.concat('TIME_PERIOD').filter(d => !(d in rows[0]));
+    if (miss.length) throw new Error('עמודות חסרות בתשובה: ' + miss.join(', '));
+    const bad = rows.filter(r => !validPeriod(r.TIME_PERIOD) || !isFinite(Number(r.OBS_VALUE)));
+    if (bad.length) throw new Error(bad.length + ' שורות לא חוקיות');
+    return rows;
+  }
+  function summary(rows, dims, url) {
+    const values = {}; let top = '';
+    for (const r of rows) {
+      (values[dims.map(d => r[d]).join('|')] ||= {})[r.TIME_PERIOD] = Number(r.OBS_VALUE);
+      if (cmpPeriod(r.TIME_PERIOD, top) > 0) top = r.TIME_PERIOD;
+    }
+    // a period counts only when every series of the check has it: a half-published month is not a new month
+    const lasts = Object.values(values).map(v => Object.keys(v).sort(cmpPeriod).pop()).sort(cmpPeriod);
+    return { last_period: lasts[0], top_period: top, n_series: lasts.length, values, url };
+  }
+  const COMEXT_DIMS = ['freq', 'reporter', 'product', 'flow', 'indicators'];
+  async function comext(s) {
+    const url = COMEXT + s.key + '?startPeriod=' + s.start + '&format=SDMX-CSV';
+    const rows = observations(await get(url, 'text'), COMEXT_DIMS);
+    const m = String(rows[0]['LAST UPDATE'] || '').match(/^(\d\d)\/(\d\d)\/(\d\d)/);
+    return Object.assign(summary(rows, COMEXT_DIMS, url), m ? { source_updated: '20' + m[3] + '-' + m[2] + '-' + m[1] } : {});
+  }
+  async function bis(s) {
+    const url = BISAPI + s.flow + '/' + s.key + '?startPeriod=' + s.start + '&format=csv';
+    return summary(observations(await get(url, 'text'), s.dims), s.dims, url);
+  }
+
+  const KINDS = { boi, cbs_price: cbsPrice, cbs_series: cbsSeries, ckan, ckan_blank: ckanBlank, comext, bis };
 
   async function runOne(s) {
     const t0 = Date.now();
@@ -186,7 +221,7 @@
     return { ran_at: new Date().toISOString(), runtime: typeof window === 'undefined' ? 'node' : 'browser', results };
   }
 
-  const api = { parseCSV, validPeriod, runOne, runAll, KINDS };
+  const api = { parseCSV, validPeriod, observations, summary, get, COMEXT, BISAPI, COMEXT_DIMS, runOne, runAll, KINDS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.AMRFetch = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

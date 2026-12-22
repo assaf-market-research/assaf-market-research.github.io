@@ -1,15 +1,14 @@
 import json,csv,glob,collections
-exec(open('/home/claude/load.py').read())
+from load import *
 D={}; MO=lambda a,b:[f'{y}-{m:02d}' for y in range(int(a[:4]),int(b[:4])+1) for m in range(1,13) if a<=f'{y}-{m:02d}'<=b]
-rd=lambda n:json.load(open(glob.glob('/home/claude/raw/'+n)[0]))
+rd=lambda n:json.loads(json.dumps(PULL[n]))
 fx={}
 for c in('USD','EUR'):
     t=collections.defaultdict(list)
-    for r in csv.DictReader(open(f'/home/claude/fx_{c}.csv')):
-        if r['OBS_VALUE']: t[r['TIME_PERIOD'][:7]].append(float(r['OBS_VALUE']))
+    for k,v in PULL['fx'][c].items(): t[k[:7]].append(v)
     fx[c]={k:sum(v)/len(v) for k,v in t.items()}
 # ---- fuel
-orl=rd('orl_*'); exc=rd('excise_*')
+orl=rd('orl'); exc=rd('excise')
 def ser(rows,names,ukey='מחיר'):
     o={}
     for r in rows:
@@ -25,7 +24,7 @@ lpg=ser(exc,['בלו גפ"מ']); m_low=ser(exc,['בלו מזוט דל גופרי
 for n,s in dict(g95=g95,gd=gd,e95=e95,ed=ed,lpg=lpg,m_low=m_low,m_oth=m_oth).items():
     k=sorted(s); print(n,len(s),k[0],k[-1],'missing',[m for m in MO(k[0],k[-1]) if m not in s],'min',min(s.items(),key=lambda x:x[1]),'max',max(s.items(),key=lambda x:x[1]))
 # ---- customs
-R=rd('releasespeed*'); 
+R=rd('releasespeed'); 
 for r in R: r['m']=f"{int(r['שנה'])}-{int(r['חודש']):02d}"; r['n']=int(r['כמות הצהרות'] or 0); r['t']=float(r['זמן ממוצע בדקות'] or 0); r['c']=int(r['מספר הצהרות שהיו בתור חובה'] or 0); r['p']=r['תהליך להצהרה']; r['h']=r['בית מכס']
 def agg(f,months=None):
     o={}
