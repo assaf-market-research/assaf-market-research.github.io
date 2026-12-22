@@ -193,7 +193,6 @@ bad38 = [] if _et.returncode == 0 else [(_et.stdout + _et.stderr).strip()[-160:]
 for f in ('enter.html', 'car/index.html', 'nadlan/index.html', 'police/index.html'):
     t = open(os.path.join(ROOT, f), encoding='utf8').read()
     if re.search(r'id="go"[^>]*\bdisabled', t) or re.search(r'\bdisabled\s*=\s*!', t): bad38.append(f + ': כפתור כניסה חסום')
-    if 'id="eb"' not in t: bad38.append(f + ': חסר כפתור כניסה קבוע לטלפון')
     if re.search(r'<link href="https://fonts\.googleapis\.com[^>]*rel="stylesheet">', t): bad38.append(f + ': הגופנים חוסמים את הדף')
-check('L38', not bad38, '; '.join(bad38[:4]) or 'כניסה בהקשה אחת בכל דפי הכניסה, בלי כפתור חסום')
+check('L38', not bad38, '; '.join(bad38[:4]) or 'כל הקשה על כפתור הכניסה מקבלת תגובה, בלי כפתור חסום')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)

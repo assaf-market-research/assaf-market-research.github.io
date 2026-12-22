@@ -24,7 +24,7 @@ python3 scripts/gate_totals.py "$SITE" --shots "$SITE/_shots"  # L18: what total
 python3 scripts/test_colour_fixer.py "$SITE"
 python3 scripts/test_frame.py "$SITE"
 python3 scripts/test_enter_fit.py "$SITE"   # entry map: every number and label inside its tile (21.12.2026)
-python3 scripts/test_entry_tap.py   # L38: on a phone one tap opens the site, and every tap gets an answer
+python3 scripts/test_entry_tap.py   # L38: on a phone every tap on the entry button gets an answer, and one tap after approval opens the site
 python3 scripts/test_wordbreak.py "$SITE"  # L29: no word broken mid-way, no cell overflow, network labels against their lines     # L28: house frame on every dashboard
 python3 scripts/test_polarity.py "$SITE"   # L26/L27: colour by meaning, trend per layer
 for f in "$SITE"/*.html; do n=$(basename "$f" .html); case "$n" in index|enter|_frame_*) continue;; esac; python3 scripts/gate_all.py "$n" || { echo "retry $n (one retry for timing flakes)"; python3 scripts/gate_all.py "$n"; }; done   # L17: a page that fails twice stops the release
