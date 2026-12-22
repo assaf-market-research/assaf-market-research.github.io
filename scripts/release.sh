@@ -14,9 +14,13 @@ python3 scripts/share_tags.py   # L37: title, text and light logo of link previe
 missing=$(grep -L "data-goatcounter" *.html car/*.html nadlan/*.html); if [ -n "$missing" ]; then echo "visit counter missing in: $missing"; exit 1; fi
 python3 gen/sources_census.py "$SITE"
 python3 gen/conclusions_digest.py "$SITE"
+python3 scripts/market_head.py "$SITE"   # market pages: no picker, large logo and home link, details, floating home button (22.12.2026)
+python3 scripts/build_home.py "$SITE"    # index.html is built from gen/home/source.html, the census and LINKS, never edited by hand
+python3 scripts/share_tags.py   # again: the home page was just rebuilt
 python3 scripts/gate_light.py "$SITE"
 python3 scripts/gate_consistency.py "$SITE"
 python3 scripts/gate_semantic.py "$SITE"   # L32: semantic layer — every figure has a visible unit and period, new figures are registered, no meaning errors (21.12.2026)
+python3 scripts/test_home.py "$SITE"   # home page: fits every screen, sums, links, terms, offline
 python3 scripts/gate_stamps.py   # L16: one version everywhere, dates not stale
 node scripts/fetch/test_core.cjs
 python3 scripts/lessons_check.py "$SITE"

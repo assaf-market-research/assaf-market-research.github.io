@@ -73,6 +73,8 @@ def classify(t):
         return 'gov'
     if re.search(RESEARCH, p, re.I):
         return 'res'
+    if re.search(MEDIA, p, re.I):
+        return 'med'  # a company figure read in a newspaper is secondary too (22.12.2026)
     head = ' | '.join(t.split(' | ')[:2])  # registry tables: skip the period/date columns
     if re.search(RESULTS, head) or re.search(r'רווח(י)? (של|כולל|נקי|שיא)', head):
         return 'co'
@@ -162,7 +164,7 @@ async def harvest(files):
     return out
 
 def main():
-    ixp = os.path.join(ROOT, 'index.html')
+    ixp = os.path.join(ROOT, 'gen', 'home', 'source.html')  # the home data source; index.html is built from it (scripts/build_home.py)
     ix = open(ixp, encoding='utf8').read()
     cards = index_cards(ix)
     raw = asyncio.run(harvest([c['file'] for c in cards]))
@@ -215,7 +217,7 @@ def main():
         cov = {'n': len(_R), 'src90': sum(1 for d in _chk if (date.today() - d).days <= 90),
                'publist': sum(1 for r in _R if r.get('check_kind') == 'מלוח הפרסומים'),
                'closed': sum(1 for r in _R if r.get('status') == 'closed'),
-               'last': max(_chk).strftime('%d.%m.%Y') if _chk else None, 'next': '17 בכל חודש'}
+               'last': max(_chk).strftime('%d.%m.%Y') if _chk else None, 'next': '18 בכל חודש'}
     data = {'asOf': date.today().strftime('%d.%m.%Y'), 'coverage': cov, 'cats': CATS, 'total': total, 'unique': total, 'refs': refs,
             'publishers': len(pubs), 'primary': prim, 'bycat': bycat, 'dated': dated, 'dashboards': len(dash) - 1,
             'excluded': sum(d['excl'] for d in dash), 'dash': dash}

@@ -153,7 +153,7 @@ def apply_manual(rec):
     return rec
 
 def main():
-    ix = open(os.path.join(SITE, 'index.html'), encoding='utf8').read()
+    ix = open(os.path.join(SITE, 'gen', 'home', 'source.html'), encoding='utf8').read()
     cards = C.index_cards(ix)
     raw = asyncio.run(harvest([c['file'] for c in cards]))
     hub = set()

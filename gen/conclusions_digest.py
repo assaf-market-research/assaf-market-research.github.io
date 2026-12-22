@@ -115,7 +115,7 @@ B.forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g;if(!g)sel.clear
 
 
 def main():
-    ix = open(os.path.join(ROOT, 'index.html'), encoding='utf8').read()
+    ix = open(os.path.join(ROOT, 'gen', 'home', 'source.html'), encoding='utf8').read()
     groups = index_groups(ix)
     files = [t['file'] for g in groups for t in g['tiles']]
     data = asyncio.run(harvest(files))

@@ -41,6 +41,12 @@ def build_page(name):
     s = s.replace('<link rel="manifest" href="manifest.webmanifest">', '')
     s = re.sub(r"<script>if\('serviceWorker' in navigator\)\{.*?</script>", '', s, count=1, flags=re.S)
     # market picker: this category only, no link to the connected page
+    s = re.sub(r'<!--amr-head-->.*?<!--/amr-head-->', '', s, flags=re.S)  # the head block belongs to the full site
+    if name != 'plans-map.html' and '<nav class="sector sbd"' not in s:  # the pages carry no picker since 22.12.2026; this edition has no home page, so it keeps its own
+        src = open(os.path.join(ROOT, 'gen', 'home', 'source.html'), encoding='utf8').read()
+        pick = re.search(r'<nav class="sector sbd".*?</nav>', src, re.S).group(0).replace(' aria-current="page"', '')
+        pick = re.sub(r'<details class="sbd-c[^"]*"(?: open)?>', '<details class="sbd-c on" open>', pick).replace(f'href="{name}"', f'href="{name}" aria-current="page"')
+        s = re.sub(r'(<body[^>]*>\n?)', lambda m: m.group(1) + pick + '\n', s, count=1)
     i = s.find('<nav class="sector sbd"')
     if i > 0:
         j = s.find('</nav>', i) + len('</nav>')

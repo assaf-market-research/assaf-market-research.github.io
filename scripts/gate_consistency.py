@@ -27,7 +27,7 @@ def warn(m): WARN.append(m)
 def rd(f): return open(os.path.join(ROOT, f), encoding='utf8').read()
 num = lambda s: s.replace('‎', '').replace('⁦', '').replace('⁩', '').replace('−', '-').replace('‎', '')
 
-ix = rd('index.html'); hub = rd('connected.html')
+ix = rd('gen/home/source.html'); hub = rd('connected.html')
 tiles = re.findall(r'<a class="tile(?! companion)[^"]*" href="([^"]+)"(.*?)</a>', ix, re.S)  # companion tiles (a map beside a dashboard) are not dashboards
 D = sorted({h.split('?')[0] for h, _ in tiles})
 N = len(D)
@@ -53,11 +53,16 @@ if cen['total'] != sum(cen['bycat'].values()): fail('census: categories do not s
 if cen.get('unique') != cen['total']: fail('census: headline total is not the unique count')
 pages = sorted(f for f in os.listdir(ROOT) if f.endswith('.html'))
 for f in D + ['connected.html']:
-    s = rd(f); nav = re.search(r'<nav class="sector[^"]*"[^>]*>(.*?)</nav>', s, re.S)
-    if not nav: fail(f'{f}: no sector bar'); continue
-    got = {re.sub(r'[?#].*', '', h) for h in re.findall(r'href="([^"]+\.html)', nav.group(1))}
-    miss = (set(D) | {'connected.html'}) - got
-    if miss: fail(f'{f}: sector bar missing {sorted(miss)}')
+    s = rd(f)  # 22.12.2026: a market is chosen on the home page only; every page leads back to it
+    if '<nav class="sector sbd"' in s: fail(f'{f}: the market picker is back')
+    if s.count('class="hb-home" href="index.html"') != 1: fail(f'{f}: no single link to the home page')
+    if '<!--amr-head-->' not in s: fail(f'{f}: head block missing (scripts/market_head.py)')
+home = rd('index.html')
+got = {re.sub(r'[?#].*', '', h) for h in re.findall(r'<a [^>]*href="([^"]+\.html)', home)}
+if (set(D) | {'connected.html'}) - got: fail(f'home page does not link to {sorted((set(D) | {"connected.html"}) - got)}')
+stats = [int(x) for x in re.findall(r'data-stat="\w+">(\d+)', home)]
+want = [cen['total'], cen['publishers'], round(cen['primary'] / cen['total'] * 100)]
+if stats != want: fail(f'home page numbers {stats} differ from the census {want}')
 
 # ---------- render ----------
 JS_TXT = "()=>document.body.innerText"
@@ -113,6 +118,7 @@ for f in ('index.html', 'connected.html'):
     T = TXT[f]
     for m in re.finditer(r'(\d+) (?:ה)?דשבורד(?:ים)?\b', T):
         ctx = T[max(0, m.start() - 12):m.end() + 25]
+        if f == 'index.html': continue  # the home page counts per category; the sum is checked below
         if int(m.group(1)) != N and not any(a in ctx for a in CANON['count_exceptions']): fail(f'{f}: "{ctx.strip()}" but there are {N} dashboards')
     for m in re.finditer(r'(\d+) קשרים(?= מתועדים| בין השווקים|, לכל אחד)', T):
         if L['links'] is not None and int(m.group(1)) != L['links']: fail(f'{f}: {m.group(0)} but LINKS has {L["links"]}')
@@ -120,12 +126,14 @@ for f in ('index.html', 'connected.html'):
         if L['groups'] is not None and int(m.group(1)) != L['groups']: fail(f'{f}: {m.group(0)} but GROUPS has {L["groups"]}')
     for ph in CANON['stale_phrases']:
         if ph in T: fail(f'{f}: stale phrase "{ph}"')
+per = [int(x) for x in re.findall(r'(\d+)\s+דשבורדים', TXT['index.html'])]
+if len(per) != 7 or sum(per) != N: fail(f'home page: categories count {per}, the site has {N} dashboards')
 T0 = TXT['connected.html']
 for m in re.finditer(r'(\d+) שווקים', T0):
     ctx = TXT['connected.html'][max(0, m.start() - 15):m.end() + 15]
     if T0[max(0, m.start() - 2):m.start()] == '· ': continue
     if int(m.group(1)) not in (N,) and not any(a in ctx for a in CANON['count_exceptions']): fail(f'connected: "{ctx.strip()}" but there are {N} markets')
-cov_i = re.search(r'([\d.]+)%\s*\n?\s*מההוצאה בכרטיסים מכוסה', TXT['index.html'])
+cov_i = re.search(r'([\d.]+)%\s*\n?\s*מההוצאה בכרטיסים מכוסה', html.unescape(re.sub(r'<[^>]+>', '', ix)))  # the home data; the figure is not shown on the home page
 cov_h = re.search(r'([\d.]+)% מכוסה', TXT['connected.html'])
 if not cov_i or not cov_h or cov_i.group(1) != cov_h.group(1): fail(f'card-spending coverage: index {cov_i and cov_i.group(1)} vs hub {cov_h and cov_h.group(1)}')
 

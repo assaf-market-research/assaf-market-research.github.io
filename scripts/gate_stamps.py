@@ -22,11 +22,11 @@ def check(ok, msg):
     if not ok: fails.append(msg)
 
 sw = re.search(r"const VERSION = 'amr-([0-9.]+[a-z]?)'", rd('sw.js')).group(1)
-ix = rd('index.html')
+ix = rd('gen/home/source.html'); home = rd('index.html')
 m_ix = re.search(r'<!--amr-version ([^ ]+)-->', ix)  # the version is not shown on the site (20.12.2026); it lives in a comment
 m_rm = re.search(r'גרסה נוכחית: ([0-9.]+[a-z]?)', rd('README.md'))
 m_cl = re.search(r'^## ([0-9]{4}\.[0-9]{2}\.[0-9]{2}[a-z]?)\s*$', rd('CHANGELOG.md'), re.M)
-vers = {'sw.js': sw, 'index.html': m_ix and m_ix.group(1), 'README.md': m_rm and m_rm.group(1), 'CHANGELOG.md': m_cl and m_cl.group(1)}
+vers = {'sw.js': sw, 'home source': m_ix and m_ix.group(1), 'index.html': (re.search(r'<!--amr-version ([^ ]+)-->', home) or [0, None])[1], 'README.md': m_rm and m_rm.group(1), 'CHANGELOG.md': m_cl and m_cl.group(1)}
 check(len(set(vers.values())) == 1, 'one version everywhere: ' + ', '.join(f'{k} {v}' for k, v in vers.items()))
 y, mo, d = sw[:10].split('.')
 rel = dt.date(int(y), int(mo), int(d))
@@ -34,6 +34,7 @@ m_up = re.search(r'© \d{4} Assaf Shachar · עודכן (\d{2}\.\d{2}\.\d{4})', 
 check(bool(m_up) and P(m_up.group(1)) >= rel, f'home page "עודכן" {m_up and m_up.group(1)} not before the release date {rel:%d.%m.%Y}')
 m_nx = re.search(r'<span>עדכון הבא <b>(\d{2}\.\d{2}\.\d{4})</b></span>', ix)
 check(bool(m_nx) and P(m_nx.group(1)) >= today, f'"עדכון הבא" {m_nx and m_nx.group(1)} not in the past (today {today:%d.%m.%Y})')
+check(bool(m_nx) and f'עדכון הבא {m_nx.group(1)}' in home, 'the home page shows the same next update date')
 bad = []
 for f in sorted(glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, 'car', '*.html'))):
     for s in re.findall(r'<span class="(?:pill|fmeta)">[^<]*?נכון ל-(\d{2}\.\d{2}\.\d{4})', open(f, encoding='utf8').read()):

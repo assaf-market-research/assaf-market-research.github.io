@@ -25,7 +25,7 @@ def census(ix):
 
 
 def counts():
-    ix = open(P('index.html'), encoding='utf8').read()
+    ix = open(P('gen/home/source.html'), encoding='utf8').read()
     tiles = re.findall(r'<a class="(tile[^"]*)" href="([^"]+)" data-g="([a-z]+)"', ix)
     dash = [(h, g) for c, h, g in tiles if 'companion' not in c and re.fullmatch(r'[a-z0-9-]+\.html', h)]
     files = [h for h, _ in dash]
@@ -46,7 +46,7 @@ def main():
     for g, k in c['groups'].items():
         ix = re.sub(r'(<button type="button" class="fc" data-g="' + g + r'" aria-pressed="[a-z]+">[^<]+ <span class="n">)\d+', lambda m: m.group(1) + str(k), ix, count=1)
     ix = re.sub(r'(<span id="dir-count">)\d+ דשבורדים', lambda m: m.group(1) + f'{n} דשבורדים', ix)
-    open(P('index.html'), 'w', encoding='utf8').write(ix)
+    open(P('gen/home/source.html'), 'w', encoding='utf8').write(ix)
 
     en = open(P('enter.html'), encoding='utf8').read()
     # the three big numbers; the approved entry design (09.12.2026) wraps each in <span class="big"> and adds class fly.

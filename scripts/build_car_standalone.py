@@ -41,9 +41,9 @@ def build_dashboard():
     s, k = re.subn(r"<script>if\('serviceWorker' in navigator\)\{.*?</script>", '', s, count=1, flags=re.S)
     assert k == 1, 'service worker script not found'
     # 3. car market only
-    i = s.find('<nav class="sector sbd"'); j = s.find('</nav>', i) + len('</nav>')
-    assert i > 0 and j > i, 'market picker not found'
-    s = s[:i] + s[j:]
+    s = re.sub(r'<!--amr-head-->.*?<!--/amr-head-->', '', s, flags=re.S)  # the head block belongs to the full site
+    i = s.find('<nav class="sector sbd"'); j = s.find('</nav>', i) + len('</nav>') if i > -1 else -1
+    if i > 0: s = s[:i] + s[j:]  # no picker in the pages since 22.12.2026
     def link(m):
         cls, href, inner = m.group(1), m.group(2), m.group(3)
         if href.startswith('cars.html'):
