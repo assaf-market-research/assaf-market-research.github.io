@@ -311,6 +311,20 @@
     "gen/api_series.json",
     ".github/workflows/monthly-fetch.yml"
    ]
+  },
+  {
+   "id": "L36",
+   "date": "22.12.2026",
+   "what": "האייקון של האתר והאפליקציה הופיע על אריח כחול כהה, בזמן שהלוגו בדפים על רקע בהיר",
+   "root": "האייקונים נשמרו כקבצים מוכנים בלי מקור ובלי כלל רקע",
+   "fix": "scripts/brand_icons.py בונה את כל האייקונים מהלוגו הבהיר על #F1EFE8, גם למהדורות",
+   "check": "lessons_check L36",
+   "where": [
+    "scripts/brand_icons.py",
+    "*.png",
+    "car/",
+    "nadlan/"
+   ]
   }
  ]
 }

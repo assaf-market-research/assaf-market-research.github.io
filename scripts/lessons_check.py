@@ -168,4 +168,14 @@ bad35 = [s['unit'] + ' בלי שליפה חודשית' for s in _rg if s['family
 _cr = re.findall(r"cron: '(\d+) ", open(os.path.join(_rt, '.github', 'workflows', 'monthly-fetch.yml'), encoding='utf8').read())
 if len(_cr) < 2 or '0' in _cr: bad35.append('השליפה החודשית: פחות משתי ריצות, או ריצה בשעה עגולה')
 check('L35', not bad35, '; '.join(bad35) or 'כל מקורות ה-API של Eurostat ו-BIS בשליפה החודשית, בשתי ריצות מוקדמות')
+# L36 (22.12.2026): the logo and every icon sit on a light background, in the site, the app and the editions
+_ic = subprocess.run([sys.executable, os.path.join(_rt, 'scripts', 'brand_icons.py'), '--check'], capture_output=True, text=True, encoding='utf8')
+_old = [os.path.relpath(f, ROOT) for f in _g.glob(os.path.join(ROOT, '*.html')) + _g.glob(os.path.join(ROOT, '*', '*.html')) + [os.path.join(ROOT, 'manifest.webmanifest')]
+        if re.search(r'(?:favicon(?:-32)?|apple-touch-icon|icon-\d+|maskable-512)\.(?:png|ico)\?v=2026-12-21', open(f, encoding='utf8').read())]
+import base64 as _b64
+for f in _g.glob(os.path.join(ROOT, '*.html')) + _g.glob(os.path.join(ROOT, '*', '*.html')):
+    for u in re.findall(r'<img class="(?:amr|hb)-logo" src="data:image/png;base64,([^"]*)"', open(f, encoding='utf8').read()):
+        try: _b64.b64decode(u, validate=True)
+        except Exception: _old.append(os.path.relpath(f, ROOT) + ' (לוגו שבור)')
+check('L36', _ic.returncode == 0 and not _old, (_ic.stdout.strip() + ' ' + _ic.stderr.strip()[-120:]) if _ic.returncode else ('כתובת האייקון הכהה הישן: ' + ', '.join(_old[:4]) if _old else 'כל האייקונים על רקע בהיר'))
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
