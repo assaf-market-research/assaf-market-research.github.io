@@ -5,7 +5,7 @@
 <meta name="description" content="שוק הרכב בישראל: מסירות, יבואנים, מחירים, צי, יד שנייה ותאונות, עם מקור ותאריך לכל מספר.">
 <link rel="icon" href="https://assaf-market-research.github.io/favicon-32.png" sizes="32x32">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 html,body{margin:0;height:100%;background:#EDEAE3;color:#141414;font-family:'IBM Plex Sans Hebrew',Arial,sans-serif}
 body{overflow:hidden}
@@ -127,7 +127,7 @@ html.flow .row{flex-wrap:wrap;height:auto}html.flow .tile{min-height:104px;flex:
 </div>
 <div class="fly legal" style="--dx:-360px;--dy:260px;--r:6deg;--d:1s"><b>הבהרה משפטית.</b><p>האתר מציג מידע כללי בלבד ואינו נותן ייעוץ השקעות, שיווק השקעות, ייעוץ פיננסי, משפטי או מס, ואינו ממליץ לקנות, למכור או להחזיק נכס כלשהו. כל החלטה שתתקבל בעקבות עיון בנתונים היא על אחריות המשתמש בלבד.</p><button type="button" class="tlink" id="tl" aria-expanded="false" aria-controls="terms">תנאי שימוש</button></div>
 <label class="fly acc" style="--dx:-420px;--d:1.2s"><input type="checkbox" id="agree"><span>קראתי את ההבהרה המשפטית ואת תנאי השימוש, ואני מאשר/ת אותם.</span></label>
-<button type="button" class="fly go" id="go" disabled style="--dy:160px;--s:.6;--d:1.4s">כניסה לדשבורד ←</button>
+<button type="button" class="fly go" id="go" style="--dy:160px;--s:.6;--d:1.4s">כניסה לדשבורד ←</button>
 <div class="fly hint" id="hint" style="--dy:40px;--d:1.6s">כדי להמשיך יש לאשר את תנאי השימוש.</div>
 <button type="button" class="rp" id="rp" aria-label="הפעל את האנימציה שוב"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>הפעל שוב</button>
 </aside>
@@ -165,12 +165,53 @@ document.getElementById('agree').addEventListener('change',e=>{if(e.target.check
 </script>
 <script>
 (function(){var ok=false;try{ok=sessionStorage.getItem('amr-terms')==='v2'}catch(e){}if(!ok)ok=(window.name||'').indexOf('amr-terms-v2')>-1;
-var a=document.getElementById('agree'),g=document.getElementById('go'),h=document.getElementById('hint'),tl=document.getElementById('tl'),t=document.getElementById('terms');
-if(ok){a.checked=true;g.disabled=false;h.textContent='';}
-a.addEventListener('change',function(){g.disabled=!a.checked;h.textContent=a.checked?'':'כדי להמשיך יש לאשר את תנאי השימוש.'});
+var a=document.getElementById('agree'),tl=document.getElementById('tl'),t=document.getElementById('terms');
+if(ok)a.checked=true;
 tl.addEventListener('click',function(){t.hidden=!t.hidden;tl.setAttribute('aria-expanded',String(!t.hidden))});
 t.addEventListener('click',function(e){if(e.target===t){t.hidden=true;tl.setAttribute('aria-expanded','false')}});
-g.addEventListener('click',function(){if(!a.checked)return;try{sessionStorage.setItem('amr-terms','v2')}catch(e){}
-if((window.name||'').indexOf('amr-terms-v2')<0)window.name=(window.name?window.name+' ':'')+'amr-terms-v2';location.href='dashboard.html'});})();
+window.amrNext='dashboard.html';})();
 </script>
-<script data-goatcounter="https://assafmr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
+<!--entry-tap--><style>
+.go,.go:not(:disabled){background:#B5B0A6;color:#141414;cursor:pointer}.go.on{background:#141414;color:#fff}
+.ebar{display:none}
+html.flow .stage{padding-bottom:132px;overflow:hidden}
+html.flow,html.flow body{overflow-x:hidden}
+html.flow label.ok,html.flow label.acc,html.flow #go,html.flow #hint{display:none}
+html.flow .ebar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;box-sizing:border-box;direction:rtl;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#F7F5F0;border-top:1px solid #CFC9BD;box-shadow:0 -8px 24px rgba(20,20,20,.10)}
+.ebar p{margin:0 0 8px;font-size:13px;line-height:1.45;text-align:center;color:#2A2722}
+.ebar p button{display:inline;padding:6px 0;margin:-6px 0;border:0;background:none;font:inherit;font-weight:700;color:#141414;text-decoration:underline;cursor:pointer}
+.ebar .eb{display:block;width:100%;height:54px;border:0;border-radius:12px;background:#141414;color:#fff;font:600 19px/1 'IBM Plex Sans Hebrew',Arial,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.25)}
+.ebar .eb:active{background:#3A3630}.ebar .eb[aria-busy=true]{background:#55514A}
+.ebar.flash .eb{animation:ebf .8s ease}@keyframes ebf{40%{transform:scale(1.04);background:#2E4A6B}}
+@media(min-width:600px){html.flow .stage{padding-bottom:92px}html.flow .ebar{display:flex;align-items:center;justify-content:center;gap:18px}.ebar p{margin:0;text-align:right}.ebar .eb{width:auto;min-width:240px;padding:0 24px}}
+</style>
+<div class="ebar" id="ebar" role="region" aria-label="כניסה לאתר"><p>בלחיצה על הכפתור אני מאשר/ת את ההבהרה המשפטית ואת <button type="button" id="ebt">תנאי השימוש</button>.</p><button type="button" class="eb" id="eb">אישור וכניסה ←</button></div>
+<script>
+/* Entry: a tap always gets an answer. No disabled button; on phones one fixed button approves the terms and enters. */
+(function(){
+  var H=document.documentElement,$=function(i){return document.getElementById(i)};
+  var cb=$('agree'),go=$('go'),hint=$('hint'),bar=$('ebar'),eb=$('eb'),tl=$('tl'),terms=$('terms'),panel=cb.closest('label');
+  var ask='כדי להמשיך יש לאשר את תנאי השימוש.',txt=[go.textContent,eb.textContent],busy=0;
+  var flow=function(){return H.classList.contains('flow')};
+  var sync=function(){go.classList.toggle('on',cb.checked);hint.textContent=cb.checked?'':ask};
+  var reset=function(){clearTimeout(busy);busy=0;go.textContent=txt[0];eb.textContent=txt[1];eb.removeAttribute('aria-busy');sync()};
+  var flash=function(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
+  var nudge=function(){if(flow()){flash(bar);return}flash(panel);hint.textContent='כדי להמשיך, אשרו קודם את תנאי השימוש.';cb.focus()};
+  var enter=function(url){
+    if(busy)return;                       /* a second tap must not restart the page load */
+    try{sessionStorage.setItem('amr-terms','v2')}catch(e){}
+    if((window.name||'').indexOf('amr-terms-v2')<0)window.name=(window.name?window.name+' ':'')+'amr-terms-v2';
+    go.textContent=eb.textContent='נפתח…';eb.setAttribute('aria-busy','true');busy=setTimeout(reset,10000);
+    location.assign(url)};
+  var dest=function(){return window.amrNext||'dashboard.html'};
+  cb.addEventListener('change',sync);
+  go.addEventListener('click',function(){cb.checked?enter(dest()):nudge()});
+  eb.addEventListener('click',function(){cb.checked=true;enter(dest())});
+  document.querySelectorAll('a.nl').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();cb.checked?enter(a.getAttribute('href')):nudge()})});
+  var reveal=function(){if(!terms.hidden&&flow()&&getComputedStyle(terms).position==='static')terms.scrollIntoView({block:'start'})};
+  tl.addEventListener('click',reveal);
+  $('ebt').addEventListener('click',function(){if(terms.hidden)tl.click();else reveal()});
+  addEventListener('pageshow',reset);     /* Back, or a restored checkbox: the button state follows the box */
+  sync();
+})();
+</script><!--/entry-tap--><script data-goatcounter="https://assafmr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

@@ -1,4 +1,4 @@
-const VERSION = 'amr-2026.12.22f';
+const VERSION = 'amr-2026.12.22g';
 const CORE = ['./', './index.html', './enter.html', './fashion.html', './food.html', './restaurants.html', './realestate.html', './cars.html', './cars-ir.json', './banks.html', './insurance.html', './telecom.html', './tourism.html', './payments.html', './connected.html', './defense.html', './entertainment.html', './food-producers.html', './logistics-imports.html', './home-electronics.html', './general-retail.html', './government.html', './police.html', './health.html', './hitech.html', './energy.html', './nonbank-credit.html', './capital-markets.html', './education.html', './state-revenue.html', './manufacturing.html', './construction.html', './wholesale.html', './business-services.html', './media.html', './transport.html', './water.html', './plans-map.html', './oecd.html',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png',
   './apple-touch-icon.png', './favicon-32.png', './favicon.ico', './logo-horizontal.png', './logo-horizontal-lg.png', './icon-256.png'];
@@ -26,9 +26,14 @@ self.addEventListener('fetch', e => {
     })));
     return;
   }
-  e.respondWith(fetch(req, {cache: 'no-cache'}).then(res => {
+  // A page open never hangs on a weak connection: after 4 s the stored copy is shown, and the network copy still refreshes the cache.
+  const net = fetch(req, {cache: 'no-cache'}).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
     return res;
   }).catch(() => caches.match(req, {ignoreSearch: true})
-    .then(hit => hit || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error()))));
+    .then(hit => hit || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error())));
+  if (req.mode !== 'navigate') { e.respondWith(net); return; }
+  e.waitUntil(net.catch(() => {}));
+  const slow = new Promise(r => setTimeout(r, 4000)).then(() => caches.match(req, {ignoreSearch: true})).then(hit => hit || net);
+  e.respondWith(Promise.race([net, slow]));
 });

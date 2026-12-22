@@ -187,4 +187,13 @@ for f in _g.glob(os.path.join(ROOT, '*.html')) + [p for d in ('car', 'nadlan', '
     if "u.searchParams.set('s','" not in t: bad37.append(os.path.relpath(f, ROOT) + ' בלי סימון כתובת לשיתוף')
     if "enter.html?next='" in t: bad37.append(os.path.relpath(f, ROOT) + ' שולח לכתובת הישנה')
 check('L37', not bad37, '; '.join(bad37[:4]) or 'לכל דף תמונת שיתוף בהירה, והכניסה בכתובת החדשה')
+# L38 (22.12.2026): the entry button was disabled until the box was ticked, so on a phone taps got no answer
+_et = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'entry_tap.py'), '--check'], capture_output=True, text=True)
+bad38 = [] if _et.returncode == 0 else [(_et.stdout + _et.stderr).strip()[-160:]]
+for f in ('enter.html', 'car/index.html', 'nadlan/index.html', 'police/index.html'):
+    t = open(os.path.join(ROOT, f), encoding='utf8').read()
+    if re.search(r'id="go"[^>]*\bdisabled', t) or re.search(r'\bdisabled\s*=\s*!', t): bad38.append(f + ': כפתור כניסה חסום')
+    if 'id="eb"' not in t: bad38.append(f + ': חסר כפתור כניסה קבוע לטלפון')
+    if re.search(r'<link href="https://fonts\.googleapis\.com[^>]*rel="stylesheet">', t): bad38.append(f + ': הגופנים חוסמים את הדף')
+check('L38', not bad38, '; '.join(bad38[:4]) or 'כניסה בהקשה אחת בכל דפי הכניסה, בלי כפתור חסום')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
