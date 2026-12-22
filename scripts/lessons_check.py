@@ -184,6 +184,7 @@ for f in _g.glob(os.path.join(ROOT, '*.html')) + [p for d in ('car', 'nadlan', '
     if os.path.basename(f).startswith('_'): continue
     t = open(f, encoding='utf8').read()
     if len(re.findall(r'<meta property="og:image" content="https://assaf-market-research\.github\.io/share-logo\.png\?v=', t)) != 1: bad37.append(os.path.relpath(f, ROOT) + ' בלי תמונת שיתוף')
+    if "u.searchParams.set('s','" not in t: bad37.append(os.path.relpath(f, ROOT) + ' בלי סימון כתובת לשיתוף')
     if "enter.html?next='" in t: bad37.append(os.path.relpath(f, ROOT) + ' שולח לכתובת הישנה')
 check('L37', not bad37, '; '.join(bad37[:4]) or 'לכל דף תמונת שיתוף בהירה, והכניסה בכתובת החדשה')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
