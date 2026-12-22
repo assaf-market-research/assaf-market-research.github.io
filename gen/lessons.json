@@ -325,6 +325,19 @@
     "car/",
     "nadlan/"
    ]
+  },
+  {
+   "id": "L37",
+   "date": "22.12.2026",
+   "what": "קישור לאתר ששותף ב-WhatsApp הציג את הלוגו הכהה גם אחרי שהאייקונים הוחלפו; שינוי של אות אחת בכתובת הציג את הבהיר",
+   "root": "WhatsApp שומר תמונה לכל כתובת, והכתובת enter.html?next=index.html כבר נשמרה עם הכהה; לדפים גם לא הייתה תמונת שיתוף משלהם, והאפליקציה בחרה אייקון לבד",
+   "fix": "כתובת הכניסה עברה ל-enter.html?to=<דף> (next עדיין עובד), ולכל דף תגי שיתוף עם share-logo.png (scripts/share_tags.py)",
+   "check": "lessons_check L37",
+   "where": [
+    "scripts/share_tags.py",
+    "enter.html",
+    "*.html"
+   ]
   }
  ]
 }

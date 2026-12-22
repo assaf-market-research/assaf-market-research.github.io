@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2026-12-22"><link rel="icon" href="favicon.ico?v=2026-12-22" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026-12-22"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Assaf Market Research · כניסה</title>
+<title>Assaf Market Research · כניסה</title><!--share--><meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:title" content="Assaf Market Research · כניסה"><meta property="og:description" content="מפת מחקר של השווקים המרכזיים בישראל: נתונים, חברות, מקורות, מגמות ותחזיות."><meta property="og:image" content="https://assaf-market-research.github.io/share-logo.png?v=2026-12-22"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="Assaf Market Research"><meta name="twitter:card" content="summary"><!--/share-->
 <meta name="claude:search" content="דף כניסה &quot;עושים סדר במספרים&quot; לפי העיצוב שאושר ב-Claude Design (כניסה מתסדרת): כותרת מתעופפת, מפת ישראל מסתובבת, שבעה תחומי אב ברוחב לפי מספר הדשבורדים, ארבעה מספרי מפתח, הבהרה משפטית ואישור תנאים.">
 <meta name="description" content="מפת מחקר של השווקים המרכזיים בישראל: נתונים, חברות, מקורות, מגמות ותחזיות.">
 <meta name="theme-color" content="#EDEAE3">
@@ -248,12 +248,12 @@ try { localStorage.removeItem('amr-terms'); localStorage.removeItem('amr-terms-a
 (()=>{
   const byId=(id)=>document.getElementById(id);
   const params=new URLSearchParams(window.location.search);
-  let next=params.get('next')||'index.html';
+  const to=params.get('to');let next=to?to.replace(/^([a-z0-9-]+)(?=$|[?#])/i,'$1.html'):params.get('next')||'index.html';
   // Permit only a local HTML filename (plus an optional query/hash); reject external and path traversal URLs.
   if(!/^[a-z0-9-]+\.html(?:[?#]\S*)?$/i.test(next)) next='index.html';
   let signed=false;try{signed=sessionStorage.getItem('amr-terms')==='v2'}catch(e){}
   if(!signed)signed=window.name.indexOf('amr-terms-v2')>-1;
-  if(signed&&params.has('next')){window.location.replace(next);return;}
+  if(signed&&(to||params.has('next'))){window.location.replace(next);return;}
   const checkbox=byId('agree'),enter=byId('go'),hint=byId('hint'),panel=document.querySelector('label.ok');
   const nudge=()=>{panel.classList.remove('flash');void panel.offsetWidth;panel.classList.add('flash');hint.textContent='כדי להמשיך, אשרו קודם את תנאי השימוש.';checkbox.focus()};
   checkbox.addEventListener('change',()=>{enter.disabled=!checkbox.checked;hint.textContent=checkbox.checked?'':'כדי להמשיך יש לאשר את תנאי השימוש.'});

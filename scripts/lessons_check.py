@@ -178,4 +178,12 @@ for f in _g.glob(os.path.join(ROOT, '*.html')) + _g.glob(os.path.join(ROOT, '*',
         try: _b64.b64decode(u, validate=True)
         except Exception: _old.append(os.path.relpath(f, ROOT) + ' (לוגו שבור)')
 check('L36', _ic.returncode == 0 and not _old, (_ic.stdout.strip() + ' ' + _ic.stderr.strip()[-120:]) if _ic.returncode else ('כתובת האייקון הכהה הישן: ' + ', '.join(_old[:4]) if _old else 'כל האייקונים על רקע בהיר'))
+# L37 (22.12.2026): every page names its own link-preview picture, and the gate no longer sends to the address cached with the dark logo
+bad37 = []
+for f in _g.glob(os.path.join(ROOT, '*.html')) + [p for d in ('car', 'nadlan', 'police') for p in _g.glob(os.path.join(ROOT, d, '*.html'))]:
+    if os.path.basename(f).startswith('_'): continue
+    t = open(f, encoding='utf8').read()
+    if len(re.findall(r'<meta property="og:image" content="https://assaf-market-research\.github\.io/share-logo\.png\?v=', t)) != 1: bad37.append(os.path.relpath(f, ROOT) + ' בלי תמונת שיתוף')
+    if "enter.html?next='" in t: bad37.append(os.path.relpath(f, ROOT) + ' שולח לכתובת הישנה')
+check('L37', not bad37, '; '.join(bad37[:4]) or 'לכל דף תמונת שיתוף בהירה, והכניסה בכתובת החדשה')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
