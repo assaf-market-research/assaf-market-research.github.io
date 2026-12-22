@@ -5,6 +5,7 @@ Statuses:  new      the source has a later period than the page
            current  same period
            changed  dataset files changed after the last pull (datasets without a period)
            unknown  the page records no period; the result is reported, not compared
+           revised  same period, but the source changed figures the site shows (site_values)
            stopped  the series stopped at the source
            fail     fetch failed (reason given)
 An `expect` mismatch is a FAIL of the reproduction check and blocks the run (exit 1).
@@ -52,6 +53,17 @@ def main():
         else:
             a, b = norm(r.get('last_period'), s['site_last']), s['site_last']
             row['status'] = 'new' if a and a > b else 'current'
+        if s.get('site_values') and r.get('ok'):
+            vals = r.get('values') or {}
+            dif = [(k, p, v, (vals.get(k) or {}).get(p)) for k, o in s['site_values'].items() for p, v in o.items()]
+            dif = [x for x in dif if x[3] is None or abs(x[3] - x[2]) > 1e-9 * max(1, abs(x[2]))]
+            row['revised'] = [dict(series=k, period=p, site=v, source=n) for k, p, v, n in dif]
+            if dif:
+                row['why'] = 'תוקן במקור: ' + '; '.join(f'{k} {p}: {v} → {n}' for k, p, v, n in dif[:3]) + (f' ועוד {len(dif) - 3}' if len(dif) > 3 else '')
+                if row['status'] == 'current':
+                    row['status'] = 'revised'
+        if r.get('top_period') and r['top_period'] != r.get('last_period'):
+            row['why'] = ((row.get('why') or '') + f" תקופה {r['top_period']} פורסמה רק בחלק מהסדרות").strip()
         exp = s.get('expect')
         if exp and r.get('ok'):
             if 'value' in exp:
@@ -65,7 +77,7 @@ def main():
             failed_expect += 0 if ok else 1
         rows.append(row)
     out = {'ran_at': run.get('ran_at'), 'runtime': run.get('runtime'), 'rows': rows,
-           'counts': {k: sum(1 for x in rows if x['status'] == k) for k in ('new', 'current', 'changed', 'unknown', 'stopped', 'fail')},
+           'counts': {k: sum(1 for x in rows if x['status'] == k) for k in ('new', 'current', 'revised', 'changed', 'unknown', 'stopped', 'fail')},
            'expect_failed': failed_expect}
     json.dump(out, open(os.path.join(GEN, 'fetch_compare.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     for x in rows:

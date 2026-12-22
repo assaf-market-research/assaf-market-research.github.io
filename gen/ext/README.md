@@ -1,12 +1,18 @@
 # External data sections (Eurostat Comext, BIS, fuel, customs) · 22.12.2026
 
 - `blocks.json`: 31 approved blocks (titles, charts, tables, texts). `sources.json`: the source rows. `inject.py SRC OUT`: puts 54 sections on 24 pages and proves the rest of each page is unchanged. It inserts only; to refresh, take the old sections (`s-x_e_*`, `amrz-css`, `amrz-js`, source rows) out first.
-- `build/`: how the blocks were computed (paths point to the 22.12.2026 workspace) and the pulled series.
+- `pull.json`: what is pulled. `build/base.json.gz`: the exact data behind the live sections (all sources, 22.12.2026). `build/run.py --self-test`: the sections rebuild from it identically.
 
-Monthly refresh:
-- data.gov.il (`orl` 157689c0-69fb-4923-8b27-c780ed64199d, `excise` bdce45e7-9fe9-473e-bd51-cef1d787a951, `releasespeed` 761c11e2-4047-4956-89a7-c3b3131aff2b): datastore_search. Excise changes in mid-month: monthly average is weighted by days.
-- Eurostat: `https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/{freq}.{reporters}.IL.{products}.{flow}.{indicators}?startPeriod=…&format=SDMX-CSV`. Flow 1 = imports from Israel, 2 = exports to Israel. No CORS: run the fetch from a tab on ec.europa.eu.
-- BIS: `https://stats.bis.org/api/v2/data/dataflow/BIS/{flow}/{version}/{key}?format=csv` (WS_SPP 1.0, WS_TC 2.0, WS_CREDIT_GAP 1.0, WS_EER 1.0, WS_CBPOL 1.0). Cite BIS.
-- OECD page: `gen/oecd/bis_rank.json`, then `add_bis.py`.
+Monthly refresh (automatic up to the approval):
+1. `.github/workflows/monthly-fetch.yml` runs in the night before the 17th: `run.cjs` + `compare.py` (light check, statuses new / current / revised), then `ext_pull.cjs` (full pull) and `ext_check.py` (new periods per source, and every displayed figure that a revision moved). The report is on the branch `fetch-report`: `git clone --depth 1 -b fetch-report <repo> report`. The cloud shell cannot reach Eurostat or BIS, and cannot download build artifacts.
+2. Report the findings and wait for approval. Nothing below runs before it.
+3. Revisions only: `python3 gen/ext/build/run.py PULL OUT`, copy `blocks.json` and `bis_rank.json`. A new period: first move the period ends in `build/build.py`, `mk_blocks.py`, `src.py` and `load.py` (they are written out, e.g. 2026-10, Q2 2026), rewrite the titles and reading texts whose numbers are typed by hand, and re-check them against the tables.
+4. OECD page: `gen/oecd/bis_rank.json`, then `add_bis.py`. Take the old sections (`s-x_e_*`, `amrz-css`, `amrz-js`, source rows) out and run `inject.py`; then the release gates.
+5. After the release, the pull becomes the new `base.json.gz`, and `site_last` / `site_values` in `gen/api_series.json` move to the new period.
+
+Source notes:
+- data.gov.il: excise changes in mid-month; the monthly average is weighted by days.
+- Eurostat: flow 1 = imports from Israel, 2 = exports to Israel. No CORS: in a browser, run from a tab on ec.europa.eu.
+- Cite BIS.
 
 Reading rules: government credit is at market value (nominal value is lower); Eurostat and CBS disagree on chip exports to Ireland in 2025; Comext reporter is not always the country of production.

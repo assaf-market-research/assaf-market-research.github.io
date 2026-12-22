@@ -123,7 +123,7 @@ if os.path.exists(_fc) and os.path.exists(_fs):
     _run = json.load(open(_fc, encoding='utf8'))
     _day = (_run.get('ran_at') or '')[:10]
     _day = '.'.join(reversed(_day.split('-'))) if _day else ''
-    _rank = {'fail': 0, 'stopped': 1, 'new': 2, 'changed': 3, 'unknown': 4, 'current': 5}
+    _rank = {'fail': 0, 'stopped': 1, 'new': 2, 'revised': 3, 'changed': 3, 'unknown': 4, 'current': 5}
     for _r in _run['rows']:
         for _rid in _reg.get(_r['id'], []):
             _o = FETCH.get(_rid)
@@ -135,7 +135,7 @@ def apply_fetch(rec):
     if not f: return rec
     rec['last_checked'], rec['check_kind'], rec['fetch_status'] = f['day'], 'מול המקור', f['fetch_status']
     if f['fetch_status'] == 'fail': rec['status'], rec['broken_why'] = 'broken', f['why']
-    elif f['fetch_status'] in ('new', 'stopped'): rec['status'] = 'stale'
+    elif f['fetch_status'] in ('new', 'revised', 'stopped'): rec['status'] = 'stale'
     elif rec['status'] == 'broken': rec['status'] = 'current'; rec.pop('broken_why', None)
     return rec
 

@@ -1,7 +1,7 @@
 {
  "meta": {
   "built": "09.12.2026",
-  "doc": "One entry per fetch. kind: boi (SDMX flow, filter by series/prefix/freq), cbs_price, cbs_series (apis.cbs.gov.il ids), ckan (dataset files, a period field, or a sum check). site_last = latest period the site shows (null = not recorded on the page). site_pulled = date of the last pull, for datasets without a period. expect = reproduction values that must match. registry = ids in gen/registry.json.",
+  "doc": "One entry per fetch. kind: boi (SDMX flow, filter by series/prefix/freq), cbs_price, cbs_series (apis.cbs.gov.il ids), ckan (dataset files, a period field, or a sum check). site_last = latest period the site shows (null = not recorded on the page). site_pulled = date of the last pull, for datasets without a period. expect = reproduction values that must match. registry = ids in gen/registry.json. comext / bis (22.12.2026): key + startPeriod; site_values = the figures the site shows, a later change at the source is reported as revised, not as a failure.",
   "row_codes_local_authorities": {
    "1330": "מסים (ארנונה) שנה נוכחית",
    "1331": "שנה קודמת",
@@ -1168,6 +1168,272 @@
     "936fda82"
    ],
    "note": "gen/ext/README.md"
+  },
+  {
+   "id": "comext_trade",
+   "kind": "comext",
+   "key": "M.EU27_2020.IL.TOTAL.1+2.VALUE_IN_EUROS",
+   "start": "2025-10",
+   "site_last": "2026-10",
+   "site_values": {
+    "M|EU27_2020|TOTAL|1|VALUE_IN_EUROS": {
+     "2025-10": 1180479947.0,
+     "2026-08": 1451637034.0,
+     "2026-09": 1412545138.0,
+     "2026-10": 1328876290.0
+    },
+    "M|EU27_2020|TOTAL|2|VALUE_IN_EUROS": {
+     "2025-10": 2361361556.0,
+     "2026-08": 2516740701.0,
+     "2026-09": 2743774011.0,
+     "2026-10": 3206433756.0
+    }
+   },
+   "pages": [
+    "connected.html",
+    "fashion.html",
+    "food.html",
+    "restaurants.html",
+    "home-electronics.html",
+    "general-retail.html",
+    "wholesale.html",
+    "construction.html",
+    "manufacturing.html",
+    "food-producers.html",
+    "hitech.html",
+    "cars.html",
+    "logistics-imports.html",
+    "telecom.html",
+    "health.html"
+   ],
+   "registry": [
+    "12816008"
+   ],
+   "note": "full data: gen/ext_pull.json (scripts/fetch/ext_pull.cjs); reading rules: gen/ext/README.md"
+  },
+  {
+   "id": "bis_house_prices",
+   "kind": "bis",
+   "flow": "WS_SPP/1.0",
+   "key": "Q.IL.R.628+771",
+   "start": "2025-Q2",
+   "dims": [
+    "REF_AREA",
+    "UNIT_MEASURE"
+   ],
+   "site_last": "2026-Q2",
+   "site_values": {
+    "IL|628": {
+     "2025-Q2": 182.6278,
+     "2026-Q1": 180.7855,
+     "2026-Q2": 176.2878
+    },
+    "IL|771": {
+     "2025-Q2": -0.6275,
+     "2026-Q1": -3.1572,
+     "2026-Q2": -3.4716
+    }
+   },
+   "pages": [
+    "realestate.html",
+    "oecd.html"
+   ],
+   "registry": [
+    "e14131f0"
+   ],
+   "note": "full data: gen/ext_pull.json (scripts/fetch/ext_pull.cjs); reading rules: gen/ext/README.md"
+  },
+  {
+   "id": "bis_total_credit",
+   "kind": "bis",
+   "flow": "WS_TC/2.0",
+   "key": "Q.IL.H+N+G.A.M.770.A",
+   "start": "2025-Q2",
+   "dims": [
+    "BORROWERS_CTY",
+    "TC_BORROWERS"
+   ],
+   "site_last": "2026-Q2",
+   "site_values": {
+    "IL|N": {
+     "2025-Q2": 70.2,
+     "2025-Q3": 70.7,
+     "2025-Q4": 72.5,
+     "2026-Q1": 73.7,
+     "2026-Q2": 75.5
+    },
+    "IL|H": {
+     "2025-Q2": 41.9,
+     "2025-Q3": 42.4,
+     "2025-Q4": 42.5,
+     "2026-Q1": 42.5,
+     "2026-Q2": 42.6
+    },
+    "IL|G": {
+     "2025-Q2": 72.8,
+     "2025-Q3": 73.4,
+     "2025-Q4": 73.2,
+     "2026-Q1": 74.4,
+     "2026-Q2": 75.1
+    }
+   },
+   "pages": [
+    "connected.html",
+    "banks.html",
+    "nonbank-credit.html",
+    "oecd.html",
+    "government.html"
+   ],
+   "registry": [
+    "8673b216"
+   ],
+   "note": "full data: gen/ext_pull.json (scripts/fetch/ext_pull.cjs); reading rules: gen/ext/README.md"
+  },
+  {
+   "id": "bis_credit_gap",
+   "kind": "bis",
+   "flow": "WS_CREDIT_GAP/1.0",
+   "key": "Q.IL.P.A.C",
+   "start": "2025-Q2",
+   "dims": [
+    "BORROWERS_CTY",
+    "CG_DTYPE"
+   ],
+   "site_last": "2026-Q2",
+   "site_values": {
+    "IL|C": {
+     "2025-Q2": -0.6237,
+     "2025-Q3": 0.4855,
+     "2025-Q4": 2.3112,
+     "2026-Q1": 3.3744,
+     "2026-Q2": 4.9794
+    }
+   },
+   "pages": [
+    "connected.html",
+    "banks.html",
+    "nonbank-credit.html"
+   ],
+   "registry": [
+    "295d6265"
+   ],
+   "note": "full data: gen/ext_pull.json (scripts/fetch/ext_pull.cjs); reading rules: gen/ext/README.md"
+  },
+  {
+   "id": "bis_reer",
+   "kind": "bis",
+   "flow": "WS_EER/1.0",
+   "key": "M.R.B.IL+US+XM+GB",
+   "start": "2026-05",
+   "dims": [
+    "REF_AREA"
+   ],
+   "site_last": "2026-11",
+   "site_values": {
+    "XM": {
+     "2026-05": 103.36,
+     "2026-06": 102.69,
+     "2026-07": 102.53,
+     "2026-08": 103.3,
+     "2026-09": 103.23,
+     "2026-10": 101.76,
+     "2026-11": 100.6
+    },
+    "US": {
+     "2026-05": 107.19,
+     "2026-06": 107.82,
+     "2026-07": 108.21,
+     "2026-08": 106.68,
+     "2026-09": 107.08,
+     "2026-10": 108.83,
+     "2026-11": 109.43
+    },
+    "GB": {
+     "2026-05": 111.22,
+     "2026-06": 111.05,
+     "2026-07": 112.24,
+     "2026-08": 112.63,
+     "2026-09": 111.85,
+     "2026-10": 112.77,
+     "2026-11": 113.35
+    },
+    "IL": {
+     "2026-05": 115.15,
+     "2026-06": 114.65,
+     "2026-07": 111.67,
+     "2026-08": 112.51,
+     "2026-09": 110.24,
+     "2026-10": 109.03,
+     "2026-11": 104.1
+    }
+   },
+   "pages": [
+    "connected.html",
+    "tourism.html",
+    "hitech.html",
+    "logistics-imports.html"
+   ],
+   "registry": [
+    "3ff4de18"
+   ],
+   "note": "full data: gen/ext_pull.json (scripts/fetch/ext_pull.cjs); reading rules: gen/ext/README.md"
+  },
+  {
+   "id": "bis_policy_rates",
+   "kind": "bis",
+   "flow": "WS_CBPOL/1.0",
+   "key": "M.IL+US+XM+GB",
+   "start": "2026-05",
+   "dims": [
+    "REF_AREA"
+   ],
+   "site_last": "2026-11",
+   "site_values": {
+    "GB": {
+     "2026-05": 3.75,
+     "2026-06": 3.75,
+     "2026-07": 3.75,
+     "2026-08": 3.75,
+     "2026-09": 3.75,
+     "2026-10": 3.75,
+     "2026-11": 4.0
+    },
+    "IL": {
+     "2026-05": 3.75,
+     "2026-06": 3.75,
+     "2026-07": 3.5,
+     "2026-08": 3.5,
+     "2026-09": 3.25,
+     "2026-10": 3.25,
+     "2026-11": 3.25
+    },
+    "US": {
+     "2026-05": 3.625,
+     "2026-06": 3.625,
+     "2026-07": 3.625,
+     "2026-08": 3.625,
+     "2026-09": 3.875,
+     "2026-10": 3.875,
+     "2026-11": 3.875
+    },
+    "XM": {
+     "2026-05": 2.0,
+     "2026-06": 2.25,
+     "2026-07": 2.25,
+     "2026-08": 2.25,
+     "2026-09": 2.5,
+     "2026-10": 2.5,
+     "2026-11": 2.5
+    }
+   },
+   "pages": [
+    "banks.html",
+    "capital-markets.html"
+   ],
+   "registry": [
+    "b1d7eea1"
+   ],
+   "note": "full data: gen/ext_pull.json (scripts/fetch/ext_pull.cjs); reading rules: gen/ext/README.md"
   }
  ]
 }

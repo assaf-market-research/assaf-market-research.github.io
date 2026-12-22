@@ -16,4 +16,4 @@ S={
 'gl':dict(s='גלובס, יצוא השבבים לאירלנד מאחורי הצניחה ביצוא לאיחוד',w='היצוא לאירלנד לפי הלמ"ס, ינואר–אוגוסט 2025',p='2024–2025',d='28.09.2025',u='https://en.globes.co.il/en/article-1001522789',c='גלובס, על נתוני הלמ"ס'),
 'pop':dict(s='הלמ"ס, ישראל במספרים ערב ראש השנה תשפ"ז',w='אוכלוסייה בסוף 2025: 10.2 מיליון',p='2025',d='09.09.2026',u='https://www.cbs.gov.il/he/mediarelease/DocLib/2026/282/11_26_282b.pdf',c='הלמ"ס, ישראל במספרים'),
 }
-json.dump(S,open('/home/claude/repo/gen/ext/sources.json','w'),ensure_ascii=False,indent=1)
+json.dump(S,open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','sources.json'),'w'),ensure_ascii=False,indent=1)

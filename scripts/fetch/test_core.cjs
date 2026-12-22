@@ -14,4 +14,12 @@ const naive = csv.split('\n')[1].split(',');
 t('the old naive split would have failed (guard is meaningful)', !c.validPeriod(naive[2]));
 t('valid periods accepted', ['2026', '2026-11', '2026-Q3', '2026-12-09', '2026-S1'].every(c.validPeriod));
 t('broken periods rejected', ['ש"ח', '2026-13', ' חברות', ''].every(p => !c.validPeriod(p)));
+
+// 22.12.2026, Eurostat / BIS: a month that only part of the series has is not a new month; a broken answer stops the read
+const D = ['REF_AREA'], ex = 'REF_AREA,TIME_PERIOD,OBS_VALUE\nIL,2026-10,1\nIL,2026-11,2\nUS,2026-10,3\nUS,2026-11,NaN\n';
+const sm = c.summary(c.observations(ex, D), D, '');
+t('a half-published period is not reported as new', sm.last_period === '2026-10' && sm.top_period === '2026-11');
+const throws = f => { try { f(); return false; } catch (e) { return true; } };
+t('an empty answer stops the read', throws(() => c.observations('REF_AREA,TIME_PERIOD,OBS_VALUE\n', D)));
+t('a missing column stops the read', throws(() => c.observations('X,TIME_PERIOD,OBS_VALUE\n1,2026-10,1\n', D)));
 process.exit(fail ? 1 : 0);

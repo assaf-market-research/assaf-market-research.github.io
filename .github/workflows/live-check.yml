@@ -1,0 +1,21 @@
+# After every publication: every page and script on the public site is byte-identical to the commit on main.
+# The pages themselves are rendered and tested before the release (scripts/release.sh); identical bytes mean the same pages are live.
+# Read-only. It does not pass the terms gate and does not open a page as a visitor. A failed run is e-mailed by GitHub.
+name: live-check
+on:
+  workflow_run:
+    workflows: ['pages build and deployment']
+    types: [completed]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency: { group: live-check, cancel-in-progress: true }
+jobs:
+  live:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: python3 scripts/live_check.py

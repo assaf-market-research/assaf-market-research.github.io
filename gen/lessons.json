@@ -298,6 +298,19 @@
     "scripts/ora_addons.py",
     "*.html"
    ]
+  },
+  {
+   "id": "L35",
+   "date": "22.12.2026",
+   "what": "מקורות Eurostat ו-BIS עלו לאתר בלי שליפה חודשית אוטומטית, ורענון שלהם היה תלוי בזיכרון. באותה בדיקה נמצא שהשליפה המתוזמנת של 17.12.2026 התחילה באיחור של יותר משש שעות, אחרי הסבב שנשען עליה",
+   "root": "הזרקת הסעיפים לא חייבה רישום ב-gen/api_series.json; והתזמון ב-GitHub נקבע לשעה עגולה, שעת עומס, קרוב מדי לסבב",
+   "fix": "סוגי שליפה comext ו-bis ב-core.cjs, משיכה מלאה ב-ext_pull.cjs והשוואה ב-ext_check.py; שתי ריצות בלילה שלפני הסבב, לא בשעה עגולה",
+   "check": "lessons_check L35",
+   "where": [
+    "scripts/fetch",
+    "gen/api_series.json",
+    ".github/workflows/monthly-fetch.yml"
+   ]
   }
  ]
 }

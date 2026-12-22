@@ -1,0 +1,25 @@
+{
+ "doc": "What scripts/fetch/ext_pull.cjs pulls every month: the full series behind the 54 external-data sections and the four BIS indicators of the OECD page. comext: products are asked in chunks. bis: dims = the columns kept, in order, before the period and the value.",
+ "ms": "AT+BE+BG+CY+CZ+DE+DK+EE+ES+FI+FR+GR+HR+HU+IE+IT+LT+LU+LV+MT+NL+PL+PT+RO+SE+SI+SK",
+ "comext": [
+  {"freq": "M", "rep": "E", "flow": "1+2", "ind": "V+Q", "start": "2015-01", "products": "TOTAL"},
+  {"freq": "M", "rep": "E", "flow": "1", "ind": "V+Q", "start": "2019-01", "products": "0709+0804+0805+20+27+2710+2711+28+29+30+3004+31+33+38+39+71+84+85+8517+8542+88+90+9018+93"},
+  {"freq": "M", "rep": "E", "flow": "2", "ind": "V+Q", "start": "2019-01", "products": "0201+0202+0303+0402+0405+0406+1509+1806+1902+1905+2002+2106+2203+2204+2208+2710+3002+3004+3303+3304+3305+4011+42+4407+4410+61+62+64+6907+7208+7210+7214+7308+7604+8415+8418+8422+8429+8450+8471+8504+8507+8516+8517+8528+8541+8542+8701+8703+870321+870322+870323+870324+870331+870332+870333+870340+870350+870360+870370+870380+8704+8708+8711+8802+8806+9018+9021+93+9401+9403+9503"},
+  {"freq": "M", "rep": "E", "flow": "1+2", "ind": "V", "start": "2025-01", "products": "chapters"},
+  {"freq": "A", "rep": "E", "flow": "1+2", "ind": "V", "start": "2015", "products": "chapters"},
+  {"freq": "M", "rep": "ms", "flow": "2", "ind": "V+Q", "start": "2025-01", "products": "8703"},
+  {"freq": "A", "rep": "ms", "flow": "2", "ind": "V+Q", "start": "2015", "products": "8703"},
+  {"freq": "M", "rep": "ms", "flow": "1+2", "ind": "V", "start": "2025-01", "products": "TOTAL"}
+ ],
+ "bis": {
+  "spp_sel": {"flow": "WS_SPP/1.0", "key": "Q.IL+US+GB+DE+ES+FR.R.628", "start": "2008-Q1", "dims": ["REF_AREA", "VALUE", "UNIT_MEASURE"]},
+  "spp_last": {"flow": "WS_SPP/1.0", "key": "Q..R.628+771", "start": "2021-Q1", "dims": ["REF_AREA", "VALUE", "UNIT_MEASURE"]},
+  "tc_sel": {"flow": "WS_TC/2.0", "key": "Q.IL.H+N+G+P+C.A.M.770.A", "start": "2008-Q1", "dims": ["BORROWERS_CTY", "TC_BORROWERS"]},
+  "tc_last": {"flow": "WS_TC/2.0", "key": "Q..H+N.A.M.770.A", "start": "2021-Q1", "dims": ["BORROWERS_CTY", "TC_BORROWERS"]},
+  "gapIL": {"flow": "WS_CREDIT_GAP/1.0", "key": "Q.IL.P.A.A+B+C", "start": "2008-Q1", "dims": ["BORROWERS_CTY", "CG_DTYPE"]},
+  "eer_sel": {"flow": "WS_EER/1.0", "key": "M.R.B.IL+US+XM+GB", "start": "2015-01", "dims": ["EER_TYPE", "REF_AREA"]},
+  "pol_sel": {"flow": "WS_CBPOL/1.0", "key": "M.IL+US+XM+GB", "start": "2015-01", "dims": ["REF_AREA"]}
+ },
+ "ckan": {"orl": "157689c0-69fb-4923-8b27-c780ed64199d", "excise": "bdce45e7-9fe9-473e-bd51-cef1d787a951", "releasespeed": "761c11e2-4047-4956-89a7-c3b3131aff2b"},
+ "fx": {"start": "2015-01-01", "series": {"USD": "RER_USD_ILS", "EUR": "RER_EUR_ILS"}}
+}

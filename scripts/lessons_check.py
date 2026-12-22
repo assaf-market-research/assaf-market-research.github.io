@@ -160,4 +160,12 @@ check('L33', not bad33, 'בלוקי שנים חזרו: ' + ', '.join(bad33[:4]) 
 bad34 = [os.path.basename(f) for f in _g.glob(os.path.join(ROOT, '*.html')) + _g.glob(os.path.join(ROOT, '*', '*.html'))
          if 'דולר יציג' in open(f, encoding='utf8').read() or 'hb-fx' in open(f, encoding='utf8').read()]
 check('L34', not bad34, 'שער דולר או תאריך בסרגל: ' + ', '.join(bad34[:5]) if bad34 else 'אין שער דולר ותאריך בסרגל העליון')
+# L35 (22.12.2026): an API source of the external sections that no monthly fetch covers, or a fetch scheduled on the busy hour
+_rt = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+_ids = {i for s in json.load(open(os.path.join(_rt, 'gen', 'api_series.json'), encoding='utf8'))['series'] for i in s.get('registry', [])}
+_rg = json.load(open(os.path.join(_rt, 'gen', 'registry.json'), encoding='utf8'))['sources']
+bad35 = [s['unit'] + ' בלי שליפה חודשית' for s in _rg if s['family'] == 'api' and s['publisher'] in ('BIS', 'Eurostat') and s['id'] not in _ids]
+_cr = re.findall(r"cron: '(\d+) ", open(os.path.join(_rt, '.github', 'workflows', 'monthly-fetch.yml'), encoding='utf8').read())
+if len(_cr) < 2 or '0' in _cr: bad35.append('השליפה החודשית: פחות משתי ריצות, או ריצה בשעה עגולה')
+check('L35', not bad35, '; '.join(bad35) or 'כל מקורות ה-API של Eurostat ו-BIS בשליפה החודשית, בשתי ריצות מוקדמות')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)

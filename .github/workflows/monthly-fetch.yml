@@ -1,31 +1,70 @@
-# Monthly read-only fetch of the government APIs (phase 2, prepared 09.12.2026 — NOT pushed until Assaf approves).
-# Runs on the 17th, 06:00 UTC. It fetches, compares and uploads a report as a build artifact.
-# It does not edit pages, does not commit and does not push. Changes to the site wait for approval in the monthly report.
+# Monthly read-only fetch of the public APIs: Bank of Israel, CBS, data.gov.il, Eurostat Comext and BIS.
+# Runs twice in the night before the cycle of the 17th (01:17 and 06:37 Israel winter time). GitHub may delay a scheduled run:
+# on 17.12.2026 the 06:00 UTC run started at 12:22 UTC, after the 10:41 cycle that needs its report. Two early, off-the-hour runs cover that.
+# It fetches, compares and saves the report twice: as a build artifact, and on the branch `fetch-report` (one commit, replaced every
+# run), because the cloud session of the monthly cycle can read the repository but cannot download build artifacts.
+# It never touches main or the pages: the site is published from main only. Changes to the site wait for approval in the monthly report.
 name: monthly-fetch
 on:
   schedule:
-    - cron: '0 6 17 * *'
+    - cron: '17 23 16 * *'
+    - cron: '37 4 17 * *'
   workflow_dispatch: {}
 permissions:
   contents: read
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - name: Unit tests of the fetch core
         run: node scripts/fetch/test_core.cjs
+      - name: The external sections rebuild exactly from their stored data
+        run: python3 gen/ext/build/run.py --self-test
+        continue-on-error: true   # never stops the fetch; the log shows it
       - name: Fetch (read-only)
         run: node scripts/fetch/run.cjs
       - name: Compare with the site
         run: python3 scripts/fetch/compare.py
         continue-on-error: true   # a blocked host abroad shows as "fail" in the report, not as a red build
+      - name: Full pull of Eurostat, BIS, fuel, customs and exchange rates
+        run: node scripts/fetch/ext_pull.cjs
+        continue-on-error: true
+      - name: What the full pull changes (new periods, revised figures)
+        run: python3 scripts/fetch/ext_check.py
+        continue-on-error: true
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: fetch-report-${{ github.run_id }}
           path: |
             gen/fetch_result.json
             gen/fetch_compare.json
+            gen/ext_pull.json
+            gen/ext_check.json
+  report:
+    needs: fetch
+    if: always() && needs.fetch.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write   # only for the branch fetch-report below
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: 'fetch-report-${{ github.run_id }}', path: report }
+      - name: Save the report on the branch fetch-report
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd report
+          gzip -9 ext_pull.json 2>/dev/null || true
+          echo "{\"run_id\": ${{ github.run_id }}, \"event\": \"${{ github.event_name }}\", \"saved_at\": \"$(date -u +%FT%TZ)\", \"commit\": \"${{ github.sha }}\"}" > run.json
+          git init -q -b fetch-report
+          git config user.name 'monthly-fetch'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -A
+          git commit -qm "Fetch report $(date -u +%F)"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" fetch-report
