@@ -15,7 +15,7 @@ C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 from playwright.async_api import async_playwright
 
 TODAY = date.fromisoformat(os.environ["AMR_TODAY"]) if os.environ.get("AMR_TODAY") else date.today()  # was fixed at 09.12.2026, which left every next_due in the past (19.12.2026)
-CYCLE_DAY = 17
+CYCLE_DAY = 18
 JS = r'''(sel)=>{document.querySelectorAll('.sl-pub').forEach(a=>a.remove());const out=[];const seen=new Set();document.querySelectorAll(sel).forEach(c=>{
  let items=[...c.querySelectorAll('li, tbody tr, p')]; if(!items.length) items=[...c.querySelectorAll('tr')];
  items.forEach(x=>{if(x.closest('thead')||x.closest('tfoot'))return;
@@ -102,10 +102,10 @@ def due(fam, cad, tr, checked):
     if cad == 'once': return ''
     if tr in (1, 2) or cad == 'monthly': return next_cycle(TODAY).strftime('%d.%m.%Y')
     if fam == 'company':  # annual reports by 31.03, quarters by end of the second month after quarter end
-        for d in (date(2027, 4, 17), date(2027, 6, 17), date(2027, 9, 17), date(2027, 12, 17)):
+        for d in (date(2027, 4, CYCLE_DAY), date(2027, 6, CYCLE_DAY), date(2027, 9, CYCLE_DAY), date(2027, 12, CYCLE_DAY)):
             if d > TODAY: return d.strftime('%d.%m.%Y')
-    if cad == 'quarterly': return date(2027, 3, 17).strftime('%d.%m.%Y')
-    return date(2027, 4, 17).strftime('%d.%m.%Y')  # annual publications: checked in the April cycle, then yearly
+    if cad == 'quarterly': return date(2027, 3, CYCLE_DAY).strftime('%d.%m.%Y')
+    return date(2027, 4, CYCLE_DAY).strftime('%d.%m.%Y')  # annual publications: checked in the April cycle, then yearly
 
 # today's control (09.12.2026): figures compared with the source in this session
 CHECKED_TODAY = [r'PS\b', r'NA\b', r'DEBT_AGG', r'\bPRI\b', r'LBM', r'INSINV', r'EXR', r'\bMF\b', r'\bBR\b', r'BOP', r'ZAHAV', r'MASAV',

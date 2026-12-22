@@ -41,8 +41,8 @@ def overdue(s, today):
 def main():
     cycle = ddate(sys.argv[1]) if len(sys.argv) > 1 else None
     today = dt.date.today()
-    if cycle is None:   # next 17th
-        cycle = today.replace(day=17) if today.day <= 17 else (today.replace(day=1) + dt.timedelta(days=32)).replace(day=17)
+    if cycle is None:   # next 18th
+        cycle = today.replace(day=18) if today.day <= 18 else (today.replace(day=1) + dt.timedelta(days=32)).replace(day=18)
     reg = json.load(open(os.path.join(GEN, 'registry.json'), encoding='utf8'))['sources']
     prev_p = os.path.join(GEN, 'cycle_queue.json')
     prev = json.load(open(prev_p, encoding='utf8')) if os.path.exists(prev_p) else {}

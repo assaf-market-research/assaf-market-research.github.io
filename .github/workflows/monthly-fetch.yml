@@ -1,5 +1,5 @@
 # Monthly read-only fetch of the public APIs: Bank of Israel, CBS, data.gov.il, Eurostat Comext and BIS.
-# Runs twice in the night before the cycle of the 17th (01:17 and 06:37 Israel winter time). GitHub may delay a scheduled run:
+# Runs twice in the night before the cycle of the 18th (01:17 and 06:37 Israel winter time). GitHub may delay a scheduled run:
 # on 17.12.2026 the 06:00 UTC run started at 12:22 UTC, after the 10:41 cycle that needs its report. Two early, off-the-hour runs cover that.
 # It fetches, compares and saves the report twice: as a build artifact, and on the branch `fetch-report` (one commit, replaced every
 # run), because the cloud session of the monthly cycle can read the repository but cannot download build artifacts.
@@ -7,8 +7,8 @@
 name: monthly-fetch
 on:
   schedule:
-    - cron: '17 23 16 * *'
-    - cron: '37 4 17 * *'
+    - cron: '17 23 17 * *'
+    - cron: '37 4 18 * *'
   workflow_dispatch: {}
 permissions:
   contents: read

@@ -114,7 +114,7 @@
    "date": "17.12.2026",
    "what": "דף הבית הראה \"עודכן 07.12.2026\" ו\"עדכון הבא 16.12.2026\" אחרי כמה שחרורים, מספר הגרסה בדף הבית ובקובץ README לא תאם את sw.js, ושורות \"נכון ל-\" בדשבורדים שהנתונים שלהם רועננו לא התעדכנו",
    "root": "התאריכים ומספר הגרסה נכתבו ביד, ואף שלב בשחרור לא עדכן או בדק אותם",
-   "fix": "scripts/stamp_release.py ב-release.sh (גרסה מ-sw.js, עודכן, עדכון הבא = ה-17 הבא, README, ו-STAMP_PAGES לדפים שרועננו); scripts/gate_stamps.py",
+   "fix": "scripts/stamp_release.py ב-release.sh (גרסה מ-sw.js, עודכן, עדכון הבא = ה-18 הבא, README, ו-STAMP_PAGES לדפים שרועננו); scripts/gate_stamps.py",
    "check": "lessons_check.py: L16 (gate_stamps עובר ו-release.sh מריץ את stamp_release)"
   },
   {
