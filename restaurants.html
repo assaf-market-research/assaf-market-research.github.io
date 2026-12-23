@@ -300,7 +300,7 @@ h3 .no{display:inline-grid;place-items:center;min-width:28px;height:28px;padding
 .fltb thead th{font-size:12px;color:var(--ink2);border-bottom:1px solid var(--br);vertical-align:bottom;line-height:1.25}
 .fltb .num{text-align:left;white-space:nowrap}.fltb thead .num{white-space:normal}
 .fltb tbody th small{display:block;color:var(--ink2);font-size:12px;padding-inline-start:16px}
-html body main table.fltb :is(th,td):not(#_a#_b){background:none!important;color:#1A1A1A!important}html body main table.fltb th:first-child:not(#_a#_b){width:36%}html body main table.fltb :is(th,td):not(#_a#_b){padding-inline:3px!important}.fltb tbody th small{white-space:nowrap}
+html body main table.fltb :is(th,td):not(#_a#_b){background:none!important;color:#1A1A1A!important}html body main table.fltb th:first-child:not(#_a#_b){width:36%}html body main table.fltb :is(th,td):not(#_a#_b){padding-inline:3px!important}.fltb .nw{white-space:nowrap}
 .fltb .tot>*{font-weight:700;border-top:1px solid var(--br);border-bottom:0}
 .skf{list-style:none;margin:0;padding:0;font-size:12.5px}
 .tagp{font-size:12px;font-weight:700;color:var(--onbr);background:var(--vio);border-radius:4px;padding:0 6px}
@@ -1283,7 +1283,7 @@ function skDraw(id,colsIn,links,o){const host=$(id);if(!host)return;SKS[id]=[col
 const skRO=new ResizeObserver(es=>es.forEach(e=>{const id=e.target._sk,s=SKS[id];if(s&&Math.abs((e.target._w||0)-e.contentRect.width)>4){e.target._w=e.contentRect.width;skDraw(id,s[0],s[1],s[2])}}));
 
 /* decode panel: how to read, biggest flows, concentration, picked node */
-const flowTb=(hd,rows)=>`<table class="fltb"><thead><tr>${hd.map((x,i)=>`<th${i?' class="num"':''} scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr${r[1]==='סה"כ'?' class="tot"':''}><th scope="row">${r[0]?`<span class="cdot" style="background:${colx(r[0])}"></span>`:''}${r[1]}${r[2]?`<small>${r[2]}</small>`:''}</th>${r.slice(3).map(x=>`<td class="num"><bdi>${esc(x==='100.0%'?'100%':x)}</bdi></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const flowTb=(hd,rows)=>`<table class="fltb"><thead><tr>${hd.map((x,i)=>`<th${i?' class="num"':''} scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr${r[1]==='סה"כ'?' class="tot"':''}><th scope="row">${r[0]?`<span class="cdot" style="background:${colx(r[0])}"></span>`:''}${r[1]}${r[2]?`<small>${/\d/.test(r[2])?`<span class="nw">${r[2]}</span>`:r[2]}</small>`:''}</th>${r.slice(3).map(x=>`<td class="num"><bdi>${esc(x==='100.0%'?'100%':x)}</bdi></td>`).join('')}</tr>`).join('')}</tbody></table>`;
 function skDecode(cols,links,o,pick){const MNY=/^₪|מחזור/.test(o.unit),U=MNY?'₪ מיליארד':o.unit.split(' ')[0],fv=v=>MNY?(v>0&&v<5?'0.01>':(v/1000).toFixed(2)):o.fmt(v);const all=cols.flat(),N={};all.forEach(n=>N[n.id]=n);const T=sum(links.filter(l=>cols[0].some(n=>n.id===l.s)).map(l=>l.v));
  const nv=id=>{let a=0,b=0;links.forEach(l=>{if(l.s===id)a+=l.v;if(l.t===id)b+=l.v});return Math.max(a,b)};
  const layer=i=>{const ids=new Set(cols[i].map(n=>n.id));return links.filter(l=>ids.has(l.s)&&l.v>0).sort((a,b)=>b.v-a.v)};
@@ -1434,7 +1434,7 @@ function fltUI(s){const el=document.querySelector(`.lflt[data-sec="${s}"]`);if(!
 document.addEventListener('click',e=>{const b=e.target.closest('.lflt button');if(!b)return;const s=b.closest('.lflt').dataset.sec,S=SF[s];
  if(b.dataset.lfx)SF[s]=NF();
  else{const k=b.dataset.lf,v=b.dataset.v;if(FDEF[k][2])S[k]=v;else if(v==='*')S[k].clear();else S[k].has(v)?S[k].delete(v):S[k].add(v)}
- const id=b.dataset.lf,vv=b.dataset.v;drawSec(s);const n=id&&document.querySelector(`.lflt[data-sec="${s}"] [data-lf="${id}"][data-v="${vv}"]`);if(n)n.focus({preventScroll:true})});
+ const id=b.dataset.lf,vv=b.dataset.v,bx=document.querySelector(`.lflt[data-sec="${s}"]`),y0=bx.getBoundingClientRect().top,hold=()=>{const d=bx.getBoundingClientRect().top-y0;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})};drawSec(s);hold();requestAnimationFrame(hold);const n=id&&document.querySelector(`.lflt[data-sec="${s}"] [data-lf="${id}"][data-v="${vv}"]`);if(n)n.focus({preventScroll:true})});
 
 /* ---------- market renders ---------- */
 const catOf=k=>CATS[k];
