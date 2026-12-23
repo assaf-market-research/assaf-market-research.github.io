@@ -2579,7 +2579,7 @@ function renderWho(){
  const list=Object.entries(t).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
  if(S.me==null&&list.length)S.me=+list[0][0];
  ['','-t'].forEach(X=>{if(!$('ir-me'+X))return;
- const sel=$('ir-me'+X);sel.innerHTML=list.map(([k,u])=>'<option value="'+k+'"'+(+k===S.me?' selected':'')+'>'+esc(nameOf(+k))+'</option>').join('');
+ const sel=$('ir-me'+X);sel.innerHTML=list.map(([k,u])=>'<option value="'+k+'"'+(+k===S.me?' selected':'')+'>'+esc(nameOf(+k))+'</option>').join('')||'<option value="" disabled selected>אין כלי רכב בחיתוך הזה · אפס פילטר</option>';
  sel.onchange=()=>{S.me=+sel.value;S.mePick=S.me;S.autoC=true;render()};
  const sub={};if(S.unit!=='imp'){const m={};V.forEach(v=>{if(!v._A)return;const b=S.unit==='md'?v[4]:v[3];(m[b]=m[b]||{})[v[1]]=(m[b][v[1]]||0)+v._A});for(const b in m)sub[b]=Object.entries(m[b]).sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>DIMS.imp[x[0]]).join(' · ')}
  const cand=list.filter(([k])=>+k!==S.me&&!S.comp.includes(+k)).map(([k,u])=>({k:+k,n:String(nameOf(+k)||''),u,s:sub[k]||''}));
