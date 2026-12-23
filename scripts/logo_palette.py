@@ -78,7 +78,8 @@ html body :is(.chip,.seg button)[aria-pressed="true"]:not(#_a#_b),html body :is(
 html body table tfoot td,html body table tfoot th{border-top-color:#14224F!important}
 html body p.read,html body .read,html body p.tk,html body .tk{background:#EEF3FB!important;border-color:#CBD9F0!important;border-inline-start-color:#E0A634!important}
 html body main h2{border-color:#E0A634}
-html body th span.sind span.sarr:not(#_a){color:#2459C4!important;-webkit-text-fill-color:#2459C4!important}
+/* sort arrows: black and bold, no light-blue chip (Assaf, 23.12.2026) */
+html body th:is(.sth,.sort):not(#_a#_b#_c)::after,html body th :is(.sar,.sarr,u):not(#_a#_b#_c){color:#111110!important;-webkit-text-fill-color:#111110!important;background:none!important;opacity:1!important;font-weight:700!important}
 /* large surfaces (treemap tiles, pies, wide columns, area fills): a pastel tint of the series' own colour; lines, dots, thin bars and legends stay full (Assaf, 23.12.2026) */
 html body :is(.tm>.c,.tm>.tmc,.tmw>.tm,.tree>.tm,.col>.bar>.sg){background-image:linear-gradient(rgba(255,255,255,.48),rgba(255,255,255,.48))!important}
 html body :is(.tm>.c,.tm>.tmc,.tmw>.tm,.tree>.tm,.col>.bar>.sg),html body :is(.tm>.c,.tm>.tmc,.tmw>.tm,.tree>.tm,.col>.bar>.sg) *{-webkit-text-fill-color:#14224F;text-shadow:none!important}
