@@ -90,6 +90,7 @@ def apply(root):
             return t
         s = re.sub(r'<!--amr-head-->.*?<!--/amr-head-->', head, s, flags=re.S)
         s = s.replace("kids:'ok',foot:'warn',under:'bad'", "kids:'c3',foot:'c4',under:'c2'")   # categories are not good / bad
+        s = s.replace("mut:'var(--bd-control)'", "mut:'var(--bd-control)',c2:'var(--c2)',c3:'var(--c3)',c4:'var(--c4)'") if "kids:'c3'" in s and "c2:'var(" not in s else s
         for lst in OLD:   # a shared list is replaced whole, so its order stays the order of the logo palette
             for q in ("','", '","'): s = s.replace(q.join(lst), q.join(SERIES[:len(lst)]))
         s = re.sub(r'''(['"])#11111[01]\1''', r'\g<1>#14224F\1', s)   # black as a data colour
