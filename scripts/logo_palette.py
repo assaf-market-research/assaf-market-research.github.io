@@ -5,8 +5,10 @@ python3 scripts/logo_palette.py SITE_DIR        applies it to every page and add
 Kept as they are: green/red for better/worse, the confidence marks, and the turquoise ramp of the district map."""
 import collections, colorsys, glob, json, math, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(H, '..')); F = os.path.join(ROOT, 'gen', 'logo_palette.json')
-SOURCES = {'gov': '#2459C4', 'oecd': '#4AA8DE', 'co': '#14224F', 'res': '#E0A634', 'med': '#B5532A'}
-SERIES = ['#2459C4', '#E0A634', '#1F8F86', '#B5532A', '#4AA8DE', '#14224F', '#7B4B94', '#8E9B2C', '#C2547A', '#8795AD', '#4FA04A', '#7A1F3D', '#7C72E0', '#6B4A14', '#84D3C2', '#F09A7E', '#C79BDD', '#3F5266']
+SOURCES = {'gov': '#2459C4', 'oecd': '#4AA8DE', 'co': '#14224F', 'res': '#E0A634', 'med': '#1F8F86'}   # copper is not a source colour (Assaf, 23.12.2026)
+SERIES = ['#2459C4', '#E0A634', '#1F8F86', '#4AA8DE', '#14224F', '#7B4B94', '#8E9B2C', '#C2547A', '#8795AD', '#4FA04A', '#7A1F3D', '#7C72E0', '#6B4A14', '#84D3C2', '#F09A7E', '#C79BDD', '#3F5266', '#B5532A']   # copper last (Assaf, 23.12.2026)
+SOURCES_P = {'gov': '#7FA3EC', 'oecd': '#A5E0F7', 'co': '#6679BD', 'res': '#F5CF7B', 'med': '#7CCDB5'}
+SERIES_P = ['#7FA3EC', '#F5CF7B', '#7CCDB5', '#A5E0F7', '#6679BD', '#CA7BA4', '#C7E2B2', '#FCA0AB', '#9F9D46', '#F8AFE6', '#59AC7B', '#B6AACD', '#23ADAA', '#ABB886', '#65DFEB', '#BAB3FE', '#4DB2DB', '#DD8F66']
 KEEP = set('#0E8A5F #C93A20 #0B7A54 #C23A1F #23803A #C44024 #0E9F6E #D9472B #F5A524 #36CAB6 #3CCBB6 #2FB59A #277CC7 #8A5700 #1D4A9E #B98939 #0C1A33 #1E7A35 #B23A1E #7A5300 #5A3E00 #9A3118 #1E6B30 #A07842 #FFE9A8'.split())
 OLD = [  # the shared lists of the pages and the engine, in their own order
  '#2F67B2 #E0457B #2BA59A #7A4FD1 #E37B12 #3FA34D #C93A2E #0FA3C7 #B5338A #5B6B2F #D4A017 #1F3F8F #8C5A2B #4D8F2C #A43FBF #0B7A75 #E06A4F #6C7FD8'.split(),
@@ -35,7 +37,7 @@ def hexa(L, C, h):
 
 
 # hue of the old colour -> hue, chroma cap and lightness shift in the logo family
-KNOTS = [(0, 8, .13, -.04), (28, 25, .13, -.09), (50, 70, .13, -.05), (75, 82, .13, .03), (100, 94, .12, 0), (125, 118, .11, -.03), (145, 158, .11, -.05), (185, 190, .09, 0), (225, 232, .11, .01), (260, 262, .17, -.02), (290, 285, .13, .0), (320, 318, .11, -.02), (360, 368, .13, -.04)]
+KNOTS = [(0, -8, .13, .02), (28, 18, .15, -.07), (50, 70, .13, -.05), (75, 82, .13, .03), (100, 94, .12, 0), (125, 118, .11, -.03), (145, 158, .11, -.05), (185, 190, .09, 0), (225, 232, .11, .01), (260, 262, .17, -.02), (290, 285, .13, .0), (320, 318, .11, -.02), (360, 352, .13, .02)]
 
 
 def warp(h):
@@ -50,7 +52,8 @@ def pages(root): return [f for f in glob.glob(os.path.join(root, '*.html')) + gl
 HEX = re.compile(r'(?<![&\w])#[0-9a-fA-F]{6}(?![0-9a-zA-Z])')
 
 
-def make():
+def make(pastel=False):
+    SR = SERIES_P if pastel else SERIES
     n = collections.Counter(h.upper() for f in pages(ROOT) for h in HEX.findall(open(f, encoding='utf8').read())); m = {}
     m.update({'#2B6CB0': '#8795AD', '#2DA78B': '#2F7F86', '#E2093C': '#D9657A', '#1D35E0': '#1B2F66'})   # neighbours on one chart that the hue shift brought too close
     ex = {'#0F62E6': 'gov', '#0E69E6': 'gov', '#0F9D8F': 'oecd', '#0B9C8F': 'oecd', '#33BF46': 'co', '#4A1FB8': 'res', '#4B1FBC': 'res', '#E37B12': 'med'}
@@ -58,14 +61,15 @@ def make():
         r = rgb(h)
         if max(r) - min(r) < 64 or h in KEEP or h in m or h in SERIES: continue
         w = warp(h); k = 0
+        if pastel: L, C, a = lch(w); w = hexa(.68 + .20 * (L - .27) / .59, min(C, .10), a)
         while w in m.values() or w in n: k += 1; L, C, a = lch(w); w = hexa(L - .004, C, a); assert k < 40
         m[h] = w
-    json.dump({'sources': SOURCES, 'series': SERIES, 'map': dict(sorted(m.items()))}, open(F, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    json.dump({'sources': SOURCES_P if pastel else SOURCES, 'series': SR, 'map': dict(sorted(m.items()))}, open(F.replace('.json', '_pastel.json') if pastel else F, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     print(len(m), 'colours mapped'); return ex
 
 
 LAYER = '''<style id="amr-logo-colours">/* the logo's navy and gold in the interface; headings stay black */
-:root{--br:#14224F;--br2:#14224F;--info:#2459C4;--vio:#7B4B94;--c2:#E0A634;--c3:#1F8F86;--c4:#B5532A;--focus-ring:0 0 0 2px #2459C4}
+:root{--br:#14224F;--br2:#14224F;--info:#2459C4;--vio:#7B4B94;--c0:@4;--c1:@0;--c2:@1;--c3:@2;--c4:@5;--focus-ring:0 0 0 2px #2459C4}
 html body .tabs,html body .hb{border-color:#14224F!important}
 html body .tabs .tab{border-inline-start-color:#14224F!important}
 html body .tabs .tab[aria-selected="true"],html body nav.lk a[aria-current="true"]:not(#_a),html body .osrt button[aria-pressed="true"]:not(#_a#_b){background:#14224F!important;border-color:#14224F!important;color:#fff!important}
@@ -78,8 +82,8 @@ html body th span.sind span.sarr:not(#_a){color:#2459C4!important;-webkit-text-f
 </style>'''
 
 
-def apply(root):
-    d = json.load(open(F, encoding='utf8')); m = d['map']; k = 0
+def apply(root, pastel=False):
+    d = json.load(open(F.replace('.json', '_pastel.json') if pastel else F, encoding='utf8')); m = d['map']; k = 0; SR = d['series']; NAVY = '#14224F'; LY = re.sub(r'@(\d)', lambda x: SR[int(x.group(1))], LAYER)
     S = {'gov': 'רשמי', 'oecd': 'בין-לאומי', 'co': 'חברות', 'res': 'מחקר', 'med': 'משני'}
     for f in pages(root):
         s0 = open(f, encoding='utf8').read(); s = re.sub(r'<style id="amr-logo-colours">.*?</style>', '', s0, flags=re.S)
@@ -89,15 +93,15 @@ def apply(root):
             for old, c in (('#0F62E6', 'gov'), ('#0F9D8F', 'oecd'), ('#33BF46', 'co'), ('#4A1FB8', 'res'), ('#E37B12', 'med')): t = t.replace(old, d['sources'][c])
             return t
         s = re.sub(r'<!--amr-head-->.*?<!--/amr-head-->', head, s, flags=re.S)
-        s = s.replace("kids:'ok',foot:'warn',under:'bad'", "kids:'c3',foot:'c4',under:'c2'")   # categories are not good / bad
-        s = s.replace("mut:'var(--bd-control)'", "mut:'var(--bd-control)',c2:'var(--c2)',c3:'var(--c3)',c4:'var(--c4)'") if "kids:'c3'" in s and "c2:'var(" not in s else s
+        s = s.replace("women:'br',men:'info',kids:'ok',foot:'warn',under:'bad'", "women:'c0',men:'c1',kids:'c3',foot:'c4',under:'c2'")   # categories are not good / bad
+        s = s.replace("mut:'var(--bd-control)'", "mut:'var(--bd-control)',c0:'var(--c0)',c1:'var(--c1)',c2:'var(--c2)',c3:'var(--c3)',c4:'var(--c4)'") if "kids:'c3'" in s and "c2:'var(" not in s else s
         for lst in OLD:   # a shared list is replaced whole, so its order stays the order of the logo palette
-            for q in ("','", '","'): s = s.replace(q.join(lst), q.join(SERIES[:len(lst)]))
-        s = re.sub(r'''(['"])#11111[01]\1''', r'\g<1>#14224F\1', s)   # black as a data colour
+            for q in ("','", '","'): s = s.replace(q.join(lst), q.join(SR[:len(lst)]))
+        s = re.sub(r'''(['"])#11111[01]\1''', r'\g<1>' + NAVY + r'\1', s)   # black as a data colour
         s = HEX.sub(lambda x: m.get(x.group(0).upper(), x.group(0)), s)
-        i = s.rfind('</body>'); s = s[:i] + LAYER + s[i:] if i > 0 and os.path.basename(f) not in ('index.html', 'enter.html') else s
+        i = s.rfind('</body>'); s = s[:i] + LY + s[i:] if i > 0 and os.path.basename(f) not in ('index.html', 'enter.html') else s
         if s != s0: open(f, 'w', encoding='utf8').write(s); k += 1
     print('logo colours:', k, 'pages changed')
 
 
-if __name__ == '__main__': make() if sys.argv[1:] == ['--make'] else apply(sys.argv[1])
+if __name__ == '__main__': make('--pastel' in sys.argv) if '--make' in sys.argv else apply(sys.argv[1], '--pastel' in sys.argv)
