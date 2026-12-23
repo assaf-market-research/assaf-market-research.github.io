@@ -14,7 +14,7 @@ Usage: python3 scripts/build_nadlan_standalone.py [repo_root]
 """
 import os, re, sys, asyncio, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from edition_home import add_home, is_home
+from edition_home import add_home, home_link, is_home
 from edition_assets import copy_assets, set_head_icons, check_folder, version_icons
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..'))
@@ -61,7 +61,7 @@ def build_page(name):
         s = s[:i] + nav + s[j:]
     def link(m):
         cls, href, inner = m.group(1), m.group(2), m.group(3)
-        if is_home(cls, href): return m.group(0)  # logo and "דף הבית" lead to the entry page of this folder
+        if is_home(cls, href): return home_link(m.group(0))  # logo and "דף הבית" lead to the home page with all categories
         if href.split('?')[0].split('#')[0] in PAGES:
             return m.group(0)
         return f'<span class="{cls or ""}">{inner}</span>'
@@ -80,7 +80,7 @@ def build_page(name):
     k = s.rfind('</body>'); s = s[:k] + unlink + s[k:]
     assert 'enter.html' not in s and 'manifest.webmanifest' not in s, f'main-site entry left in {name}'
     left = sorted({l for l in re.findall(r'href="((?:https://assaf-market-research\.github\.io/)?[a-z0-9-]+\.html[^"]*)"', s)
-                   if l.split('?')[0].split('#')[0] not in PAGES and l != 'index.html'})
+                   if l.split('?')[0].split('#')[0] not in PAGES})
     assert not left, f'links to other pages remain in {name}: {left}'
     assert "'index.html']" not in s, f'script-built link to the index remains in {name}'
     assert 'data-goatcounter' in s, f'visit counter missing in {name}'
