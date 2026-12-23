@@ -85,7 +85,43 @@ html body :is(.tm>.c,.tm>.tmc,.tmw>.tm,.tree>.tm,.col>.bar>.sg){background-image
 html body :is(.tm>.c,.tm>.tmc,.tmw>.tm,.tree>.tm,.col>.bar>.sg),html body :is(.tm>.c,.tm>.tmc,.tmw>.tm,.tree>.tm,.col>.bar>.sg) *{-webkit-text-fill-color:#14224F;text-shadow:none!important}
 html body :is(svg.pie path,.dnc svg path,.lc svg rect.cb){fill-opacity:.56}
 html body .lc svg path.ar[fill-opacity]{fill-opacity:.5}
-</style>'''
+/* filter strip: one thin line instead of a tall framed box (Assaf, 23.12.2026) */
+html body .perbar:not(#_a#_b){flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:2px 12px!important;margin:6px 0 12px!important;padding:5px 0!important;border:0!important;border-block:1px solid #DCD8CD!important;border-radius:0!important}
+html body .perbar:not(.pin):not(#_a#_b){background:none!important;box-shadow:none!important}
+html body .perbar .mlab:not(#_a){width:auto!important;min-width:0!important;font-weight:600;color:#14224F}
+html body .perbar .lgh:not(#_a){display:none!important}
+html body .perbar :is(.lg2,.chips):not(#_a){display:inline-flex!important;flex-wrap:wrap;align-items:center;gap:4px!important;margin:0!important;padding:0!important;width:auto!important}
+html body .perbar .lgb:not(#_a){padding:2px 6px!important;min-height:28px!important;margin:0!important}
+html body .perbar .chip:not(#_a){padding:1px 9px!important;min-height:26px!important}
+html body .perbar .psep:not(#_a){height:16px!important;margin:0 2px!important}
+/* country ranking bars: pastel bronze (Assaf, 23.12.2026) */
+html body .amrz .rk li:not(.il):not(.av) .b i{background:#D9BC8F!important}
+/* the section links stay in sight in every tab and at every width */
+html body nav.amr-nav:not(#_a){display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none;margin:6px auto 0;padding:0 0 2px;position:static;border:0;background:none;max-width:1500px;width:100%}
+html body nav.amr-nav:not(#_a)[hidden]{display:none!important}
+html body nav.amr-nav a:not(#_a){flex:none;margin:0;font-size:12px!important;line-height:1.55!important;padding:3px 9px!important;min-height:28px;display:inline-flex;align-items:center;gap:4px;border:1px solid #8B8778!important;border-radius:999px!important;background:transparent;color:#33312C;text-decoration:none;white-space:nowrap}
+html body nav.amr-nav a[aria-current="true"]:not(#_a#_b){background:#14224F!important;border-color:#14224F!important;color:#fff!important}
+</style><script id="amr-nav-freeze">(function(){
+var X=document.querySelector('nav.xcnav'),P=X&&X.parentElement,N0=document.querySelector('nav.lk'),H=(N0&&N0.closest('header'))||[].filter.call(document.querySelectorAll('header'),function(h){return h.querySelector('.tabs')})[0],R=document.documentElement;
+[].forEach.call(document.querySelectorAll('.perbar .lg2'),function(e){e.title='לחיצה מציגה רק את הפריט. לחיצה על פריט נוסף מוסיפה, לחיצה חוזרת מסירה'});
+if(!H)return;
+function off(e){return !e||e.hidden||getComputedStyle(e).display==='none'}
+if(X&&P&&!H.contains(X)){X.classList.add('amr-nav');var L=H.querySelectorAll('nav.lk'),T=H.querySelector('.tabs');if(L.length)L[L.length-1].after(X);else if(T)(T.closest('header>*')||T).after(X);else H.appendChild(X)}
+function show(){if(X&&P&&X.classList.contains('amr-nav'))X.hidden=off(P)}
+var own=null;
+function fz(){show();H.style.removeProperty('position');H.style.removeProperty('top');var st=getComputedStyle(H).position==='sticky'||getComputedStyle(H).position==='fixed',h=H.offsetHeight,cut=0;
+ if(!st){var n=[].filter.call(H.querySelectorAll('nav'),function(e){return e.offsetParent&&e.offsetHeight&&!e.classList.contains('tabs')}).pop();if(!n)n=H.querySelector('.tabs');if(!n)return;cut=Math.max(0,Math.round(n.getBoundingClientRect().top-H.getBoundingClientRect().top)-5);
+  H.style.setProperty('position','sticky','important');H.style.setProperty('top',-cut+'px','important');if(getComputedStyle(H).zIndex==='auto')H.style.zIndex=20}
+ var v=h-cut;if(own!==v||!st){own=v;R.style.setProperty('--stick',v+'px');R.style.setProperty('--topH',v+8+'px');R.style.setProperty('--dockSM',v+8+'px')}}
+function spy(){if(!X||X.hidden)return;var b=H.getBoundingClientRect().bottom+30,c=null;[].forEach.call(X.querySelectorAll('a[href^="#"]'),function(a){var e=document.getElementById(a.getAttribute('href').slice(1));if(e&&e.getBoundingClientRect().top<=b)c=a});
+ [].forEach.call(X.querySelectorAll('a'),function(a){if(a===c){if(a.getAttribute('aria-current')!=='true'){a.setAttribute('aria-current','true');X.scrollTo({left:a.offsetLeft-X.clientWidth/2+a.offsetWidth/2,behavior:'auto'})}}else a.removeAttribute('aria-current')})}
+/* the page closes this tab on a click outside its panel, so the links that now sit in the head are handled first, here */
+addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('nav a[href^="#"]');if(!a||!H.contains(a)||a.closest('.tabs')||e.ctrlKey||e.metaKey)return;var d=document.getElementById(a.getAttribute('href').slice(1)),n=0;if(!d||!d.offsetHeight)return;e.preventDefault();e.stopImmediatePropagation();fz();
+ (function go(){var y=d.getBoundingClientRect().top-own-8;if(Math.abs(y)>2)scrollTo({top:Math.max(0,scrollY+y),behavior:'auto'});spy();if(++n<8)setTimeout(go,140)})()},true);
+var t=0;function later(){show();clearTimeout(t);t=setTimeout(function(){fz();spy()},180)}
+if(P)new MutationObserver(later).observe(P,{attributes:true,attributeFilter:['hidden','class','style']});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.tabs'))later()});
+addEventListener('resize',later);addEventListener('load',later);addEventListener('scroll',spy,{passive:true});fz();setTimeout(fz,900)})()</script>'''
 
 
 EDITS = [("vals.forEach(function(x){var w=Math.max(2,Math.round(Math.abs(x[1])/mx*100));x[0].classList.add('ocb');x[0].style.setProperty('--w',w+'%')})}", "vals.forEach(function(x){var e=x[0];if(!x[1]){e.classList.remove('ocb');return}var w=Math.max(2,Math.round(Math.abs(x[1])/mx*100));e.classList.add('ocb');e.style.setProperty('--w',w+'%');e.style.setProperty('--k',w/100)})}\n  geo(tb);if(ro&&!tb._ocbR){tb._ocbR=1;ro.observe(tb)}"), (" function run(){[].forEach.call(document.querySelectorAll('main table'),bars)}\n var st=", " /* frame geometry: starts at the cell's own padding and is never shorter than the number inside it; none in phone cards, where columns are not compared */\n function geo(tb){var c=[].slice.call(tb.querySelectorAll('td.ocb'));if(!c.length||!c[0].offsetParent)return;var s=getComputedStyle(c[0]),card=getComputedStyle(c[0],'::before').content;tb.classList.toggle('ocb-card',!!card&&card!=='none'&&card!=='normal');\n  var r=document.createRange(),m=c.map(function(e){r.selectNodeContents(e.firstChild||e);return Math.ceil(r.getBoundingClientRect().width)+10});\n  tb.style.setProperty('--pl',s.paddingLeft);tb.style.setProperty('--pr',s.paddingRight);tb.style.setProperty('--pt',s.paddingTop);c.forEach(function(e,i){e.style.setProperty('--m',m[i]+'px')})}\n var ro=window.ResizeObserver?new ResizeObserver(function(es){es.forEach(function(e){geo(e.target)})}):null;\n function run(){[].forEach.call(document.querySelectorAll('main table'),bars)}\n var st="), ('table.ocb-on td.ocb{background-image:linear-gradient(to right,rgba(64,96,170,.17) var(--w),transparent var(--w));background-repeat:no-repeat;background-origin:content-box;background-size:100% 1.15em;background-position:0 .2em;background-position:0 calc((1lh - 1.15em) / 2)}', 'table.ocb-on td.ocb{position:relative;z-index:0}table.ocb-on:not(.ocb-card) td.ocb::after{content:"";position:absolute;z-index:-1;box-sizing:border-box;left:calc(var(--pl,12px) - 5px);top:calc(var(--pt,8px) + (1lh - 1.5em) / 2);height:1.5em;width:max(var(--m,0px),calc((100% - var(--pl,12px) - var(--pr,12px)) * var(--k,0) + 5px));border:1px dashed rgba(36,89,196,.42);border-radius:6px;background:rgba(36,89,196,.055)}'), ('trOn=!trOn;draw();return', 'trOn=!trOn;draw(1);return'), ('const draw=()=>{const S=series.map', 'const draw=trOnly=>{const S=series.map'), ('const avg=o.sumRows===false;', "if(trOnly===1&&tb.querySelector('table'))return;const avg=o.sumRows===false;"), ("trTxt=parts.slice(0,3).join(' · ')}", "trTxt=parts.slice(0,3).join(' · ')}if(trTxt)host._trT=trTxt;"), ('</button>${trOn&&trTxt?`<span class="lgh">${trTxt} · חישוב</span>`:\'\'}`', '</button>${trOn?(trTxt?`<span class="lgh">${trTxt} · חישוב</span>`:\'\'):(host._trT?`<span class="lgh" style="visibility:hidden" aria-hidden="true">${host._trT} · חישוב</span>`:\'\')}`'), (" fit();addEventListener('load',fit);addEventListener('resize',function(){clearTimeout(fit._t);fit._t=setTimeout(fit,150)});setTimeout(fit,800)})();", " fit();addEventListener('load',fit);addEventListener('resize',function(){clearTimeout(fit._t);fit._t=setTimeout(fit,150)});setTimeout(fit,800);\n /* a table rebuilt by a click gets its width before the next paint */\n try{new MutationObserver(function(m){if(m.some(function(x){return [].some.call(x.addedNodes,function(n){return n.nodeType===1&&(n.tagName==='TABLE'||n.querySelector&&n.querySelector('table'))})}))fit()}).observe(document.body,{childList:true,subtree:true})}catch(e){}})();")]   # in-cell frames; the trend button leaves the table alone; rebuilt tables keep their width (Assaf, 23.12.2026)
@@ -99,7 +135,7 @@ def apply(root, pastel=False):
     d = json.load(open(F.replace('.json', '_pastel.json') if pastel else F, encoding='utf8')); m = d['map']; k = 0; SR = d['series']; NAVY = '#14224F'; LY = re.sub(r'@(\d)', lambda x: SR[int(x.group(1))], LAYER)
     S = {'gov': 'רשמי', 'oecd': 'בין-לאומי', 'co': 'חברות', 'res': 'מחקר', 'med': 'משני'}
     for f in pages(root):
-        s0 = open(f, encoding='utf8').read(); s = re.sub(r'<style id="amr-logo-colours">.*?</style>', '', s0, flags=re.S)
+        s0 = open(f, encoding='utf8').read(); s = re.sub(r'<style id="amr-logo-colours">.*?</style>(<script id="amr-nav-freeze">.*?</script>)?', '', s0, flags=re.S)
         # sources: colour by category, not by shade
         def head(x):
             t = x.group(0)
