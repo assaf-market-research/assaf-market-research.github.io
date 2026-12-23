@@ -14,6 +14,7 @@ Usage: python3 scripts/build_nadlan_standalone.py [repo_root]
 """
 import os, re, sys, asyncio, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from edition_home import add_home, home_link, is_home
 from edition_assets import copy_assets, set_head_icons, check_folder, version_icons
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..'))
@@ -42,7 +43,7 @@ def build_page(name):
     s = re.sub(r"<script>if\('serviceWorker' in navigator\)\{.*?</script>", '', s, count=1, flags=re.S)
     # market picker: this category only, no link to the connected page
     s = re.sub(r'<!--amr-head-->.*?<!--/amr-head-->', '', s, flags=re.S)  # the head block belongs to the full site
-    if name != 'plans-map.html' and '<nav class="sector sbd"' not in s:  # the pages carry no picker since 22.12.2026; this edition has no home page, so it keeps its own
+    if name != 'plans-map.html' and '<nav class="sector sbd"' not in s:  # the pages carry no picker since 22.12.2026; this edition keeps its own, for moving between its three pages
         src = open(os.path.join(ROOT, 'gen', 'home', 'source.html'), encoding='utf8').read()
         pick = re.search(r'<nav class="sector sbd".*?</nav>', src, re.S).group(0).replace(' aria-current="page"', '')
         pick = re.sub(r'<details class="sbd-c[^"]*"(?: open)?>', '<details class="sbd-c on" open>', pick).replace(f'href="{name}"', f'href="{name}" aria-current="page"')
@@ -60,18 +61,18 @@ def build_page(name):
         s = s[:i] + nav + s[j:]
     def link(m):
         cls, href, inner = m.group(1), m.group(2), m.group(3)
+        if is_home(cls, href): return home_link(m.group(0))  # logo and "דף הבית" lead to the home page with all categories
         if href.split('?')[0].split('#')[0] in PAGES:
             return m.group(0)
         return f'<span class="{cls or ""}">{inner}</span>'
     s = re.sub(r'<a(?: class="([^"]*)")? href="([a-z0-9-]+\.html(?:[?#][^"]*)?)"[^>]*>(.*?)</a>', link, s, flags=re.S)
     s = re.sub(r'nav\.sector\.sbd a\[href="([^"]+)"\] i\{[^}]*\}', lambda m: m.group(0) if m.group(1) in PAGES else '', s)
     s = s.replace(",[/^\\d+ הדשבורדים|^דשבורד /,'index.html']", '')
-    s = re.sub(r'<span class="hb-home">.*?<span>דף הבית</span></span>(<span class="hb-sep"[^>]*>[^<]*</span>)?', '', s, count=1, flags=re.S)
-    s = s.replace('</head>', '<style id="nadlan-sa">.hb-home{pointer-events:none}</style></head>', 1)
+    s = add_home(s)
     # links built at run time (business-ties map and the like): keep the text, drop links outside the category
     keep = '|'.join(re.escape(p) for p in PAGES)
     unlink = ("<script>/* category edition: links outside this category become plain text */(function(){var K=/^(" + keep + ")([?#]|$)/;"
-              "function f(r){(r||document).querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href')||'';"
+              "function f(r){(r||document).querySelectorAll('a[href]').forEach(function(a){if(a.matches('.hb-home,.hb-brand,.hfab'))return;var h=a.getAttribute('href')||'';"
               "if(/^(https:\\/\\/assaf-market-research\\.github\\.io\\/)?[a-z0-9-]+\\.html/.test(h)&&!K.test(h.replace('https://assaf-market-research.github.io/',''))){"
               "var s=document.createElement('span');s.className=a.className;s.innerHTML=a.innerHTML;a.replaceWith(s)}})}"
               "f();new MutationObserver(function(){f()}).observe(document.documentElement,{childList:true,subtree:true})})()</script>")

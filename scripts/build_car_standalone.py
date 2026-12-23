@@ -6,13 +6,14 @@ on every release, so nothing drifts:
 - car/index.html     the entry page: the main entry design (scripts/templates/car_entry.html)
                      filled with numbers read from the rendered car dashboard, plus terms consent;
 - car/dashboard.html the car dashboard itself, gated on the same consent key.
-A prospective client sees the car market only: no market picker, no home link and no link
-to any other page of the site. The build fails if such a link remains.
+A prospective client sees the car market only: no market picker and no link
+to another market. The logo and "דף הבית" lead to the home page of the full site (23.12.2026). The build fails if such a link remains.
 No manifest and no service worker, so the folder also works as a claude.ai artifact.
 Usage: python3 scripts/build_car_standalone.py [repo_root]
 """
 import os, re, sys, asyncio
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from edition_home import add_home, home_link, is_home
 from edition_assets import copy_assets, set_head_icons, check_folder, version_icons
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..'))
@@ -46,16 +47,16 @@ def build_dashboard():
     if i > 0: s = s[:i] + s[j:]  # no picker in the pages since 22.12.2026
     def link(m):
         cls, href, inner = m.group(1), m.group(2), m.group(3)
+        if is_home(cls, href): return home_link(m.group(0))  # logo and "דף הבית" lead to the home page with all categories
         if href.startswith('cars.html'):
             return m.group(0).replace('href="cars.html', 'href="dashboard.html', 1)
         return f'<span class="{cls or ""}">{inner}</span>'
     s = re.sub(r'<a(?: class="([^"]*)")? href="((?:index|[a-z0-9-]+)\.html(?:#[^"]*)?)"[^>]*>(.*?)</a>', link, s, flags=re.S)
     s = s.replace(",[/^\\d+ הדשבורדים|^דשבורד /,'index.html']", '')
-    s = re.sub(r'<span class="hb-home">.*?<span>דף הבית</span></span>(<span class="hb-sep"[^>]*>[^<]*</span>)?', '', s, count=1, flags=re.S)
     s = re.sub(r'nav\.sector\.sbd a\[href="[^"]+"\] i\{[^}]*\}', '', s)
     for asset in ('favicon-32.png', 'apple-touch-icon.png', 'icon-192.png'):
         s = s.replace(f'href="{asset}"', f'href="{SITE}{asset}"')
-    s = s.replace('</head>', '<style id="car-sa">.hb-home{pointer-events:none}</style></head>', 1)
+    s = add_home(s)
     assert 'enter.html' not in s and 'manifest.webmanifest' not in s
     left = sorted(set(re.findall(r'href="((?:https://assaf-market-research\.github\.io/)?[a-z0-9-]+\.html[^"]*)"', s)) - {'dashboard.html'})
     left = [l for l in left if not l.startswith('dashboard.html')]
