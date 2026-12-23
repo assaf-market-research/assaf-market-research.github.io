@@ -1226,16 +1226,17 @@ const VIEWS={heat:'מפת חום',dots:'פיזור נקודות',pie:'עוגות
 const VREASON={dots:'פיזור מתאים רק לספירת חנויות או עסקים',ticks:'שנתות מתאימות רק למדד יחסי לממוצע',pie:'עוגה דורשת חלוקה לחלקים',sankey:'סנקי מציג זרימה של כסף, לא ספירה',heat:''};
 const SH={'הלבשת נשים':'נשים','הלבשת גברים':'גברים','ילדים ותינוקות':'ילדים','הלבשה תחתונה וגרביים':'תחתונים','הנעלה, תכשיטים ומזוודות':'הנעלה ותכשיטים','ביגוד ואביזרים':'ביגוד','דלתא מותגים':'דלתא','קסטרו-הודיס':'קסטרו'};
 function mapHTML(px){return `<p class="maphead" id="${px}-head" aria-live="polite"></p>
- <div class="mctl">
+ <div class="mctl mthin">
   <div class="mgrp"><span class="mlab" id="${px}-catl"></span><div class="chips mchips" id="${px}-cat" role="group"></div></div>
   <div class="mgrp"><span class="mlab">מה מודדים</span><div class="chips mchips" id="${px}-met" role="group" aria-label="מדד"></div></div>
   <div class="mgrp"><span class="mlab">איך מציגים</span><div class="chips mchips" id="${px}-view" role="group" aria-label="תצוגה"></div></div>
   <div class="mgrp"><span class="mlab">ברירת מחדל</span><div class="chips mchips"><button type="button" class="chip rst" id="${px}-reset" title="מנקה את בחירת האזור ומחזיר את ברירת המחדל. גם מקש Esc">↺ איפוס הכול</button></div></div>
  </div>
- <div class="mapwrap">
+ <div class="mapwrap mapw">
   <div class="mapcol"><div class="mapfig" id="${px}-fig"><svg id="${px}-svg" viewBox="0 0 170.5 400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="${px}-head"></svg><div class="mlbls" id="${px}-lbl"></div></div><div class="note" id="${px}-js"></div></div>
   <div class="side"><div id="${px}-legend" class="mlegend"></div><div id="${px}-side"></div><div id="${px}-pick" class="mpick"></div></div>
  </div>
+ <div class="mbelow" id="${px}-below"></div>
  <details class="mhow"><summary>איך המפה מחושבת</summary><div id="${px}-how"></div></details>`}
 
 /* scope configs */
@@ -1352,13 +1353,13 @@ function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def)
   else if(k0==='idx')h+=bar(D[k].n,x,Math.max(x,100),`<bdi class="n">${x.toFixed(0)}</bdi>`,x>=100?'ok':'bad')+bar('ממוצע ארצי',100,Math.max(x,100),'<bdi class="n">100</bdi>','oth')+tot('פער מהממוצע',(x>=100?'+':'−')+Math.abs(x-100).toFixed(0)+'%','שכר ממוצע של שכירים, ארצי = 100');
   else h+=tot('סה"כ '+D[k].n,unit(x),`${D[k].hh}% ממשקי הבית בארץ · אומדן 🟠`);
   h+=`<h5>פרטי המחוז</h5><table class="kvt"><tbody>${S.pick(k)}</tbody></table></div>`;return h}
- function side(vals){if(ST.view==='sankey'){sankey();return}g('side').onclick=null;g('side').onkeydown=null;
+ function side(vals){if(ST.view==='sankey'){g('below').innerHTML='';sankey();return}g('side').onclick=null;g('side').onkeydown=null;
   const m=ST.met,c=ST.cat,k0=kind(),rows=ORDER.filter(k=>vals[k]!=null).sort((a,b)=>vals[b]-vals[a]),mx=Math.max(...rows.map(k=>vals[k])),T=rows.reduce((t,k)=>t+vals[k],0),pt=S.parts(c,m);
   const unit=x=>k0==='count'?fmt(x):'₪'+(x/1e9).toFixed(x>=1e9?1:2);
   let h=`<h4>${esc(S.mets[m].n)} · ${esc(S.sideHead(ST))}${k0==='money'?' · ₪ מיליארד בשנה':k0==='count'?' · '+S.mets[m].unit:''}</h4>`;
   if(0)h+=`<div class="mlegend" style="margin-bottom:6px">${pt.map(p=>`<span><span class="sw" style="background:${COLV[p[2]]}"></span>${esc(p[0])} <bdi>${Math.round(p[1]*100)}%</bdi></span>`).join('')}</div>`;
   h+=regionCard(vals);
-  const bf=S.before(ST);if(bf)h+='<h5>'+(ST.sel?'כל המחוזות · ':'')+'אומדן לפי מחוז 🟠</h5>';
+  const bf=S.before(ST);g('below').innerHTML=pt&&bf?'<div class="mbl">'+bf+'</div>':'';if(bf)h+='<h5>'+(ST.sel?'כל המחוזות · ':'')+'אומדן לפי מחוז 🟠</h5>';
   if(pt){const PT=rows.map(k=>{const q=PA(S,k,c,m)||pt;return pt.map(z=>q.find(w=>w[0]===z[0])||[z[0],0,z[2]])}),AG=pt.map((p,i)=>sum(rows.map((k,j)=>vals[k]*(PT[j][i]?PT[j][i][1]:0)))),IX=pt.map((_,i)=>i).sort((a,b)=>AG[b]-AG[a]),pm=Math.max(...PT.flatMap(q=>q.map(z=>z[1]))),u2=x=>k0==='count'?fmt(x):(x/1e9).toFixed(2),nm=k=>k==='JS'?'יו״ש':D[k].n,cl=(t,s,a)=>`<span class="${s}"${a||''}>${t}</span>`;
    h+=`<div class="dmx ir-nofix" style="--n:${rows.length}" role="table" aria-label="פילוח לפי מחוז">`+cl('','dmh')+rows.map(k=>`<button type="button" class="dmh mrow${ST.sel===k?' sel':''}" data-k="${k}" title="${esc(D[k].n)}: ${D[k].hh}% ממשקי הבית">${esc(nm(k))}</button>`).join('')+cl('סה"כ','dmh')
     +IX.map(i=>cl(`<i class="sw" style="background:${COLV[pt[i][2]]}"></i><span>${esc(SH[pt[i][0]]||pt[i][0])}</span>`,'dml',` title="${esc(pt[i][0])}"`)+rows.map((k,j)=>{const q=PT[j][i]?PT[j][i][1]:0;return cl(`<bdi>${u2(vals[k]*q)}</bdi><small>${Math.round(q*100)}%</small>`,'dmc'+(ST.sel===k?' sel':''),` style="--a:${(q/pm*.44).toFixed(3)}" title="${esc(D[k].n)} · ${esc(pt[i][0])}: ${unit(vals[k]*q)} (${Math.round(q*100)}% מהמחוז)"`)}).join('')+cl(`<bdi>${u2(AG[i])}</bdi><small>${Math.round(AG[i]/T*100)}%</small>`,'dmt')).join('')
@@ -1374,7 +1375,7 @@ function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def)
   if(!pt)h+=k0==='idx'?`<div class="row tot"><span>ארצי</span><div></div><span class="bv"><bdi>100</bdi></span></div><div class="note" style="margin:-4px 0 6px">שכר ממוצע ארצי ₪14,749 (2023). מדד, לא מתחבר לסכום</div>`:`<div class="row tot"><span>סה"כ ארצי</span><div></div><span class="bv"><bdi>${k0==='count'?'~'+fmt(T):'₪'+bn(T)}</bdi></span></div><div class="note" style="margin:-4px 0 6px">100% · 7 מחוזות${pd?'<br>'+pd:''}</div>`;
   if(pt){const vn=S.varNote?S.varNote(ST):'';h+=`<div class="note">${vn||'החלוקה הפנימית זהה בכל האזורים, כי אין נתון אזורי לפילוח הזה. בין האזורים משתנה רק הגודל. 🟠'}</div>`}
   if(k0==='idx')h+=`<div class="note">חיפה, דרום ויהודה ושומרון מוצגים "אין נתון", כי ביטוח לאומי לא מפרסם שכר ממוצע לאזורים האלה.</div>`;
-  if(bf)h+='<div style="margin-top:14px">'+bf+'</div>';
+  if(bf&&!pt)h+='<div style="margin-top:14px">'+bf+'</div>';
   h+=S.after(ST);
   g('side').innerHTML=h;}
  function sankey(){const c=ST.cat,m=ST.met,host=g('side'),K=ST.sel,k0=kind(),fv=x=>k0==='count'?'~'+fmt(x):'₪'+bn(x),U=k0==='count'?(S.mets[m].unit||''):'מיליארד בשנה';

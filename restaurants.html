@@ -295,6 +295,13 @@ h3 .no{display:inline-grid;place-items:center;min-width:28px;height:28px;padding
 .skl2.on{color:var(--br2);font-weight:700}
 .skd h5{margin:12px 0 6px;font-size:13.5px;color:var(--br2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.skd h5:first-child{margin-top:0}
 .skd p{margin:0 0 6px;font-size:13px;line-height:1.55}.skd p.mut{color:var(--ink2);font-size:12px}
+.fltb{width:100%;border-collapse:collapse;font-size:13px;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.fltb th,.fltb td{padding:6px 4px;border-bottom:1px solid var(--bd);vertical-align:top;text-align:right;font-weight:400}
+.fltb thead th{font-size:12px;color:var(--ink2);border-bottom:1px solid var(--br);vertical-align:bottom;line-height:1.25}
+.fltb .num{text-align:left;white-space:nowrap}.fltb thead .num{white-space:normal}
+.fltb tbody th small{display:block;color:var(--ink2);font-size:12px;padding-inline-start:16px}
+html body main table.fltb :is(th,td):not(#_a#_b){background:none!important;color:#1A1A1A!important}html body main table.fltb th:first-child:not(#_a#_b){width:36%}html body main table.fltb :is(th,td):not(#_a#_b){padding-inline:3px!important}.fltb tbody th small{white-space:nowrap}
+.fltb .tot>*{font-weight:700;border-top:1px solid var(--br);border-bottom:0}
 .skf{list-style:none;margin:0;padding:0;font-size:12.5px}
 .tagp{font-size:12px;font-weight:700;color:var(--onbr);background:var(--vio);border-radius:4px;padding:0 6px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px 14px;width:100%}
@@ -1019,16 +1026,17 @@ const arc=(cx,cy,r,a0,a1)=>{if(a1-a0>=2*Math.PI-1e-6)a1=a0+2*Math.PI-1e-4;const 
 const VIEWS={heat:'מפת חום',dots:'פיזור נקודות',pie:'עוגות',ticks:'שנתות',sankey:'סנקי'};
 const VREASON={dots:'פיזור מתאים רק לספירת חנויות או עסקים',ticks:'שנתות מתאימות רק למדד יחסי לממוצע',pie:'עוגה דורשת חלוקה לחלקים',sankey:'סנקי מציג זרימה של כסף, לא ספירה',heat:''};
 function mapHTML(px){return `<p class="maphead" id="${px}-head" aria-live="polite"></p>
- <div class="mctl">
+ <div class="mctl mthin">
   <div class="mgrp"><span class="mlab" id="${px}-catl"></span><div class="chips mchips" id="${px}-cat" role="group"></div></div>
   <div class="mgrp"><span class="mlab">מה מודדים</span><div class="chips mchips" id="${px}-met" role="group" aria-label="מדד"></div></div>
   <div class="mgrp"><span class="mlab">איך מציגים</span><div class="chips mchips" id="${px}-view" role="group" aria-label="תצוגה"></div></div>
   <div class="mgrp"><span class="mlab">ברירת מחדל</span><div class="chips mchips"><button type="button" class="chip rst" id="${px}-reset" title="מנקה את בחירת האזור ומחזיר את ברירת המחדל. גם מקש Esc">↺ איפוס הכול</button></div></div>
  </div>
- <div class="mapwrap">
+ <div class="mapwrap mapw">
   <div class="mapcol"><div class="mapfig" id="${px}-fig"><svg id="${px}-svg" viewBox="0 0 170.5 400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="${px}-head"></svg><div class="mlbls" id="${px}-lbl"></div></div><div class="note" id="${px}-js"></div></div>
   <div class="side"><div id="${px}-legend" class="mlegend"></div><div id="${px}-side"></div><div id="${px}-pick" class="mpick"></div></div>
  </div>
+ <div class="mbelow" id="${px}-below"></div>
  <details class="mhow"><summary>איך המפה מחושבת</summary><div id="${px}-how"></div></details>`}
 
 /* ---------- restaurant market: data ---------- */
@@ -1275,7 +1283,8 @@ function skDraw(id,colsIn,links,o){const host=$(id);if(!host)return;SKS[id]=[col
 const skRO=new ResizeObserver(es=>es.forEach(e=>{const id=e.target._sk,s=SKS[id];if(s&&Math.abs((e.target._w||0)-e.contentRect.width)>4){e.target._w=e.contentRect.width;skDraw(id,s[0],s[1],s[2])}}));
 
 /* decode panel: how to read, biggest flows, concentration, picked node */
-function skDecode(cols,links,o,pick){const all=cols.flat(),N={};all.forEach(n=>N[n.id]=n);const T=sum(links.filter(l=>cols[0].some(n=>n.id===l.s)).map(l=>l.v));
+const flowTb=(hd,rows)=>`<table class="fltb"><thead><tr>${hd.map((x,i)=>`<th${i?' class="num"':''} scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr${r[1]==='סה"כ'?' class="tot"':''}><th scope="row">${r[0]?`<span class="cdot" style="background:${colx(r[0])}"></span>`:''}${r[1]}${r[2]?`<small>${r[2]}</small>`:''}</th>${r.slice(3).map(x=>`<td class="num"><bdi>${esc(x==='100.0%'?'100%':x)}</bdi></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+function skDecode(cols,links,o,pick){const MNY=/^₪|מחזור/.test(o.unit),U=MNY?'₪ מיליארד':o.unit.split(' ')[0],fv=v=>MNY?(v>0&&v<5?'0.01>':(v/1000).toFixed(2)):o.fmt(v);const all=cols.flat(),N={};all.forEach(n=>N[n.id]=n);const T=sum(links.filter(l=>cols[0].some(n=>n.id===l.s)).map(l=>l.v));
  const nv=id=>{let a=0,b=0;links.forEach(l=>{if(l.s===id)a+=l.v;if(l.t===id)b+=l.v});return Math.max(a,b)};
  const layer=i=>{const ids=new Set(cols[i].map(n=>n.id));return links.filter(l=>ids.has(l.s)&&l.v>0).sort((a,b)=>b.v-a.v)};
  const wi=cols.map((c,i)=>[i,c.filter(n=>nv(n.id)>0).length]).sort((a,b)=>b[1]-a[1])[0][0];
@@ -1283,9 +1292,10 @@ function skDecode(cols,links,o,pick){const all=cols.flat(),N={};all.forEach(n=>N
  const top3=sum(last.slice(0,3).map(x=>x[1]));
  let h=`<div class="skd"><h5>איך לקרוא</h5><p>${o.how}</p><p class="mut">עובי כל פס = ${esc(o.unit)}. מעבר עם העכבר על צומת מדגיש את הזרימות שלו; לחיצה נועלת אותו כאן.</p>`;
  if(pick&&N[pick]){const v=nv(pick),fl=links.filter(l=>l.s===pick||l.t===pick).sort((a,b)=>b.v-a.v);
-  h+=`<h5>${esc(N[pick].n)} <button type="button" class="chip rst" data-skclear="1">✕ ביטול</button></h5><p><b><bdi>${esc(o.fmt(v))}</bdi></b> · <bdi>${pc1(v,T)}</bdi> מהסה"כ</p><ol class="skf">${fl.map(l=>{const other=l.s===pick?N[l.t]:N[l.s];return `<li><span class="sw" style="background:${colx(other.c)}"></span>${l.s===pick?'אל ':'מ'}${esc(other.n)}<b><bdi>${pc1(l.v,v)}</bdi></b><small><bdi>${esc(o.fmt(l.v))}</bdi></small></li>`}).join('')}<li class="dtot">סה"כ<b>100%</b><small><bdi>${esc(o.fmt(v))}</bdi></small></li></ol>`}
- const nL=cols.length-1;for(let li=0;li<nL;li++){const top=layer(li).slice(0,nL>1?3:5);
- h+=`<h5>${nL>1?`הזרימות הגדולות: ${esc(o.lh?o.lh[li]:'שכבה '+(li+1))}`:'חמש הזרימות הגדולות'}</h5><ol class="skf">${top.map(l=>`<li><span class="sw" style="background:${colx((N[l.t]||{}).c)}"></span>${esc(N[l.s].n)} ← ${esc(N[l.t].n)}<b><bdi>${pc1(l.v,T)}</bdi></b><small><bdi>${esc(o.fmt(l.v))}</bdi> · ${pc1(l.v,nv(l.s))} מ${esc(N[l.s].n)}</small></li>`).join('')}<li class="dtot">יחד<b><bdi>${pc1(sum(top.map(l=>l.v)),T)}</bdi></b><small>מהסה"כ <bdi>${esc(o.fmt(T))}</bdi></small></li></ol>`}
+  h+=`<h5>${esc(N[pick].n)} <button type="button" class="chip rst" data-skclear="1">✕ ביטול</button></h5>`+flowTb(['זרימה',U,`% מ${esc(N[pick].n)}`],fl.map(l=>{const oth=l.s===pick?N[l.t]:N[l.s];return [oth.c,(l.s===pick?'אל ':'מתוך ')+esc(oth.n),'',fv(l.v),pc1(l.v,v)]}).concat(fl.some(l=>l.s===pick)&&fl.some(l=>l.t===pick)?[]:[[null,'סה"כ','',fv(v),'100%']]))}
+ const nL=cols.length-1;for(let li=0;li<nL;li++){const al=layer(li),top=al.slice(0,nL>1?3:5),rest=al.slice(top.length),sv=a=>sum(a.map(l=>l.v)),TL=sv(al),nm=(o.lh?o.lh[li]:o.nm||'מקור ← יעד').split(' ← '),x=top[0];
+ h+=`<h5>${top.length===1?'הזרימה הגדולה':top.length+' הזרימות הגדולות'}: ${esc(nm.join(' ← '))}</h5>`+flowTb([esc(nm[0])+' ← '+esc(nm[1]),U,'% מהסה"כ',`% מה${esc(nm[0])}`],top.map(l=>[(N[l.s]||{}).c,esc(N[l.s].n),'← '+esc(N[l.t].n),fv(l.v),pc1(l.v,TL),pc1(l.v,nv(l.s))]).concat(rest.length?[[null,`עוד ${rest.length} זרימות`,'',fv(sv(rest)),pc1(sv(rest),TL),'—']]:[],[[null,'סה"כ','',fv(TL),'100%','—']]))
+  +(x?`<p class="mut">קריאת השורה הראשונה: ${esc(N[x.s].n)} ← ${esc(N[x.t].n)} = <bdi>${esc(fv(x.v))}</bdi> ${esc(U)}. זה <bdi>${pc1(x.v,TL)}</bdi> מהסה"כ, ו-<bdi>${pc1(x.v,nv(x.s))}</bdi> מכל מה שיוצא מ"${esc(N[x.s].n)}".</p>`:'')}
  if(last.length>3)h+=`<h5>ריכוזיות</h5><p>שלושת הגדולים מתוך ${last.length} (${last.slice(0,3).map(x=>esc(x[0].n)).join(', ')}) מחזיקים <b><bdi>${pc1(top3,T)}</bdi></b> מהסה"כ.</p>`;
  if(o.read)h+=`<h5>קריאה <span class="tagp">פרשנות</span></h5><p>${o.read}</p>`;
  return h+'</div>'}
@@ -1333,7 +1343,7 @@ const toLinks=L=>Object.entries(L).map(([k,v])=>{const [s,t]=k.split('|');return
 function flowsM(){const fmV=fmFor(FILT.met),M=SKMODES[SKM];$('skmModes').innerHTML=Object.entries(SKMODES).map(([k,m])=>`<button type="button" class="chip" data-skm="${k}" aria-pressed="${SKM===k}">${esc(m.n)}</button>`).join('');
  if(FILT.met==='rev'&&HIDE()){$('skm').style.height='auto';$('skm').innerHTML=hiddenNote;$('skmD').innerHTML='';return}
  const [cols,L]=M.build(FR()),links=toLinks(L),o={fmt:fmV,cb:M.cb,minH:320,keep:c=>c.length&&/^(r|p|s):/.test(c[0].id),pick:()=>SKMP,onPick:id=>{SKMP=id===SKMP?null:id;flowsM()}};
- $('skmT').textContent=M.n+' · '+unitV();skDraw('skm',cols,links,o);$('skmD').innerHTML=skDecode(cols,links,{how:M.how,lh:M.lh,unit:unitV(),fmt:fmV,read:M.read?M.read(cols,links):''},SKMP)}
+ $('skmT').textContent=M.n+' · '+unitV();skDraw('skm',cols,links,o);$('skmD').innerHTML=skDecode(cols,links,{how:M.how,nm:M.n,lh:M.lh,unit:unitV(),fmt:fmV,read:M.read?M.read(cols,links):''},SKMP)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-skm]');if(b){SKM=b.dataset.skm;SKMP=null;flowsM();return}
  const c=e.target.closest('#skmD [data-skclear]');if(c){SKMP=null;flowsM()}
  const c2=e.target.closest('#skpD [data-skclear]');if(c2){SKPP=null;flowsP()}});
@@ -1372,7 +1382,7 @@ const SKPMODES={
 function flowsP(){const M=SKPMODES[SKP];$('skpModes').innerHTML=Object.entries(SKPMODES).map(([k,m])=>`<button type="button" class="chip" data-skp="${k}" aria-pressed="${SKP===k}">${esc(m.n)}</button>`).join('')+'<span class="psep"></span>'+pMetCtl();
  if(!PG.length){$('skp').style.height='auto';$('skp').innerHTML='<div class="note">לא נבחרה אף רשת.</div>';$('skpD').innerHTML='';return}
  const [cols,L]=M.build(PG),links=toLinks(L),o={fmt:pF,cb:M.cb,minH:320,pick:()=>SKPP,onPick:id=>{SKPP=id===SKPP?null:id;flowsP()}};
- $('skpT').textContent=M.n+' · '+pU();skDraw('skp',cols,links,o);$('skpD').innerHTML=skDecode(cols,links,{how:M.how,lh:M.lh,unit:pU(),fmt:pF,read:M.read?M.read(cols,links):''},SKPP)}
+ $('skpT').textContent=M.n+' · '+pU();skDraw('skp',cols,links,o);$('skpD').innerHTML=skDecode(cols,links,{how:M.how,nm:M.n,lh:M.lh,unit:pU(),fmt:pF,read:M.read?M.read(cols,links):''},SKPP)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-skp]');if(b){SKP=b.dataset.skp;SKPP=null;flowsP()}});
 
 /* ---------- sortable tables: click a header; the total row stays last ---------- */
@@ -1654,13 +1664,13 @@ function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def)
   else if(k0==='idx')h+=bar(D[k].n,x,Math.max(x,100),`<bdi class="n">${x.toFixed(0)}</bdi>`,x>=100?'ok':'bad')+bar('ממוצע ארצי',100,Math.max(x,100),'<bdi class="n">100</bdi>','oth')+tot('פער מהממוצע',(x>=100?'+':'−')+Math.abs(x-100).toFixed(0)+'%','שכר ממוצע של שכירים, ארצי = 100');
   else h+=tot('סה"כ '+D[k].n,unit(x),`${D[k].hh}% ממשקי הבית בארץ · אומדן 🟠`);
   h+=`<h5>פרטי המחוז</h5><table class="kvt"><tbody>${S.pick(k)}</tbody></table></div>`;return h}
- function side(vals){if(ST.view==='sankey'){sankey();return}g('side').onclick=null;g('side').onkeydown=null;
+ function side(vals){if(ST.view==='sankey'){g('below').innerHTML='';sankey();return}g('side').onclick=null;g('side').onkeydown=null;
   const m=ST.met,c=ST.cat,k0=kind(),rows=ORDER.filter(k=>vals[k]!=null).sort((a,b)=>SORT==='abc'?String(D[a].n).localeCompare(String(D[b].n),'he'):vals[b]-vals[a]),mx=Math.max(...rows.map(k=>vals[k])),T=rows.reduce((t,k)=>t+vals[k],0),pt=S.parts(c,m);
   const unit=x=>k0==='count'?fmt(x):'₪'+(x/1e9).toFixed(x>=1e9?1:2);
   let h=`<h4>${esc(S.mets[m].n)} · ${esc(S.sideHead(ST))}${k0==='money'?' · ₪ מיליארד בשנה':k0==='count'?' · '+S.mets[m].unit:''}</h4>`;
   if(0)h+=`<div class="mlegend" style="margin-bottom:6px">${pt.map(p=>`<span><span class="sw" style="background:${COLV[p[2]]}"></span>${esc(p[0])} <bdi>${Math.round(p[1]*100)}%</bdi></span>`).join('')}</div>`;
   h+=regionCard(vals);
-  const bf=S.before(ST);if(bf)h+='<h5>'+(ST.sel?'כל המחוזות · ':'')+'אומדן לפי מחוז 🟠</h5>';
+  const bf=S.before(ST);g('below').innerHTML=pt&&bf?'<div class="mbl">'+bf+'</div>':'';if(bf)h+='<h5>'+(ST.sel?'כל המחוזות · ':'')+'אומדן לפי מחוז 🟠</h5>';
   if(pt){const PT=rows.map(k=>{const q=PA(S,k,c,m)||pt;return pt.map(z=>q.find(w=>w[0]===z[0])||[z[0],0,z[2]])}),AG=pt.map((p,i)=>sum(rows.map((k,j)=>vals[k]*(PT[j][i]?PT[j][i][1]:0)))),IX=pt.map((_,i)=>i).sort((a,b)=>AG[b]-AG[a]),pm=Math.max(...PT.flatMap(q=>q.map(z=>z[1]))),u2=x=>k0==='count'?fmt(x):(x/1e9).toFixed(2),nm=k=>k==='JS'?'יו״ש':D[k].n,cl=(t,s,a)=>`<span class="${s}"${a||''}>${t}</span>`;
    h+=`<div class="dmx ir-nofix" style="--n:${rows.length}" role="table" aria-label="פילוח לפי מחוז">`+cl('','dmh')+rows.map(k=>`<button type="button" class="dmh mrow${ST.sel===k?' sel':''}" data-k="${k}" title="${esc(D[k].n)}: ${D[k].hh}% ממשקי הבית">${esc(nm(k))}</button>`).join('')+cl('סה"כ','dmh')
     +IX.map(i=>cl(`<i class="sw" style="background:${COLV[pt[i][2]]}"></i><span>${esc(SH[pt[i][0]]||pt[i][0])}</span>`,'dml',` title="${esc(pt[i][0])}"`)+rows.map((k,j)=>{const q=PT[j][i]?PT[j][i][1]:0;return cl(`<bdi>${u2(vals[k]*q)}</bdi><small>${Math.round(q*100)}%</small>`,'dmc'+(ST.sel===k?' sel':''),` style="--a:${(q/pm*.44).toFixed(3)}" title="${esc(D[k].n)} · ${esc(pt[i][0])}: ${unit(vals[k]*q)} (${Math.round(q*100)}% מהמחוז)"`)}).join('')+cl(`<bdi>${u2(AG[i])}</bdi><small>${Math.round(AG[i]/T*100)}%</small>`,'dmt')).join('')
@@ -1676,7 +1686,7 @@ function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def)
   if(!pt)h+=k0==='idx'?`<div class="row tot"><span>ארצי</span><div></div><span class="bv"><bdi>100</bdi></span></div><div class="note" style="margin:-4px 0 6px">שכר ממוצע ארצי ₪14,749 (2023). מדד, לא מתחבר לסכום</div>`:`<div class="row tot"><span>סה"כ ארצי</span><div></div><span class="bv"><bdi>${k0==='count'?'~'+fmt(T):'₪'+bn(T)}</bdi></span></div><div class="note" style="margin:-4px 0 6px">100% · 7 מחוזות${pd?'<br>'+pd:''}</div>`;
   if(pt){const vn=S.varNote?S.varNote(ST):'';h+=`<div class="note">${vn||'החלוקה הפנימית זהה בכל האזורים, כי אין נתון אזורי לפילוח הזה. בין האזורים משתנה רק הגודל. 🟠'}</div>`}
   if(k0==='idx')h+=`<div class="note">חיפה, דרום ויהודה ושומרון מוצגים "אין נתון", כי ביטוח לאומי לא מפרסם שכר ממוצע לאזורים האלה.</div>`;
-  if(bf)h+='<div style="margin-top:14px">'+bf+'</div>';
+  if(bf&&!pt)h+='<div style="margin-top:14px">'+bf+'</div>';
   h+=S.after(ST);
   g('side').innerHTML=h;}
  function sankey(){const c=ST.cat,m=ST.met,host=g('side'),K=ST.sel,k0=kind(),fv=x=>k0==='count'?'~'+fmt(x):'₪'+bn(x),U=k0==='count'?(S.mets[m].unit||''):'מיליארד בשנה';
