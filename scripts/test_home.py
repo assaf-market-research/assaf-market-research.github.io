@@ -24,8 +24,8 @@ SUM = '''()=>({g:[...document.querySelectorAll('.gh small')].filter(e=>e.getClie
 CONSENT = "try{sessionStorage.setItem('amr-terms','v2');window.name='amr-terms-v2'}catch(e){}"
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--no-sandbox'])
-    def page(w, h, phone, **k):
-        c = b.new_context(viewport={'width': w, 'height': h}, is_mobile=phone, has_touch=phone, service_workers='block', **k); c.add_init_script(CONSENT); g = c.new_page()
+    def page(w, h, phone, signed=True, **k):
+        c = b.new_context(viewport={'width': w, 'height': h}, is_mobile=phone, has_touch=phone, service_workers='block', **k); (c.add_init_script(CONSENT) if signed else None); g = c.new_page()
         g.on('pageerror', lambda e: check(False, f'{w}x{h}: script error {str(e)[:90]}')); return c, g
     for w, h, ph in ((2560, 1300, 0), (1920, 950, 0), (1440, 900, 0), (1366, 650, 0), (1280, 720, 0), (1024, 768, 0), (820, 1180, 1), (768, 1024, 1), (430, 932, 1), (390, 664, 1), (360, 640, 1), (844, 390, 1)):
         c, g = page(w, h, bool(ph)); g.goto(B + 'index.html'); g.wait_for_timeout(2200); lying = h < 541; at = f'{w}x{h}'
@@ -69,8 +69,20 @@ with sync_playwright() as p:
             check(ok, f'{f} {w}: after scrolling there is no way home')
             check(g.evaluate('document.documentElement.scrollWidth-innerWidth') <= 0, f'{f} {w}: sideways scroll')
         c.close()
-    # first visit goes through the entry page; the installed app opens the home page with no network
-    c = b.new_context(); g = c.new_page(); g.goto(B + 'index.html'); g.wait_for_timeout(900); check('enter.html' in g.url, 'the terms gate is missing'); c.close()
+    # first visit: the approval of the terms is at the bottom of the home page, whole and in sight, and every market waits for it (23.12.2026)
+    BAR = """()=>{const o=document.querySelector('#ok'),r=o.getBoundingClientRect(),f=[];if(o.hidden||!r.height)return ['the approval is missing'];if(r.bottom>innerHeight+1||r.top<innerHeight*.5)f.push('not at the bottom '+Math.round(r.top)+'-'+Math.round(r.bottom));
+for(const e of o.querySelectorAll('p,button')){const z=e.getBoundingClientRect();if(!z.height)continue;if(z.left<-1||z.right>innerWidth+1||z.bottom>innerHeight+1||e.scrollWidth>e.clientWidth+2)f.push('cut '+e.innerText.slice(0,20));if(e.tagName=='BUTTON'){const h=document.elementFromPoint(z.left+z.width/2,z.top+z.height/2);if(h!==e&&!e.contains(h))f.push('covered '+e.innerText)}}return f}"""
+    for w, h, ph in ((2560, 1300, 0), (1920, 950, 0), (1440, 900, 0), (1366, 650, 0), (1280, 720, 0), (1024, 768, 0), (820, 1180, 1), (430, 932, 1), (390, 664, 1), (360, 640, 1)):
+        c, g = page(w, h, bool(ph), signed=False); g.goto(B + 'index.html'); g.wait_for_timeout(2000); at = f'{w}x{h} before approval'
+        check('index.html' in g.url, f'{at}: sent away from the home page'); v = g.evaluate(FIT)
+        for x in v['r'][:3] + g.evaluate(BAR): check(False, f'{at}: {x}')
+        check(v['o'] <= 0 and v['s'] <= 0, f'{at}: scrolls {v["s"]}/{v["o"]}'); c.close()
+    for ph in (False, True):
+        for f in ('food.html', 'connected.html', 'plans-map.html'):
+            c, g = page(390 if ph else 1440, 844 if ph else 900, ph, signed=False); g.goto(B + f); g.wait_for_timeout(1300)
+            check('index.html' in g.url and g.locator('#okh').inner_text() != '', f'{f}: opens without an approval ({g.url[-40:]})'); q = g.locator('#agree'); q.tap() if ph else q.click(); g.wait_for_timeout(1300)
+            check('/' + f in g.url, f'{f}: after the approval landed on {g.url[-40:]}'); g.goto(B + 'index.html'); g.wait_for_timeout(700); check(g.locator('#ok').is_hidden(), f'{f}: asked again after the approval'); c.close()
+    c, g = page(1440, 900, False, signed=False); g.goto(B + 'enter.html?to=cars'); g.wait_for_timeout(1300); check('index.html?to=cars' in g.url, 'an old entry link does not reach the home page'); c.close()
     c = b.new_context(viewport={'width': 1440, 'height': 900}); c.add_init_script(CONSENT); g = c.new_page(); g.goto(B + 'index.html'); g.evaluate('navigator.serviceWorker.ready.then(()=>1)')
     for _ in range(60):
         if g.evaluate("caches.keys().then(async k=>k.length?(await (await caches.open(k[0])).keys()).length:0)") >= 50: break

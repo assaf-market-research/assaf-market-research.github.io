@@ -29,7 +29,7 @@ bad7 = [s['id'] for s in reg if (s['family'] == 'api' and re.search(r'Bizportal.
 check('L07', not bad7, f'{len(bad7)} סיווגים שגויים')
 bad8 = [s['id'] for s in reg for k, v in (s.get('manual') or {}).items() if s.get(k) != v]
 check('L08', not bad8, f'{sum(1 for s in reg if s.get("manual"))} רשומות ידניות')
-en = open(os.path.join(ROOT, 'enter.html'), encoding='utf8').read()
+en = open(os.path.join(ROOT, 'gen', 'enter_source.html'), encoding='utf8').read()
 order = re.findall(r'<a class="c nl fly" data-g="([a-z]+)"', en)
 need = ['עושים', 'סדר', 'במספרים', 'רוחב = מספר הדשבורדים', 'כל ישראל, מקצה לקצה', 'תוכנית ל-3 שנים', 'הפעל שוב']
 check('L10', order == ['retail', 'fin', 'infra', 'ind', 'state', 'svc', 're'] and all(x in en for x in need) and os.path.exists(os.path.join(ROOT, 'design', 'enter-approved-2026-12-09.html')), 'סדר אריחים ' + ','.join(order))
@@ -206,4 +206,15 @@ check('L39', not bad39, '; '.join(bad39[:3]) or 'כל הדפים בגרפיקה 
 bad40 = [os.path.basename(f) for f in glob.glob(os.path.join(site or '.', '*.html')) if ' var a0=-Math.PI/2,R=46,r=28;\n var sel=host._sel;' in open(f, encoding='utf8').read()]
 if 'gate_controls.py' not in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'release.sh'), encoding='utf8').read(): bad40.append('release.sh')
 check('L40', not bad40, '; '.join(bad40[:3]) or 'כל עוגה מגיבה ללחיצה, וכל פקד מופעל לפני שחרור')
+
+# L41 (23.12.2026): no crimson as a data colour, the legal line has room under it, and the home page is the entry
+bad41 = []
+for f in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
+    n = os.path.basename(f); t = open(f, encoding='utf8').read()
+    if n == 'enter.html' or n.startswith('_'): continue
+    if re.search(r'#A9383C|#A8373D|#AF3E4E', t, re.I): bad41.append(n + ' צבע ארגמן')
+    if n == 'index.html':
+        if 'id="agree"' not in t or 'id="ok"' not in t: bad41.append('דף הבית בלי אישור תנאי השימוש')
+    elif 'amr-legal' in t and 'off the legal line' not in t: bad41.append(n + ' בלי שוליים לשורה המשפטית')
+check('L41', not bad41, '; '.join(bad41[:3]) or 'צבעי הגרפים לפי הכללים, השורה המשפטית גלויה, ודף הבית הוא הכניסה')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)

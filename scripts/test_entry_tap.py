@@ -10,7 +10,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=SITE)); srv.daemon_threads = True
 threading.Thread(target=srv.serve_forever, daemon=True).start(); B = f'http://localhost:{srv.server_port}/'
-ENTRY = [(e, n) for e, n in (('index.html', 'index.html'), ('enter.html', 'index.html'), ('enter.html?to=food', 'food.html'), ('car/index.html', 'car/dashboard.html'), ('nadlan/index.html', 'nadlan/realestate.html'), ('police/index.html', 'police/dashboard.html')) if os.path.exists(os.path.join(SITE, e.split('?')[0]))]
+ENTRY = [(e, n) for e, n in (('car/index.html', 'car/dashboard.html'), ('nadlan/index.html', 'nadlan/realestate.html'), ('police/index.html', 'police/dashboard.html')) if os.path.exists(os.path.join(SITE, e.split('?')[0]))]
 PHONES = [(320, 568), (360, 640), (390, 664), (430, 932), (844, 390)]
 fails = []
 async def main():

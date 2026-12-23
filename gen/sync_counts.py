@@ -48,7 +48,7 @@ def main():
     ix = re.sub(r'(<span id="dir-count">)\d+ דשבורדים', lambda m: m.group(1) + f'{n} דשבורדים', ix)
     open(P('gen/home/source.html'), 'w', encoding='utf8').write(ix)
 
-    en = open(P('enter.html'), encoding='utf8').read()
+    en = open(P('gen/enter_source.html'), encoding='utf8').read()
     # the three big numbers; the approved entry design (09.12.2026) wraps each in <span class="big"> and adds class fly.
     # Each must match exactly once, so a markup change fails here instead of silently leaving a stale number (10.12.2026).
     BIG = r'[^>]*>(?:<span class="big">)?<b data-to=")\d+(">)\d+'
@@ -61,7 +61,7 @@ def main():
         en, hit = re.subn(r'(<a class="c nl fly" data-g="' + g + r'"[^>]*?flex:)\d+( 1 0[^>]*>(?:(?!</a>).)*?<b[^>]*>)\d+(</b>)',
                           lambda m: f'{m.group(1)}{k}{m.group(2)}{k}{m.group(3)}', en, count=1, flags=re.S)
         assert hit == 1, f'entry tile for group {g} not found'
-    open(P('enter.html'), 'w', encoding='utf8').write(en)
+    open(P('gen/enter_source.html'), 'w', encoding='utf8').write(en)
     assert sum(c['groups'].values()) == n
     print('SYNC dashboards', n, c['groups'], 'unique', c['unique'], 'publishers', c['publishers'])
 

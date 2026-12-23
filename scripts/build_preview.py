@@ -6,8 +6,9 @@ S, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 def b64(f): return 'data:image/png;base64,' + base64.b64encode(open(f'{S}/{f}', 'rb').read()).decode()
 for a in sys.argv[3:]:
     f, o = a.split('='); t = open(f'{S}/{f}.html', encoding='utf8').read()
-    if "location.replace('enter.html" in t:
-        i = t.index("location.replace('enter.html"); x = t.rfind('<script', 0, i); e = t.index('</script>', i) + 9; t = t[:x] + t[e:]
+    G = next((g for g in ("location.replace('index.html?to=", "location.replace('enter.html") if g in t), None)
+    if G and f != 'index':
+        i = t.index(G); x = t.rfind('<script', 0, i); e = t.index('</script>', i) + 9; t = t[:x] + t[e:]
     t = re.sub(r'<noscript><meta http-equiv=.*?</noscript>', '', t, flags=re.S); t = re.sub(r'<script data-goatcounter.*?</script>', '', t, flags=re.S)
     t = re.sub(r'<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*>', '', t)
     t = re.sub(r'(?<![\w/.-])((?:logo|icon)[\w-]*\.png)(\?v=[\w.-]+)?', lambda m: b64(m.group(1)) if os.path.exists(f'{S}/{m.group(1)}') else m.group(0), t)

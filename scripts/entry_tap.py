@@ -4,7 +4,7 @@ Puts scripts/templates/entry_tap.html into enter.html, police/index.html and the
 Run before the edition builders. --check only reports pages that differ."""
 import os, re, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-PAGES = ['enter.html', 'police/index.html', 'scripts/templates/car_entry.html', 'scripts/templates/nadlan_entry.html']
+PAGES = ['gen/enter_source.html', 'police/index.html', 'scripts/templates/car_entry.html', 'scripts/templates/nadlan_entry.html']
 block = '<!--entry-tap-->' + open(os.path.join(ROOT, 'scripts/templates/entry_tap.html'), encoding='utf8').read().strip() + '<!--/entry-tap-->'
 RX = re.compile(r'<!--entry-tap-->.*?<!--/entry-tap-->', re.S)
 bad = []

@@ -17,7 +17,7 @@ desc = lambda s: (re.search(r'<meta name="description" content="([^"]*)"', s) or
 
 
 def main():
-    base = desc(open(os.path.join(ROOT, 'enter.html'), encoding='utf8').read()); n = 0
+    base = desc(open(os.path.join(ROOT, 'gen', 'enter_source.html'), encoding='utf8').read()); n = 0
     for f in sorted(glob.glob(os.path.join(ROOT, '*.html')) + [p for d in ('car', 'nadlan', 'police') for p in glob.glob(os.path.join(ROOT, d, '*.html'))]):
         if os.path.basename(f).startswith('_'): continue
         s = open(f, encoding='utf8').read(); t = re.sub(r'<!--share-->.*?<!--/share-->', '', s, flags=re.S); m = re.search(r'<title>(.*?)</title>', t, re.S)

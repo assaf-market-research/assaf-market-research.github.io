@@ -24,7 +24,7 @@ PAGES = ['realestate.html', 'construction.html', 'plans-map.html']
 CAT = 'נדל״ן ובנייה'
 CHROME = '/usr/bin/google-chrome'
 
-enter = open(os.path.join(ROOT, 'enter.html'), encoding='utf8').read()
+enter = open(os.path.join(ROOT, 'gen', 'enter_source.html'), encoding='utf8').read()
 i = enter.find('<ol>', enter.find('id="terms"')); j = enter.find('</ol>', i) + len('</ol>')
 assert i > 0 and j > i, 'terms list not found in enter.html'
 TERMS = enter[i:j]

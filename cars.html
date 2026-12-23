@@ -2663,7 +2663,7 @@ function renderShare(){const el=$('ir-sh');if(!el)return;el.classList.add('ir-no
  const TOP=12;let n=0;L.forEach(r=>{r.ring=r.pick||(!r.ps&&n++<TOP)});
  /* every ring colour is distinct (RGB distance >= 60) and never close to bronze; rows outside the ring take the colour of "everyone else" */
  const hx=h=>{const v=parseInt(h.slice(1),16);return[v>>16&255,v>>8&255,v&255]},dd=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
- const CAND=['#BB6022','#2E8A60','#A02E3F','#3FA3CA','#9E5289','#D2A944','#1D3A8A','#77A660','#7E4E8D','#067A7A','#C65944','#677CD4','#67561D','#69C7A3','#4D1E5A','#EA93CA','#225868','#C8CE75','#815B1E','#7EACEC','#72D7DD','#892245','#477F41','#F7C160','#533E8C','#349779'];
+ const CAND=['#BB6022','#2E8A60','#A02E3F','#3FA3CA','#9E5289','#D2A944','#1D3A8A','#77A660','#7E4E8D','#067A7A','#C2547A','#677CD4','#67561D','#69C7A3','#4D1E5A','#EA93CA','#225868','#C8CE75','#815B1E','#7EACEC','#72D7DD','#892245','#477F41','#F7C160','#533E8C','#349779'];
  const RESTC='#D8D4CA',PSC='#7D8796',BR=hx('#A07842');const used=[hx(RESTC)];
  L.filter(r=>r.pick).forEach(r=>used.push(hx(r.c)));L.forEach(r=>{if(r.ps){r.c=PSC;used.push(hx(PSC))}});
  L.forEach(r=>{if(!r.ring||r.c)return;let best=null,bd=-1;for(const h of CAND){const c=hx(h);if(dd(c,BR)<40)continue;const md=Math.min(...used.map(u=>dd(u,c)));if(md>=60){best=h;break}if(md>bd){bd=md;best=h}}r.c=best;used.push(hx(best))});

@@ -21,7 +21,7 @@ SITE = 'https://assaf-market-research.github.io/'
 OUT = os.path.join(ROOT, 'car')
 
 src = open(os.path.join(ROOT, 'cars.html'), encoding='utf8').read()
-enter = open(os.path.join(ROOT, 'enter.html'), encoding='utf8').read()
+enter = open(os.path.join(ROOT, 'gen', 'enter_source.html'), encoding='utf8').read()
 i = enter.find('<ol>', enter.find('id="terms"')); j = enter.find('</ol>', i) + len('</ol>')
 assert i > 0 and j > i, 'terms list not found in enter.html'
 TERMS = enter[i:j]

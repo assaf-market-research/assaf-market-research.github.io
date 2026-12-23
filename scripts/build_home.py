@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds index.html, the home page "מאחורי כל מספר יש מקור" (approved by Assaf 22.12.2026).
+"""Builds index.html, the home page "עושים סדר במספרים", which is also the entry of the site: the approval of the terms is at its bottom (approved by Assaf 22.12.2026).
 
 index.html is never edited by hand. Its content comes from:
   gen/home/source.html      the home data: categories, markets, card figures, terms and "how to read"
@@ -89,7 +89,7 @@ def main():
     keep = lambda rx: re.search(rx, src, re.S).group(0)
     ver = re.search(r'<!--amr-version [^>]*-->', src).group(0); title = keep(r'<title>.*?</title>')
     HEAD = (ver + '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + ''.join(re.findall(r'<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>', src)) + '<meta name="amr-theme" content="ora-1"><meta name="theme-color" content="#F4F2EC">'
-            + keep(r"<script>/\* terms gate v2.*?</script><noscript>.*?</noscript>") + title + ''.join(re.findall(r'<meta name="(?:apple-mobile-web-app-[a-z-]+|mobile-web-app-capable|application-name|description)"[^>]*>', src)) + '<meta property="og:site_name" content="Assaf Market Research">'
+            + title + ''.join(re.findall(r'<meta name="(?:apple-mobile-web-app-[a-z-]+|mobile-web-app-capable|application-name|description)"[^>]*>', src)) + '<meta property="og:site_name" content="Assaf Market Research">'
             + keep(r'<script data-goatcounter[^>]*></script>'))
     TAIL = keep(r"<script>if\('serviceWorker' in navigator\)\{.*?</script>") + (re.search(r'<script[^>]*id="amr-desktop-icon"[^>]*>.*?</script>', src, re.S) or [''])[0]
     nxt = re.search(r'עדכון הבא <b>(\d\d\.\d\d\.\d{4})</b>', src).group(1); qtr = re.search(r'נתוני החברות עד\D{0,40}?(Q[1-4] 20\d\d)', src, re.S).group(1)

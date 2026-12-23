@@ -182,9 +182,11 @@ for f, v in R.items():
 # ---------- 8. legal line and advice wording ----------
 ADVICE = ['להגדיל חשיפה למניות', 'הזדמנויות קנייה', 'לבנות תיק', 'מומלץ להשקיע', 'כדאי להשקיע', 'המלצת קנייה', 'מחיר יעד']
 for f in pages:
-    if f == 'index.html' or f.startswith('_'): continue
+    if f == 'enter.html' or f.startswith('_'): continue   # enter.html only forwards old links to the home page
     T = rd(f)
-    if 'class="amr-legal"' not in T: fail(f'{f}: legal line missing (no advice, decisions are the user\'s responsibility); run scripts/build_uni.py')
+    if f == 'index.html':
+        if 'אינו נותן ייעוץ השקעות' not in T or 'id="agree"' not in T: fail('index.html: the terms and their approval are missing from the home page')
+    elif 'class="amr-legal"' not in T: fail(f'{f}: legal line missing (no advice, decisions are the user\'s responsibility); run scripts/build_uni.py')
     hit = [w for w in ADVICE if w in T]
     if hit: fail(f'{f}: investment-advice wording "{hit[0]}"; reword as market monitoring')
 

@@ -16,7 +16,7 @@ ICON_RE = r'((?:favicon|apple-touch-icon|icon|logo)[a-z0-9-]*\.(?:png|ico))(\?v=
 
 
 def _enter(root):
-    return open(os.path.join(root, 'enter.html'), encoding='utf8').read()
+    return open(os.path.join(root, 'gen', 'enter_source.html'), encoding='utf8').read()
 
 
 def site_version(root):
