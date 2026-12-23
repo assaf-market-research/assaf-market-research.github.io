@@ -79,6 +79,11 @@ html body table tfoot td,html body table tfoot th{border-top-color:#14224F!impor
 html body p.read,html body .read,html body p.tk,html body .tk{background:#EEF3FB!important;border-color:#CBD9F0!important;border-inline-start-color:#E0A634!important}
 html body main h2{border-color:#E0A634}
 html body th span.sind span.sarr:not(#_a){color:#2459C4!important;-webkit-text-fill-color:#2459C4!important}
+/* large surfaces (treemap tiles, pies, wide columns, area fills): a pastel tint of the series' own colour; lines, dots, thin bars and legends stay full (Assaf, 23.12.2026) */
+html body :is(.tm>.c,.tm>.tmc,.tmw>.tm,.tree>.tm,.col>.bar>.sg){background-image:linear-gradient(rgba(255,255,255,.48),rgba(255,255,255,.48))!important}
+html body :is(.tm>.c,.tm>.tmc,.tmw>.tm,.tree>.tm,.col>.bar>.sg),html body :is(.tm>.c,.tm>.tmc,.tmw>.tm,.tree>.tm,.col>.bar>.sg) *{-webkit-text-fill-color:#14224F;text-shadow:none!important}
+html body :is(svg.pie path,.dnc svg path,.lc svg rect.cb){fill-opacity:.56}
+html body .lc svg path.ar[fill-opacity]{fill-opacity:.5}
 </style>'''
 
 
@@ -98,6 +103,9 @@ def apply(root, pastel=False):
         for lst in OLD:   # a shared list is replaced whole, so its order stays the order of the logo palette
             for q in ("','", '","'): s = s.replace(q.join(lst), q.join(SR[:len(lst)]))
         s = re.sub(r'''(['"])#11111[01]\1''', r'\g<1>' + NAVY + r'\1', s)   # black as a data colour
+        # the colour guard deleted an element's own inline colour when it undid a remap: slices turned black, legend dots vanished
+        s = s.replace("{e.style.removeProperty(css);delete e.dataset[dk]}", "{const o=e.dataset[dk+'0'];o?e.style.setProperty(css,o):e.style.removeProperty(css);delete e.dataset[dk];delete e.dataset[dk+'0']}")
+        s = s.replace("e.dataset[dk]=k;e.style.setProperty(css,t,'important')", "if(!e.dataset[dk])e.dataset[dk+'0']=e.style.getPropertyValue(css);e.dataset[dk]=k;e.style.setProperty(css,t,'important')")
         s = HEX.sub(lambda x: m.get(x.group(0).upper(), x.group(0)), s)
         i = s.rfind('</body>'); s = s[:i] + LY + s[i:] if i > 0 and os.path.basename(f) not in ('index.html', 'enter.html') else s
         if s != s0: open(f, 'w', encoding='utf8').write(s); k += 1
