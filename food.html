@@ -1553,21 +1553,26 @@ function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def)
   else if(k0==='idx')h+=bar(D[k].n,x,Math.max(x,100),`<bdi class="n">${x.toFixed(0)}</bdi>`,x>=100?'ok':'bad')+bar('ממוצע ארצי',100,Math.max(x,100),'<bdi class="n">100</bdi>','oth')+tot('פער מהממוצע',(x>=100?'+':'−')+Math.abs(x-100).toFixed(0)+'%','שכר ממוצע של שכירים, ארצי = 100');
   else h+=tot('סה"כ '+D[k].n,unit(x),`${D[k].hh}% ממשקי הבית בארץ · אומדן 🟠`);
   h+=`<h5>פרטי המחוז</h5><table class="kvt"><tbody>${S.pick(k)}</tbody></table></div>`;return h}
- function side(vals){if(ST.view==='sankey'){sankey();return}
+ function side(vals){if(ST.view==='sankey'){sankey();return}g('side').onclick=null;g('side').onkeydown=null;
   const m=ST.met,c=ST.cat,k0=kind(),rows=ORDER.filter(k=>vals[k]!=null).sort((a,b)=>vals[b]-vals[a]),mx=Math.max(...rows.map(k=>vals[k])),T=rows.reduce((t,k)=>t+vals[k],0),pt=S.parts(c,m);
   const unit=x=>k0==='count'?fmt(x):'₪'+(x/1e9).toFixed(x>=1e9?1:2);
   let h=`<h4>${esc(S.mets[m].n)} · ${esc(S.sideHead(ST))}${k0==='money'?' · ₪ מיליארד בשנה':k0==='count'?' · '+S.mets[m].unit:''}</h4>`;
-  if(pt)h+=`<div class="mlegend" style="margin-bottom:6px">${pt.map(p=>`<span><span class="sw" style="background:${COLV[p[2]]}"></span>${esc(p[0])} <bdi>${Math.round(p[1]*100)}%</bdi></span>`).join('')}</div>`;
+  if(0)h+=`<div class="mlegend" style="margin-bottom:6px">${pt.map(p=>`<span><span class="sw" style="background:${COLV[p[2]]}"></span>${esc(p[0])} <bdi>${Math.round(p[1]*100)}%</bdi></span>`).join('')}</div>`;
   h+=regionCard(vals);
   const bf=S.before(ST);if(bf)h+='<h5>'+(ST.sel?'כל המחוזות · ':'')+'אומדן לפי מחוז 🟠</h5>';
-  h+=rows.map(k=>{const x=vals[k],txt=k0==='count'?'~'+fmt(x):k0==='idx'?x.toFixed(0):'₪'+bn(x),sh=k0==='idx'?'':` · ${(x/T*100).toFixed(0)}%`;
+  if(pt){const PT=rows.map(k=>{const q=PA(S,k,c,m)||pt;return pt.map(z=>q.find(w=>w[0]===z[0])||[z[0],0,z[2]])}),AG=pt.map((p,i)=>sum(rows.map((k,j)=>vals[k]*(PT[j][i]?PT[j][i][1]:0)))),IX=pt.map((_,i)=>i).sort((a,b)=>AG[b]-AG[a]),pm=Math.max(...PT.flatMap(q=>q.map(z=>z[1]))),u2=x=>k0==='count'?fmt(x):(x/1e9).toFixed(2),nm=k=>k==='JS'?'יו״ש':D[k].n,cl=(t,s,a)=>`<span class="${s}"${a||''}>${t}</span>`;
+   h+=`<div class="dmx ir-nofix" style="--n:${rows.length}" role="table" aria-label="פילוח לפי מחוז">`+cl('','dmh')+rows.map(k=>`<button type="button" class="dmh mrow${ST.sel===k?' sel':''}" data-k="${k}" title="${esc(D[k].n)}: ${D[k].hh}% ממשקי הבית">${esc(nm(k))}</button>`).join('')+cl('סה"כ','dmh')
+    +IX.map(i=>cl(`<i class="sw" style="background:${COLV[pt[i][2]]}"></i><span>${esc(SH[pt[i][0]]||pt[i][0])}</span>`,'dml',` title="${esc(pt[i][0])}"`)+rows.map((k,j)=>{const q=PT[j][i]?PT[j][i][1]:0;return cl(`<bdi>${u2(vals[k]*q)}</bdi><small>${Math.round(q*100)}%</small>`,'dmc'+(ST.sel===k?' sel':''),` style="--a:${(q/pm*.44).toFixed(3)}" title="${esc(D[k].n)} · ${esc(pt[i][0])}: ${unit(vals[k]*q)} (${Math.round(q*100)}% מהמחוז)"`)}).join('')+cl(`<bdi>${u2(AG[i])}</bdi><small>${Math.round(AG[i]/T*100)}%</small>`,'dmt')).join('')
+    +cl('סה"כ','dml dmf')+rows.map(k=>cl(`<bdi>${u2(vals[k])}</bdi><small>${Math.round(vals[k]/T*100)}%</small>`,'dmc dmf')).join('')+cl(`<bdi>${u2(T)}</bdi><small>100%</small>`,'dmt dmf')
+    +'</div><div class="note">האחוז בתא = חלק מהמחוז. האחוז בשורת הסה"כ ובעמודת הסה"כ = חלק מכל הארץ. ככל שהתא כהה יותר, החלק במחוז גדול יותר. לחיצה על שם מחוז פותחת את פרטיו.</div>'}
+  else h+=rows.map(k=>{const x=vals[k],txt=k0==='count'?'~'+fmt(x):k0==='idx'?x.toFixed(0):'₪'+bn(x),sh=k0==='idx'?'':` · ${(x/T*100).toFixed(0)}%`;
    const ptk=PA(S,k,c,m)||pt;
    const inner=pt?`<div class="segs">${ptk.map(p=>`<span class="seg" style="width:${(p[1]*100).toFixed(2)}%;background:${COLV[p[2]]}" title="${esc(D[k].n)} · ${esc(p[0])}: ${unit(x*p[1])}">${p[1]*x/mx>=.12?`<i>${Math.round(p[1]*100)}%</i>`:''}</span>`).join('')}</div>`:'';
    const det=pt?ptk.map(p=>`${esc(SH[p[0]]||p[0])} ${unit(x*p[1])}`).join(' · '):'';
    return `<div class="row mrow${ST.sel===k?' sel':''}" data-k="${k}" role="button" tabindex="0"><span>${esc(D[k].n)}</span><div class="trk mtrk"><div class="fl${pt?' stk':''}${k0==='idx'?(x>=100?' ok':' bad'):''}" style="width:${(x/mx*100).toFixed(1)}%">${inner}</div></div><span class="bv"><bdi>${txt}</bdi></span></div><div class="note dnote">${k0==='idx'?(D[k].wy?'נתון '+D[k].wy:'נתון 2024'):'משקי בית '+D[k].hh+'%'+sh}${det?'<br>'+det:''}</div>`}).join('');
-  const agg=pt?pt.map((p,i)=>sum(rows.map(k=>{const q=PA(S,k,c,m)||pt;return vals[k]*(q[i]?q[i][1]:0)}))):null;
+  const agg=pt?pt.map((p,i)=>sum(rows.map(k=>{const q=(PA(S,k,c,m)||pt).find(w=>w[0]===p[0]);return vals[k]*(q?q[1]:0)}))):null;
   const pd=pt?pt.map((p,i)=>`${esc(p[0])} ${unit(agg[i])}`).join(' · '):'';
-  h+=k0==='idx'?`<div class="row tot"><span>ארצי</span><div></div><span class="bv"><bdi>100</bdi></span></div><div class="note" style="margin:-4px 0 6px">שכר ממוצע ארצי ₪14,749 (2023). מדד, לא מתחבר לסכום</div>`:`<div class="row tot"><span>סה"כ ארצי</span><div></div><span class="bv"><bdi>${k0==='count'?'~'+fmt(T):'₪'+bn(T)}</bdi></span></div><div class="note" style="margin:-4px 0 6px">100% · 7 מחוזות${pd?'<br>'+pd:''}</div>`;
+  if(!pt)h+=k0==='idx'?`<div class="row tot"><span>ארצי</span><div></div><span class="bv"><bdi>100</bdi></span></div><div class="note" style="margin:-4px 0 6px">שכר ממוצע ארצי ₪14,749 (2023). מדד, לא מתחבר לסכום</div>`:`<div class="row tot"><span>סה"כ ארצי</span><div></div><span class="bv"><bdi>${k0==='count'?'~'+fmt(T):'₪'+bn(T)}</bdi></span></div><div class="note" style="margin:-4px 0 6px">100% · 7 מחוזות${pd?'<br>'+pd:''}</div>`;
   if(pt){const vn=S.varNote?S.varNote(ST):'';h+=`<div class="note">${vn||'החלוקה הפנימית זהה בכל האזורים, כי אין נתון אזורי לפילוח הזה. בין האזורים משתנה רק הגודל. 🟠'}</div>`}
   if(k0==='idx')h+=`<div class="note">חיפה, דרום ויהודה ושומרון מוצגים "אין נתון", כי ביטוח לאומי לא מפרסם שכר ממוצע לאזורים האלה.</div>`;
   if(bf)h+='<div style="margin-top:14px">'+bf+'</div>';
@@ -1577,25 +1582,32 @@ function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def)
   const src=(K?[K]:ORDER).map(k=>[k,S.val(k,c,m),S.flowAt(k,c,m)]).filter(x=>x[1]!=null&&x[1]>0&&x[2]&&x[2].length);
   const ttl=`<h4>${K?'זרימה: '+esc(D[K].n)+' ← '+esc(S.flowTitle(m,c).split('← ')[1]):'זרימה: '+esc(S.flowTitle(m,c))} · ${esc(S.cats[c]?S.cats[c].n:'')} · ${esc(S.mets[m].n)}</h4>`;
   if(!src.length){host.innerHTML=ttl+'<div class="note">אין נתון לתקופה או לבחירה הזו.</div>'+regionCard(null);return}
+  const NM=[];src.forEach(q=>q[2].forEach(p=>{if(!NM.some(z=>z[0]===p[0]))NM.push([p[0],0,p[2]])}));src.forEach(q=>q[2]=NM.map(z=>q[2].find(p=>p[0]===z[0])||z));
   const split=src[0][2].map(p=>[p[0],0,p[2]]),TT=sum(src.map(x=>x[1]));
   src.forEach(([k,x,sp])=>sp.forEach((p,i)=>{if(split[i])split[i][1]+=x*p[1]}));split.forEach(p=>p[1]=p[1]/TT);
-  host.innerHTML=ttl+`<div class="sk"><svg id="${px}-skS"></svg><div id="${px}-skL"></div></div><div class="note"><b>סה"כ${K?' '+esc(D[K].n):''}: ${fv(TT)} ${k0==='count'?U:(S.moneyLbl?S.moneyLbl():'מיליארד בשנה')}</b> · ${split.map(p=>`${esc(p[0])} ${fv(TT*p[1])} (${pc0(p[1])})`).join(' · ')}</div><div class="note">${S.flowNote?S.flowNote(ST):''} ${K?'מוצג המחוז שנבחר בלבד; לחיצה נוספת עליו במפה מחזירה את כל הארץ.':'לחיצה על מחוז במפה מציגה את הפיצול שלו בלבד.'}</div>`+regionCard(null);
-  const s=g('skS'),Wd=s.clientWidth||520,Hd=s.clientHeight||380,nodeW=10,gap=6;
+  /* filter on both sides: a click shows only that item, another adds it, a click on a chosen one removes it; nothing chosen = everything */
+  const F=ST.f||(ST.f={s:new Set(),d:new Set()}),inS=[...F.s].filter(k=>src.some(q=>q[0]===k)),inD=[...F.d].filter(n=>split.some(p=>p[0]===n)),okS=k=>!inS.length||inS.includes(k),okD=n=>!inD.length||inD.includes(n),FL=inS.length||inD.length;
+  const vS=k=>{const q=src.find(z=>z[0]===k);return q[1]*sum(q[2].map(p=>okD(p[0])?p[1]:0))},vD=i=>sum(src.map(q=>okS(q[0])&&q[2][i]?q[1]*q[2][i][1]:0)),FT=sum(src.map(q=>okS(q[0])?vS(q[0]):0));
+  const fNote=FL?`<div class="skflt"><b>מוצג: ${inS.length?inS.map(k=>esc(D[k].n)).join(', '):'כל המחוזות'} ← ${inD.length?inD.map(n=>esc(SH[n]||n)).join(', '):'הכול'} · ${fv(FT)} (${pc0(FT/TT)} מהסה"כ)</b><button type="button" class="chip" data-skf="*">הצג הכול</button></div>`:'<div class="note">לחיצה על שם או על עמודה, בכל אחד מהצדדים, מסננת את הזרימה. לחיצה על שם נוסף מוסיפה אותו.</div>';
+  host.innerHTML=ttl+fNote+`<div class="sk ir-nofix"><svg id="${px}-skS"></svg><div id="${px}-skL"></div></div><div class="note"><b>סה"כ${K?' '+esc(D[K].n):''}: ${fv(TT)} ${k0==='count'?U:(S.moneyLbl?S.moneyLbl():'מיליארד בשנה')}</b> · ${split.map(p=>`${esc(p[0])} ${fv(TT*p[1])} (${pc0(p[1])})`).join(' · ')}</div><div class="note">${S.flowNote?S.flowNote(ST):''} ${K?'מוצג המחוז שנבחר בלבד; לחיצה נוספת עליו במפה מחזירה את כל הארץ.':'לחיצה על מחוז במפה מציגה את הפיצול שלו בלבד.'}</div>`+regionCard(null);
+  const s=g('skS');{const nh=Math.max(src.length,split.length)*17;s.style.height=nh>380?nh+'px':'';s.parentElement.style.height=nh>380?nh+'px':''}const Wd=s.clientWidth||520,Hd=s.clientHeight||380,nodeW=10,gap=6;
   const avail=Hd-gap*(src.length-1),sc=avail/TT;
   let y=0;const sn={};src.forEach(([k,x])=>{sn[k]={y,h:x*sc};y+=x*sc+gap});
   const gD=split.length>5?3:gap*2,availD=Hd-gD*(split.length-1);let yd=0;const dn=split.map(p=>{const h=p[1]*availD;const o={y:yd,h};yd+=h+gD;return o});
   const xS=Wd-nodeW-120,xD=110;let paths='';const off={};src.forEach(([k])=>off[k]=0);const offD=dn.map(()=>0);
   src.forEach(([k,x,sp])=>sp.forEach((p,i)=>{if(!dn[i]||p[1]<=0)return;const hs=x*p[1]*sc,h=x*p[1]/TT*availD,y0=sn[k].y+off[k]+hs/2,y1=dn[i].y+offD[i]+h/2;off[k]+=hs;offD[i]+=h;
-   paths+=`<path d="M${xS} ${y0.toFixed(1)}C${(xS+xD)/2} ${y0.toFixed(1)} ${(xS+xD)/2} ${y1.toFixed(1)} ${xD+nodeW} ${y1.toFixed(1)}" style="fill:none;stroke:${COLV[p[2]]};stroke-opacity:.42;stroke-width:${Math.max(.6,Math.min(hs,h)).toFixed(1)}"><title>${esc(D[k].n)} ← ${esc(p[0])}: ${fv(x*p[1])} (${pc0(p[1])} מהמחוז)</title></path>`}));
-  const nodes=src.map(([k])=>`<rect x="${xS}" y="${sn[k].y.toFixed(1)}" width="${nodeW}" height="${Math.max(1,sn[k].h).toFixed(1)}" rx="2" style="fill:var(--map)"></rect>`).join('')+dn.map((d,i)=>`<rect x="${xD}" y="${d.y.toFixed(1)}" width="${nodeW}" height="${Math.max(1,d.h).toFixed(1)}" rx="2" style="fill:${COLV[split[i][2]]}"></rect>`).join('');
+   paths+=`<path d="M${xS} ${y0.toFixed(1)}C${(xS+xD)/2} ${y0.toFixed(1)} ${(xS+xD)/2} ${y1.toFixed(1)} ${xD+nodeW} ${y1.toFixed(1)}" style="fill:none;stroke:${COLV[p[2]]};stroke-opacity:${okS(k)&&okD(p[0])?(FL?.62:.42):.05};stroke-width:${Math.max(.6,Math.min(hs,h)).toFixed(1)}"><title>${esc(D[k].n)} ← ${esc(p[0])}: ${fv(x*p[1])} (${pc0(p[1])} מהמחוז)</title></path>`}));
+  const nodes=src.map(([k])=>`<rect data-sks="${k}" class="skn${okS(k)?'':' off'}" x="${xS}" y="${sn[k].y.toFixed(1)}" width="${nodeW}" height="${Math.max(1,sn[k].h).toFixed(1)}" rx="2" style="fill:var(--map)"></rect>`).join('')+dn.map((d,i)=>`<rect data-skd="${i}" class="skn${okD(split[i][0])?'':' off'}" x="${xD}" y="${d.y.toFixed(1)}" width="${nodeW}" height="${Math.max(1,d.h).toFixed(1)}" rx="2" style="fill:${COLV[split[i][2]]}"></rect>`).join('');
   s.innerHTML=paths+nodes;
-  const spread=(ys,min)=>{const o=ys.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]),r=ys.slice();let last=-1e9;o.forEach(([v,i])=>{const nv=Math.max(v,last+min);r[i]=nv;last=nv});const over=last-(Hd-6);if(over>0){let nxt=1e9;o.slice().reverse().forEach(([,i])=>{r[i]=Math.min(r[i]-over,nxt-min);nxt=r[i]})}return r};
+  const spread=(ys,min)=>{const o=ys.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]),r=ys.slice();let last=-1e9;o.forEach(([v,i])=>{const nv=Math.max(v,last+min);r[i]=nv;last=nv});const over=last-(Hd-6);if(over>0){let nxt=Hd-6+min;o.slice().reverse().forEach(([,i])=>{r[i]=Math.min(r[i],nxt-min);nxt=r[i]})}return r};
   const ls=spread(src.map(([k])=>sn[k].y+sn[k].h/2),15),ld=spread(dn.map(d=>d.y+d.h/2),15);
   const one=src.length===1;
-  g('skL').innerHTML=src.map(([k,x],i)=>`<div class="skl" style="left:${xS+nodeW+6}px;top:${ls[i].toFixed(1)}px">${esc(D[k].n)} <b>${fv(x)}</b></div>`).join('')+dn.map((d,i)=>`<div class="skl" style="right:${Wd-xD+6}px;top:${ld[i].toFixed(1)}px">${esc(SH[split[i][0]]||split[i][0])} <b>${one?fv(TT*split[i][1])+' · ':''}${pc0(split[i][1])}</b></div>`).join('');}
+  g('skL').innerHTML=src.map(([k,x],i)=>`<div class="skl skb${okS(k)?'':' off'}" role="button" tabindex="0" aria-pressed="${inS.includes(k)}" data-sks="${k}" style="left:${xS+nodeW+6}px;top:${ls[i].toFixed(1)}px">${esc(D[k].n)}${okS(k)?` <b>${fv(FL?vS(k):x)}</b>`:''}</div>`).join('')+dn.map((d,i)=>`<div class="skl skb${okD(split[i][0])?'':' off'}" role="button" tabindex="0" aria-pressed="${inD.includes(split[i][0])}" data-skd="${i}" style="right:${Wd-xD+6}px;top:${ld[i].toFixed(1)}px">${esc(SH[split[i][0]]||split[i][0])}${okD(split[i][0])?` <b>${one||FL?fv(FL?vD(i):TT*split[i][1])+' · ':''}${pc0(FL?(FT?vD(i)*(okD(split[i][0])?1:0)/FT:0):split[i][1])}</b>`:''}</div>`).join('');
+  const tg=e=>{const q=e.target.closest('[data-sks],[data-skd],[data-skf]');if(!q||e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();e.stopPropagation();if(q.dataset.skf){F.s.clear();F.d.clear()}else{const A=q.dataset.sks?F.s:F.d,v=q.dataset.sks||split[+q.dataset.skd][0];A.has(v)?A.delete(v):A.add(v)}sankey()};
+  host.onclick=ST.view==='sankey'?tg:null;host.onkeydown=ST.view==='sankey'?tg:null;}
  function pick(){g('pick').innerHTML=ST.sel?'':'<div class="note">לחיצה על מחוז במפה או ברשימה מעדכנת את הפאנל: פירוט המחוז מופיע בראשו, והסנקי מציג את המחוז בלבד. לחיצה נוספת על אותו מחוז מחזירה את כל הארץ.</div>';}
  const setSel=k=>{ST.sel=ST.sel===k?null:k;draw()};
- const reset=()=>{Object.assign(ST,S.def,{sel:null});chips();draw()};
+ const reset=()=>{Object.assign(ST,S.def,{sel:null});ST.f=null;chips();draw()};
  const dirty=()=>ST.sel||ST.cat!==S.def.cat||ST.met!==S.def.met||ST.view!==S.def.view;
  g('reset').addEventListener('click',reset);
  const sec=g('fig').closest('section');

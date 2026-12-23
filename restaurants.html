@@ -120,6 +120,11 @@ tr.tot>*{border-top:2px solid var(--br);font-weight:700}tr.tot>:first-child{colo
 tr[hidden]{display:none}
 /* map */
 .maphead{font-size:clamp(16px,1.8vw,20px);font-weight:600;margin:2px 0 12px;text-wrap:balance}
+.lflt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:0 0 12px;padding:5px 0;border-block:1px solid var(--bd)}
+.lfr{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.lfl{font-size:12px;color:var(--mut);margin-inline-end:2px}
+.lflt .chip{min-height:26px;padding:1px 9px;font-size:12.5px;border-radius:13px}
+.lfx{font:inherit;font-size:12.5px;background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:26px;padding:0 4px}
 .mctl{display:grid;gap:6px;margin-bottom:14px;padding:10px 12px;background:var(--card3);border:1px solid var(--bd);border-radius:8px}
 .mgrp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .mlab{font-size:12px;color:var(--mut);min-width:6em}
@@ -791,7 +796,7 @@ nav.sector.sbd .sx[aria-current=page]{background:#111110!important;color:#F7F6F2
     <div class="sortc" role="group" aria-label="מיון כל הרשימות"><span class="mlab">מיון</span><button type="button" class="chip" data-sort="size" aria-pressed="true">מהגדול לקטן</button><button type="button" class="chip" data-sort="abc" aria-pressed="false">א–ב</button></div>
   </div>
   <nav class="lk" data-for="market" aria-label="ניווט: כלל השוק">
-    <a href="#m-fil"><i>0</i>פילטרים</a><a href="#m-ov"><i>1</i>מבט על</a><a href="#m-flow"><i>2</i>זרימות</a><a href="#m-map"><i>3</i>מפה</a><a href="#m-ladder"><i>4</i>רבדים</a><a href="#m-cats"><i>5</i>קטגוריות</a><a href="#m-deep"><i>6</i>לעומק</a><a href="#m-street"><i>7</i>רחוב והושבה</a><a href="#m-fr"><i>8</i>זכיינות</a><a href="#m-price"><i>9</i>מחירים</a><a href="#m-close"><i>10</i>סגירות</a><span class="sep"></span><a href="#m-tables"><i>11</i>טבלאות</a><a href="#m-context"><i>12</i>הקשר</a><a href="#m-src"><i>13</i>מקורות</a>
+    <a href="#m-ov"><i>1</i>מבט על</a><a href="#m-flow"><i>2</i>זרימות</a><a href="#m-map"><i>3</i>מפה</a><a href="#m-ladder"><i>4</i>רבדים</a><a href="#m-cats"><i>5</i>קטגוריות</a><a href="#m-deep"><i>6</i>לעומק</a><a href="#m-street"><i>7</i>רחוב והושבה</a><a href="#m-fr"><i>8</i>זכיינות</a><a href="#m-price"><i>9</i>מחירים</a><a href="#m-close"><i>10</i>סגירות</a><span class="sep"></span><a href="#m-tables"><i>11</i>טבלאות</a><a href="#m-context"><i>12</i>הקשר</a><a href="#m-src"><i>13</i>מקורות</a>
   </nav>
   <nav class="lk" data-for="public" aria-label="ניווט: רשתות וקבוצות" hidden>
     <a href="#p-ov"><i>1</i>מבט על</a><a href="#p-flow"><i>2</i>זרימות</a><a href="#p-map"><i>3</i>מפה</a><a href="#p-br"><i>4</i>סניפים ומחזור</a><a href="#p-own"><i>5</i>בעלות</a><span class="sep"></span><a href="#p-tables"><i>6</i>טבלאות</a><a href="#p-audit"><i>7</i>בדיקת נאותות</a><a href="#p-src"><i>8</i>מקורות</a>
@@ -801,20 +806,15 @@ nav.sector.sbd .sx[aria-current=page]{background:#111110!important;color:#F7F6F2
 <div class="panel" id="panel-market" role="tabpanel" aria-labelledby="tab-market">
   <div class="lead">
         <h2>כ-23 אלף נקודות הסעדה ומחזור של ₪20–37 מיליארד בשנה, בלי אף חברה ציבורית טהורה. 26 הרשתות הגדולות מחזיקות כ-8% מהנקודות</h2>
-    <p>השוק מחולק ל-11 קטגוריות ול-9 רבדי שירות, מהמסעדה העילית ועד הפיצוצייה. כל גודל קטגוריה בש"ח הוא <b>אומדן</b>: נקודות מכירה × מחזור משוער לנקודה, והשיטה כתובה ליד כל מספר. הפילטרים למטה חלים על כל הגרפים והטבלאות בטאב. מוסדות ומלונות לא נכללים.</p><div class="leadmeta">כלל השוק · מסעדות, בתי קפה, מזון מהיר, אוכל רחוב ופיצוציות</div>
+    <p>השוק מחולק ל-11 קטגוריות ול-9 רבדי שירות, מהמסעדה העילית ועד הפיצוצייה. כל גודל קטגוריה בש"ח הוא <b>אומדן</b>: נקודות מכירה × מחזור משוער לנקודה, והשיטה כתובה ליד כל מספר. הפילטרים מופיעים ליד הגרפים, וכל אחד משנה רק את החלק שבו הוא נמצא. מוסדות ומלונות לא נכללים.</p><div class="leadmeta">כלל השוק · מסעדות, בתי קפה, מזון מהיר, אוכל רחוב ופיצוציות</div>
     <div class="legendc"><span>🟢 ודאי ≥95%</span><span>🟡 סביר מאוד</span><span>🟠 השערה מנומקת / אומדן</span><span>🔴 ניחוש</span><span class="estt">אומדן</span><span>= מספר שאין לו מקור ישיר</span></div>
   </div>
   <div class="band" id="kpis"></div>
 
-  <section id="m-fil"><h3><span class="no">0</span>פילטרים</h3>
-    <p class="sub">כל פילטר חל על כל הגרפים והטבלאות בטאב הזה. בחירה מרובה בתוך פילטר = או; בין פילטרים = וגם. לחיצה על מחוז במפה בוחרת אותו גם כאן.</p>
-    <div class="mctl" id="fil" role="group" aria-label="פילטרים"></div>
-    <div class="fstat" id="filStat" aria-live="polite"></div>
-  </section>
-
   <div class="part"><b>מבט על</b><span>המבנה של כל השוק במסך אחד</span></div>
   <section id="m-ov"><h3><span class="no">1</span>מבט על: איך השוק מתחלק</h3>
-    <p class="sub">כל מלבן = קטגוריה, והשטח שלו = חלקה בשוק לפי המדד שנבחר בפילטרים. לחיצה על מלבן מסננת את כל הטאב לקטגוריה הזו; לחיצה על קטגוריה נוספת מוסיפה אותה, ולחיצה חוזרת מסירה. שאר הפילטרים חלים גם כאן.</p>
+    <p class="sub">כל מלבן = קטגוריה, והשטח שלו = חלקה בשוק. לחיצה על מלבן מסננת את העוגות שמתחת לקטגוריה הזו; לחיצה על קטגוריה נוספת מוסיפה אותה, ולחיצה חוזרת מסירה.</p>
+    <div class="lflt" data-sec="ov"></div>
     <div class="ovg">
       <div class="box"><h4>11 הקטגוריות</h4><div class="u" id="ovU"></div><div class="tmw" id="ovMap" role="group" aria-label="מפת שטחים של הקטגוריות"></div><div class="cap">נקודות: דפי זהב 09.2026 ורשימות הרשתות 🟡; אסייתי, בשרים, כללית, שף, גלידה, משקאות ופיצוציות: אומדן 🔴. מחזור: אומדן 🟠.</div></div>
       <div class="box"><h4>דירוג</h4><div class="u">ערך ונתח מהסה"כ · המיון לפי הבורר בראש העמוד</div><div id="ovRank"></div></div>
@@ -827,32 +827,37 @@ nav.sector.sbd .sx[aria-current=page]{background:#111110!important;color:#F7F6F2
       <div class="box"><h4>זכיינות, סניפי רשתות</h4><div id="dnMod"></div><div class="cap">רק סניפי 26 הרשתות. 🟡</div></div>
     </div></section>
   <section id="m-flow"><h3><span class="no">2</span>זרימות: מאיפה לאן</h3>
-    <p class="sub">חמש דרכים לפרק את אותו שוק. בחרו זרימה; ליד הגרף מופיע הפענוח: איך לקרוא, הזרימות הגדולות, הריכוזיות וקריאה. הפילטרים בראש הטאב חלים.</p>
+    <p class="sub">חמש דרכים לפרק את אותו שוק. בחרו זרימה; ליד הגרף מופיע הפענוח: איך לקרוא, הזרימות הגדולות, הריכוזיות וקריאה. </p>
+    <div class="lflt" data-sec="flow"></div>
     <div class="chips" id="skmModes" role="group" aria-label="סוג זרימה"></div>
     <div class="skg"><div class="box"><h4 id="skmT"></h4><div class="note skhow" style="margin:2px 0 8px;color:#4E4C47">טיפ לקריאה: העבירו את העכבר (בטלפון: הקישו) על אחד הבלוקים במרכז הגרף. רק הזרימות שעוברות דרכו יודגשו, עם הערכים שלהן, וכך רואים בדיוק מאיפה הגיע כל חלק ולאן הוא הולך.</div><div class="skwrap" tabindex="0" aria-label="גרף זרימה"><div class="skx" id="skm"></div></div><div class="note skhint">במסך צר הגרף רחב מהמסך: גוללים אותו לצדדים.</div></div><div class="box" id="skmD" aria-live="polite"></div></div></section>
 
   <div class="part"><b>נתונים</b><span>מפה וגרפים</span></div>
-  <section id="m-map"><h3><span class="no">3</span>מפת השוק לפי מחוז</h3>@@MAP:m@@</section>
+  <section id="m-map"><h3><span class="no">3</span>מפת השוק לפי מחוז</h3><div class="lflt" data-sec="map"></div>@@MAP:m@@</section>
   <section id="m-ladder"><h3><span class="no">4</span>סולם הרבדים: מהמסעדה העילית ועד הפיצוצייה</h3>
-    <p class="sub">כל נקודת הסעדה משויכת לרובד אחד. המדד (נקודות או מחזור) נקבע בפילטר "מדד". רובד 9, משלוחים בלבד, אינו נספר בשום מקור.</p>
+    <p class="sub">כל נקודת הסעדה משויכת לרובד אחד. רובד 9, משלוחים בלבד, אינו נספר בשום מקור.</p>
+    <div class="lflt" data-sec="lad"></div>
     <div class="charts">
       <div class="box"><h4>לפי רובד</h4><div class="u" id="ladU"></div><div id="ladder"></div><div class="cap">נקודות: דפי זהב 09.2026 ורשימות הרשתות 06.2026, חלקן אומדן. מחזור: אומדן לכל נקודה, ראו "שיטה". 🟠</div></div>
       <div class="box"><h4>רשתות מול עצמאיים, לפי רובד</h4><div class="u">% מהנקודות ברובד</div><div id="ladMix"></div><div class="cap">רשת = אחת מ-26 הרשתות בטבלה. השאר עצמאיים או רשתות קטנות. 🟠</div></div>
     </div></section>
   <section id="m-cats"><h3><span class="no">5</span>11 הקטגוריות</h3>
     <p class="sub">גודל קטגוריה בש"ח הוא תמיד אומדן. הטווח = הנחה נמוכה וגבוהה למחזור לנקודה; הנקודה = אמצע הטווח.</p>
+    <div class="lflt" data-sec="cats"></div>
     <div class="charts">
       <div class="box"><h4>גודל קטגוריה <span class="estt">אומדן</span></h4><div class="u">₪ מיליארד בשנה · טווח ואמצע</div><div id="catSize"></div><div class="cap">נקודות × מחזור משוער לנקודה. מקדונלד'ס לפי אומדנים עיתונאיים של ₪1.5–2 מיליארד. 🟠</div></div>
       <div class="box"><h4>נקודות הסעדה</h4><div class="u">מספר נקודות · רשתות ועצמאיים</div><div id="catPos"></div><div class="cap">דפי זהב 09.2026 (מסעדות, מזון מהיר, בתי קפה, פיצריות, פלאפל-שווארמה) 🟡; חלוקת המסעדות למטבחים, גלידה, משקאות ופיצוציות: אומדן 🔴.</div></div>
     </div></section>
   <section id="m-deep"><h3><span class="no">6</span>פילוח לעומק: התבנית של ההמבורגר בכל קטגוריה</h3>
     <p class="sub">לכל קטגוריה חמישה חיתוכים: רובד, שחקנים, גודל (אומדן), מחירים וזכיינות. בחרו קטגוריה.</p>
+    <div class="lflt" data-sec="deep"></div>
     <div class="chips" id="deepCats" role="group" aria-label="קטגוריה לפילוח"></div>
     <div id="deep"></div></section>
   <section id="m-street"><h3><span class="no">7</span>אוכל רחוב מול הושבה</h3>
-    <p class="sub">רחוב = רבדים 7–8 (דוכן, חומוסייה, שווארמה, פיצוצייה). הושבה = רבדים 1–4 (שף, ביסטרו, קז'ואל דיינינג, קפה-מסעדה). לפי הפילטרים.</p>
+    <p class="sub">רחוב = רבדים 7–8 (דוכן, חומוסייה, שווארמה, פיצוצייה). הושבה = רבדים 1–4 (שף, ביסטרו, קז'ואל דיינינג, קפה-מסעדה).</p>
+    <div class="lflt" data-sec="str"></div>
     <div class="charts">
-      <div class="box"><h4>השוואה</h4><div class="u">לפי הפילטרים שנבחרו</div><div class="scroll"><table class="stack"><thead><tr><th>מדד</th><th class="num">אוכל רחוב</th><th class="num">הושבה</th></tr></thead><tbody id="svs"></tbody></table></div><div class="cap">מחירים: המכון לחקר הקמעונאות 2026 (שווארמה) 🟢; BBB לפי mako וישראל היום 🟡. מחזור: אומדן 🟠.</div></div>
+      <div class="box"><h4>השוואה</h4><div class="u">נקודות, מחזור ומחיר</div><div class="scroll"><table class="stack"><thead><tr><th>מדד</th><th class="num">אוכל רחוב</th><th class="num">הושבה</th></tr></thead><tbody id="svs"></tbody></table></div><div class="cap">מחירים: המכון לחקר הקמעונאות 2026 (שווארמה) 🟢; BBB לפי mako וישראל היום 🟡. מחזור: אומדן 🟠.</div></div>
       <div class="box"><h4>מחיר המנה: הפער נסגר</h4><div class="u">₪ למנה</div><div id="svsPrice"></div><div class="cap">שווארמה עלתה ב-37% בין 2022 ל-2026, יותר מפי שניים מהמדד (17%–18.5%). 🟢</div></div>
     </div></section>
   <section id="m-fr"><h3><span class="no">8</span>זכיינות ובעלות</h3>
@@ -865,7 +870,7 @@ nav.sector.sbd .sx[aria-current=page]{background:#111110!important;color:#F7F6F2
   <section id="m-price"><h3><span class="no">9</span>מחירים</h3>
     <p class="sub">נקודות מחיר שפורסמו, כל אחת עם מקור. אין מדד מחירים לענף כולו.</p>
     <div class="charts"><div class="box"><h4>סולם מחירים</h4><div class="u">₪ למנה · המיון לפי הבורר בראש העמוד</div><div id="prices"></div><div class="cap">מקור ותאריך ליד כל שורה. 🟡 = תאריך הכתבה לא אומת.</div></div>
-    <div class="box"><h4>רמת מחיר לפי רובד</h4><div class="u">נקודות לפי טווח מחיר למנה עיקרית · סדר קבוע: מהזול ליקר</div><div id="priceBand"></div><div class="cap">שיוך כל רובד לטווח מחיר: לפי נקודות המחיר שמשמאל, אומדן. 🟠</div></div></div></section>
+    <div class="box"><h4>רמת מחיר לפי רובד</h4><div class="u">נקודות לפי טווח מחיר למנה עיקרית · סדר קבוע: מהזול ליקר</div><div class="lflt" data-sec="price"></div><div id="priceBand"></div><div class="cap">שיוך כל רובד לטווח מחיר: לפי נקודות המחיר שמשמאל, אומדן. 🟠</div></div></div></section>
 <section id="s-x_e_x7"><h3>חמאה אירופית הוזלה, בקר מצונן התייקר</h3><p class="sub">ערך יבוא ממוצע מאירופה, € לק&quot;ג, 12 חודשים אחרונים, 01.2020 עד 10.2026</p><div class="amrz"><div class="g w"><div class="box"><h4>€ לק&quot;ג, 12 חודשים אחרונים</h4><div class="u">€ לק&quot;ג</div><div class="ctl" data-l="0"></div><div class="ch" data-c="0"></div><div class="cap">מקור: <a href="https://ec.europa.eu/eurostat/web/international-trade-in-goods/database" target="_blank" rel="noopener">Eurostat Comext, מאגר DS-045409</a> (עודכן 16.12.2026) 🟢</div></div><div class="box"><h4>לפי מוצר</h4><div class="u">€ לק&quot;ג</div><div data-t="0"></div><div class="cap">איך זה חושב: ערך חלקי משקל. התמהיל משתנה, ולכן זה &quot;ערך לק&quot;ג&quot; ולא מחיר של מוצר מסוים.</div></div></div><script type="application/json">{"charts":[{"type":"line","h4":"€ לק\"ג, 12 חודשים אחרונים","u":"€ לק\"ג","d":2,"x":["01.2020","02.2020","03.2020","04.2020","05.2020","06.2020","07.2020","08.2020","09.2020","10.2020","11.2020","12.2020","01.2021","02.2021","03.2021","04.2021","05.2021","06.2021","07.2021","08.2021","09.2021","10.2021","11.2021","12.2021","01.2022","02.2022","03.2022","04.2022","05.2022","06.2022","07.2022","08.2022","09.2022","10.2022","11.2022","12.2022","01.2023","02.2023","03.2023","04.2023","05.2023","06.2023","07.2023","08.2023","09.2023","10.2023","11.2023","12.2023","01.2024","02.2024","03.2024","04.2024","05.2024","06.2024","07.2024","08.2024","09.2024","10.2024","11.2024","12.2024","01.2025","02.2025","03.2025","04.2025","05.2025","06.2025","07.2025","08.2025","09.2025","10.2025","11.2025","12.2025","01.2026","02.2026","03.2026","04.2026","05.2026","06.2026","07.2026","08.2026","09.2026","10.2026"],"every":12,"s":[{"n":"חמאה","c":"#1859C9","v":[4.6704,4.6154,4.5648,4.5062,4.4699,4.4399,4.3763,4.3776,4.3648,4.3572,4.3511,4.3357,4.3142,4.2865,4.2883,4.2881,4.3225,4.3381,4.3809,4.3882,4.422,4.4369,4.4465,4.5533,4.6002,4.7195,4.8538,4.9689,5.144,5.3229,5.5528,5.6791,5.7985,6.0983,6.6488,6.73,6.8718,6.8842,6.9452,6.8996,6.8164,6.7913,6.7421,6.6438,6.5752,6.5535,6.4938,6.4276,6.3439,6.3426,6.2792,6.2828,6.3075,6.3231,6.3796,6.4509,6.539,6.5732,6.6583,6.7976,6.9253,7.1621,7.3377,7.6041,7.8853,8.1617,8.3175,8.4655,8.4741,8.3229,8.105,7.7755,7.5354,7.2278,7.008,6.6944,6.459,6.3185,6.1167,5.9526,5.8718,5.7888]},{"n":"גבינות","c":"#E0512F","v":[5.0501,5.0478,5.0885,5.0615,5.0821,5.0869,5.0671,5.1268,5.1824,5.2296,5.2287,5.2234,5.1896,5.2315,5.3304,5.4312,5.4903,5.4901,5.5038,5.5412,5.5197,5.5628,5.5534,5.6175,5.726,5.8004,5.7794,5.854,5.9078,5.984,6.1351,6.2136,6.4226,6.4571,6.7103,6.83,6.9097,7.0408,7.1526,7.1394,7.1532,7.1688,7.135,7.0996,7.091,7.0855,7.0152,7.0234,7.0196,6.885,6.8193,6.798,6.8266,6.8331,6.8566,6.8953,6.923,6.9175,7.0332,7.0122,7.0113,7.1148,7.2552,7.3346,7.3456,7.3735,7.4,7.4206,7.3846,7.4446,7.3554,7.4282,7.3724,7.2844,7.109,7.1585,7.1471,7.0732,7.0913,7.0804,7.0913,7.0412]},{"n":"בקר מצונן","c":"#0E8A5F","v":[6.4219,6.4152,6.4096,6.3972,6.3765,6.3838,6.3778,6.4217,6.4236,6.4217,6.4112,6.3785,6.3522,6.3476,6.3479,6.353,6.3833,6.3798,6.4124,6.4255,6.4322,6.4588,6.5354,6.667,6.7234,6.8053,6.8498,6.8897,7.0442,7.3114,7.5293,7.8044,7.8915,7.9324,8.0866,8.1937,8.2957,8.4057,8.5565,8.5869,8.6042,8.5804,8.5904,8.5415,8.5097,8.506,8.3748,8.3528,8.3342,8.3134,8.2841,8.2999,8.2727,8.2338,8.23,8.2168,8.2275,8.2291,8.3719,8.4439,8.4659,8.5507,8.6134,8.6264,8.788,8.9585,9.1099,9.2326,9.3937,9.4146,9.6004,9.9531,10.334,10.9123,11.3719,11.5615,12.103,12.3784,12.4378,12.5155,12.4445,12.4215]},{"n":"שמן זית","c":"#7C4DFF","v":[2.8887,2.8656,2.8437,2.8317,2.8234,2.811,2.7991,2.784,2.8447,2.8336,2.8344,2.8701,2.871,2.8907,2.9147,2.9424,2.9929,3.063,3.1038,3.1543,3.1744,3.2211,3.2754,3.3363,3.4097,3.4986,3.5762,3.618,3.6668,3.7004,3.7684,3.8163,3.9237,4.0326,4.1299,4.2209,4.343,4.4928,4.5217,4.6077,4.6723,4.7631,4.8493,4.9847,5.311,5.5999,6.0392,6.5315,6.6781,7.8088,8.2567,8.6718,9.0253,9.1067,9.1173,9.259,9.1662,9.0616,8.8285,8.726,8.2737,7.5545,7.1404,6.8571,6.555,6.4036,6.1178,5.9261,5.7199,5.5485,5.4277,5.3188,5.1452,5.0514,5.0123,4.978,4.9643,4.9392,4.9815,5.0039,5.0322,5.0024]},{"n":"שוקולד","c":"#D9A400","v":[5.454,5.5519,5.5579,5.5826,5.5893,5.5467,5.4963,5.4593,5.3953,5.3292,5.3162,5.283,5.3339,5.2806,5.2341,5.1735,5.1733,5.2245,5.2465,5.233,5.2865,5.3335,5.3736,5.4964,5.5067,5.5441,5.5796,5.6618,5.6824,5.7192,5.7562,5.8345,5.8525,5.9317,5.9494,5.9588,6.0274,6.0514,6.0967,6.1174,6.155,6.1425,6.1968,6.1892,6.3121,6.3257,6.3316,6.3521,6.3355,6.3623,6.355,6.4041,6.3986,6.498,6.578,6.7164,6.6963,6.7175,6.8523,7.0341,7.0743,7.2583,7.3942,7.5002,7.6506,7.7462,7.8525,7.9363,8.0022,8.0595,8.143,8.1778,8.276,8.2994,8.2394,8.1835,8.148,8.1647,8.1204,8.1107,8.1142,8.1479]}],"trend":0}],"tables":[{"h4":"לפי מוצר","u":"€ לק\"ג","cols":[{"h":"מוצר","t":"s"},{"h":"2019","t":"n","d":2},{"h":"2023","t":"n","d":2},{"h":"ינו׳ עד אוק׳ 2025","t":"n","d":2},{"h":"ינו׳ עד אוק׳ 2026","t":"n","d":2},{"h":"שינוי בשנה","t":"p","d":1},{"h":"שינוי מ-2019","t":"p","d":1}],"rows":[["חמאה",4.6806,6.4276,8.2546,5.7124,-30.8,22.0],["גבינות",4.9933,7.0234,7.4272,6.9725,-6.1,40.0],["בקר מצונן",6.395,8.3528,9.7065,12.3781,27.5,94.0],["שמן זית",2.9192,6.5315,5.3484,4.9872,-6.8,71.0],["שוקולד",5.4779,6.3521,8.1409,8.1096,-0.4,48.0],["בקר קפוא",5.4835,7.6702,9.5745,10.3288,7.9,88.0],["דגים קפואים",1.7696,1.9117,2.8595,2.4898,-12.9,41.0],["פסטה",0.8358,1.4207,1.2244,1.2033,-1.7,44.0],["מאפים ועוגיות",3.4348,4.1124,3.8536,4.1796,8.5,22.0],["שימורי עגבניות",0.8325,1.3317,1.2378,1.2967,4.8,56.0],["יין",2.3503,4.4273,5.3795,5.8209,8.2,148.0]],"foot":null,"fn":"אין שורת סיכום, כי מחירים של מוצרים שונים לא מתחברים.","sort":1}]}</script></div><p class="read"><b>קריאה (פרשנות):</b> חמאה אירופית הוזלה ב-30.8% בינואר עד אוקטובר 2026, ובקר מצונן התייקר ב-27.5%. זה המחיר שבו הסחורה יוצאת מאירופה. אם המחיר על המדף לא יורד כשהוא יורד, ההפרש נשאר בדרך: אצל היבואן, אצל הרשת או במכס.</p></section>
   <section id="m-close"><h3><span class="no">10</span>סגירות 2025</h3>
     <p class="sub">D&B: כ-4.6% מהמסעדות נסגרו ב-2025, ופתיחות חדשות ירדו ב-41%. האזורים של D&B אינם מחוזות הלמ"ס, ולכן הם מוצגים כפי שפורסמו.</p>
@@ -877,7 +882,7 @@ nav.sector.sbd .sx[aria-current=page]{background:#111110!important;color:#F7F6F2
   <div class="part"><b>טבלאות</b><span>הפירוט המלא מאחורי הגרפים</span></div>
   <section id="m-tables"><h3><span class="no">11</span>טבלאות נתונים</h3>
     <div class="tables">
-      <div class="tw"><h4>כל השורות לפי הפילטרים</h4><div class="scroll"><table class="stack sortable"><thead><tr><th>שורה</th><th>קטגוריה</th><th>רובד</th><th class="num">נקודות</th><th class="num">מחזור, ₪ מיליון <span class="estt">אומדן</span></th><th>ביטחון</th></tr></thead><tbody id="rowsT"></tbody></table></div><div class="note">"עצמאיים" = כל הנקודות בקטגוריה פחות סניפי הרשתות בטבלה. לחיצה על כותרת עמודה ממיינת; לחיצה נוספת הופכת את הכיוון. שורת הסה"כ נשארת למטה.</div></div>
+      <div class="tw"><h4>כל השורות</h4><div class="lflt" data-sec="tab"></div><div class="scroll"><table class="stack sortable"><thead><tr><th>שורה</th><th>קטגוריה</th><th>רובד</th><th class="num">נקודות</th><th class="num">מחזור, ₪ מיליון <span class="estt">אומדן</span></th><th>ביטחון</th></tr></thead><tbody id="rowsT"></tbody></table></div><div class="note">"עצמאיים" = כל הנקודות בקטגוריה פחות סניפי הרשתות בטבלה. לחיצה על כותרת עמודה ממיינת; לחיצה נוספת הופכת את הכיוון. שורת הסה"כ נשארת למטה.</div></div>
       <div class="tw"><h4>אטלס הקטגוריות</h4><div class="scroll"><table class="stack sortable"><thead><tr><th>קטגוריה</th><th class="num">נקודות</th><th>מקור הספירה</th><th class="num">מחזור לנקודה, ₪ מיליון</th><th class="num">גודל <span class="estt">אומדן</span></th></tr></thead><tbody id="atlasT"></tbody></table></div></div>
     </div></section>
 
@@ -972,7 +977,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=n=>Math.round(n).toLocaleString('he-IL');
 const bn=v=>{const x=v/1e9;return x>=10&&Math.abs(x-Math.round(x))<.05?x.toFixed(0):x.toFixed(1)};
 const sum=a=>a.reduce((t,x)=>t+x,0);
-const COLV={vio:'var(--vio)',br:'var(--br)',info:'var(--info)',bad:'var(--bad)',ok:'var(--ok)',warn:'var(--warn)',mut:'var(--bd-control)',oth:'#77746B',k_burger:'#F34611',k_pizza:'#EF0EEF',k_cafe:'#111111',k_street:'#96F311',k_asian:'#11F3F3',k_grill:'#0E63F2',k_general:'#1717C8',k_chef:'#181715',k_ice:'#11DD49',k_drinks:'#28B87C',k_kiosk:'#70A72D',c01:'#0E69E6',c02:'#F3F311',c03:'#28B828',c04:'#EA0E6D',c05:'#A2A22B',c06:'#12D826',c07:'#A07028',c08:'#9314D3',c09:'#2A8B9E',c10:'#11F3CB',c11:'#BF8A33',c12:'#88DC28',c13:'#15CECE',c14:'#9B3CCB',c15:'#F38811',c16:'#28D07C',c17:'#54524C',c18:'#EF0EE0',c19:'#90CB39',c20:'#EF1D0E',c21:'#63C817',c22:'#588B25',c23:'#620FE6',c24:'#28ACC4',c25:'#93E60F',c26:'#CB3C60'};
+const COLV={vio:'var(--vio)',br:'var(--br)',info:'var(--info)',bad:'var(--bad)',ok:'var(--ok)',warn:'var(--warn)',mut:'var(--bd-control)',oth:'#77746B',ind:'#B98939',k_burger:'#C2547A',k_pizza:'#7B4B94',k_cafe:'#14224F',k_street:'#4FA04A',k_asian:'#4AA8DE',k_grill:'#7C72E0',k_general:'#2459C4',k_chef:'#E0A634',k_ice:'#84D3C2',k_drinks:'#1F8F86',k_kiosk:'#8E9B2C',c01:'#0E69E6',c02:'#F3F311',c03:'#28B828',c04:'#EA0E6D',c05:'#A2A22B',c06:'#12D826',c07:'#A07028',c08:'#9314D3',c09:'#2A8B9E',c10:'#11F3CB',c11:'#BF8A33',c12:'#88DC28',c13:'#15CECE',c14:'#9B3CCB',c15:'#F38811',c16:'#28D07C',c17:'#54524C',c18:'#EF0EE0',c19:'#90CB39',c20:'#EF1D0E',c21:'#63C817',c22:'#588B25',c23:'#620FE6',c24:'#28ACC4',c25:'#93E60F',c26:'#CB3C60'};
 const col=c=>COLV[c]||'var(--info)';
 const bar=(l,v,max,txt,cls)=>`<div class="row"><span>${esc(l)}</span><div class="trk"><div class="fl" style="width:${(Math.max(0,v)/max*100).toFixed(1)}%;background:${col(cls||'br')}"></div></div><span class="bv">${txt}</span></div>`;
 const tot=(l,txt,note)=>`<div class="row tot"><span>${esc(l)}</span><div></div><span class="bv"><bdi>${txt}</bdi></span></div>${note?`<div class="note" style="margin:-4px 0 6px">${note}</div>`:''}`;
@@ -1203,7 +1208,7 @@ const priceOf=r=>r.price||RPR[r.rung];
 /* raw value of a row, without the district share (the sankey splits by district itself) */
 const rawV=r=>FILT.met==='pos'?(r.st||0):(r.rev?(r.rev[0]+r.rev[1])/2:0);
 const vR=r=>FILT.met==='pos'?stE(r):midE(r);
-const fmV=v=>FILT.met==='pos'?fmt(v):v>=1000?'₪'+(v/1000).toFixed(1)+' מיליארד':'₪'+Math.round(v).toLocaleString('he-IL')+' מיליון';
+const fmFor=met=>v=>met==='pos'?fmt(v):v>=1000?'₪'+(v/1000).toFixed(1)+' מיליארד':'₪'+Math.round(v).toLocaleString('he-IL')+' מיליון';
 const unitV=()=>FILT.met==='pos'?'נקודות הסעדה':'מחזור, אמצע הטווח · אומדן 🟠';
 function sortCtl(){return `<div class="sortc" role="group" aria-label="מיון רשימות"><span class="mlab">מיון</span><button type="button" class="chip" data-sort="size" aria-pressed="${SORT==='size'}">מהגדול לקטן</button><button type="button" class="chip" data-sort="abc" aria-pressed="${SORT==='abc'}">א–ב</button></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;SORT=b.dataset.sort;
@@ -1242,7 +1247,7 @@ const SKS={};
 function skDraw(id,colsIn,links,o){const host=$(id);if(!host)return;SKS[id]=[colsIn,links,o];const par=host.parentNode;if(!par._ro){par._ro=1;par._sk=id;par._w=par.clientWidth;skRO.observe(par)}
  const pw=par.clientWidth||720,W=Math.max(pw,300),nar=W<560;host.style.width=W+'px';par.classList.toggle('scrolls',W>pw+2);const vin={},vout={};links.forEach(l=>{vout[l.s]=(vout[l.s]||0)+l.v;vin[l.t]=(vin[l.t]||0)+l.v});
  const cols=colsIn.map(c=>{const a=c.map(n=>Object.assign({},n,{v:Math.max(vin[n.id]||0,vout[n.id]||0)})).filter(n=>n.v>0);return o.keep&&o.keep(c)?a:ord(a,n=>n.v,n=>n.n)});
- if(!links.length||cols.some(c=>!c.length)){host.style.height='auto';host.innerHTML='<div class="note">אין זרימה לבחירה הזו. אפשר לאפס את הפילטרים.</div>';return}
+ if(!links.length||cols.some(c=>!c.length)){host.style.height='auto';host.innerHTML='<div class="note">אין זרימה לבחירה הזו. אפשר לנקות את הפילטר מעל הגרף.</div>';return}
  const nC=cols.length,maxN=Math.max(...cols.map(c=>c.length)),gap=nar?3:5,H=Math.max(o.minH||300,maxN*(nar?19:23)+40);
  const sc=Math.min(...cols.map(c=>(H-gap*(c.length-1))/(sum(c.map(n=>n.v))||1)));
  const lbl=Math.round(Math.min(nar?104:180,W*0.27)),nw=10,P={};
@@ -1287,37 +1292,37 @@ function skDecode(cols,links,o,pick){const all=cols.flat(),N={};all.forEach(n=>N
 
 /* ---------- market: overview ---------- */
 const frNoCat=()=>ROWS.filter(r=>{const s=FILT.cat;FILT.cat=new Set();const ok=passRow(r);FILT.cat=s;return ok});
-function overviewM(){const fr=frNoCat(),on=k=>!FILT.cat.size||FILT.cat.has(k);
+function overviewM(){const fmV=fmFor(FILT.met),fr=frNoCat(),on=k=>!FILT.cat.size||FILT.cat.has(k);
  const items=CK.map(k=>({k,n:CATS[k].sh,v:sum(fr.filter(r=>r.cat===k).map(vR)),c:CATS[k].c,on:on(k)}));
  $('ovU').textContent=unitV()+(FILT.cat.size?' · הקטגוריות שלא נבחרו מעומעמות':'');
  if(FILT.met==='rev'&&HIDE()){$('ovMap').style.height='auto';$('ovMap').innerHTML=hiddenNote;$('ovRank').innerHTML=''}
  else{tmap('ovMap',items,{fmt:fmV});$('ovRank').innerHTML=rankList(items,{fmt:fmV,note:FILT.met==='pos'?'דפי זהב ואומדן':'אומדן 🟠'})}
  const f2=FR(),fmt2=fmV;
- donut('dnOwn',[['26 הרשתות',sum(f2.filter(r=>r.own==='chain').map(vR)),'info'],['עצמאיים ורשתות קטנות',sum(f2.filter(r=>r.own==='indep').map(vR)),'oth']],{fmt:fmt2,t:'רשתות מול עצמאיים'});
+ donut('dnOwn',[['26 הרשתות',sum(f2.filter(r=>r.own==='chain').map(vR)),'info'],['עצמאיים ורשתות קטנות',sum(f2.filter(r=>r.own==='indep').map(vR)),'ind']],{fmt:fmt2,t:'רשתות מול עצמאיים'});
  donut('dnSvc',SVC.map(s=>[s[1],sum(f2.filter(r=>svcOf(r)===s[0]).map(vR)),s[3]]),{fmt:fmt2,t:'סוג שירות'});
  donut('dnPrice',Object.keys(PRN).map(p=>[PRN[p],sum(f2.filter(r=>priceOf(r)===p).map(vR)),PCOL[p]]),{fmt:fmt2,t:'רמת מחיר'});
- const fd=frNoD();donut('dnDist',DIST.map(d=>[D[d].n,sum(fd.map(r=>rawV(r)*catSh(r.cat,d))),DCOL[d]]),{fmt:fmt2,t:'מחוז'});
+ const fd=frNoD();donut('dnDist',DIST.filter(d=>!FILT.d.size||FILT.d.has(d)).map(d=>[D[d].n,sum(fd.map(r=>rawV(r)*catSh(r.cat,d))),DCOL[d]]),{fmt:fmt2,t:'מחוז'});
  donut('dnMod',[...Object.keys(MODN).map(m=>[MODN[m],sum(f2.filter(r=>r.own==='chain'&&r.model===m).map(vR)),MCOL[m]])],{fmt:fmt2,t:'מודל זכיינות, סניפי רשתות'});}
 const frNoD=()=>ROWS.filter(r=>passRow(r));
 document.addEventListener('click',e=>{const t=e.target.closest('#ovMap [data-tk],#ovRank [data-tk]');if(!t)return;const k=t.dataset.tk;
- FILT.cat.has(k)?FILT.cat.delete(k):FILT.cat.add(k);renderMarket();});
+ const S=SF.ov.cat;S.has(k)?S.delete(k):S.add(k);drawSec('ov');});
 
 /* ---------- market: flows ---------- */
 let SKM='svc',SKMP=null;
 const SKMODES={
  svc:{n:'שירות ← קטגוריה ← בעלות',how:'הזרימה נקראת מימין לשמאל: סוג השירות (הושבה, דלפק, רחוב, קיוסק) ← הקטגוריה ← מי מפעיל, אחת מ-26 הרשתות או עצמאי. כך רואים איפה הרשתות שולטות ואיפה השוק עדיין של עצמאיים.',cb:['t','s'],lh:['שירות ← קטגוריה','קטגוריה ← בעלות'],
-  build(fr){const cols=[SVC.map(s=>({id:'s:'+s[0],n:s[1].replace(/ \(.*/,''),c:s[3]})),CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c})),[{id:'o:chain',n:'26 הרשתות',c:'info'},{id:'o:indep',n:'עצמאיים',c:'oth'}]];
+  build(fr){const cols=[SVC.map(s=>({id:'s:'+s[0],n:s[1].replace(/ \(.*/,''),c:s[3]})),CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c})),[{id:'o:chain',n:'26 הרשתות',c:'info'},{id:'o:indep',n:'עצמאיים',c:'ind'}]];
    const L={};const add=(s,t,v)=>{const k=s+'|'+t;L[k]=(L[k]||0)+v};fr.forEach(r=>{const v=vR(r);add('s:'+svcOf(r),'c:'+r.cat,v);add('c:'+r.cat,'o:'+r.own,v)});return [cols,L]},
   read:(cols,links)=>{const ch=k=>{const a=sum(links.filter(l=>l.s==='c:'+k&&l.t==='o:chain').map(l=>l.v)),b=sum(links.filter(l=>l.s==='c:'+k).map(l=>l.v));return b?a/b:0};const best=CK.map(k=>[k,ch(k)]).sort((a,b)=>b[1]-a[1]);return `הרשתות חזקות במיוחד ב${CATS[best[0][0]].sh} (${pc1(best[0][1],1)} מהנקודות) וב${CATS[best[1][0]].sh} (${pc1(best[1][1],1)}). במסעדות ההושבה, באוכל הרחוב ובפיצוציות כמעט כל הנקודות עצמאיות: שם אין מותג שמרכז את השוק.`}},
  dist:{n:'מחוז ← קטגוריה',how:'מימין המחוזות, משמאל הקטגוריות. כל פס = הנקודות (או המחזור) של קטגוריה במחוז. החלוקה בכל מחוז נשענת על ספירות דפי זהב לפי אזור, מומרות למחוזות הלמ"ס 🟠.',cb:['t'],
-  build(fr){const ds=FILT.d?[FILT.d]:DIST;const cols=[ds.map(d=>({id:'d:'+d,n:D[d].n,c:DCOL[d]})),CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c}))];const L={};
+  build(fr){const ds=FILT.d.size?DIST.filter(d=>FILT.d.has(d)):DIST;const cols=[ds.map(d=>({id:'d:'+d,n:D[d].n,c:DCOL[d]})),CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c}))];const L={};
    frNoD().forEach(r=>ds.forEach(d=>{const v=rawV(r)*catSh(r.cat,d),k='d:'+d+'|c:'+r.cat;L[k]=(L[k]||0)+v}));return [cols,L]},
-  read:(cols,links)=>{const T=sum(links.map(l=>l.v)),dv=cols[0].map(n=>[n.n,sum(links.filter(l=>l.s===n.id).map(l=>l.v))]).sort((a,b)=>b[1]-a[1]);return cols[0].length<2?'מוצג מחוז אחד. לחיצה על המחוז במפה או "כל הארץ" בפילטר מחזירה את כולם.':`${dv[0][0]} ו${dv[1][0]} מחזיקים יחד ${pc1(dv[0][1]+dv[1][1],T)}. בתי הקפה מרוכזים בתל אביב יותר משאר הקטגוריות, והפיצריות והמזון המהיר חזקים יחסית בדרום ובשפלה. ההבדל בין המחוזות נשען על ספירות דפי זהב, אבל ההמרה למחוזות הלמ"ס היא אומדן 🟠.`}},
+  read:(cols,links)=>{const T=sum(links.map(l=>l.v)),dv=cols[0].map(n=>[n.n,sum(links.filter(l=>l.s===n.id).map(l=>l.v))]).sort((a,b)=>b[1]-a[1]);return cols[0].length<2?'מוצג מחוז אחד. לחיצה על "כל הארץ" מעל הגרף מחזירה את כולם.':`${dv[0][0]} ו${dv[1][0]} מחזיקים יחד ${pc1(dv[0][1]+dv[1][1],T)}. בתי הקפה מרוכזים בתל אביב יותר משאר הקטגוריות, והפיצריות והמזון המהיר חזקים יחסית בדרום ובשפלה. ההבדל בין המחוזות נשען על ספירות דפי זהב, אבל ההמרה למחוזות הלמ"ס היא אומדן 🟠.`}},
  rung:{n:'רובד ← קטגוריה',how:'מימין 9 רבדי השירות, מהעילית ועד המשלוחים. משמאל הקטגוריות. רובד 9 אינו נספר בשום מקור ולכן אין לו פס.',cb:['t'],
   build(fr){const cols=[RK9.map(k=>({id:'r:'+k,n:k+' '+RUNGS[k],c:'#111111'})),CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c}))];const L={};fr.forEach(r=>{const k='r:'+r.rung+'|c:'+r.cat;L[k]=(L[k]||0)+vR(r)});return [cols,L]},
-  read:(cols,links)=>{const T=sum(links.map(l=>l.v)),rv=cols[0].map(n=>[n.n,sum(links.filter(l=>l.s===n.id).map(l=>l.v))]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);return `שלושת הרבדים הגדולים: ${rv.slice(0,3).map(x=>x[0]+' ('+pc1(x[1],T)+')').join(', ')}. רובד העילית קטן במספר נקודות וגדול יחסית במחזור לנקודה; כדאי להחליף את המדד בפילטר ל"מחזור" ולראות את ההבדל.`}},
+  read:(cols,links)=>{const T=sum(links.map(l=>l.v)),rv=cols[0].map(n=>[n.n,sum(links.filter(l=>l.s===n.id).map(l=>l.v))]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);return `שלושת הרבדים הגדולים: ${rv.slice(0,3).map(x=>x[0]+' ('+pc1(x[1],T)+')').join(', ')}. רובד העילית קטן במספר נקודות וגדול יחסית במחזור לנקודה; כדאי להחליף את המדד שמעל הגרף ל"מחזור" ולראות את ההבדל.`}},
  own:{n:'קטגוריה ← מודל בעלות',how:'מימין הקטגוריות, משמאל מי מפעיל את הנקודה: זיכיון-על בינלאומי, רשת ישראלית מזכה, רשת שהמודל שלה לא אומת, או עצמאי.',cb:['s'],
-  build(fr){const ms=['master','franchisor','direct','na'];const cols=[CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c})),[...ms.map(m=>({id:'m:'+m,n:MODN[m],c:MCOL[m]})),{id:'m:indep',n:'עצמאיים',c:'oth'}]];const L={};
+  build(fr){const ms=['master','franchisor','direct','na'];const cols=[CK.map(k=>({id:'c:'+k,n:CATS[k].sh,c:CATS[k].c})),[...ms.map(m=>({id:'m:'+m,n:MODN[m],c:MCOL[m]})),{id:'m:indep',n:'עצמאיים',c:'ind'}]];const L={};
    fr.forEach(r=>{const k='c:'+r.cat+'|m:'+(r.own==='indep'?'indep':r.model);L[k]=(L[k]||0)+vR(r)});return [cols,L]},
   read:()=>'הזכיינות בישראל מרוכזת בשני כיסים: מותגים בינלאומיים (מקדונלד\'ס, פיצה האט, דומינו\'ס, פאפא ג\'ונס, ברגר קינג) ורשתות ישראליות מזכות (ארומה, קבוצת BBB, גולדה). לחלק גדול מהרשתות אין מקור למודל, והן מסומנות "לא אומת".'},
  price:{n:'קטגוריה ← רמת מחיר',how:'מימין הקטגוריות, משמאל טווח המחיר למנה עיקרית. הטווח נקבע לפי הרובד, ולרשת עם מחיר ידוע לפי המחיר שלה. זה מודל 🟠, לא מדידה.',cb:['s'],
@@ -1325,7 +1330,7 @@ const SKMODES={
   read:(cols,links)=>{const T=sum(links.map(l=>l.v)),pv2=cols[1].map(n=>[n.n,sum(links.filter(l=>l.t===n.id).map(l=>l.v))]).sort((a,b)=>b[1]-a[1]);return `הטווח הנפוץ: ${pv2[0][0]} (${pc1(pv2[0][1],T)}). מעל ₪150 למנה: ${pc1((pv2.find(x=>x[0]===PRN.p4)||[0,0])[1],T)}. השיוך לפי רובד הוא מודל, ולכן זו תמונה של מבנה, לא של מחירים בפועל.`}}
 };
 const toLinks=L=>Object.entries(L).map(([k,v])=>{const [s,t]=k.split('|');return {s,t,v}}).filter(l=>l.v>0);
-function flowsM(){const M=SKMODES[SKM];$('skmModes').innerHTML=Object.entries(SKMODES).map(([k,m])=>`<button type="button" class="chip" data-skm="${k}" aria-pressed="${SKM===k}">${esc(m.n)}</button>`).join('');
+function flowsM(){const fmV=fmFor(FILT.met),M=SKMODES[SKM];$('skmModes').innerHTML=Object.entries(SKMODES).map(([k,m])=>`<button type="button" class="chip" data-skm="${k}" aria-pressed="${SKM===k}">${esc(m.n)}</button>`).join('');
  if(FILT.met==='rev'&&HIDE()){$('skm').style.height='auto';$('skm').innerHTML=hiddenNote;$('skmD').innerHTML='';return}
  const [cols,L]=M.build(FR()),links=toLinks(L),o={fmt:fmV,cb:M.cb,minH:320,keep:c=>c.length&&/^(r|p|s):/.test(c[0].id),pick:()=>SKMP,onPick:id=>{SKMP=id===SKMP?null:id;flowsM()}};
  $('skmT').textContent=M.n+' · '+unitV();skDraw('skm',cols,links,o);$('skmD').innerHTML=skDecode(cols,links,{how:M.how,lh:M.lh,unit:unitV(),fmt:fmV,read:M.read?M.read(cols,links):''},SKMP)}
@@ -1383,11 +1388,12 @@ document.addEventListener('click',e=>{const th=e.target.closest('table.sortable 
   document.querySelectorAll('nav.lk a').forEach(a=>{const on=a.getAttribute('href')==='#'+cur;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','location');const n=a.parentNode;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}else a.removeAttribute('aria-current')}})};
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(spy)},{passive:true});addEventListener('resize',spy);setTimeout(spy,300);}
 /* ---------- filters (market tab) ---------- */
-const FILT={d:null,cat:new Set(),rung:new Set(),own:new Set(),model:new Set(),grp:new Set(),kos:new Set(),ch:new Set(),price:new Set(),met:'pos',str:'all'};
+const NF=()=>({d:new Set(),cat:new Set(),own:new Set(),met:'pos',str:'all'});
+const FBASE=NF();let FILT=FBASE;
 const REP=q=>q==='🟢'||q==='🟡';
-const passRow=(r,ignoreD)=>(!FILT.cat.size||FILT.cat.has(r.cat))&&(!FILT.rung.size||FILT.rung.has(String(r.rung)))&&(!FILT.own.size||FILT.own.has(r.own))&&(!FILT.model.size||FILT.model.has(r.model))&&(!FILT.grp.size||FILT.grp.has(r.grp))&&(!FILT.kos.size||FILT.kos.has(r.kos))&&(!FILT.price.size||FILT.price.has(r.price))&&(!FILT.ch.size||r.ch.some(c=>FILT.ch.has(c)))&&(FILT.str==='all'||REP(r.stQ));
+const passRow=r=>(!FILT.cat.size||FILT.cat.has(r.cat))&&(!FILT.own.size||FILT.own.has(r.own))&&(FILT.str==='all'||REP(r.stQ));
 const FR=()=>ROWS.filter(r=>passRow(r));
-const dF=r=>FILT.d?catSh(r.cat,FILT.d):1;
+const dF=r=>FILT.d.size?sum([...FILT.d].map(d=>catSh(r.cat,d))):1;
 const stE=r=>r.st==null?0:r.st*dF(r);
 const revE=r=>r.rev?[r.rev[0]*dF(r),r.rev[1]*dF(r)]:[0,0];
 const midE=r=>{const v=revE(r);return (v[0]+v[1])/2};
@@ -1397,63 +1403,55 @@ const mv=r=>FILT.met==='pos'?stE(r):midE(r)/1000;
 const mfmt=x=>FILT.met==='pos'?fmt(x):(Math.round(x*10)/10).toFixed(1);
 const ESTT='<span class="estt">אומדן</span>';
 const rngTxt=(a,b)=>Math.round(a)===Math.round(b)?Math.round(a).toLocaleString('he-IL'):Math.round(a).toLocaleString('he-IL')+'–'+Math.round(b).toLocaleString('he-IL');
-const hiddenNote='<div class="note">המחזור הוא אומדן, ולכן הוא מוסתר כשנבחר "רק נתון ממקור". אפשר לעבור למדד "נקודות".</div>';
-const FDEF=[
- ['d','מחוז',DIST.map(k=>[k,D[k].n]),1],
- ['cat','קטגוריה',CK.map(k=>[k,CATS[k].sh])],
- ['rung','רובד',RK9.map(k=>[String(k),k+' '+RUNGS[k]])],
- ['own','רשת / עצמאי',[['chain','רשת'],['indep','עצמאי']]],
- ['model','זכיינות',Object.entries(MODN)],
- ['grp','קבוצה',Object.entries(GRPN)],
- ['kos','כשרות',Object.entries(KOSN)],
- ['ch','ערוץ',Object.entries(CHN)],
- ['price','רמת מחיר',Object.entries(PRN)],
- ['met','מדד',[['pos','נקודות הסעדה'],['rev','מחזור (אומדן)']],1],
- ['str','חוזק נתון',[['all','הכול'],['rep','רק נתון ממקור (🟢🟡)']],1]
-];
-function filHtml(){
- return `<div class="mgrp"><span class="mlab">תקופה</span><span class="fixed">תמונת מצב 06.2026–12.2026 · אין סדרת זמן לענף</span></div>`+FDEF.map(([k,l,opts,single])=>{
-  const on=v=>single?(k==='d'?FILT.d===v:FILT[k]===v):FILT[k].has(v);
-  const allOn=single?(k==='d'?FILT.d==null:false):!FILT[k].size;
-  return `<div class="mgrp"><span class="mlab">${esc(l)}</span><div class="chips mchips">${k==='d'||!single?`<button type="button" class="chip rst" data-f="${k}" data-v="*" aria-pressed="${allOn}">${k==='d'?'כל הארץ':'הכול'}</button>`:''}${opts.map(([v,n])=>`<button type="button" class="chip" data-f="${k}" data-v="${esc(v)}" aria-pressed="${on(v)}">${esc(n)}</button>`).join('')}</div></div>`}).join('')
-  +`<div class="mgrp"><span class="mlab">איפוס</span><div class="chips mchips"><button type="button" class="chip rst" id="filReset">↺ כל הפילטרים</button></div></div>`}
-function filStat(){const fr=FR(),n=sum(fr.map(stE)),lo=sum(fr.map(r=>revE(r)[0])),hi=sum(fr.map(r=>revE(r)[1]));const act=FDEF.filter(([k,,,s])=>k==='d'?FILT.d:s?false:FILT[k].size).map(([,l])=>l);
- $('filStat').innerHTML=`מוצג: <b>${fr.length}</b> שורות · <b>${fmt(n)}</b> נקודות${HIDE()?'':` · מחזור <b>₪${(lo/1000).toFixed(1)}–${(hi/1000).toFixed(1)} מיליארד</b> ${ESTT}`}${FILT.d?` · מחוז <b>${esc(D[FILT.d].n)}</b>`:''}${act.length?' · פילטרים פעילים: '+act.map(esc).join(', '):' · ללא פילטר'}`}
-$('fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.id==='filReset'){['cat','rung','own','model','grp','kos','ch','price'].forEach(k=>FILT[k].clear());FILT.d=null;FILT.met='pos';FILT.str='all';syncMapSel();renderMarket();return}
- const k=b.dataset.f,v=b.dataset.v;if(!k)return;
- if(k==='d'){FILT.d=v==='*'||FILT.d===v?null:v;syncMapSel()}
- else if(k==='met'||k==='str'){FILT[k]=v}
- else if(v==='*')FILT[k].clear();else{FILT[k].has(v)?FILT[k].delete(v):FILT[k].add(v)}
- renderMarket();});
-function syncMapSel(){const m=MAPS.m;if(m){m.ST.sel=FILT.d;m.redraw()}}
+const hiddenNote='<div class="note">המחזור הוא אומדן, ולכן הוא מוסתר כשנבחר "רק נתון ממקור". </div>';
+const FDEF={
+ met:['מדד',[['pos','נקודות הסעדה'],['rev','מחזור (אומדן)']],1],
+ d:['מחוז',DIST.map(k=>[k,D[k].n]),0,'כל הארץ'],
+ cat:['קטגוריה',CK.map(k=>[k,CATS[k].sh])],
+ own:['מפעיל',[['chain','רשתות'],['indep','עצמאיים']]],
+ str:['נתונים',[['all','הכול'],['rep','רק ממקור (🟢🟡)']],1]
+};
+/* כל חלק בטאב מחזיק פילטרים משלו; FILT מצביע על החלק שמצויר כרגע */
+const SECF={ov:['met','d'],flow:['met','d'],map:['cat','own'],lad:['met','d'],cats:['d','own'],deep:['d'],str:['d'],price:['d','own'],tab:['cat','own','str']};
+const SF={};Object.keys(SECF).forEach(s=>SF[s]=NF());
+const inSec=(s,f)=>(...a)=>{const p=FILT;FILT=SF[s];try{return f(...a)}finally{FILT=p}};
+const secOn=s=>['d','cat','own'].some(k=>SF[s][k].size)||SF[s].met!=='pos'||SF[s].str!=='all';
+function fltUI(s){const el=document.querySelector(`.lflt[data-sec="${s}"]`);if(!el)return;const S=SF[s];
+ el.setAttribute('role','group');el.setAttribute('aria-label','פילטר לחלק הזה');
+ el.innerHTML=SECF[s].map(k=>{const [l,opts,one,all]=FDEF[k];
+  return `<div class="lfr"><span class="lfl">${l}</span>${one?'':`<button type="button" class="chip rst" data-lf="${k}" data-v="*" aria-pressed="${!S[k].size}">${all||'הכול'}</button>`}${opts.map(([v,n])=>`<button type="button" class="chip" data-lf="${k}" data-v="${v}" aria-pressed="${one?S[k]===v:S[k].has(v)}">${esc(n)}</button>`).join('')}</div>`}).join('')
+  +(secOn(s)?'<button type="button" class="lfx" data-lfx="1">✕ ניקוי</button>':'')}
+document.addEventListener('click',e=>{const b=e.target.closest('.lflt button');if(!b)return;const s=b.closest('.lflt').dataset.sec,S=SF[s];
+ if(b.dataset.lfx)SF[s]=NF();
+ else{const k=b.dataset.lf,v=b.dataset.v;if(FDEF[k][2])S[k]=v;else if(v==='*')S[k].clear();else S[k].has(v)?S[k].delete(v):S[k].add(v)}
+ const id=b.dataset.lf,vv=b.dataset.v;drawSec(s);const n=id&&document.querySelector(`.lflt[data-sec="${s}"] [data-lf="${id}"][data-v="${vv}"]`);if(n)n.focus({preventScroll:true})});
 
 /* ---------- market renders ---------- */
 const catOf=k=>CATS[k];
 function kpisM(){const fr=FR(),n=sum(fr.map(stE)),lo=sum(fr.map(r=>revE(r)[0])),hi=sum(fr.map(r=>revE(r)[1])),chn=sum(fr.filter(r=>r.own==='chain').map(stE));
  $('kpis').innerHTML=kpiHtml([
-  {l:'נקודות הסעדה בבחירה',v:fmt(n),n:`מתוך ~${fmt(KPI_FIX.posAll)} במודל · דפי זהב ואומדן 🟡/🔴`,c:''},
-  {l:'מחזור שנתי בבחירה',v:HIDE()?'מוסתר':`₪${(lo/1000).toFixed(1)}–${(hi/1000).toFixed(1)} מיליארד`,n:'אומדן: נקודות × מחזור לנקודה 🟠',c:'warn'},
+  {l:'נקודות הסעדה',v:fmt(n),n:`11 קטגוריות · דפי זהב ואומדן 🟡/🔴`,c:''},
+  {l:'מחזור שנתי',v:HIDE()?'מוסתר':`₪${(lo/1000).toFixed(1)}–${(hi/1000).toFixed(1)} מיליארד`,n:'אומדן: נקודות × מחזור לנקודה 🟠',c:'warn'},
   {l:'בדיקה מלמעלה, כל השוק',v:'₪18–29 מיליארד',n:'2015: 18 · 2017: 20 · מסמך רגולציה: 29 (ללא מע"מ) 🟠',c:'info'},
-  {l:'נתח 26 הרשתות',v:n?(chn/n*100).toFixed(1)+'%':NA,n:'מהנקודות בבחירה · רשימות הרשתות 06.2026 🟢',c:'ok'},
+  {l:'נתח 26 הרשתות',v:n?(chn/n*100).toFixed(1)+'%':NA,n:'מכל הנקודות · רשימות הרשתות 06.2026 🟢',c:'ok'},
   {l:'חברות ציבוריות טהורות',v:'0',n:'Cofix נמחקה מהמסחר ב-08.2025 🟢',c:'bad'},
   {l:'סגירות 2025',v:'~4.6%',n:'מהמסעדות · פתיחות −41% · D&B 🟡',c:'bad'}])}
 function ladder(){const fr=FR();if(FILT.met==='rev'&&HIDE()){$('ladder').innerHTML=hiddenNote;$('ladMix').innerHTML='';$('ladU').textContent='';return}
  $('ladU').textContent=METU()+' · סדר קבוע: לפי רובד';const v=RK9.map(k=>[k,sum(fr.filter(r=>r.rung===k).map(mv))]),mx=Math.max(1e-9,...v.map(x=>x[1]));
  const vt=sum(v.map(x=>x[1]));$('ladder').innerHTML=v.map(([k,x])=>k===9?naRow('9 '+RUNGS[9]):bar(k+' '+RUNGS[k],x,mx,pv(`<bdi class="n">${mfmt(x)}</bdi>`,x,vt),'br')).join('')+tot('סה"כ',FILT.met==='pos'?fmt(sum(v.map(x=>x[1]))):'₪'+mfmt(sum(v.map(x=>x[1])))+' מיליארד',FILT.met==='pos'?'רובד 9 לא נספר':'אמצע הטווח · אומדן 🟠');
  const rows=RK9.filter(k=>k!==9).map(k=>{const a=sum(fr.filter(r=>r.rung===k&&r.own==='chain').map(stE)),b=sum(fr.filter(r=>r.rung===k&&r.own==='indep').map(stE)),t=a+b;return [k,t?a/t*100:null]});
- const parts=(p)=>[['רשתות',Math.round(p*10)/10,'info'],['עצמאיים',Math.round((100-p)*10)/10,'oth']];
+ const parts=(p)=>[['רשתות',Math.round(p*10)/10,'info'],['עצמאיים',Math.round((100-p)*10)/10,'ind']];
  const ca=sum(fr.filter(r=>r.own==='chain').map(stE)),ta=sum(fr.map(stE));
- $('ladMix').innerHTML=legendOf([['רשתות',0,'info'],['עצמאיים',0,'oth']])+rows.map(([k,p])=>p==null?naRow(k+' '+RUNGS[k]):stackRow(k+' '+RUNGS[k],parts(p))).join('')+tot('כל הבחירה',ta?(ca/ta*100).toFixed(1)+'% רשתות':NA,'חלק הרשתות מהנקודות')}
+ $('ladMix').innerHTML=legendOf([['רשתות',0,'info'],['עצמאיים',0,'ind']])+rows.map(([k,p])=>p==null?naRow(k+' '+RUNGS[k]):stackRow(k+' '+RUNGS[k],parts(p))).join('')+tot('כל הבחירה',ta?(ca/ta*100).toFixed(1)+'% רשתות':NA,'חלק הרשתות מהנקודות')}
 function catCharts(){const fr=FR(),ks=CK.filter(k=>fr.some(r=>r.cat===k));
  if(HIDE()){$('catSize').innerHTML=hiddenNote}else{const v=ks.map(k=>{const rs=fr.filter(r=>r.cat===k);return [k,sum(rs.map(r=>revE(r)[0])),sum(rs.map(r=>revE(r)[1]))]}),mx=Math.max(1,...v.map(x=>(x[1]+x[2])/2));
   const vT=sum(v.map(x=>(x[1]+x[2])/2));$('catSize').innerHTML=ord(v,x=>x[1]+x[2],x=>CATS[x[0]].sh).map(([k,lo,hi])=>bar(CATS[k].sh,(lo+hi)/2,mx,pv(`<bdi class="n">${((lo+hi)/2000).toFixed(1)}</bdi>`,(lo+hi)/2,vT),CATS[k].c)+`<div class="note dnote">טווח <bdi dir="ltr">₪${(lo/1000).toFixed(1)}–${(hi/1000).toFixed(1)}</bdi> מיליארד</div>`).join('')+tot('סה"כ, אמצע','₪'+(sum(v.map(x=>(x[1]+x[2])/2))/1000).toFixed(1)+' מיליארד','טווח <bdi dir="ltr">₪'+(sum(v.map(x=>x[1]))/1000).toFixed(1)+'–'+(sum(v.map(x=>x[2]))/1000).toFixed(1)+'</bdi> מיליארד · אומדן 🟠')}
  const p=ks.map(k=>{const a=sum(fr.filter(r=>r.cat===k&&r.own==='chain').map(stE)),b=sum(fr.filter(r=>r.cat===k&&r.own==='indep').map(stE));return [k,a,b]}),mx2=Math.max(1,...p.map(x=>x[1]+x[2]));
- const pT=sum(p.map(x=>x[1]+x[2]));$('catPos').innerHTML=legendOf([['סניפי רשתות',0,'info'],['עצמאיים',0,'oth']])+ord(p,x=>x[1]+x[2],x=>CATS[x[0]].sh).map(([k,a,b])=>`<div class="row"><span>${esc(CATS[k].sh)}</span><div class="trk mtrk"><div class="fl stk" style="width:${((a+b)/mx2*100).toFixed(1)}%"><div class="segs"><span class="seg" style="width:${a+b?(a/(a+b)*100).toFixed(1):0}%;background:${col('info')}" title="רשתות ${fmt(a)}"></span><span class="seg" style="width:${a+b?(b/(a+b)*100).toFixed(1):0}%;background:${col('oth')}" title="עצמאיים ${fmt(b)}"></span></div></div></div><span class="bv">${pv(`<bdi class="n">${fmt(a+b)}</bdi>`,a+b,pT)}</span></div><div class="note dnote">רשתות ${fmt(a)} (${pc1(a,a+b)}) · עצמאיים ${fmt(b)} (${pc1(b,a+b)}) · ${esc(CATS[k].posQ)}</div>`).join('')+tot('סה"כ',fmt(sum(p.map(x=>x[1]+x[2]))),'רשתות '+fmt(sum(p.map(x=>x[1])))+' · עצמאיים '+fmt(sum(p.map(x=>x[2]))))}
+ const pT=sum(p.map(x=>x[1]+x[2]));$('catPos').innerHTML=legendOf([['סניפי רשתות',0,'info'],['עצמאיים',0,'ind']])+ord(p,x=>x[1]+x[2],x=>CATS[x[0]].sh).map(([k,a,b])=>`<div class="row"><span>${esc(CATS[k].sh)}</span><div class="trk mtrk"><div class="fl stk" style="width:${((a+b)/mx2*100).toFixed(1)}%"><div class="segs"><span class="seg" style="width:${a+b?(a/(a+b)*100).toFixed(1):0}%;background:${col('info')}" title="רשתות ${fmt(a)}"></span><span class="seg" style="width:${a+b?(b/(a+b)*100).toFixed(1):0}%;background:${col('ind')}" title="עצמאיים ${fmt(b)}"></span></div></div></div><span class="bv">${pv(`<bdi class="n">${fmt(a+b)}</bdi>`,a+b,pT)}</span></div><div class="note dnote">רשתות ${fmt(a)} (${pc1(a,a+b)}) · עצמאיים ${fmt(b)} (${pc1(b,a+b)}) · ${esc(CATS[k].posQ)}</div>`).join('')+tot('סה"כ',fmt(sum(p.map(x=>x[1]+x[2]))),'רשתות '+fmt(sum(p.map(x=>x[1])))+' · עצמאיים '+fmt(sum(p.map(x=>x[2]))))}
 let DEEP='burger';
 function deep(){$('deepCats').innerHTML=CK.map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${DEEP===k}"><span class="cdot" style="background:${col(CATS[k].c)}"></span>${esc(CATS[k].sh)}</button>`).join('');
  const C=CATS[DEEP],fr=FR().filter(r=>r.cat===DEEP),chs=CHAINS.filter(c=>c.cat===DEEP&&fr.some(r=>r.id===c.k));
- if(!fr.length){$('deep').innerHTML='<div class="note">הפילטרים שנבחרו מוציאים את הקטגוריה הזו. אפשר לאפס אותם בראש הטאב.</div>';return}
+ if(!fr.length){$('deep').innerHTML='<div class="note">אין נתונים לקטגוריה הזו במחוז שנבחר.</div>';return}
  const rs=RK9.map(k=>[k,sum(fr.filter(r=>r.rung===k).map(stE))]).filter(x=>x[1]>0),mxr=Math.max(1,...rs.map(x=>x[1]));
  const lo=sum(fr.map(r=>revE(r)[0])),hi=sum(fr.map(r=>revE(r)[1])),n=sum(fr.map(stE)),chn=sum(fr.filter(r=>r.own==='chain').map(stE));
  const pl=PRICES.filter(p=>p[2]===DEEP),mxp=Math.max(1,...pl.map(p=>p[1]));
@@ -1463,7 +1461,7 @@ function deep(){$('deepCats').innerHTML=CK.map(k=>`<button type="button" class="
  $('deep').innerHTML=`<div class="charts c3">
   <div class="box"><h4>א · רבדים</h4><div class="u">נקודות לפי רובד</div>${rs.map(([k,x])=>bar(k+' '+RUNGS[k],x,mxr,pv(`<bdi class="n">${fmt(x)}</bdi>`,x,n),C.c)).join('')}${tot('סה"כ',fmt(n),'רשתות '+(n?(chn/n*100).toFixed(0):0)+'% מהנקודות')}</div>
   <div class="box"><h4>ג · גודל ${ESTT}</h4><div class="u">₪ מיליארד בשנה</div>${HIDE()?hiddenNote:bar('הערכה נמוכה',lo/1000,hi/1000,`<bdi>${(lo/1000).toFixed(1)}</bdi>`,'mut')+bar('אמצע',(lo+hi)/2000,hi/1000,`<bdi>${((lo+hi)/2000).toFixed(1)}</bdi>`,C.c)+bar('הערכה גבוהה',hi/1000,hi/1000,`<bdi>${(hi/1000).toFixed(1)}</bdi>`,'mut')+tot('אמצע','₪'+((lo+hi)/2000).toFixed(1)+' מיליארד','אומדן 🟠')}<div class="note">שיטה: ${fmt(n)} נקודות. עצמאיים × ₪${C.ind[0]}–${C.ind[1]} מיליון לנקודה; רשתות לפי סניפים × מחזור לסניף. ספירה: ${esc(C.posSrc)} ${C.posQ}</div>${extra}</div>
-  <div class="box"><h4>ד · מחירים</h4><div class="u">₪ · נקודות מחיר שפורסמו</div>${pl.length?pl.map(p=>bar(p[0],p[1],mxp,`<bdi class="n">${p[1]}</bdi>`,C.c)+`<div class="note dnote">${esc(p[3])}</div>`).join('')+tot('טווח',`₪${pl[0][1]}–${pl[pl.length-1][1]}`,'מחירים, לא מתחברים'):'<div class="note">לא נמצאה נקודת מחיר מפורסמת לקטגוריה. רמת המחיר בפילטר היא אומדן לפי הרובד. 🟠</div>'}</div>
+  <div class="box"><h4>ד · מחירים</h4><div class="u">₪ · נקודות מחיר שפורסמו</div>${pl.length?pl.map(p=>bar(p[0],p[1],mxp,`<bdi class="n">${p[1]}</bdi>`,C.c)+`<div class="note dnote">${esc(p[3])}</div>`).join('')+tot('טווח',`₪${pl[0][1]}–${pl[pl.length-1][1]}`,'מחירים, לא מתחברים'):'<div class="note">לא נמצאה נקודת מחיר מפורסמת לקטגוריה. רמת המחיר היא אומדן לפי הרובד. 🟠</div>'}</div>
   <div class="box"><h4>ה · זכיינות</h4><div class="u">סניפי הרשתות לפי מודל</div>${models.length?ord(models,x=>x[1],x=>MODN[x[0]]).map(([m,x])=>bar(MODN[m],x,mxm,pv(`<bdi class="n">${fmt(x)}</bdi>`,x,sum(models.map(q=>q[1]))),m==='na'?'mut':'info')).join('')+tot('סה"כ סניפי רשתות',fmt(sum(models.map(x=>x[1]))),'עצמאיים אינם בזכיינות'):'<div class="note">אין רשת גדולה בקטגוריה: השוק עצמאי.</div>'}</div>
  </div>
  <div class="tw" style="margin-top:14px"><h4>ב · שחקנים: ${esc(C.n)}</h4><div class="scroll"><table class="stack"><thead><tr><th>${H[0]}</th><th class="num">${H[1]}</th><th>${H[2]}</th><th>${H[3]}</th></tr></thead><tbody>${ord(chs,c=>c.st||0,c=>c.n).map(c=>`<tr><td data-l="${H[0]}"><b><span class="cdot" style="background:${col(c.col)}"></span>${esc(c.n)}</b></td><td data-l="${H[1]}" class="num"><bdi>${c.st==null?NA:fmt(c.st*dF(c))}</bdi> ${c.stQ}</td><td data-l="${H[2]}">${esc(c.own)}</td><td data-l="${H[3]}">${esc(MODN[c.model])}</td></tr>`).join('')}${fr.filter(r=>r.own==='indep').map(r=>`<tr><td data-l="${H[0]}"><b><span class="cdot" style="background:${col('oth')}"></span>${esc(r.n)}</b></td><td data-l="${H[1]}" class="num"><bdi>${fmt(stE(r))}</bdi> ${r.stQ}</td><td data-l="${H[2]}">עצמאיים ורשתות קטנות</td><td data-l="${H[3]}">—</td></tr>`).join('')}<tr class="tot"><td>סה"כ</td><td class="num" data-l="${H[1]}"><bdi>${fmt(n)}</bdi></td><td>${chs.length} רשתות</td><td>—</td></tr></tbody></table></div></div>`}
@@ -1482,9 +1480,9 @@ function franchise(){const sel=CHAINS,mm=Object.keys(MODN).map(m=>[m,sum(sel.fil
  $('frAroma').innerHTML=bar('תמלוג עד ₪500 אלף בחודש',4,6,'<bdi>4%</bdi>','info')+bar('₪500–600 אלף',5,6,'<bdi>5%</bdi>','info')+bar('מעל ₪600 אלף',6,6,'<bdi>6%</bdi>','info')+tot('דמי זיכיון (2005)','₪100 אלף','מכפיל העברה: 4.37 × רווח שנתי');
  const H=['קבוצה','מותגים','סניפים ידועים','בעלות ושותפים'];
  $('grpT').innerHTML=ord(GROUPS,g=>g[2]||0,g=>g[0]).map(g=>`<tr><td data-l="${H[0]}"><b>${esc(g[0])}</b></td><td data-l="${H[1]}">${esc(g[1])}</td><td data-l="${H[2]}" class="num"><bdi>${g[2]==null?NA:fmt(g[2])}</bdi></td><td data-l="${H[3]}">${esc(g[3])}</td></tr>`).join('')+`<tr class="tot"><td>סה"כ</td><td>${GROUPS.length} קבוצות</td><td class="num" data-l="${H[2]}"><bdi>${fmt(sum(GROUPS.map(g=>g[2]||0)))}</bdi></td><td>רק קבוצות עם ספירה ידועה</td></tr>`}
-function prices(){const mx=Math.max(...PRICES.map(p=>p[1]));$('prices').innerHTML=ord(PRICES,p=>p[1],p=>p[0]).map(p=>bar(p[0],p[1],mx,`<bdi class="n">${p[1]}</bdi>`,CATS[p[2]].c)+`<div class="note dnote">${esc(p[3])}</div>`).join('')+tot('טווח',`₪${PRICES[0][1]}–${PRICES[PRICES.length-1][1]}`,'מחירים, לא מתחברים לסכום');
+function prices(){if($('prices').dataset.s!==SORT){$('prices').dataset.s=SORT;const mx=Math.max(...PRICES.map(p=>p[1]));$('prices').innerHTML=ord(PRICES,p=>p[1],p=>p[0]).map(p=>bar(p[0],p[1],mx,`<bdi class="n">${p[1]}</bdi>`,CATS[p[2]].c)+`<div class="note dnote">${esc(p[3])}</div>`).join('')+tot('טווח',`₪${PRICES[0][1]}–${PRICES[PRICES.length-1][1]}`,'מחירים, לא מתחברים לסכום');}
  const fr=FR(),v=Object.keys(PRN).map(p=>[p,sum(fr.filter(r=>r.price===p).map(stE))]),m2=Math.max(1,...v.map(x=>x[1]));
- const bT=sum(v.map(x=>x[1]));$('priceBand').innerHTML=v.map(([p,x])=>bar(PRN[p],x,m2,pv(`<bdi class="n">${fmt(x)}</bdi>`,x,bT),'warn')).join('')+tot('סה"כ',fmt(sum(v.map(x=>x[1]))),'נקודות לפי הפילטרים · שיוך לפי רובד 🟠')}
+ const bT=sum(v.map(x=>x[1]));$('priceBand').innerHTML=v.map(([p,x])=>bar(PRN[p],x,m2,pv(`<bdi class="n">${fmt(x)}</bdi>`,x,bT),'warn')).join('')+tot('סה"כ',fmt(sum(v.map(x=>x[1]))),'נקודות · שיוך לפי רובד 🟠')}
 function closures(){$('clReg').innerHTML=ord(CLOSE,c=>c[1],c=>c[0]).map(c=>bar(c[0],c[1],44.9,`<bdi class="n">${c[1].toFixed(1)}%</bdi>`,'bad')).join('')+tot('סה"כ',sum(CLOSE.map(c=>c[1])).toFixed(0)+'%','חלוקת הסגירות בין האזורים');
  $('clAge').innerHTML=CLAGE.map(c=>bar(c[0],c[1],49,`<bdi class="n">${c[1]}%</bdi>`,'warn')).join('')+tot('סה"כ',sum(CLAGE.map(c=>c[1]))+'%','עיגול במקור')}
 function tablesM(){const fr=FR(),H=['שורה','קטגוריה','רובד','נקודות','מחזור','ביטחון'];
@@ -1493,7 +1491,10 @@ function tablesM(){const fr=FR(),H=['שורה','קטגוריה','רובד','נק
  const A=['קטגוריה','נקודות','מקור','מחזור לנקודה','גודל'];
  $('atlasT').innerHTML=ord(CK,k=>CATS[k].pos,k=>CATS[k].sh).map(k=>{const C=CATS[k],rs=ROWS.filter(r=>r.cat===k),lo=sum(rs.map(r=>r.rev?r.rev[0]:0)),hi=sum(rs.map(r=>r.rev?r.rev[1]:0));return `<tr><td data-l="${A[0]}"><b><span class="cdot" style="background:${col(C.c)}"></span>${esc(C.n)}</b></td><td data-l="${A[1]}" class="num"><bdi>${fmt(C.pos)}</bdi> ${C.posQ}</td><td data-l="${A[2]}">${esc(C.posSrc)}</td><td data-l="${A[3]}" class="num"><bdi>${C.ind[0]}–${C.ind[1]}</bdi></td><td data-l="${A[4]}" class="num"><bdi>₪${(lo/1000).toFixed(1)}–${(hi/1000).toFixed(1)} מיליארד</bdi></td></tr>`}).join('')
   +`<tr class="tot"><td>סה"כ</td><td class="num" data-l="${A[1]}"><bdi>${fmt(KPI_FIX.posAll)}</bdi></td><td>11 קטגוריות</td><td class="num">—</td><td class="num" data-l="${A[4]}"><bdi>₪${(sum(ROWS.map(r=>r.rev?r.rev[0]:0))/1000).toFixed(1)}–${(sum(ROWS.map(r=>r.rev?r.rev[1]:0))/1000).toFixed(1)} מיליארד</bdi></td></tr>`}
-function renderMarket(){$('fil').innerHTML=filHtml();filStat();kpisM();overviewM();flowsM();ladder();catCharts();deep();street();prices();tablesM();if(MAPS.m)MAPS.m.redraw()}
+overviewM=inSec('ov',overviewM);flowsM=inSec('flow',flowsM);ladder=inSec('lad',ladder);catCharts=inSec('cats',catCharts);deep=inSec('deep',deep);street=inSec('str',street);prices=inSec('price',prices);tablesM=inSec('tab',tablesM);
+const SDRAW={ov:()=>overviewM(),flow:()=>flowsM(),lad:()=>ladder(),cats:()=>catCharts(),deep:()=>deep(),str:()=>street(),price:()=>prices(),tab:()=>tablesM(),map:()=>{if(MAPS.m)MAPS.m.redraw()}};
+function drawSec(s){fltUI(s);SDRAW[s]()}
+function renderMarket(){kpisM();Object.keys(SDRAW).forEach(drawSec)}
 const kvT=(a,u)=>kvRows(a)+`<tr class="tot"><th scope="row">סה"כ</th><td>${a.length} ${u} · טבלת טקסט, אין סכום מספרי</td></tr>`;$('scope').innerHTML=kvT(SCOPE,'סעיפים');$('method').innerHTML=kvT(METHOD,'סעיפים');$('gaps').innerHTML=kvT(GAPS,'פערים');$('tl').innerHTML=tlHtml(TL);$('fir').innerHTML=firHtml(FIR);$('src').innerHTML=srcHtml(SRC);
 franchise();closures();
 
@@ -1540,13 +1541,13 @@ const AH=['מה נבדק','סוג המידע','מקור ותאריך','סטטו�
 $('auditT').innerHTML=AUDIT.map(a=>`<tr>${a.map((x,i)=>`<td data-l="${AH[i]}">${i?esc(x):'<b>'+esc(x)+'</b>'}</td>`).join('')}</tr>`).join('')+`<tr class="tot"><td>סה"כ ${AUDIT.length} בדיקות</td><td>${AUDIT.filter(a=>/^נתון מדווח/.test(a[1])).length} מדווח · ${AUDIT.filter(a=>/^אומדן/.test(a[1])).length} אומדן · ${AUDIT.filter(a=>/מדריך|כתבה/.test(a[1])).length} מדריך/כתבה</td><td>—</td><td>${AUDIT.filter(a=>/^מאומת/.test(a[3])).length} מאומתות ב-02.12.2026</td></tr>`;
 $('pSrc').innerHTML=srcHtml(SRC.filter(s=>/סניפים|BBB|מקדונלד|Cofix|דור אלון|Moses|דלק|נונו|קמרי|פאפא|פיצה האט|ארומה|זכיינות/.test(s[0])));
 /* ---------- map scopes ---------- */
-const MFR=()=>ROWS.filter(r=>passRow(r,true));
+const MFR=inSec('map',()=>ROWS.filter(r=>passRow(r)));
 const rowVal=(r,m)=>m==='pos'?(r.st||0):(r.rev?MID(r)*1e6:0);
 const realTable=(rows,tr)=>`<h5>נתוני מקור 🟡</h5><table class="kvt" style="margin-bottom:10px"><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td class="num"><bdi>${esc(r[1])}</bdi></td><td style="color:var(--mut);font-size:12px">${esc(r[2])}</td></tr>`).join('')}${tr?`<tr class="tot"><th scope="row">${esc(tr[0])}</th><td class="num"><bdi>${esc(tr[1])}</bdi></td><td style="font-size:12px">${esc(tr[2])}</td></tr>`:''}</tbody></table>`;
 const pc0=x=>Math.round(x*100)+'%';
 const SH={};CK.forEach(k=>SH[CATS[k].n]=CATS[k].sh);
 const SCOPES={
- m:{catLabel:'בחירה',def:{cat:'all',met:'pos',view:'dots'},cats:{all:{n:'לפי הפילטרים בראש הטאב'}},
+ m:{catLabel:'בחירה',def:{cat:'all',met:'pos',view:'dots'},cats:{all:{n:'כל השוק'}},
   mets:{pos:{n:'נקודות הסעדה',views:['dots','heat','pie','sankey'],def:'dots',kind:'count',unit:'נקודות'},rev:{n:'מחזור (אומדן)',views:['heat','pie','sankey'],def:'heat',kind:'money'}},
   dotUnit:25,
   catDisabled:()=>'',
@@ -1561,17 +1562,17 @@ const SCOPES={
   flowNote:()=>'מה רואים: איך נקודות ההסעדה (או המחזור המשוער) של כל מחוז מתחלקות בין הקטגוריות. החלוקה משתנה בין המחוזות לפי ספירות דפי זהב לכל אזור, מומרות למחוזות הלמ"ס. 🟠',
   varNote:()=>'החלוקה בין הקטגוריות משתנה בין המחוזות: היא נגזרת מספירות דפי זהב לכל אזור. 🟠',
   headline(st){const m=st.met,fr=MFR();if(m==='power')return `שכר ממוצע של שכירים: תל אביב ${idx('T').toFixed(0)}, ירושלים ${idx('J').toFixed(0)}, כשהממוצע הארצי = 100.`;
-   if(!fr.length)return 'הפילטרים שנבחרו לא משאירים אף שורה. אפשר לאפס אותם בראש הטאב.';
+   if(!fr.length)return 'אין נתונים לבחירה הזו. אפשר לנקות את הפילטר מעל המפה.';
    if(m==='rev'&&FILT.str==='rep')return 'המחזור הוא אומדן, ולכן הוא מוסתר כשנבחר "רק נתון ממקור".';
    const v=DIST.map(k=>[k,this.val(k,'all',m)]).sort((a,b)=>b[1]-a[1]),T=this.total('all',m);
    return m==='pos'?`${fmt(T)} נקודות הסעדה בבחירה. הכי הרבה ב${D[v[0][0]].n} (${pc0(v[0][1]/T)}) וב${D[v[1][0]].n} (${pc0(v[1][1]/T)}). כל נקודה במפה = 25 נקודות הסעדה.`:`מחזור משוער ₪${bn(T)} מיליארד בשנה. ${D[v[0][0]].n} ${pc0(v[0][1]/T)}, ${D[v[1][0]].n} ${pc0(v[1][1]/T)}. אומדן 🟠`},
-  sideHead:st=>st.met==='power'?'מדד שכר, ארצי = 100':'לפי הפילטרים',
+  sideHead:st=>st.met==='power'?'מדד שכר, ארצי = 100':'לפי מחוז',
   before(st){if(st.met==='power')return '';const ser=['rest','fast','cafe','pizza','street'];return realTable(ser.map(s=>[DZ[s].n,fmt(DZ[s].t),'דפי זהב, 09.2026']),['אזורי דפי זהב',DZ_REG.length+' אזורים','לא מחוזות הלמ"ס'])+`<div class="note" style="margin-bottom:8px">דפי זהב סופר מודעות, לא בתי עסק ייחודיים, וקטגוריות חופפות. ההמרה לאזורי הלמ"ס במשקלות שלי: ת"א והמרכז 60/40 לת"א ולמרכז, השרון 80/20 למרכז ולת"א, השפלה 70/30 למרכז ולדרום, הצפון 60/40 לצפון ולחיפה, חיפה והקריות 60/40 לחיפה ולצפון, ירושלים 85/15 לירושלים וליו"ש. 🟠</div>`},
   after:()=>'',
   pick(k){const fr=MFR(),n=sum(fr.map(r=>(r.st||0)*catSh(r.cat,k))),rv=sum(fr.map(r=>(r.rev?MID(r):0)*catSh(r.cat,k)));
    const top=CK.map(q=>[q,sum(fr.filter(r=>r.cat===q).map(r=>(r.st||0)*catSh(q,k)))]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,4);
    return `<tr><th scope="row">משקי בית</th><td>${D[k].hh}% מהארץ (מרשם הדירות 2024)</td></tr>${top.map(([q,x])=>`<tr><th scope="row">${esc(CATS[q].sh)}</th><td>~${fmt(x)} נקודות</td></tr>`).join('')}<tr class="tot"><th scope="row">סה"כ</th><td>~${fmt(n)} נקודות${FILT.str==='rep'?'':' · ₪'+bn(rv*1e6)+' מיליארד בשנה'} 🟠</td></tr><tr><th scope="row">נקודות לאלף משקי בית</th><td>${(n/(D[k].hh/100*2.9e6)*1000).toFixed(1)} (2.9 מיליון משקי בית, הערכה) 🟠</td></tr><tr><th scope="row">שכר ממוצע</th><td>${D[k].w?'₪'+fmt(D[k].w)+(D[k].wy?' ('+D[k].wy+')':' (2024)'):NA}</td></tr>`},
-  onSel(k){FILT.d=k;$('fil').innerHTML=filHtml();filStat();kpisM();ladder();catCharts();deep();street();prices();tablesM();},
+  onSel(){},
   how:`<ul><li><b>נקודות לפי מחוז</b> = נקודות כל שורה (רשת או עצמאיים בקטגוריה) × חלק המחוז בספירת דפי זהב של הקטגוריה, 09.2026. 🟠</li><li><b>ספירות דפי זהב</b> לפי 7 אזורים: מסעדות 8,402, מזון מהיר 7,213, בתי קפה 3,408, פיצריות 3,410, פלאפל-שווארמה 1,730. 🟡 אסייתי, בשרים, כללית ושף לפי פיזור המסעדות; גלידה, משקאות ופיצוציות לפי פיזור המזון המהיר. 🟠</li><li><b>המרת אזורים</b> למחוזות הלמ"ס במשקלות שלי (ראו הערה ליד הטבלה). 🟠</li><li><b>מחזור</b> = נקודות × מחזור משוער לנקודה (אטלס הקטגוריות). 🟠</li><li><b>כוח קנייה</b> = שכר ממוצע של שכירים לפי מחוז (ביטוח לאומי, 2024; צפון 2023) חלקי ₪14,749. 🟢</li><li><b>גבולות</b>: geoBoundaries, ISR ADM1 ו-PSE ADM1 לשטח יהודה ושומרון.</li></ul>`},
  p:{catLabel:'רשת',def:{cat:'all',met:'pos',view:'dots'},
   get cats(){return Object.assign({all:{n:PSEL.size===CHAINS.length?'כל 26 הרשתות':'הרשתות שנבחרו'}},Object.fromEntries(PG.filter(c=>c.st!=null).map(c=>[c.k,{n:c.n}])))},
@@ -1603,7 +1604,7 @@ const SCOPES={
 const PA=(S,k,c,m)=>S.partsAt?S.partsAt(k,c,m):S.parts(c,m);
 const MAPS={};const S_MET=m=>({rev:'מחזור',pos:'נקודות'})[m]||m;
 function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def);const g=n=>$(px+'-'+n);
- g('how').innerHTML=S.how;g('catl').textContent=S.catLabel;g('cat').setAttribute('aria-label',S.catLabel);
+ g('how').innerHTML=S.how;g('catl').textContent=S.catLabel;if(Object.keys(S.cats).length<2)g('catl').parentElement.style.display='none';g('cat').setAttribute('aria-label',S.catLabel);
  const kind=()=>S.mets[ST.met].kind;
  const show=x=>kind()==='count'?fmt(x):kind()==='idx'?(x==null?'אין נתון':x.toFixed(0)):'₪'+bn(x);
  function chips(){const dis=S.catDisabled(ST.met);
@@ -1653,21 +1654,26 @@ function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def)
   else if(k0==='idx')h+=bar(D[k].n,x,Math.max(x,100),`<bdi class="n">${x.toFixed(0)}</bdi>`,x>=100?'ok':'bad')+bar('ממוצע ארצי',100,Math.max(x,100),'<bdi class="n">100</bdi>','oth')+tot('פער מהממוצע',(x>=100?'+':'−')+Math.abs(x-100).toFixed(0)+'%','שכר ממוצע של שכירים, ארצי = 100');
   else h+=tot('סה"כ '+D[k].n,unit(x),`${D[k].hh}% ממשקי הבית בארץ · אומדן 🟠`);
   h+=`<h5>פרטי המחוז</h5><table class="kvt"><tbody>${S.pick(k)}</tbody></table></div>`;return h}
- function side(vals){if(ST.view==='sankey'){sankey();return}
+ function side(vals){if(ST.view==='sankey'){sankey();return}g('side').onclick=null;g('side').onkeydown=null;
   const m=ST.met,c=ST.cat,k0=kind(),rows=ORDER.filter(k=>vals[k]!=null).sort((a,b)=>SORT==='abc'?String(D[a].n).localeCompare(String(D[b].n),'he'):vals[b]-vals[a]),mx=Math.max(...rows.map(k=>vals[k])),T=rows.reduce((t,k)=>t+vals[k],0),pt=S.parts(c,m);
   const unit=x=>k0==='count'?fmt(x):'₪'+(x/1e9).toFixed(x>=1e9?1:2);
   let h=`<h4>${esc(S.mets[m].n)} · ${esc(S.sideHead(ST))}${k0==='money'?' · ₪ מיליארד בשנה':k0==='count'?' · '+S.mets[m].unit:''}</h4>`;
-  if(pt)h+=`<div class="mlegend" style="margin-bottom:6px">${pt.map(p=>`<span><span class="sw" style="background:${COLV[p[2]]}"></span>${esc(p[0])} <bdi>${Math.round(p[1]*100)}%</bdi></span>`).join('')}</div>`;
+  if(0)h+=`<div class="mlegend" style="margin-bottom:6px">${pt.map(p=>`<span><span class="sw" style="background:${COLV[p[2]]}"></span>${esc(p[0])} <bdi>${Math.round(p[1]*100)}%</bdi></span>`).join('')}</div>`;
   h+=regionCard(vals);
   const bf=S.before(ST);if(bf)h+='<h5>'+(ST.sel?'כל המחוזות · ':'')+'אומדן לפי מחוז 🟠</h5>';
-  h+=rows.map(k=>{const x=vals[k],txt=k0==='count'?'~'+fmt(x):k0==='idx'?x.toFixed(0):'₪'+bn(x),sh=k0==='idx'?'':` · ${(x/T*100).toFixed(0)}%`;
+  if(pt){const PT=rows.map(k=>{const q=PA(S,k,c,m)||pt;return pt.map(z=>q.find(w=>w[0]===z[0])||[z[0],0,z[2]])}),AG=pt.map((p,i)=>sum(rows.map((k,j)=>vals[k]*(PT[j][i]?PT[j][i][1]:0)))),IX=pt.map((_,i)=>i).sort((a,b)=>AG[b]-AG[a]),pm=Math.max(...PT.flatMap(q=>q.map(z=>z[1]))),u2=x=>k0==='count'?fmt(x):(x/1e9).toFixed(2),nm=k=>k==='JS'?'יו״ש':D[k].n,cl=(t,s,a)=>`<span class="${s}"${a||''}>${t}</span>`;
+   h+=`<div class="dmx ir-nofix" style="--n:${rows.length}" role="table" aria-label="פילוח לפי מחוז">`+cl('','dmh')+rows.map(k=>`<button type="button" class="dmh mrow${ST.sel===k?' sel':''}" data-k="${k}" title="${esc(D[k].n)}: ${D[k].hh}% ממשקי הבית">${esc(nm(k))}</button>`).join('')+cl('סה"כ','dmh')
+    +IX.map(i=>cl(`<i class="sw" style="background:${COLV[pt[i][2]]}"></i><span>${esc(SH[pt[i][0]]||pt[i][0])}</span>`,'dml',` title="${esc(pt[i][0])}"`)+rows.map((k,j)=>{const q=PT[j][i]?PT[j][i][1]:0;return cl(`<bdi>${u2(vals[k]*q)}</bdi><small>${Math.round(q*100)}%</small>`,'dmc'+(ST.sel===k?' sel':''),` style="--a:${(q/pm*.44).toFixed(3)}" title="${esc(D[k].n)} · ${esc(pt[i][0])}: ${unit(vals[k]*q)} (${Math.round(q*100)}% מהמחוז)"`)}).join('')+cl(`<bdi>${u2(AG[i])}</bdi><small>${Math.round(AG[i]/T*100)}%</small>`,'dmt')).join('')
+    +cl('סה"כ','dml dmf')+rows.map(k=>cl(`<bdi>${u2(vals[k])}</bdi><small>${Math.round(vals[k]/T*100)}%</small>`,'dmc dmf')).join('')+cl(`<bdi>${u2(T)}</bdi><small>100%</small>`,'dmt dmf')
+    +'</div><div class="note">האחוז בתא = חלק מהמחוז. האחוז בשורת הסה"כ ובעמודת הסה"כ = חלק מכל הארץ. ככל שהתא כהה יותר, החלק במחוז גדול יותר. לחיצה על שם מחוז פותחת את פרטיו.</div>'}
+  else h+=rows.map(k=>{const x=vals[k],txt=k0==='count'?'~'+fmt(x):k0==='idx'?x.toFixed(0):'₪'+bn(x),sh=k0==='idx'?'':` · ${(x/T*100).toFixed(0)}%`;
    const ptk=PA(S,k,c,m)||pt;
    const inner=pt?`<div class="segs">${ptk.map(p=>`<span class="seg" style="width:${(p[1]*100).toFixed(2)}%;background:${COLV[p[2]]}" title="${esc(D[k].n)} · ${esc(p[0])}: ${unit(x*p[1])}">${p[1]*x/mx>=.12?`<i>${Math.round(p[1]*100)}%</i>`:''}</span>`).join('')}</div>`:'';
    const det=pt?ptk.map(p=>`${esc(SH[p[0]]||p[0])} ${unit(x*p[1])}`).join(' · '):'';
    return `<div class="row mrow${ST.sel===k?' sel':''}" data-k="${k}" role="button" tabindex="0"><span>${esc(D[k].n)}</span><div class="trk mtrk"><div class="fl${pt?' stk':''}${k0==='idx'?(x>=100?' ok':' bad'):''}" style="width:${(x/mx*100).toFixed(1)}%">${inner}</div></div><span class="bv"><bdi>${txt}</bdi></span></div><div class="note dnote">${k0==='idx'?(D[k].wy?'נתון '+D[k].wy:'נתון 2024'):'משקי בית '+D[k].hh+'%'+sh}${det?'<br>'+det:''}</div>`}).join('');
-  const agg=pt?pt.map((p,i)=>sum(rows.map(k=>{const q=PA(S,k,c,m)||pt;return vals[k]*(q[i]?q[i][1]:0)}))):null;
+  const agg=pt?pt.map((p,i)=>sum(rows.map(k=>{const q=(PA(S,k,c,m)||pt).find(w=>w[0]===p[0]);return vals[k]*(q?q[1]:0)}))):null;
   const pd=pt?pt.map((p,i)=>`${esc(p[0])} ${unit(agg[i])}`).join(' · '):'';
-  h+=k0==='idx'?`<div class="row tot"><span>ארצי</span><div></div><span class="bv"><bdi>100</bdi></span></div><div class="note" style="margin:-4px 0 6px">שכר ממוצע ארצי ₪14,749 (2023). מדד, לא מתחבר לסכום</div>`:`<div class="row tot"><span>סה"כ ארצי</span><div></div><span class="bv"><bdi>${k0==='count'?'~'+fmt(T):'₪'+bn(T)}</bdi></span></div><div class="note" style="margin:-4px 0 6px">100% · 7 מחוזות${pd?'<br>'+pd:''}</div>`;
+  if(!pt)h+=k0==='idx'?`<div class="row tot"><span>ארצי</span><div></div><span class="bv"><bdi>100</bdi></span></div><div class="note" style="margin:-4px 0 6px">שכר ממוצע ארצי ₪14,749 (2023). מדד, לא מתחבר לסכום</div>`:`<div class="row tot"><span>סה"כ ארצי</span><div></div><span class="bv"><bdi>${k0==='count'?'~'+fmt(T):'₪'+bn(T)}</bdi></span></div><div class="note" style="margin:-4px 0 6px">100% · 7 מחוזות${pd?'<br>'+pd:''}</div>`;
   if(pt){const vn=S.varNote?S.varNote(ST):'';h+=`<div class="note">${vn||'החלוקה הפנימית זהה בכל האזורים, כי אין נתון אזורי לפילוח הזה. בין האזורים משתנה רק הגודל. 🟠'}</div>`}
   if(k0==='idx')h+=`<div class="note">חיפה, דרום ויהודה ושומרון מוצגים "אין נתון", כי ביטוח לאומי לא מפרסם שכר ממוצע לאזורים האלה.</div>`;
   if(bf)h+='<div style="margin-top:14px">'+bf+'</div>';
@@ -1677,25 +1683,32 @@ function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def)
   const src=(K?[K]:ORDER).map(k=>[k,S.val(k,c,m),S.flowAt(k,c,m)]).filter(x=>x[1]!=null&&x[1]>0&&x[2]&&x[2].length);
   const ttl=`<h4>${K?'זרימה: '+esc(D[K].n)+' ← '+esc(S.flowTitle(m,c).split('← ')[1]):'זרימה: '+esc(S.flowTitle(m,c))} · ${esc(S.cats[c]?S.cats[c].n:'')} · ${esc(S.mets[m].n)}</h4>`;
   if(!src.length){host.innerHTML=ttl+'<div class="note">אין נתון לתקופה או לבחירה הזו.</div>'+regionCard(null);return}
+  const NM=[];src.forEach(q=>q[2].forEach(p=>{if(!NM.some(z=>z[0]===p[0]))NM.push([p[0],0,p[2]])}));src.forEach(q=>q[2]=NM.map(z=>q[2].find(p=>p[0]===z[0])||z));
   const split=src[0][2].map(p=>[p[0],0,p[2]]),TT=sum(src.map(x=>x[1]));
   src.forEach(([k,x,sp])=>sp.forEach((p,i)=>{if(split[i])split[i][1]+=x*p[1]}));split.forEach(p=>p[1]=p[1]/TT);
-  host.innerHTML=ttl+`<div class="sk"><svg id="${px}-skS"></svg><div id="${px}-skL"></div></div><div class="note"><b>סה"כ${K?' '+esc(D[K].n):''}: ${fv(TT)} ${k0==='count'?U:(S.moneyLbl?S.moneyLbl():'מיליארד בשנה')}</b> · ${split.map(p=>`${esc(p[0])} ${fv(TT*p[1])} (${pc0(p[1])})`).join(' · ')}</div><div class="note">${S.flowNote?S.flowNote(ST):''} ${K?'מוצג המחוז שנבחר בלבד; לחיצה נוספת עליו במפה מחזירה את כל הארץ.':'לחיצה על מחוז במפה מציגה את הפיצול שלו בלבד.'}</div>`+regionCard(null);
-  const s=g('skS'),Wd=s.clientWidth||520,Hd=s.clientHeight||380,nodeW=10,gap=6;
+  /* filter on both sides: a click shows only that item, another adds it, a click on a chosen one removes it; nothing chosen = everything */
+  const F=ST.f||(ST.f={s:new Set(),d:new Set()}),inS=[...F.s].filter(k=>src.some(q=>q[0]===k)),inD=[...F.d].filter(n=>split.some(p=>p[0]===n)),okS=k=>!inS.length||inS.includes(k),okD=n=>!inD.length||inD.includes(n),FL=inS.length||inD.length;
+  const vS=k=>{const q=src.find(z=>z[0]===k);return q[1]*sum(q[2].map(p=>okD(p[0])?p[1]:0))},vD=i=>sum(src.map(q=>okS(q[0])&&q[2][i]?q[1]*q[2][i][1]:0)),FT=sum(src.map(q=>okS(q[0])?vS(q[0]):0));
+  const fNote=FL?`<div class="skflt"><b>מוצג: ${inS.length?inS.map(k=>esc(D[k].n)).join(', '):'כל המחוזות'} ← ${inD.length?inD.map(n=>esc(SH[n]||n)).join(', '):'הכול'} · ${fv(FT)} (${pc0(FT/TT)} מהסה"כ)</b><button type="button" class="chip" data-skf="*">הצג הכול</button></div>`:'<div class="note">לחיצה על שם או על עמודה, בכל אחד מהצדדים, מסננת את הזרימה. לחיצה על שם נוסף מוסיפה אותו.</div>';
+  host.innerHTML=ttl+fNote+`<div class="sk ir-nofix"><svg id="${px}-skS"></svg><div id="${px}-skL"></div></div><div class="note"><b>סה"כ${K?' '+esc(D[K].n):''}: ${fv(TT)} ${k0==='count'?U:(S.moneyLbl?S.moneyLbl():'מיליארד בשנה')}</b> · ${split.map(p=>`${esc(p[0])} ${fv(TT*p[1])} (${pc0(p[1])})`).join(' · ')}</div><div class="note">${S.flowNote?S.flowNote(ST):''} ${K?'מוצג המחוז שנבחר בלבד; לחיצה נוספת עליו במפה מחזירה את כל הארץ.':'לחיצה על מחוז במפה מציגה את הפיצול שלו בלבד.'}</div>`+regionCard(null);
+  const s=g('skS');{const nh=Math.max(src.length,split.length)*17;s.style.height=nh>380?nh+'px':'';s.parentElement.style.height=nh>380?nh+'px':''}const Wd=s.clientWidth||520,Hd=s.clientHeight||380,nodeW=10,gap=6;
   const avail=Hd-gap*(src.length-1),sc=avail/TT;
   let y=0;const sn={};src.forEach(([k,x])=>{sn[k]={y,h:x*sc};y+=x*sc+gap});
   const gD=split.length>5?3:gap*2,availD=Hd-gD*(split.length-1);let yd=0;const dn=split.map(p=>{const h=p[1]*availD;const o={y:yd,h};yd+=h+gD;return o});
   const xS=Wd-nodeW-120,xD=110;let paths='';const off={};src.forEach(([k])=>off[k]=0);const offD=dn.map(()=>0);
   src.forEach(([k,x,sp])=>sp.forEach((p,i)=>{if(!dn[i]||p[1]<=0)return;const hs=x*p[1]*sc,h=x*p[1]/TT*availD,y0=sn[k].y+off[k]+hs/2,y1=dn[i].y+offD[i]+h/2;off[k]+=hs;offD[i]+=h;
-   paths+=`<path d="M${xS} ${y0.toFixed(1)}C${(xS+xD)/2} ${y0.toFixed(1)} ${(xS+xD)/2} ${y1.toFixed(1)} ${xD+nodeW} ${y1.toFixed(1)}" style="fill:none;stroke:${COLV[p[2]]};stroke-opacity:.42;stroke-width:${Math.max(.6,Math.min(hs,h)).toFixed(1)}"><title>${esc(D[k].n)} ← ${esc(p[0])}: ${fv(x*p[1])} (${pc0(p[1])} מהמחוז)</title></path>`}));
-  const nodes=src.map(([k])=>`<rect x="${xS}" y="${sn[k].y.toFixed(1)}" width="${nodeW}" height="${Math.max(1,sn[k].h).toFixed(1)}" rx="2" style="fill:var(--map)"></rect>`).join('')+dn.map((d,i)=>`<rect x="${xD}" y="${d.y.toFixed(1)}" width="${nodeW}" height="${Math.max(1,d.h).toFixed(1)}" rx="2" style="fill:${COLV[split[i][2]]}"></rect>`).join('');
+   paths+=`<path d="M${xS} ${y0.toFixed(1)}C${(xS+xD)/2} ${y0.toFixed(1)} ${(xS+xD)/2} ${y1.toFixed(1)} ${xD+nodeW} ${y1.toFixed(1)}" style="fill:none;stroke:${COLV[p[2]]};stroke-opacity:${okS(k)&&okD(p[0])?(FL?.62:.42):.05};stroke-width:${Math.max(.6,Math.min(hs,h)).toFixed(1)}"><title>${esc(D[k].n)} ← ${esc(p[0])}: ${fv(x*p[1])} (${pc0(p[1])} מהמחוז)</title></path>`}));
+  const nodes=src.map(([k])=>`<rect data-sks="${k}" class="skn${okS(k)?'':' off'}" x="${xS}" y="${sn[k].y.toFixed(1)}" width="${nodeW}" height="${Math.max(1,sn[k].h).toFixed(1)}" rx="2" style="fill:var(--map)"></rect>`).join('')+dn.map((d,i)=>`<rect data-skd="${i}" class="skn${okD(split[i][0])?'':' off'}" x="${xD}" y="${d.y.toFixed(1)}" width="${nodeW}" height="${Math.max(1,d.h).toFixed(1)}" rx="2" style="fill:${COLV[split[i][2]]}"></rect>`).join('');
   s.innerHTML=paths+nodes;
-  const spread=(ys,min)=>{const o=ys.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]),r=ys.slice();let last=-1e9;o.forEach(([v,i])=>{const nv=Math.max(v,last+min);r[i]=nv;last=nv});const over=last-(Hd-6);if(over>0){let nxt=1e9;o.slice().reverse().forEach(([,i])=>{r[i]=Math.min(r[i]-over,nxt-min);nxt=r[i]})}return r};
+  const spread=(ys,min)=>{const o=ys.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]),r=ys.slice();let last=-1e9;o.forEach(([v,i])=>{const nv=Math.max(v,last+min);r[i]=nv;last=nv});const over=last-(Hd-6);if(over>0){let nxt=Hd-6+min;o.slice().reverse().forEach(([,i])=>{r[i]=Math.min(r[i],nxt-min);nxt=r[i]})}return r};
   const ls=spread(src.map(([k])=>sn[k].y+sn[k].h/2),15),ld=spread(dn.map(d=>d.y+d.h/2),15);
   const one=src.length===1;
-  g('skL').innerHTML=src.map(([k,x],i)=>`<div class="skl" style="left:${xS+nodeW+6}px;top:${ls[i].toFixed(1)}px">${esc(D[k].n)} <b>${fv(x)}</b></div>`).join('')+dn.map((d,i)=>`<div class="skl" style="right:${Wd-xD+6}px;top:${ld[i].toFixed(1)}px">${esc(SH[split[i][0]]||split[i][0])} <b>${one?fv(TT*split[i][1])+' · ':''}${pc0(split[i][1])}</b></div>`).join('');}
+  g('skL').innerHTML=src.map(([k,x],i)=>`<div class="skl skb${okS(k)?'':' off'}" role="button" tabindex="0" aria-pressed="${inS.includes(k)}" data-sks="${k}" style="left:${xS+nodeW+6}px;top:${ls[i].toFixed(1)}px">${esc(D[k].n)}${okS(k)?` <b>${fv(FL?vS(k):x)}</b>`:''}</div>`).join('')+dn.map((d,i)=>`<div class="skl skb${okD(split[i][0])?'':' off'}" role="button" tabindex="0" aria-pressed="${inD.includes(split[i][0])}" data-skd="${i}" style="right:${Wd-xD+6}px;top:${ld[i].toFixed(1)}px">${esc(SH[split[i][0]]||split[i][0])}${okD(split[i][0])?` <b>${one||FL?fv(FL?vD(i):TT*split[i][1])+' · ':''}${pc0(FL?(FT?vD(i)*(okD(split[i][0])?1:0)/FT:0):split[i][1])}</b>`:''}</div>`).join('');
+  const tg=e=>{const q=e.target.closest('[data-sks],[data-skd],[data-skf]');if(!q||e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();e.stopPropagation();if(q.dataset.skf){F.s.clear();F.d.clear()}else{const A=q.dataset.sks?F.s:F.d,v=q.dataset.sks||split[+q.dataset.skd][0];A.has(v)?A.delete(v):A.add(v)}sankey()};
+  host.onclick=ST.view==='sankey'?tg:null;host.onkeydown=ST.view==='sankey'?tg:null;}
  function pick(){g('pick').innerHTML=ST.sel?'':'<div class="note">לחיצה על מחוז במפה או ברשימה מעדכנת את הפאנל: פירוט המחוז מופיע בראשו, והסנקי מציג את המחוז בלבד. לחיצה נוספת על אותו מחוז מחזירה את כל הארץ.</div>';}
  const setSel=k=>{ST.sel=ST.sel===k?null:k;draw();if(S.onSel)S.onSel(ST.sel)};
- const reset=()=>{Object.assign(ST,S.def,{sel:null});chips();draw();if(S.onSel)S.onSel(null)};
+ const reset=()=>{Object.assign(ST,S.def,{sel:null});ST.f=null;chips();draw();if(S.onSel)S.onSel(null)};
  const dirty=()=>ST.sel||ST.cat!==S.def.cat||ST.met!==S.def.met||ST.view!==S.def.view;
  g('reset').addEventListener('click',reset);
  const sec=g('fig').closest('section');
@@ -1816,7 +1829,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[h
 (document.readyState==='complete'?sched():addEventListener('load',()=>setTimeout(run,1200)))})();
 </script>
 <script id="amr-polish-js">
-(function(){var TK={"m-ov": "כללית, פיצה וקפה הן יותר ממחצית מנקודות ההסעדה (55%).", "m-flow": "יותר ממחצית הנקודות הן הושבה (52%); קיוסקים ופיצוציות 11%.", "m-map": "המרכז ותל אביב מחזיקים 46% מנקודות ההסעדה.", "m-ladder": "שני רבדים מחזיקים כמעט מחצית השוק: ביסטרו פרימיום (25%) ומזון מהיר (24%).", "m-cats": "כללית וקפה הן הקטגוריות הגדולות בכסף: כ-₪7.7 ו-₪4.8 מיליארד בשנה (אומדן).", "m-deep": "בהמבורגר 95% מהנקודות הן מזון מהיר, ורשתות מחזיקות 20% מהן.", "m-street": "נקודת הושבה מגלגלת פי 2.5 מנקודת אוכל רחוב (₪1.53 מול ₪0.61 מיליון, אומדן).", "m-fr": "לרבע מסניפי הרשתות זיכיון-על בינלאומי; ל-52% לא נמצא מקור למודל הבעלות.", "m-price": "אין מדד מחירים לענף: מנת שווארמה כ-₪56, ארוחת רשת ₪42–79.", "m-close": "כ-4.6% מהמסעדות נסגרו ב-2025 והפתיחות ירדו 41%; 45% מהסגירות בצפון."};
+(function(){var TK={"m-ov": "כללית, פיצה וקפה הן יותר ממחצית מנקודות ההסעדה (55%).", "m-flow": "יותר ממחצית הנקודות הן הושבה (52%); קיוסקים ופיצוציות 11%.", "m-map": "המרכז ותל אביב מחזיקים 46% מנקודות ההסעדה.", "m-ladder": "שני רבדים מחזיקים כמעט מחצית השוק: ביסטרו פרימיום (25%) ומזון מהיר (24%).", "m-cats": "כללית וקפה הן הקטגוריות הגדולות בכסף: כ-₪7.7 ו-₪4.8 מיליארד בשנה (אומדן).", "m-deep": "בהמבורגר 95% מהנקודות הן מזון מהיר, ורשתות מחזיקות 20% מהן.", "m-street": "נקודת הושבה מגלגלת פי 2.5 מנקודת אוכל רחוב (₪1.53 מול ₪0.61 מיליון, אומדן).", "m-fr": "לרבע מסניפי הרשתות זיכיון-על בינלאומי; ל-52% לא נמצא מקור למודל הבעלות.", "m-price": "אין מדד מחירים לענף: ארוחת רשת עולה 42–79 ₪, ומנת שווארמה כ-56 ₪.", "m-close": "כ-4.6% מהמסעדות נסגרו ב-2025 והפתיחות ירדו 41%; 45% מהסגירות בצפון."};
 function tk(){Object.keys(TK).forEach(function(id){var s=document.getElementById(id);if(!s||s.querySelector(':scope .tk'))return;var a=s.querySelector('.sub')||s.querySelector('h2,h3');if(!a)return;var p=document.createElement('p');p.className='tk';p.innerHTML='<b>בשורה אחת (פרשנות):</b> '+TK[id];a.insertAdjacentElement('afterend',p);});}
 var NO=/%|ממוצע|מחיר|שיעור|יחס|ריבית|דמי|תשואה|גיל|לנקודה|למנה|לחודש|לשנה|R²|מדד|שנה|דירוג|#|ק"מ|נתח|שינוי|צמיחה|תאריך|שעה|נכון/;
 function num(t){if(/\d{1,2}[.\/]\d{4}|\d{4}[-–]\d/.test(t))return null;t=t.replace(/[\s,₪⁦⁩‎]/g,'').replace('−','-');return /^-?\d+(\.\d+)?$/.test(t)?parseFloat(t):null;}
@@ -1829,7 +1842,7 @@ function tot(){[].forEach.call(document.querySelectorAll('table'),function(t){if
   r.appendChild(td);}
  if(!any)r.cells[0].innerHTML+='<span class="why">טקסט או ערכים שאינם מצטברים (אחוזים, מחירים, ממוצעים): אין סכום</span>';});}
 function lab(){[].forEach.call(document.querySelectorAll('input,select'),function(e){if(e.getAttribute('aria-label')||e.closest('label')||(e.id&&document.querySelector('label[for="'+e.id+'"]')))return;var p=e.previousElementSibling;var t=(p&&p.textContent.trim())||e.getAttribute('placeholder')||(e.parentElement&&e.parentElement.textContent.trim().slice(0,40))||'בחירה';e.setAttribute('aria-label',t.slice(0,60));});}
-function px(){[['dnOwn','נקודות הסעדה · % מהסך · לפי הפילטרים'],['dnSvc','נקודות הסעדה · % מהסך · לפי הפילטרים'],['dnPrice','נקודות הסעדה · % מהסך · לפי הפילטרים'],['dnDist','נקודות הסעדה · % מהסך · לפי הפילטרים'],['dnMod','סניפי 26 הרשתות · % מהסך']].forEach(function(x){var d=document.getElementById(x[0]);if(!d)return;var b=d.closest('.box');if(!b||b.querySelector('.u'))return;var h=b.querySelector('h4');if(!h)return;var u=document.createElement('div');u.className='u';u.textContent=x[1];h.insertAdjacentElement('afterend',u);});}
+function px(){[['dnOwn','נקודות הסעדה · % מהסך'],['dnSvc','נקודות הסעדה · % מהסך'],['dnPrice','נקודות הסעדה · % מהסך'],['dnDist','נקודות הסעדה · % מהסך'],['dnMod','סניפי 26 הרשתות · % מהסך']].forEach(function(x){var d=document.getElementById(x[0]);if(!d)return;var b=d.closest('.box');if(!b||b.querySelector('.u'))return;var h=b.querySelector('h4');if(!h)return;var u=document.createElement('div');u.className='u';u.textContent=x[1];h.insertAdjacentElement('afterend',u);});}
 function run(){try{px();tk();tot();lab();}catch(_){}}
 var q=0;function later(){if(q)return;q=setTimeout(function(){q=0;run();},120);}
 if(document.readyState!=='loading')setTimeout(run,0);else addEventListener('DOMContentLoaded',run);

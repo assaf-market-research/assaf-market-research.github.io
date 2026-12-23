@@ -98,6 +98,39 @@ html body .perbar .pgrid:not(#_a){display:flex!important;flex-wrap:wrap;gap:4px 
 html body .perbar .pcat:not(#_a){display:inline-flex!important;flex-wrap:wrap;gap:4px!important;padding:0!important;border:0!important;background:none!important}
 html body .perbar .prow:not(#_a){gap:4px!important;margin:0!important}
 html body .perbar:has(.chip.rst[aria-pressed="true"]) .fchip:not(#_a#_b#_c),html body .perbar:has(.chip.rst.on) .fchip:not(#_a#_b#_c){background:transparent!important;color:#33312C!important;border-color:#8B8778!important}
+/* legend marks are dots, not squares (Assaf, 23.12.2026) */
+html body :is(.lgb,.lgi,.chip,.amrx-chip,.cd-hd,.dleg,.fh,.lg,.lg2,.legend,.leg,.treelg,button)>i:empty:not(.trd):not([class*="ln"]),html body :is(.lg,.lg2,.legend,.leg,.treelg,.amrz .lg,.cap)>span>i:empty:not(.trd):not([class*="ln"]),html body .sw:empty{border-radius:50%!important}
+/* tabs in the middle of the screen, in every dashboard */
+html body .amr-c:not(#_a){display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:6px 8px!important}
+html body .amr-c>.amr-l{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;justify-self:start;min-width:0}
+html body .amr-c>.amr-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;justify-self:end;min-width:0}
+html body .amr-c>.tabs:not(#_a){grid-column:2;justify-self:center;margin:0!important;max-width:100%}
+html body .amr-c.amr-two>.tabs:not(#_a){grid-column:1/-1;grid-row:2}
+html body .amr-c.amr-two>.amr-l{grid-column:1/3}
+html body .amr-c.amr-tight>.amr-l>.pill:not(#_a),html body .amr-c.amr-tight>.amr-r>.mlab:not(#_a){display:none!important}
+/* district matrix */
+.dmx{display:grid;grid-template-columns:minmax(74px,1.5fr) repeat(var(--n),minmax(0,1fr)) minmax(0,1.1fr);gap:2px;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+html body .dmx>*{display:block;padding:4px 3px;font-size:12px;line-height:1.25;text-align:center;min-width:0;margin:0}
+html body .dmx .dmh{border:0;background:none!important;color:#4E4C47;font:600 11.5px/1.2 inherit;font-family:inherit;font-size:11.5px;font-weight:600;align-self:end;white-space:normal}
+html body .dmx button.dmh{cursor:pointer;text-decoration:underline;text-decoration-color:#CBD9F0;text-underline-offset:3px;min-height:0!important;display:block!important;grid-template-columns:none!important}
+html body .dmx button.dmh.sel{background:#14224F!important;color:#fff!important;border-radius:6px;text-decoration:none}
+html body .dmx .dml{display:flex!important;align-items:center;gap:6px;text-align:start;font-size:12.5px;align-self:center;white-space:normal;line-height:1.15}
+html body .amr-r .mlab:not(#_a){min-width:0!important;width:auto!important}
+html body .dmx .dml .sw{width:9px;height:9px;display:block;flex:none;margin:0}
+html body .dmx .dmc{background:rgba(36,89,196,var(--a,0));border-radius:5px;color:#111110}
+html body .dmx .dmc.sel{outline:1.5px solid #14224F}
+html body .dmx small{display:block;font-size:10.5px;color:#4E4C47}
+html body .dmx .dmt{font-weight:600}
+@media(max-width:600px){html body main table.stack tr:not(.tot) td[data-l]:not(#_a#_b#_c){padding-inline-start:8.5em!important}}
+html body .dmx .dmf{background:none;border-top:2px solid #14224F;border-radius:0;font-weight:700}
+@media(max-width:600px){html body .dmx{grid-template-columns:minmax(62px,1.4fr) repeat(var(--n),minmax(0,1fr)) minmax(0,1.1fr);gap:1px}html body .dmx>*{padding:3px 0;font-size:9.5px;letter-spacing:-.4px}html body .dmx .dmh,html body .dmx small{font-size:9px}html body .dmx .dml{font-size:11px}}
+/* sankey filter */
+html body .sk .skb{cursor:pointer;pointer-events:auto!important;border-radius:6px}
+html body .sk .skb:hover{text-decoration:underline}
+html body .sk .skb[aria-pressed="true"]{color:#14224F;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:#E0A634;text-underline-offset:3px}
+html body .sk .off{opacity:.32}
+html body .sk rect.skn{cursor:pointer}
+html body .skflt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 8px;font-size:13px}
 /* country ranking bars: pastel bronze (Assaf, 23.12.2026) */
 html body .amrz .rk li:not(.il):not(.av) .b i{background:#D9BC8F!important}
 /* the section links stay in sight in every tab and at every width */
@@ -109,6 +142,10 @@ html body nav.amr-nav a[aria-current="true"]:not(#_a#_b){background:#14224F!impo
 var X=document.querySelector('nav.xcnav'),P=X&&X.parentElement,N0=document.querySelector('nav.lk'),H=(N0&&N0.closest('header'))||[].filter.call(document.querySelectorAll('header'),function(h){return h.querySelector('.tabs')})[0],R=document.documentElement;
 [].forEach.call(document.querySelectorAll('.perbar .lg2'),function(e){e.title='לחיצה מציגה רק את הפריט. לחיצה על פריט נוסף מוסיפה, לחיצה חוזרת מסירה'});
 if(!H)return;
+/* tabs: what comes before them stays at the start, what comes after goes to the end, the tabs sit in the middle */
+(function(){var T=H.querySelector('.tabs'),C=T&&T.parentElement;if(!C||C===H)return;var L=document.createElement('div'),E=document.createElement('div'),a=true;L.className='amr-l';E.className='amr-r';
+ [].slice.call(C.childNodes).forEach(function(n){if(n===T){a=false;return}(a?L:E).appendChild(n)});C.insertBefore(L,T);C.appendChild(E);C.classList.add('amr-c');
+ var ro=function(){C.classList.remove('amr-two','amr-tight');var b=document.getElementById('tab-xc');if(b&&/^מסקנות$/.test(b.textContent.trim())&&innerWidth>700)b.textContent='מסקנות ותחזית';var w=C.clientWidth,t=T.scrollWidth,m=0;[L,E].forEach(function(x){var s=0;[].forEach.call(x.children,function(c){if(c.offsetParent)s+=c.offsetWidth+12});m=Math.max(m,s-12)});C.classList.toggle('amr-tight',t+2*m+17>w);if(t+2*m+17>w){m=0;[L,E].forEach(function(x){var s=0;[].forEach.call(x.children,function(c){if(c.offsetParent)s+=c.offsetWidth+12});m=Math.max(m,s-12)});if(t+2*m+17>w)C.classList.add('amr-two')}};ro();addEventListener('resize',function(){setTimeout(ro,260)});addEventListener('load',ro);setTimeout(ro,600);setTimeout(ro,1600);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ro)})();
 function off(e){return !e||e.hidden||getComputedStyle(e).display==='none'}
 if(X&&P&&!H.contains(X)){X.classList.add('amr-nav');var L=H.querySelectorAll('nav.lk'),T=H.querySelector('.tabs');if(L.length)L[L.length-1].after(X);else if(T)(T.closest('header>*')||T).after(X);else H.appendChild(X)}
 function show(){if(X&&P&&X.classList.contains('amr-nav'))X.hidden=off(P)}
