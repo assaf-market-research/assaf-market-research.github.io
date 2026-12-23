@@ -948,7 +948,7 @@ nav.sector.sbd .sx[aria-current=page]{background:#111110!important;color:#F7F6F2
   <section id="p-own"><h3><span class="no">5</span>בעלות וזכיינות</h3>
     <div class="charts">
       <div class="box"><h4>סניפים לפי מודל</h4><div class="u">הרשתות שנבחרו</div><div id="pModel"></div><div class="cap">🟡 לפי מקור; "לא אומת" כשאין מקור.</div></div>
-      <div class="box"><h4>סניפים לפי קבוצה</h4><div class="u">הרשתות שנבחרו</div><div id="pGrp"></div><div class="cap">קבוצה = בעל שליטה משותף לכמה מותגים. 🟢/🟡</div></div>
+      <div class="box"><h4>סניפים לפי קבוצה</h4><div class="u">כל סניפי הקבוצה, גם מותגים שאינם בין 26 הרשתות</div><div id="pGrp"></div><div class="cap">קבוצה = בעל שליטה משותף. לא תלוי ברשתות שנבחרו. מקור ותאריך לכל קבוצה בטבלת "קבוצות מסעדנות" בטאב "כלל השוק". 🟢/🟡</div></div>
     </div></section>
 
   <div class="part"><b>טבלאות</b><span>הפירוט המלא מאחורי הגרפים</span></div>
@@ -1066,33 +1066,33 @@ const CHN={seat:'ישיבה',take:'טייק-אווי',deliv:'משלוחים',dri
 const RPR={1:'p4',2:'p3',3:'p3',4:'p2',5:'p1',6:'p2',7:'p2',8:'p1',9:'p2'};
 const PRN={p1:'עד ₪40',p2:'₪40–80',p3:'₪80–150',p4:'מעל ₪150'};
 const MODN={master:'זיכיון-על בינלאומי',franchisor:'רשת מזכה',direct:'בעלות ישירה',na:'לא אומת'};
-const GRPN={bbb:'קבוצת BBB',delek:'דלק ישראל',anita:'קבוצת אניטה',mcd:"תאגיד מקדונלד'ס",none:'ללא קבוצה ידועה'};
+const GRPN={mcd:"תאגיד מקדונלד'ס",cafe:'קבוצת קפה קפה',greg:'קבוצת גרג',anita:'קבוצת אניטה',bbb:'קבוצת BBB',landw:'קבוצת לנדוור',nir:'קבוצת ניראור',land:'קבוצת לאנדורה',delek:'דלק ישראל',none:'ללא קבוצה ידועה'};
 const KOSN={k:'כשר',nk:'לא כשר',mix:'מעורב',na:'לא סווג'};
 /* the 26 chains. st = branches; rv = revenue per branch ₪M/yr [lo,hi] (assumption) or tot = total ₪M (reported estimate) */
 const CHAINS=[
  {k:'mcd',n:"מקדונלד'ס",cat:'burger',rung:6,model:'master',grp:'mcd',kos:'mix',kosN:'68 כשרים מתוך 229 (2023)',st:238,stQ:'🟢',tot:[1500,2000],totQ:'🟠',totNote:'אומדנים: ~₪1.7 מיליארד (ביזפורטל, 2026); ₪1.5–2 מיליארד (mako, 04.2024). רווח ~₪180 מיליון (TheMarker, 29.07.2025)',own:"תאגיד מקדונלד'ס, מ-2024; מעבר לזכיין ישראלי נבדק (10.2026)",ch:['drive','air'],price:'p2',col:'c01'},
- {k:'br',n:"בורגראנץ'",cat:'burger',rung:6,model:'na',grp:'none',kos:'na',st:55,stQ:'🟢',rv:[3,4.5],own:'לא אומת',col:'c02'},
+ {k:'br',n:"בורגראנץ'",cat:'burger',rung:6,model:'na',grp:'none',kos:'na',st:55,stQ:'🟢',rv:[3,4.5],own:'אלי ויובל אורגד',col:'c02'},
  {k:'bk',n:'ברגר קינג',cat:'burger',rung:6,model:'master',grp:'delek',kos:'na',st:18,stQ:'🟢',stNote:'גלובס, 06.05.2026; לפחות 6 נוספים בתכנון ל-2026',rv:[3,4.5],own:'דלק ישראל, 93%',col:'c03'},
- {k:'bgm',n:'בורגרים',cat:'burger',rung:5,model:'franchisor',grp:'bbb',kos:'k',kosN:'כל הרשת כשרה (ישראל היום, 05.11.2025)',st:51,stQ:'🟢',rv:[2,3.5],own:'קבוצת BBB',col:'c04'},
- {k:'bbb',n:'BBB',cat:'burger',rung:3,model:'franchisor',grp:'bbb',kos:'mix',kosN:'2 כשרים מתוך 30',st:30,stQ:'🟢',stNote:'ישראל היום, 05.11.2025: "שני סניפים כשרים מתוך 30"',rv:[4,6],own:'קבוצת BBB (דור אלון 50%)',ch:['fuel'],col:'c05'},
- {k:'mos',n:'Moses Shop',cat:'burger',rung:5,model:'franchisor',grp:'bbb',kos:'k',kosN:'כשרה, למעט זכרון יעקב',st:16,stQ:'🟢',stNote:'ישראל היום, 05.11.2025; וואלה 23.01.2026 מונה 18 בפורמט Moses Shop',rv:[3,5],own:'קבוצת BBB',ch:['air'],col:'c06'},
- {k:'blk',n:'Black',cat:'burger',rung:3,model:'franchisor',grp:'none',kos:'mix',kosN:'6 מתוך 14 כשרים (2014)',st:15,stQ:'🟡',stNote:'mako, תאריך לא אומת',rv:[4,6],own:'צחי בוקששתר; בעלות ישירה וזכיינות',col:'c07'},
+ {k:'bgm',n:'בורגרים (BBB)',cat:'burger',rung:5,model:'franchisor',grp:'bbb',kos:'k',kosN:'כל הרשת כשרה (ישראל היום, 05.11.2025)',st:51,stQ:'🟢',stNote:'47 לפי Points, 22.09.2026',rv:[2,3.5],own:'קבוצת BBB; נרכשה לפני 2017',col:'c04'},
+ {k:'bbb',n:'BBB',cat:'burger',rung:3,model:'franchisor',grp:'bbb',kos:'mix',kosN:'2 כשרים מתוך 30',st:30,stQ:'🟢',stNote:'ישראל היום, 05.11.2025: "שני סניפים כשרים מתוך 30" · 27 לפי Points, 22.09.2026. המותג לבדו; כל הקבוצה: 105',rv:[4,6],own:'קבוצת BBB (דור אלון 50%)',ch:['fuel'],col:'c05'},
+ {k:'mos',n:'Moses Shop (BBB)',cat:'burger',rung:5,model:'franchisor',grp:'bbb',kos:'k',kosN:'כשרה, למעט זכרון יעקב',st:16,stQ:'🟢',stNote:'ישראל היום, 05.11.2025; וואלה 23.01.2026 מונה 18 בפורמט Moses Shop · 17 לפי Points, 22.09.2026',rv:[3,5],own:'קבוצת BBB, מ-2017',ch:['air'],col:'c06'},
+ {k:'blk',n:'Black',cat:'burger',rung:3,model:'franchisor',grp:'none',kos:'mix',kosN:'6 מתוך 14 כשרים (2014)',st:15,stQ:'🟡',stNote:'mako, תאריך לא אומת · 7 בלבד לפי Points, 22.09.2026: סתירה',rv:[4,6],own:'צחי בוקששתר; בעלות ישירה וזכיינות',col:'c07'},
  {k:'ph',n:'פיצה האט',cat:'pizza',rung:6,model:'master',grp:'none',kos:'k',kosN:'חלבית וכשרה',st:103,stQ:'🟢',rv:[2,3.5],own:'מפעיל ישראלי (מנכ"לית עידית בכר)',col:'c08'},
  {k:'shm',n:'פיצה שמש',cat:'pizza',rung:6,model:'na',grp:'none',kos:'k',kosN:'לפי תיאור הרשת בדפי זהב',st:101,stQ:'🟢',rv:[1.2,2.2],own:'לא אומת',price:'p1',col:'c09'},
  {k:'dom',n:"דומינו'ס",cat:'pizza',rung:6,model:'master',grp:'none',kos:'na',st:64,stQ:'🟢',rv:[2,3.5],own:'לא אומת',col:'c10'},
  {k:'pj',n:"פאפא ג'ונס",cat:'pizza',rung:6,model:'master',grp:'none',kos:'na',st:45,stQ:'🟢',rv:[2,3.5],own:'מוטי ריכטר, מ-2020',col:'c11'},
  {k:'aro',n:'ארומה',cat:'cafe',rung:4,model:'franchisor',grp:'none',kos:'mix',kosN:'חלק מהסניפים לא כשרים',st:188,stQ:'🟢',rv:[4,6.5],own:'יריב ושחר שפע; רוב הסניפים בזכיינות',col:'c12'},
  {k:'rol',n:'רולדין',cat:'cafe',rung:4,model:'na',grp:'none',kos:'na',st:112,stQ:'🟢',rv:[2,3.5],own:'אבי וקובי חקק (מייסדים)',col:'c13'},
- {k:'grg',n:'קפה גרג',cat:'cafe',rung:4,model:'na',grp:'none',kos:'na',st:82,stQ:'🟢',rv:[2.5,4.5],own:'לא אומת',col:'c14'},
- {k:'arc',n:'ארקפה',cat:'cafe',rung:4,model:'na',grp:'none',kos:'na',st:51,stQ:'🟢',rv:[2.5,4.5],own:'לא אומת',col:'c15'},
- {k:'cc',n:'קפה קפה',cat:'cafe',rung:4,model:'na',grp:'none',kos:'na',st:50,stQ:'🟢',rv:[2.5,4.5],own:'לא אומת',col:'c16'},
- {k:'lan',n:'לנדוור',cat:'cafe',rung:4,model:'na',grp:'none',kos:'na',st:49,stQ:'🟢',rv:[2.5,4.5],own:'לא אומת',col:'c17'},
+ {k:'grg',n:'קפה גרג',cat:'cafe',rung:4,model:'na',grp:'greg',kos:'na',st:82,stQ:'🟢',rv:[2.5,4.5],own:'קבוצת גרג: יאיר מלכה, גלעד אלמוג וניר אדרי',col:'c14'},
+ {k:'arc',n:'ארקפה',cat:'cafe',rung:4,model:'na',grp:'none',kos:'na',st:51,stQ:'🟢',stNote:'כ-55 לפי ice, 11.2026',rv:[2.5,4.5],own:'ירון ירקוני (שליטה) וארקפה איטליה',col:'c15'},
+ {k:'cc',n:'קפה קפה',cat:'cafe',rung:4,model:'na',grp:'cafe',kos:'na',st:50,stQ:'🟢',stNote:'ספירה באתר הרשת, 06.2026; הקבוצה מוסרת 74 (ynet, 13.12.2026): סתירה',rv:[2.5,4.5],own:'קבוצת קפה קפה: רונן נימני ומיקי טיל',col:'c16'},
+ {k:'lan',n:'לנדוור',cat:'cafe',rung:4,model:'na',grp:'landw',kos:'na',st:49,stQ:'🟢',rv:[2.5,4.5],own:'קבוצת לנדוור: עופר קורן, משה אליה, יריב לרנר ומיקי אלמשרקי',col:'c17'},
  {k:'naa',n:'קפה נעמן',cat:'cafe',rung:4,model:'na',grp:'none',kos:'na',st:45,stQ:'🟢',rv:[2.5,4.5],own:'לא אומת',col:'c18'},
  {k:'bc',n:'בוטיק סנטרל',cat:'cafe',rung:4,model:'na',grp:'none',kos:'na',st:43,stQ:'🟢',stNote:'הקטגוריה לא צוינה בדירוג; שויכה לקפה ומאפה 🟠',rv:[2,3.5],own:'לא אומת',col:'c19'},
  {k:'he',n:'חומוס אליהו',cat:'street',rung:7,model:'na',grp:'none',kos:'na',st:85,stQ:'🟢',rv:[1.5,2.5],own:'אליהו שמואלי (מייסד)',col:'c20'},
- {k:'jap',n:"ג'פניקה",cat:'asian',rung:3,model:'na',grp:'none',kos:'na',st:45,stQ:'🟢',rv:[4,6],own:'לא אומת',col:'c21'},
+ {k:'jap',n:"ג'פניקה",cat:'asian',rung:3,model:'na',grp:'land',kos:'na',st:45,stQ:'🟢',rv:[4,6],own:'קבוצת לאנדורה: ברק אברמוב; לאומי פרטנרס 20%',col:'c21'},
  {k:'atz',n:'אצה',cat:'asian',rung:3,model:'na',grp:'none',kos:'na',st:25,stQ:'🟡',stNote:'"כ-25 סניפים", תיאור הרשת בדפי זהב',rv:[4,6],own:'לא אומת',col:'c22'},
- {k:'cho',n:"צ'וקה",cat:'asian',rung:3,model:'na',grp:'none',kos:'na',st:21,stQ:'🟢',stNote:'ice, 04.11.2026; 2 נוספים בתכנון',rv:[4,6],own:'קבוצת ניראור (ניר מעתוק)',col:'c23'},
+ {k:'cho',n:"צ'וקה",cat:'asian',rung:3,model:'na',grp:'nir',kos:'na',st:21,stQ:'🟢',stNote:'ice, 04.11.2026; 2 נוספים בתכנון',rv:[4,6],own:'קבוצת ניראור (ניר מעתוק)',col:'c23'},
  {k:'gol',n:'גולדה',cat:'ice',rung:5,model:'franchisor',grp:'anita',kos:'na',st:118,stQ:'🟢',rv:[0.8,1.5],own:'קבוצת אניטה (משפחת אביטל)',col:'c24'},
  {k:'reb',n:'ריבר',cat:'drinks',rung:5,model:'na',grp:'none',kos:'na',st:117,stQ:'🟢',rv:[0.7,1.3],own:'יריב גלעט ועידו לוין (מייסדים)',col:'c25'},
  {k:'bf',n:'B-Fresh',cat:'drinks',rung:5,model:'na',grp:'none',kos:'na',st:91,stQ:'🟡',stNote:'סתירה: ישראל היום 07.2026 = 91; אתר תערוכת זכיינות 2026 = "מעל 75"',rv:[0.7,1.3],own:'לא אומת',col:'c26'}
@@ -1128,13 +1128,19 @@ const PRICES=[
  ['באסטה בורגר, BBB',74,'burger','ישראל היום, תאריך לא אומת 🟡']
 ].sort((a,b)=>a[1]-b[1]);
 const GROUPS=[
- ['קבוצת BBB','BBB, בורגרים, Moses Shop, Rapidos, American Dolce',105,'מייסדים; דור אלון (מוטי בן משה) 50% מ-2021 לפי שווי ₪150 מיליון; 105 סניפים בחמישה מותגים (וואלה, 23.01.2026) 🟢'],
- ["תאגיד מקדונלד'ס","מקדונלד'ס ישראל",238,'רכש את אלוניאל מעמרי פדן ב-2024; מעבר לזכיין חדש נבדק 🟡'],
- ['קבוצת אניטה','גולדה, אניטה',118,'משפחת אביטל; הספירה = גולדה בלבד 🟢'],
- ['דלק ישראל','ברגר קינג',18,'93% בברגר קינג ישראל; 18 סניפים (גלובס, 06.05.2026) 🟢'],
- ['קבוצת נונו',"ג'ירף, מימי, טקריה, GDB",null,'50% ב-GDB לפי שווי ₪65 מיליון 🟡'],
- ['קבוצת ניראור',"צ'וקה, סושי בזל, לאקי צ'יקן",null,'ניר מעתוק; צ\'וקה 21 סניפים (ice, 04.11.2026) 🟢'],
+ ["תאגיד מקדונלד'ס","מקדונלד'ס ישראל",238,'רכש את אלוניאל מעמרי פדן ב-2024; מעבר לזכיין חדש נבדק 🟡','mcd'],
+ ['קבוצת קפה קפה',"19 רשתות: קפה קפה, קפה קפה גו, לחם ארז, לחם בשר, רובן, פרש דה מרקט, פרש קיטשן, פאט אנד פאף, הסושיה, נגיסה, ווק אווי, חומוס כספי, ד\"ר בייגל ועוד",226,'רונן נימני ומיקי טיל; 226 סניפים, מהם 74 של קפה קפה (ynet, 13.12.2026) 🟢','cafe'],
+ ['קבוצת גרג','קפה גרג, ביגה, קיטשן ביי גרג, מאמא גרג',122,'יאיר מלכה, גלעד אלמוג וניר אדרי; גרג 82 (ישראל היום, 07.2026) + ביגה כ-40 (ice, 07.12.2026). קיטשן ומאמא גרג לא נספרו 🟡','greg'],
+ ['קבוצת אניטה','גולדה, אניטה',118,'משפחת אביטל; הספירה = גולדה בלבד 🟢','anita'],
+ ['קבוצת BBB','BBB, בורגרים, Moses Shop, Rapidos, American Dolce',105,'מייסדים; דור אלון (מוטי בן משה) 50% מ-2021 לפי שווי ₪150 מיליון; 105 סניפים בחמישה מותגים (וואלה, 23.01.2026) 🟢','bbb'],
+ ['קבוצת לנדוור','לנדוור, Bread Club, קפה עלמה, KISS',100,'עופר קורן, משה אליה, יריב לרנר ומיקי אלמשרקי; כ-100 סניפים (כלכליסט, 10.2026) 🟢','landw'],
+ ['קבוצת ניראור',"צ'וקה, ווק טו ווק, צ'יינה טאון, סושי בזל, לאקי צ'יקן, ברטה",50,"ניר מעתוק; כ-50 מסעדות (מעריב, 11.2025), מהן צ'וקה 21 (ice, 04.11.2026) 🟡",'nir'],
+ ['קבוצת לאנדורה',"ג'פניקה, סוסו אנד סאנס, שיפודי ציפורה, פיצה דון פדרו (75%), פינקי (50%)",45,"ברק אברמוב; לאומי פרטנרס 20% לפי שווי ₪1 מיליארד (05.2026); הספירה = ג'פניקה בלבד 🟡",'land'],
+ ['קבוצת נונו מימי',"נונו, מימי, ג'ירף, טאקריה, GDB (50%)",30,'דובב לוינסון ויקי בונה, עם לאומי פרטנרס ומור; כ-30 סניפים (ynet, 05.2026) 🟢'],
  ['קבוצת קמרי',"זלמנ'ס, תחנת לחם, BREADCAFE",22,'50% בכל אחת; תחנת לחם 16 + BREADCAFE 6 🟡'],
+ ['דלק ישראל','ברגר קינג',18,'93% בברגר קינג ישראל; 18 סניפים (גלובס, 06.05.2026) 🟢','delek'],
+ ['קפה גן סיפור','קפה גן סיפור',11,"קרן גרין לנטרן 50%, לפי שווי ₪140 מיליון (ynet, 11.2026); ברנרדו בלחוביץ', אסף אילוז וניסים בן סימון 50%; 11 סניפים (ice, 10.2026) 🟢"],
+ ['קבוצת קיסו',"קיסו, סזאנקה, נאי-לון, נישי, אנזו ועוד",9,'תשע מסעדות; הגישה תשקיף להנפקה (ישראל היום, 05.2026) 🟡'],
  ['רמי לוי','Cofix',null,'רכשה את יתרת Cofix (07.2025); המניה נמחקה מהמסחר 08.2025 🟢']
 ];
 const KPI_FIX={posAll:sum(CK.map(k=>CATS[k].pos)),chains:CHAINS.length};
@@ -1144,6 +1150,16 @@ const GAPS=[['מחזור','אין גוף שמפרסם מחזור לענף או �
 const TL=[['2015',"שוק ההמבורגר ₪2.2 מיליארד: מזון מהיר ~₪1.0, קז'ואל ~₪1.2 (צ'מנסקי בן שחר)"],['25.01.2021','דור אלון קונה 50% מ-BBB לפי שווי ₪150 מיליון'],['2024',"תאגיד מקדונלד'ס רוכש את אלוניאל, בעלת הזיכיון בישראל"],['20.07.2025','רמי לוי מציעה לרכוש את יתרת Cofix ב-₪33 מיליון'],['26.08.2025','Cofix נגרעת מכל המדדים ונמחקת מהמסחר'],['2025','~4.6% מהמסעדות נסגרות; 89% מהנסגרות בנות 6 שנים ומעלה (D&B)'],['08.07.2026',"דירוג הרשתות: מקדונלד'ס 238, ארומה 188, גולדה 118"],['10.2026',"דיווח: מעבר זיכיון מקדונלד'ס לגורם ישראלי נבדק"]];
 const FIR=[['f','עובדה',`26 הרשתות הגדולות מחזיקות כ-${fmt(sum(CHAINS.map(c=>c.st||0)))} סניפים, כ-${(sum(CHAINS.map(c=>c.st||0))/sum(Object.values(CATS).map(c=>c.pos))*100).toFixed(1)}% מנקודות ההסעדה במודל.`],['f','עובדה','מחיר מנת שווארמה עלה ב-37% בין 2022 ל-2026, פי שניים ויותר מהמדד.'],['i','פרשנות 🟠','במזון המהיר הריכוז גבוה (מקדונלד\'ס לבדה כרבע מהמחזור המשוער בקטגוריה), ובמסעדות בישיבה השוק כמעט כולו עצמאי.'],['i','פרשנות 🟠','הקבוצות (BBB, נונו, קמרי) קונות מותגים ומאחדות. הריכוזיות האמיתית נמדדת ברמת הקבוצה, לא המותג.'],['r','סיכון 🟠','הסגירות פגעו בעיקר בוותיקים ובצפון. אם המגמה נמשכת, נתח הרשתות יגדל גם בלי צמיחה שלהן.']];
 const SRC=[
+ ['ynet, קבוצת קפה קפה: 19 רשתות ו-226 סניפים, מהם 74 של קפה קפה','13.12.2026','https://www.ynet.co.il/economy/article/by000p11olqx'],
+ ['ynet, קבוצת קפה קפה: בעלות רונן נימני ומיקי טיל','06.2026','https://www.ynet.co.il/economy/article/hy0k00goxgg'],
+ ['ice, ביגה מקבוצת גרג: כ-40 סניפים','07.12.2026','https://www.ice.co.il/food/news/article/1140509'],
+ ['כלכליסט, קבוצת לנדוור: כ-100 סניפים והבעלים','10.2026','https://www.calcalist.co.il/shopping/article/s1npqtijge'],
+ ["כלכליסט, קבוצת לאנדורה: לאומי פרטנרס רוכשת 20% לפי שווי ₪1 מיליארד",'05.2026','https://www.calcalist.co.il/shopping/article/esrurqhuv'],
+ ["mako, מפת רשתות ההמבורגר לפי Points: BBB 27, בורגרים 47, Moses 17, Black 7",'22.09.2026','https://www.mako.co.il/news-money/consumer/Article-5c12ecb39d7c0a1027.htm'],
+ ['ynet, קפה גן סיפור: 50% נמכרו לפי שווי ₪140 מיליון','11.2026','https://www.ynet.co.il/economy/article/hyofilzage'],
+ ['ice, קפה גן סיפור: 11 סניפים פעילים','10.2026','https://www.ice.co.il/food/news/article/1134625'],
+ ['ynet, קבוצת מימי נונו: כ-30 סניפים','05.2026','https://www.ynet.co.il/economy/article/yokra14766828'],
+ ['מעריב, קבוצת ניראור: כ-50 מסעדות','11.2025','https://www.maariv.co.il/lifestyle/travel/article-1250246'],
  ['גלובס, ברגר קינג: 18 סניפים, לפחות 6 חדשים ב-2026, המחזור לא נחשף','06.05.2026','https://en.globes.co.il/en/article-1001542209'],
  ['ישראל היום, מוזס שופ הופכת לכשרה: 16 סניפים; BBB "2 כשרים מתוך 30"; בורגרים כולה כשרה','05.11.2025','https://www.israelhayom.co.il/food/food-news/article/19174008'],
  ['וואלה, קבוצת BBB: 105 סניפים בחמישה מותגים; דור אלון 50% לפי ₪150 מיליון (2021)','23.01.2026','https://finance.walla.co.il/item/3810854'],
@@ -1194,7 +1210,9 @@ const AUDIT=[
  ['סניפי Black ואצה','נתון מדריך','mako (לא מתוארך); דפי זהב','לא נמצא מקור עדכני ב-02.12.2026'],
  ['B-Fresh','נתון מדווח, סותר','ישראל היום 07.2026: 91; תערוכת זכיינות 2026: "מעל 75"','שני המקורות מוצגים; נלקח 91'],
  ['נתח מקדונלד\'ס ברשתות ההמבורגר','בדיקת סבירות','TheMarker 29.07.2025: ~60%','במודל 238 מתוך 423 סניפי רשתות המבורגר = 56% ✓'],
- ['קבוצת BBB 105 סניפים','נתון מדווח (כתבה)','וואלה, 23.01.2026','מאומת מול הכתבה ב-02.12.2026'],
+ ['קבוצת BBB 105 סניפים, כולל בורגרים ו-Moses','נתון מדווח (כתבה)','וואלה, 23.01.2026; ynet, 2017 (רכישת Moses ובעלות על בורגרים)','מאומת מול הכתבות ב-23.12.2026'],
+ ['קבוצות קפה קפה, גרג, לנדוור, לאנדורה, ניראור, נונו מימי וגן סיפור','נתון מדווח (כתבות)','ynet, ice, כלכליסט, מעריב: 11.2025–12.2026','מאומת מול הכתבות ב-23.12.2026; גרג ולאנדורה: ספירה חלקית'],
+ ['BBB, בורגרים, Moses, Black, קפה קפה: ספירות סותרות','נתון מדווח, סותר','Points (mako, 22.09.2026): 27, 47, 17, 7; ynet 13.12.2026: קפה קפה 74','בגרפים: 30, 51, 16, 15, 50; שני המקורות מוצגים בטבלת הרשתות'],
  ['ספירות דפי זהב לפי אזור','נתון מדריך','דפי זהב, 09.2026','נבדק בחיפוש ב-02.12.2026; הספירה זזה בכמה יחידות בין עמודים'],
  ['מחזור מקדונלד\'ס ₪1.5–2 מיליארד','אומדן עיתונאי / אנליסט','ביזפורטל 2026 (~₪1.7 מיליארד); mako 04.2024 (₪1.5–2 מיליארד)','שני האומדנים עקביים; אין דוח פומבי'],
  ['גודל כל קטגוריה ומחזור כל רשת','אומדן / מודל','חישוב שלי, 02.12.2026','אומדן; ההנחות בטבלת האטלס'],
@@ -1359,13 +1377,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pmet]');if
 function overviewP(){$('pOvMet').innerHTML=pMetCtl();$('pOvU').textContent=pU();
  const items=CHAINS.map(c=>({k:c.k,n:c.n,v:pV(c),c:c.col,on:PSEL.has(c.k)}));tmap('pOvMap',items,{fmt:pF});$('pOvRank').innerHTML=rankList(items.filter(i=>i.on),{fmt:pF,note:PMET==='st'?'הרשתות שנבחרו':'אומדן 🟠'});
  const S=PG;donut('pdCat',CK.filter(k=>S.some(c=>c.cat===k)).map(k=>[CATS[k].sh,sum(S.filter(c=>c.cat===k).map(pV)),CATS[k].c]),{fmt:pF,t:'קטגוריה'});
- donut('pdGrp',Object.keys(GRPN).map(g=>[GRPN[g],sum(S.filter(c=>c.grp===g).map(pV)),g==='none'?'mut':({bbb:'#E37B12',mcd:'#0E69E6',anita:'#37CAB2',delek:'#AE32BC'})[g]]),{fmt:pF,t:'קבוצה'});
+ donut('pdGrp',Object.keys(GRPN).map(g=>[GRPN[g],sum(S.filter(c=>c.grp===g).map(pV)),GCOL[g]]),{fmt:pF,t:'קבוצה'});
  donut('pdMod',Object.keys(MODN).map(m=>[MODN[m],sum(S.filter(c=>c.model===m).map(pV)),MCOL[m]]),{fmt:pF,t:'מודל'});
  donut('pdKos',Object.keys(KOSN).map(k=>[KOSN[k],sum(S.filter(c=>c.kos===k).map(pV)),({k:'#84C534',nk:'#DC2416',mix:'#D09129',na:'mut'})[k]]),{fmt:pF,t:'כשרות'});}
 document.addEventListener('click',e=>{const t=e.target.closest('#pOvMap [data-tk],#pOvRank [data-tk]');if(!t)return;const k=t.dataset.tk;
  if(PSEL.size===CHAINS.length){PSEL.clear();PSEL.add(k)}else if(PSEL.has(k)){PSEL.delete(k);if(!PSEL.size)CHAINS.forEach(c=>PSEL.add(c.k))}else PSEL.add(k);perBar();renderPublic();});
 let SKP='grp_cat',SKPP=null;
-const GCOL={bbb:'#E37B12',mcd:'#0E69E6',anita:'#37CAB2',delek:'#AE32BC',none:'mut'};
+const GCOL={mcd:'#2459C4',cafe:'#14224F',greg:'#7B4B94',anita:'#1F8F86',bbb:'#C2547A',landw:'#4FA04A',nir:'#8E9B2C',land:'#4AA8DE',delek:'#E0A634',none:'mut'};
 const chN=S=>S.map(c=>({id:'h:'+c.k,n:c.n,c:c.col}));
 const SKPMODES={
  grp_cat:{n:'קבוצה ← קטגוריה ← רשת',how:'הזרימה נקראת מימין לשמאל: הקבוצה (בעל שליטה משותף) ← הקטגוריה ← הרשת. כך רואים אילו קבוצות פרושות על כמה קטגוריות ואילו רשתות עומדות לבד.',cb:['t','t'],lh:['קבוצה ← קטגוריה','קטגוריה ← רשת'],
@@ -1511,7 +1529,7 @@ franchise();closures();
 
 /* ---------- chains tab ---------- */
 const PSEL=new Set(CHAINS.map(c=>c.k));let PG=CHAINS.slice();
-const GRPS=['bbb','mcd','anita','delek'];
+const GRPS=['mcd','cafe','greg','anita','bbb','landw','nir','land','delek'];
 const selLabel=()=>PSEL.size===CHAINS.length?'כל 26 הרשתות':PG.map(c=>c.n).join(', ');
 function perBar(){PG=CHAINS.filter(c=>PSEL.has(c.k));const cats=CK.filter(k=>CHAINS.some(c=>c.cat===k));
  $('pPer').innerHTML=`<div class="pgrid">${cats.map(k=>{const cs=CHAINS.filter(c=>c.cat===k);return `<div class="pcat"><button type="button" class="chip pch" data-pc="${k}" aria-pressed="${PG.length>0&&PG.every(c=>c.cat===k)}" title="רק ${esc(CATS[k].sh)}"><span class="cdot" style="background:${col(CATS[k].c)}"></span>${esc(CATS[k].sh)}</button>${ord(cs,c=>c.st||0,c=>c.n).map(c=>`<button type="button" class="chip fchip" data-g="${c.k}" aria-pressed="${PSEL.has(c.k)}"><span class="cdot" style="background:${col(c.col)}"></span>${esc(c.n)}</button>`).join('')}</div>`}).join('')}</div>
@@ -1535,8 +1553,8 @@ function renderPublic(){PG=CHAINS.filter(c=>PSEL.has(c.k));document.querySelecto
  $('pShare').innerHTML=ord(PG,c=>sh(c)||0,c=>c.n).map(c=>sh(c)==null?naRow(c.n):bar(c.n+' · '+CATS[c.cat].sh,sh(c),ms,`<bdi class="n">${sh(c).toFixed(1)}%</bdi>`,c.col)).join('')+tot('סה"כ הרשתות שנבחרו',(br/sum([...new Set(known.map(c=>c.cat))].map(k=>CATS[k].pos))*100).toFixed(1)+'%','מנקודות הקטגוריות שלהן');
  const mm=Object.keys(MODN).map(m=>[m,sum(known.filter(c=>c.model===m).map(c=>c.st))]).filter(x=>x[1]>0),m1=Math.max(1,...mm.map(x=>x[1]));
  $('pModel').innerHTML=ord(mm,x=>x[1],x=>MODN[x[0]]).map(([m,x])=>bar(MODN[m],x,m1,pv(`<bdi class="n">${fmt(x)}</bdi>`,x,br),m==='na'?'mut':m==='master'?'vio':'info')).join('')+tot('סה"כ',fmt(br),'סניפים');
- const gg=Object.keys(GRPN).map(g=>[g,sum(known.filter(c=>c.grp===g).map(c=>c.st))]).filter(x=>x[1]>0),m2=Math.max(1,...gg.map(x=>x[1]));
- $('pGrp').innerHTML=ord(gg,x=>x[1],x=>GRPN[x[0]]).map(([g,x])=>bar(GRPN[g],x,m2,pv(`<bdi class="n">${fmt(x)}</bdi>`,x,br),g==='none'?'mut':'br')).join('')+tot('סה"כ',fmt(br),'סניפים');
+ const GK=GROUPS.filter(g=>g[2]!=null),GS=sum(GK.map(g=>g[2])),GM=Math.max(...GK.map(g=>g[2]));
+ $('pGrp').innerHTML=ord(GK,g=>g[2],g=>g[0]).map(g=>bar(g[0],g[2],GM,pv(`<bdi class="n">${fmt(g[2])}</bdi>`,g[2],GS),g[4]?GCOL[g[4]]:'#8795AD')+`<div class="note dnote">${esc(g[1])}</div>`).join('')+tot('סה"כ',fmt(GS),GK.length+' קבוצות');
  const H=['רשת','קטגוריה','סניפים','מחזור','בעלות','מודל','כשרות'];
  $('pT').innerHTML=ord(PG,c=>c.st||0,c=>c.n).map(c=>{const r=chRev(c);return `<tr><td data-l="${H[0]}"><b><span class="cdot" style="background:${col(c.col)}"></span>${esc(c.n)}</b>${c.stNote?`<div class="kn">${esc(c.stNote)}</div>`:''}</td><td data-l="${H[1]}">${esc(CATS[c.cat].sh)}</td><td data-l="${H[2]}" class="num"><bdi>${c.st==null?NA:fmt(c.st)}</bdi> ${c.stQ}</td><td data-l="${H[3]}" class="num"><bdi>${r==null?NA:rngTxt(r[0],r[1])}</bdi> ${c.tot!=null?c.totQ:'🟠'}</td><td data-l="${H[4]}">${esc(c.own)}</td><td data-l="${H[5]}">${esc(MODN[c.model])}</td><td data-l="${H[6]}">${esc(KOSN[c.kos])}${c.kosN?`<div class="kn">${esc(c.kosN)}</div>`:''}</td></tr>`}).join('')
   +`<tr class="tot"><td>סה"כ</td><td>${new Set(PG.map(c=>c.cat)).size} קטגוריות</td><td class="num" data-l="${H[2]}"><bdi>${fmt(br)}</bdi></td><td class="num" data-l="${H[3]}"><bdi>${fmt(lo)}–${fmt(hi)}</bdi></td><td>${PG.length} רשתות</td><td>—</td><td>—</td></tr>`;}
@@ -1549,8 +1567,8 @@ function initPublic(){perBar();renderPublic();
   if(b.dataset.pc){PSEL.clear();CHAINS.filter(c=>c.cat===b.dataset.pc).forEach(c=>PSEL.add(c.k))}
   perBar();renderPublic();});}
 const AH=['מה נבדק','סוג המידע','מקור ותאריך','סטטוס'];
-$('auditT').innerHTML=AUDIT.map(a=>`<tr>${a.map((x,i)=>`<td data-l="${AH[i]}">${i?esc(x):'<b>'+esc(x)+'</b>'}</td>`).join('')}</tr>`).join('')+`<tr class="tot"><td>סה"כ ${AUDIT.length} בדיקות</td><td>${AUDIT.filter(a=>/^נתון מדווח/.test(a[1])).length} מדווח · ${AUDIT.filter(a=>/^אומדן/.test(a[1])).length} אומדן · ${AUDIT.filter(a=>/מדריך|כתבה/.test(a[1])).length} מדריך/כתבה</td><td>—</td><td>${AUDIT.filter(a=>/^מאומת/.test(a[3])).length} מאומתות ב-02.12.2026</td></tr>`;
-$('pSrc').innerHTML=srcHtml(SRC.filter(s=>/סניפים|BBB|מקדונלד|Cofix|דור אלון|Moses|דלק|נונו|קמרי|פאפא|פיצה האט|ארומה|זכיינות/.test(s[0])));
+$('auditT').innerHTML=AUDIT.map(a=>`<tr>${a.map((x,i)=>`<td data-l="${AH[i]}">${i?esc(x):'<b>'+esc(x)+'</b>'}</td>`).join('')}</tr>`).join('')+`<tr class="tot"><td>סה"כ ${AUDIT.length} בדיקות</td><td>${AUDIT.filter(a=>/^נתון מדווח/.test(a[1])).length} מדווח · ${AUDIT.filter(a=>/^אומדן/.test(a[1])).length} אומדן · ${AUDIT.filter(a=>/מדריך|כתבה/.test(a[1])).length} מדריך/כתבה</td><td>—</td><td>${AUDIT.filter(a=>/^מאומת/.test(a[3])).length} מאומתות מול המקור</td></tr>`;
+$('pSrc').innerHTML=srcHtml(SRC.filter(s=>/סניפים|קבוצת|גן סיפור|Points|BBB|מקדונלד|Cofix|דור אלון|Moses|דלק|נונו|קמרי|פאפא|פיצה האט|ארומה|זכיינות/.test(s[0])));
 /* ---------- map scopes ---------- */
 const MFR=inSec('map',()=>ROWS.filter(r=>passRow(r)));
 const rowVal=(r,m)=>m==='pos'?(r.st||0):(r.rev?MID(r)*1e6:0);
@@ -1607,7 +1625,7 @@ const SCOPES={
    const top=DIST.map(k=>[k,this.val(k,c,m)]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>`${D[x[0]].n} ${pc0(x[1]/T)}`).join(', ');
    return m==='pos'?`${fmt(T)} סניפים. לפי פיזור הקטגוריה: ${top}. כל נקודה במפה = 2 סניפים. 🟠`:`מחזור משוער ₪${bnM(T)} מיליון. ${top}. אומדן 🟠`},
   sideHead(st){return st.met==='power'?'מדד שכר, ארצי = 100':(this.cats[st.cat]?this.cats[st.cat].n:'')},
-  before(st){if(st.met==='power')return '';const L=this.list(st.cat);return realTable(L.map(c=>[c.n,c.st==null?NA:fmt(c.st),c.stQ+' סניפים, ארצי']),['סה"כ',fmt(sum(L.map(c=>c.st))),'סכום הרשתות שנבחרו'])+'<div class="note" style="margin-bottom:8px">הרשתות לא מפרסמות פיזור לפי מחוז. הפיצול נעשה לפי פיזור הקטגוריה של כל רשת בדפי זהב. 🟠</div>'},
+  before(st){if(st.met==='power')return '';const L=this.list(st.cat);return realTable(L.map(c=>[c.n,c.st==null?NA:fmt(c.st),c.stQ+' סניפים, ארצי'+(()=>{const g=GROUPS.find(x=>x[4]&&x[4]===c.grp);return g&&g[2]>c.st?' · כל '+g[0]+': '+g[2]:''})()]),['סה"כ',fmt(sum(L.map(c=>c.st))),'סכום הרשתות שנבחרו'])+'<div class="note" style="margin-bottom:8px">הרשתות לא מפרסמות פיזור לפי מחוז. הפיצול נעשה לפי פיזור הקטגוריה של כל רשת בדפי זהב. 🟠</div>'},
   after:()=>'',
   pick(k){const L=this.list('all');return `${L.map(c=>`<tr><th scope="row">${esc(c.n)}</th><td>~${fmt(c.st*catSh(c.cat,k))} סניפים · ${pc0(catSh(c.cat,k))} מהרשת 🟠</td></tr>`).join('')}<tr class="tot"><th scope="row">סה"כ הרשתות שנבחרו</th><td>~${fmt(sum(L.map(c=>c.st*catSh(c.cat,k))))} סניפים</td></tr><tr><th scope="row">שכר ממוצע</th><td>${D[k].w?'₪'+fmt(D[k].w)+(D[k].wy?' ('+D[k].wy+')':' (2024)'):NA}</td></tr>`},
   how:`<ul><li><b>סניפים</b>: ישראל היום 08.07.2026, לפי אתרי הרשתות ביוני 2026 🟢; BBB, אצה, צ'וקה, Moses ו-Black לפי תיאור הרשת בדפי זהב או כתבה 🟡.</li><li><b>לפי מחוז</b> = סניפי הרשת × חלק המחוז בספירת דפי זהב של הקטגוריה שלה. אין נתון לרשת עצמה. 🟠</li><li><b>מחזור</b> = סניפים × מחזור משוער לסניף; מקדונלד'ס לפי אומדנים עיתונאיים של ₪1,500–2,000 מיליון, אמצע הטווח 1,750. 🟠</li></ul>`}
