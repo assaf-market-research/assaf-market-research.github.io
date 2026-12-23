@@ -17,6 +17,8 @@ python3 gen/conclusions_digest.py "$SITE"
 python3 scripts/market_head.py "$SITE"   # market pages: no picker, large logo and home link, details, floating home button (22.12.2026)
 python3 scripts/build_home.py "$SITE"    # index.html is built from gen/home/source.html, the census and LINKS, never edited by hand
 python3 scripts/share_tags.py   # again: the home page was just rebuilt
+python3 scripts/logo_palette.py "$SITE"   # L39: the logo graphics, last of the builders: colours, frozen section links, centred tabs, legends, tables
+python3 scripts/logo_palette.py "$SITE" --check
 python3 scripts/gate_light.py "$SITE"
 python3 scripts/gate_consistency.py "$SITE"
 python3 scripts/gate_semantic.py "$SITE"   # L32: semantic layer — every figure has a visible unit and period, new figures are registered, no meaning errors (21.12.2026)
@@ -31,6 +33,7 @@ python3 scripts/test_frame.py "$SITE"
 python3 scripts/test_enter_fit.py "$SITE"   # entry map: every number and label inside its tile (21.12.2026)
 python3 scripts/test_entry_tap.py   # L38: on a phone every tap on the entry button gets an answer, and one tap after approval opens the site
 python3 scripts/test_wordbreak.py "$SITE"  # L29: no word broken mid-way, no cell overflow, network labels against their lines     # L28: house frame on every dashboard
+python3 scripts/gate_graphics.py "$SITE"   # L39: every page and tab at 1280 and 390: no black slices, red negatives, tabs centred, links frozen, matrix rows aligned, card labels
 python3 scripts/test_polarity.py "$SITE"   # L26/L27: colour by meaning, trend per layer
 for f in "$SITE"/*.html; do n=$(basename "$f" .html); case "$n" in index|enter|_frame_*) continue;; esac; python3 scripts/gate_all.py "$n" || { echo "retry $n (one retry for timing flakes)"; python3 scripts/gate_all.py "$n"; }; done   # L17: a page that fails twice stops the release
 python3 scripts/gate_ir_cut.py "$SITE"   # importer room: a filter that drops "me" moves "me" into the cut

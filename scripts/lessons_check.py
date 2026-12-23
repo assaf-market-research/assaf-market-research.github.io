@@ -195,4 +195,11 @@ for f in ('enter.html', 'car/index.html', 'nadlan/index.html', 'police/index.htm
     if re.search(r'id="go"[^>]*\bdisabled', t) or re.search(r'\bdisabled\s*=\s*!', t): bad38.append(f + ': כפתור כניסה חסום')
     if re.search(r'<link href="https://fonts\.googleapis\.com[^>]*rel="stylesheet">', t): bad38.append(f + ': הגופנים חוסמים את הדף')
 check('L38', not bad38, '; '.join(bad38[:4]) or 'כל הקשה על כפתור הכניסה מקבלת תגובה, בלי כפתור חסום')
+# L39 (23.12.2026): the logo graphics are on every page, and the district table and the sankey match by name, not by position
+bad39 = []
+_lp = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'logo_palette.py'), site or ROOT, '--check'], capture_output=True, text=True, encoding='utf8')
+if _lp.returncode: bad39.append(_lp.stdout.strip()[-160:] or _lp.stderr.strip()[-160:])
+for f in ('fashion.html', 'food.html', 'restaurants.html'):
+    if 'q.find(w=>w[0]===z[0])' not in open(os.path.join(ROOT, f), encoding='utf8').read(): bad39.append(f + ': התאמה לפי מיקום')
+check('L39', not bad39, '; '.join(bad39[:3]) or 'כל הדפים בגרפיקה מהלוגו; התאמה לפי שם')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)

@@ -351,6 +351,22 @@
     "scripts/entry_tap.py",
     "sw.js"
    ]
+  },
+  {
+   "id": "L39",
+   "date": "23.12.2026",
+   "what": "פרוסות עוגה שחורות, מספרים שליליים בשחור, שמות קטגוריות שלא תאמו למספרים מתחת למפה, וכותרות שדה שנעלמו בטבלאות בטלפון",
+   "root": "שומר הצבעים מחק את צבע האלמנט עצמו; סימן כיוון נסתר לפני המינוס; התאמה לפי מיקום ולא לפי שם; כלל ריווח כללי דרס את הריווח של כרטיסי הטלפון",
+   "fix": "הגרפיקה מהלוגו במקור אחד (scripts/logo_palette.py), אחרון הבונים בכל שחרור; התאמה לפי שם בטבלת המחוזות ובסנקי",
+   "check": "logo_palette --check + scripts/gate_graphics.py + lessons_check L39",
+   "where": [
+    "scripts/logo_palette.py",
+    "gen/logo_palette.json",
+    "scripts/gate_graphics.py",
+    "fashion.html",
+    "food.html",
+    "restaurants.html"
+   ]
   }
  ]
 }

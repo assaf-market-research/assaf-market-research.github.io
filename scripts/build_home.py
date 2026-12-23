@@ -20,7 +20,7 @@ js = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace(
 CK = ['gov', 'oecd', 'co', 'res', 'med']
 ALIAS = {'Globes': 'גלובס', 'ynetnews': 'ynet', 'ice.co.il': 'ice', 'Calcalist Tech': 'כלכליסט'}
 TYPES = [('גופים רשמיים', 'רשמי'), ('ארגונים בין-לאומיים', 'בין-לאומי'), ('דוחות חברות', 'חברות'), ('מחקר ודירוגים', 'מחקר'), ('תקשורת ופורטלים', 'תקשורת')]
-CATC = ['#0F62E6', '#0F9D8F', '#33BF46', '#4A1FB8', '#E37B12']
+CATC = ['#2459C4', '#4AA8DE', '#14224F', '#E0A634', '#1F8F86']
 
 
 def categories(src):

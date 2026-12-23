@@ -2,13 +2,12 @@
 """The site's colours, taken from the logo (Assaf, 23.12.2026): one table of old colour -> new colour, gen/logo_palette.json.
 python3 scripts/logo_palette.py --make          computes the table from the pages (once; the file is then the source)
 python3 scripts/logo_palette.py SITE_DIR        applies it to every page and adds the interface layer; a second run changes nothing
+python3 scripts/logo_palette.py SITE_DIR --check  exit 1 if a page is not in the logo graphics
 Kept as they are: green/red for better/worse, the confidence marks, and the turquoise ramp of the district map."""
 import collections, colorsys, glob, json, math, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(H, '..')); F = os.path.join(ROOT, 'gen', 'logo_palette.json')
 SOURCES = {'gov': '#2459C4', 'oecd': '#4AA8DE', 'co': '#14224F', 'res': '#E0A634', 'med': '#1F8F86'}   # copper is not a source colour (Assaf, 23.12.2026)
 SERIES = ['#2459C4', '#E0A634', '#1F8F86', '#4AA8DE', '#14224F', '#7B4B94', '#8E9B2C', '#C2547A', '#8795AD', '#4FA04A', '#7A1F3D', '#7C72E0', '#6B4A14', '#84D3C2', '#F09A7E', '#C79BDD', '#3F5266', '#B5532A']   # copper last (Assaf, 23.12.2026)
-SOURCES_P = {'gov': '#7FA3EC', 'oecd': '#A5E0F7', 'co': '#6679BD', 'res': '#F5CF7B', 'med': '#7CCDB5'}
-SERIES_P = ['#7FA3EC', '#F5CF7B', '#7CCDB5', '#A5E0F7', '#6679BD', '#CA7BA4', '#C7E2B2', '#FCA0AB', '#9F9D46', '#F8AFE6', '#59AC7B', '#B6AACD', '#23ADAA', '#ABB886', '#65DFEB', '#BAB3FE', '#4DB2DB', '#DD8F66']
 KEEP = set('#0E8A5F #C93A20 #0B7A54 #C23A1F #23803A #C44024 #0E9F6E #D9472B #F5A524 #36CAB6 #3CCBB6 #2FB59A #277CC7 #8A5700 #1D4A9E #B98939 #0C1A33 #1E7A35 #B23A1E #7A5300 #5A3E00 #9A3118 #1E6B30 #A07842 #FFE9A8'.split())
 OLD = [  # the shared lists of the pages and the engine, in their own order
  '#2F67B2 #E0457B #2BA59A #7A4FD1 #E37B12 #3FA34D #C93A2E #0FA3C7 #B5338A #5B6B2F #D4A017 #1F3F8F #8C5A2B #4D8F2C #A43FBF #0B7A75 #E06A4F #6C7FD8'.split(),
@@ -52,8 +51,8 @@ def pages(root): return [f for f in glob.glob(os.path.join(root, '*.html')) + gl
 HEX = re.compile(r'(?<![&\w])#[0-9a-fA-F]{6}(?![0-9a-zA-Z])')
 
 
-def make(pastel=False):
-    SR = SERIES_P if pastel else SERIES
+def make():
+    SR = SERIES
     n = collections.Counter(h.upper() for f in pages(ROOT) for h in HEX.findall(open(f, encoding='utf8').read())); m = {}
     m.update({'#2B6CB0': '#8795AD', '#2DA78B': '#2F7F86', '#E2093C': '#D9657A', '#1D35E0': '#1B2F66', '#F5820F': '#C4801F'})   # neighbours on one chart that the hue shift brought too close
     ex = {'#0F62E6': 'gov', '#0E69E6': 'gov', '#0F9D8F': 'oecd', '#0B9C8F': 'oecd', '#33BF46': 'co', '#4A1FB8': 'res', '#4B1FBC': 'res', '#E37B12': 'med'}
@@ -61,10 +60,9 @@ def make(pastel=False):
         r = rgb(h)
         if max(r) - min(r) < 64 or h in KEEP or h in m or h in SERIES: continue
         w = warp(h); k = 0
-        if pastel: L, C, a = lch(w); w = hexa(.68 + .20 * (L - .27) / .59, min(C, .10), a)
         while w in m.values() or w in n: k += 1; L, C, a = lch(w); w = hexa(L - .004, C, a); assert k < 40
         m[h] = w
-    json.dump({'sources': SOURCES_P if pastel else SOURCES, 'series': SR, 'map': dict(sorted(m.items()))}, open(F.replace('.json', '_pastel.json') if pastel else F, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    json.dump({'sources': SOURCES, 'series': SR, 'map': dict(sorted(m.items()))}, open(F, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     print(len(m), 'colours mapped'); return ex
 
 
@@ -101,13 +99,14 @@ html body .perbar:has(.chip.rst[aria-pressed="true"]) .fchip:not(#_a#_b#_c),html
 /* legend marks are dots, not squares (Assaf, 23.12.2026) */
 html body :is(.lgb,.lgi,.chip,.amrx-chip,.cd-hd,.dleg,.fh,.lg,.lg2,.legend,.leg,.treelg,button)>i:empty:not(.trd):not([class*="ln"]),html body :is(.lg,.lg2,.legend,.leg,.treelg,.amrz .lg,.cap)>span>i:empty:not(.trd):not([class*="ln"]),html body .sw:empty{border-radius:50%!important}
 /* tabs in the middle of the screen, in every dashboard */
-html body .amr-c:not(#_a){display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:6px 8px!important}
+@media(min-width:701px){html body .amr-c:not(#_a){display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:6px 8px!important}
 html body .amr-c>.amr-l{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;justify-self:start;min-width:0}
 html body .amr-c>.amr-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;justify-self:end;min-width:0}
 html body .amr-c>.tabs:not(#_a){grid-column:2;justify-self:center;margin:0!important;max-width:100%}
 html body .amr-c.amr-two>.tabs:not(#_a){grid-column:1/-1;grid-row:2}
 html body .amr-c.amr-two>.amr-l{grid-column:1/3}
-html body .amr-c.amr-tight>.amr-l>.pill:not(#_a),html body .amr-c.amr-tight>.amr-r>.mlab:not(#_a){display:none!important}
+html body .amr-c.amr-tight>.amr-l>.pill:not(#_a),html body .amr-c.amr-tight>.amr-r>.mlab:not(#_a){display:none!important}}
+@media(max-width:700px){html body .amr-c>:is(.amr-l,.amr-r){display:contents}html body .amr-c>.tabs:not(#_a){margin-inline:auto!important;max-width:100%}}
 /* district matrix */
 .dmx{display:grid;grid-template-columns:minmax(74px,1.5fr) repeat(var(--n),minmax(0,1fr)) minmax(0,1.1fr);gap:2px;margin:6px 0 8px;font-variant-numeric:tabular-nums}
 html body .dmx>*{display:block;padding:4px 3px;font-size:12px;line-height:1.25;text-align:center;min-width:0;margin:0}
@@ -131,6 +130,14 @@ html body .mapw .dmx small{font-size:11.5px}html body .mapw .dmx .dmh{font-size:
 .mbl>:is(h4,h5){grid-column:1/-1}.mbelow{margin-top:14px}.mbelow h5{margin:0 0 6px}.mbl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:4px 30px;align-items:start}
 html body .mctl.mthin{display:flex;flex-wrap:wrap;gap:4px 22px;padding:5px 0;background:none!important;border:0;border-block:1px solid var(--bd);border-radius:0}html body .mthin .mlab{min-width:0;width:auto}html body .mthin .chip{min-height:26px;padding:1px 10px;font-size:12.5px}html body .mthin .mgrp:last-child .mlab{display:none}
 @media(max-width:600px){html body .dmx{grid-template-columns:minmax(62px,1.4fr) repeat(var(--n),minmax(0,1fr)) minmax(0,1.1fr);gap:1px}html body .dmx>*{padding:3px 0;font-size:9.5px;letter-spacing:-.4px}html body .dmx .dmh,html body .dmx small{font-size:9px}html body .dmx .dml{font-size:11px}}
+/* flow table beside a sankey */
+.fltb{width:100%;border-collapse:collapse;font-size:13px;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.fltb th,.fltb td{padding:6px 4px;border-bottom:1px solid var(--bd);vertical-align:top;text-align:right;font-weight:400}
+.fltb thead th{font-size:12px;color:var(--ink2);border-bottom:1px solid var(--br);vertical-align:bottom;line-height:1.25}
+.fltb .num{text-align:left;white-space:nowrap}.fltb thead .num{white-space:normal}
+.fltb tbody th small{display:block;color:var(--ink2);font-size:12px;padding-inline-start:16px}
+html body main table.fltb :is(th,td):not(#_a#_b){background:none!important;color:#1A1A1A!important}html body main table.fltb th:first-child:not(#_a#_b){width:36%}html body main table.fltb :is(th,td):not(#_a#_b){padding-inline:3px!important}.fltb .nw{white-space:nowrap}
+.fltb .tot>*{font-weight:700;border-top:1px solid var(--br);border-bottom:0}
 /* sankey filter */
 html body .sk .skb{cursor:pointer;pointer-events:auto!important;border-radius:6px}
 html body .sk .skb:hover{text-decoration:underline}
@@ -179,8 +186,8 @@ NEG = ('const NEG=/^\\s*[−\\-–]\\s?\\d[\\d.,]*\\s?%\\s*$/,POS=/^\\s*\\+\\s?\
        'const NEG=/^[\\s\\u200e\\u200f\\u2066-\\u2069]*[−\\-–]\\s?[₪$€]?\\d[\\d.,]*\\s?%?[\\s\\u200e\\u200f\\u2066-\\u2069]*$/,POS=/^[\\s\\u200e\\u200f\\u2066-\\u2069]*\\+\\s?\\d[\\d.,]*\\s?%[\\s\\u200e\\u200f\\u2066-\\u2069]*$/')   # a hidden direction mark before the minus kept falls black
 
 
-def apply(root, pastel=False):
-    d = json.load(open(F.replace('.json', '_pastel.json') if pastel else F, encoding='utf8')); m = d['map']; k = 0; SR = d['series']; NAVY = '#14224F'; LY = re.sub(r'@(\d)', lambda x: SR[int(x.group(1))], LAYER)
+def apply(root, check=False):
+    d = json.load(open(F, encoding='utf8')); m = d['map']; k = 0; bad = []; SR = d['series']; NAVY = '#14224F'; LY = re.sub(r'@(\d)', lambda x: SR[int(x.group(1))], LAYER)
     S = {'gov': 'רשמי', 'oecd': 'בין-לאומי', 'co': 'חברות', 'res': 'מחקר', 'med': 'משני'}
     for f in pages(root):
         s0 = open(f, encoding='utf8').read(); s = re.sub(r'<style id="amr-logo-colours">.*?</style>(<script id="amr-nav-freeze">.*?</script>)?', '', s0, flags=re.S)
@@ -205,8 +212,10 @@ def apply(root, pastel=False):
         s = re.sub(r'(<footer class="foot">(?:<div class="fcontact">)?)<span[^>]*>Made for Assaf Shachar<sup>™</sup></span>', lambda x: x.group(1) + FOOT, s)
         s = HEX.sub(lambda x: m.get(x.group(0).upper(), x.group(0)), s)
         i = s.rfind('</body>'); s = s[:i] + LY + s[i:] if i > 0 and os.path.basename(f) not in ('index.html', 'enter.html') else s
-        if s != s0: open(f, 'w', encoding='utf8').write(s); k += 1
-    print('logo colours:', k, 'pages changed')
+        if s != s0:
+            k += 1; bad.append(os.path.relpath(f, root))
+            if not check: open(f, 'w', encoding='utf8').write(s)
+    print('logo colours:', k, 'pages ' + ('are not in the logo graphics: ' + ', '.join(bad[:6]) if check else 'changed')); return k
 
 
-if __name__ == '__main__': make('--pastel' in sys.argv) if '--make' in sys.argv else apply(sys.argv[1], '--pastel' in sys.argv)
+if __name__ == '__main__': make() if '--make' in sys.argv else sys.exit(1 if apply(sys.argv[1], '--check' in sys.argv) and '--check' in sys.argv else 0)

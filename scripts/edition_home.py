@@ -8,11 +8,11 @@ from market_head import STYLE, HOME, JS
 
 UP = '../index.html'
 ALONE = ("<script>/* a standalone copy has no home page above it: open the public site */if(!/\\/(car|nadlan)\\/[^/]*$/.test(location.pathname))"
-         "document.querySelectorAll('.hb-home,.hb-brand,.hfab').forEach(function(a){a.href='https://assaf-market-research.github.io/index.html';a.target='_blank';a.rel='noopener'})</script>")
+         "document.querySelectorAll('.hb-home,.hb-brand,.hfab,.fhome').forEach(function(a){a.href='https://assaf-market-research.github.io/index.html';a.target='_blank';a.rel='noopener'})</script>")
 
 
 def is_home(cls, href):
-    return href == 'index.html' and cls in ('hb-home', 'hb-brand')
+    return href == 'index.html' and cls in ('hb-home', 'hb-brand', 'fhome')
 
 
 def home_link(tag):
