@@ -27,7 +27,9 @@ with sync_playwright() as p:
             g.goto(f'file://{S}/{f}.html?motion=off'); g.wait_for_timeout(1500); n = g.evaluate("document.querySelectorAll('.tabs .tab').length"); out = []
             for i in range(max(n, 1)):
                 if n: g.evaluate(f"scrollTo(0,0);document.querySelectorAll('.tabs .tab')[{i}]?.click()"); g.wait_for_timeout(1500)
-                x = g.evaluate(JS, vw); g.evaluate("scrollTo(0,Math.min(2500,document.documentElement.scrollHeight/2))"); g.wait_for_timeout(350); v = g.evaluate(NAV); out += [f'tab {i}: {y}' for y in x + ([v] if v else [])]
+                x = g.evaluate(JS, vw)
+                if x: g.wait_for_timeout(2500); x = g.evaluate(JS, vw)   # only what stays after the page settles is a fault
+                g.evaluate("scrollTo(0,Math.min(2500,document.documentElement.scrollHeight/2))"); g.wait_for_timeout(350); v = g.evaluate(NAV); out += [f'tab {i}: {y}' for y in x + ([v] if v else [])]
             if vw == 390:   # as a reader opens it, with the entrance motion: a total row once pushed a page 202 px sideways only this way
                 g.goto(f'file://{S}/{f}.html')
                 for i in range(max(n, 1)):

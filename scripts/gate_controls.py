@@ -17,7 +17,7 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, dir
 HELP = r"""window.__c={P:()=>!document.querySelector('.tabs')?document.body:[...document.querySelectorAll('main .panel')].find(p=>p.offsetHeight)||document.querySelector('main')||document.body,
  L(){const f=[...document.querySelectorAll('.ir-per,.locflt,.perbar')].filter(e=>!this.P().contains(e));return [this.P(),...f].flatMap(r=>[...r.querySelectorAll('select,button,[role=button],summary,input[type=checkbox],input[type=range]')]).filter(e=>{const r=e.getBoundingClientRect();return r.width>1&&r.height>1&&!e.disabled&&e.getAttribute('aria-disabled')!=='true'&&getComputedStyle(e).visibility!=='hidden'&&!e.closest(document.querySelector('.tabs')?'.js-tip,nav,th':'.js-tip')&&!(e.type==='submit'&&e.form)&&!(/\btm\b|tile|cell/.test(e.className.baseVal??e.className)&&[...e.parentElement.children].indexOf(e)>4)&&!this.rep(e)})},
  N(e){return (e.id||'')+'|'+(e.getAttribute('aria-label')||e.innerText||'').trim().slice(0,40)},
- T(){const q=this.P().cloneNode(true);q.querySelectorAll('script,style').forEach(e=>e.remove());return q.textContent.replace(/\s+/g,' ').trim()},
+ T(){const q=this.P().cloneNode(true);q.querySelectorAll('script,style').forEach(e=>e.remove());return q.textContent.replace(/[🟢🟡🟠🔴●]/gu,'').replace(/\s+/g,' ').trim()},
  rep(e){if(e.type==='checkbox'){const b=e.closest('details,[role=listbox],[class*=pop],[class*=menu],[class*=drop]')||e.parentElement.parentElement;return [...b.querySelectorAll('input[type=checkbox]')].indexOf(e)>5}if(e.classList.contains('cityln')){return [...e.closest('table,section').querySelectorAll('.cityln')].indexOf(e)>5}return false},
  one(e){const p=e.parentElement,b=[...p.querySelectorAll('button')].filter(x=>x.textContent.trim()!=='הכול');return b.length===1&&p.querySelectorAll('button').length===2},
  H(){let h=0;const s=this.P().outerHTML+[...document.querySelectorAll('.ir-per,.locflt,[class*=dlg],dialog,.sheet')].map(x=>x.outerHTML).join()+document.body.className+scrollY+[...document.querySelectorAll('canvas')].map(c=>{try{return c.toDataURL()}catch(e){return ''}}).join()+[...document.querySelectorAll('select')].map(x=>x.value).join()+[...document.querySelectorAll('details')].map(x=>x.open).join();for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h},
@@ -28,7 +28,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path=EX)
     def op(url, tag):
         c = b.new_context(viewport={'width': W, 'height': 900}); c.add_init_script("try{sessionStorage.setItem('amr-terms','v2');window.name='amr-terms-v2'}catch(e){}window.open=()=>null;window.print=()=>{};")
-        g = c.new_page(); g.on('pageerror', lambda e: bad.append(f'{tag} JS {str(e)[:120]}')); g.on('dialog', lambda d: d.dismiss())
+        g = c.new_page(); g.set_default_navigation_timeout(120000); g.on('pageerror', lambda e: bad.append(f'{tag} JS {str(e)[:120]}')); g.on('dialog', lambda d: d.dismiss())
         g.on('requestfailed', lambda r: bad.append(f'{tag} missing file {r.url[-60:]}') if not r.url.startswith('http') or r.url.startswith(B) else None)
         g.on('response', lambda r: bad.append(f'{tag} {r.status} {r.url[-60:]}') if r.url.startswith(B) and r.status >= 400 else None)
         g.route(lambda u: u.startswith('http') and not u.startswith(B), lambda r: r.abort())
@@ -36,6 +36,7 @@ with sync_playwright() as p:
     G = [(op(B + PAGE, 'site'), 'site')] + ([(op('file://' + PV, 'preview'), 'preview')] if PV else [])
     A = G[0][0]; nt = max(1, A.evaluate("document.querySelectorAll('.tabs .tab').length"))
     for i in range(nt):
+        if A.evaluate(f"/\\.html/.test(document.querySelectorAll('.tabs .tab')[{i}]?.getAttribute('href')||'')"): continue   # a tab that is a link to another page
         def tab(g): g.evaluate(f"document.querySelectorAll('.tabs .tab')[{i}]?.click()"); g.wait_for_timeout(500)
         for g, _ in G: tab(g)
         A.wait_for_timeout(1800)

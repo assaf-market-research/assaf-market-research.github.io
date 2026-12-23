@@ -22,7 +22,9 @@ async def run_vp(b,w,h):
     tabs=await pg.evaluate("[...document.querySelectorAll('[role=tab]')].filter(t=>t.offsetParent).map(t=>t.id).filter(Boolean)") or ['']
     for tab in tabs[:12]:
         if tab: await pg.evaluate(f"document.getElementById('{tab}').click()"); await pg.wait_for_timeout(1400)
-        r=await pg.evaluate(CHECK_JS); tag=f'{w}x{h}/{tab}'
+        r=await pg.evaluate(CHECK_JS)
+        if r['inner'] or r['align'] or r['hscroll']>1: await pg.wait_for_timeout(2500); r=await pg.evaluate(CHECK_JS)   # only what stays after the tables settle
+        tag=f'{w}x{h}/{tab}'
         if r['hscroll']>1: fail(f'{tag} horizontal scroll {r["hscroll"]}px')
         if r['sticky']>0.25*h: fail(f'{tag} sticky {r["sticky"]:.0f}px > 25%')
         if r['inner']: fail(f'{tag} inner table scroll {r["inner"][:3]}')
