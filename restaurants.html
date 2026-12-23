@@ -982,6 +982,7 @@ nav.sector.sbd .sx[aria-current=page]{background:#111110!important;color:#F7F6F2
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('he-IL');
+const bnM=v=>{const x=v/1e6;return x>0&&x<9.95?x.toFixed(1):fmt(Math.round(x))};
 const bn=v=>{const x=v/1e9;return x>=10&&Math.abs(x-Math.round(x))<.05?x.toFixed(0):x.toFixed(1)};
 const sum=a=>a.reduce((t,x)=>t+x,0);
 const COLV={vio:'var(--vio)',br:'var(--br)',info:'var(--info)',bad:'var(--bad)',ok:'var(--ok)',warn:'var(--warn)',mut:'var(--bd-control)',oth:'#77746B',ind:'#B98939',k_burger:'#C2547A',k_pizza:'#7B4B94',k_cafe:'#14224F',k_street:'#4FA04A',k_asian:'#4AA8DE',k_grill:'#7C72E0',k_general:'#2459C4',k_chef:'#E0A634',k_ice:'#84D3C2',k_drinks:'#1F8F86',k_kiosk:'#8E9B2C',c01:'#0E69E6',c02:'#F3F311',c03:'#28B828',c04:'#EA0E6D',c05:'#A2A22B',c06:'#12D826',c07:'#A07028',c08:'#9314D3',c09:'#2A8B9E',c10:'#11F3CB',c11:'#BF8A33',c12:'#88DC28',c13:'#15CECE',c14:'#9B3CCB',c15:'#F38811',c16:'#28D07C',c17:'#54524C',c18:'#EF0EE0',c19:'#90CB39',c20:'#EF1D0E',c21:'#63C817',c22:'#588B25',c23:'#620FE6',c24:'#28ACC4',c25:'#93E60F',c26:'#CB3C60'};
@@ -1584,7 +1585,7 @@ const SCOPES={
    return `<tr><th scope="row">משקי בית</th><td>${D[k].hh}% מהארץ (מרשם הדירות 2024)</td></tr>${top.map(([q,x])=>`<tr><th scope="row">${esc(CATS[q].sh)}</th><td>~${fmt(x)} נקודות</td></tr>`).join('')}<tr class="tot"><th scope="row">סה"כ</th><td>~${fmt(n)} נקודות${FILT.str==='rep'?'':' · ₪'+bn(rv*1e6)+' מיליארד בשנה'} 🟠</td></tr><tr><th scope="row">נקודות לאלף משקי בית</th><td>${(n/(D[k].hh/100*2.9e6)*1000).toFixed(1)} (2.9 מיליון משקי בית, הערכה) 🟠</td></tr><tr><th scope="row">שכר ממוצע</th><td>${D[k].w?'₪'+fmt(D[k].w)+(D[k].wy?' ('+D[k].wy+')':' (2024)'):NA}</td></tr>`},
   onSel(){},
   how:`<ul><li><b>נקודות לפי מחוז</b> = נקודות כל שורה (רשת או עצמאיים בקטגוריה) × חלק המחוז בספירת דפי זהב של הקטגוריה, 09.2026. 🟠</li><li><b>ספירות דפי זהב</b> לפי 7 אזורים: מסעדות 8,402, מזון מהיר 7,213, בתי קפה 3,408, פיצריות 3,410, פלאפל-שווארמה 1,730. 🟡 אסייתי, בשרים, כללית ושף לפי פיזור המסעדות; גלידה, משקאות ופיצוציות לפי פיזור המזון המהיר. 🟠</li><li><b>המרת אזורים</b> למחוזות הלמ"ס במשקלות שלי (ראו הערה ליד הטבלה). 🟠</li><li><b>מחזור</b> = נקודות × מחזור משוער לנקודה (אטלס הקטגוריות). 🟠</li><li><b>כוח קנייה</b> = שכר ממוצע של שכירים לפי מחוז (ביטוח לאומי, 2024; צפון 2023) חלקי ₪14,749. 🟢</li><li><b>גבולות</b>: geoBoundaries, ISR ADM1 ו-PSE ADM1 לשטח יהודה ושומרון.</li></ul>`},
- p:{catLabel:'רשת',def:{cat:'all',met:'pos',view:'dots'},
+ p:{catLabel:'רשת',mil:1,def:{cat:'all',met:'pos',view:'dots'},
   get cats(){return Object.assign({all:{n:PSEL.size===CHAINS.length?'כל 26 הרשתות':'הרשתות שנבחרו'}},Object.fromEntries(PG.filter(c=>c.st!=null).map(c=>[c.k,{n:c.n}])))},
   mets:{pos:{n:'סניפים',views:['dots','heat','pie','sankey'],def:'dots',kind:'count',unit:'סניפים'},rev:{n:'מחזור (אומדן)',views:['heat','pie','sankey'],def:'heat',kind:'money'}},
   dotUnit:2,
@@ -1598,22 +1599,23 @@ const SCOPES={
   pieParts(c,m){return this.parts(c,m)||[]},
   flowAt(k,c,m){return this.partsAt(k,c,m)},
   flowTitle:()=>'מחוז ← רשת',
-  moneyLbl:()=>'מיליארד בשנה · אומדן',
+  moneyLbl:()=>'מיליון בשנה · אומדן',
   flowNote:()=>'מה רואים: איך הסניפים של כל מחוז מתחלקים בין הרשתות. אין רשימת סניפים לפי מחוז לאף רשת, ולכן כל רשת חולקה לפי פיזור הקטגוריה שלה בדפי זהב. שתי רשתות באותה קטגוריה יקבלו אותו פיזור. 🟠',
   varNote:()=>'החלוקה בין הרשתות משתנה בין המחוזות רק לפי הקטגוריה של כל רשת. 🟠',
   headline(st){const c=st.cat,m=st.met;if(m==='power')return `שכר ממוצע של שכירים: תל אביב ${idx('T').toFixed(0)}, ירושלים ${idx('J').toFixed(0)}, כשהממוצע הארצי = 100.`;
    if(!PG.length)return 'לא נבחרה אף רשת. בחרו רשת בבורר שלמעלה.';const T=this.total(c,m);if(T==null)return 'אין ספירת סניפים לבחירה הזו.';
    const top=DIST.map(k=>[k,this.val(k,c,m)]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>`${D[x[0]].n} ${pc0(x[1]/T)}`).join(', ');
-   return m==='pos'?`${fmt(T)} סניפים. לפי פיזור הקטגוריה: ${top}. כל נקודה במפה = 2 סניפים. 🟠`:`מחזור משוער ₪${bn(T)} מיליארד. ${top}. אומדן 🟠`},
+   return m==='pos'?`${fmt(T)} סניפים. לפי פיזור הקטגוריה: ${top}. כל נקודה במפה = 2 סניפים. 🟠`:`מחזור משוער ₪${bnM(T)} מיליון. ${top}. אומדן 🟠`},
   sideHead(st){return st.met==='power'?'מדד שכר, ארצי = 100':(this.cats[st.cat]?this.cats[st.cat].n:'')},
   before(st){if(st.met==='power')return '';const L=this.list(st.cat);return realTable(L.map(c=>[c.n,c.st==null?NA:fmt(c.st),c.stQ+' סניפים, ארצי']),['סה"כ',fmt(sum(L.map(c=>c.st))),'סכום הרשתות שנבחרו'])+'<div class="note" style="margin-bottom:8px">הרשתות לא מפרסמות פיזור לפי מחוז. הפיצול נעשה לפי פיזור הקטגוריה של כל רשת בדפי זהב. 🟠</div>'},
   after:()=>'',
   pick(k){const L=this.list('all');return `${L.map(c=>`<tr><th scope="row">${esc(c.n)}</th><td>~${fmt(c.st*catSh(c.cat,k))} סניפים · ${pc0(catSh(c.cat,k))} מהרשת 🟠</td></tr>`).join('')}<tr class="tot"><th scope="row">סה"כ הרשתות שנבחרו</th><td>~${fmt(sum(L.map(c=>c.st*catSh(c.cat,k))))} סניפים</td></tr><tr><th scope="row">שכר ממוצע</th><td>${D[k].w?'₪'+fmt(D[k].w)+(D[k].wy?' ('+D[k].wy+')':' (2024)'):NA}</td></tr>`},
-  how:`<ul><li><b>סניפים</b>: ישראל היום 08.07.2026, לפי אתרי הרשתות ביוני 2026 🟢; BBB, אצה, צ'וקה, Moses ו-Black לפי תיאור הרשת בדפי זהב או כתבה 🟡.</li><li><b>לפי מחוז</b> = סניפי הרשת × חלק המחוז בספירת דפי זהב של הקטגוריה שלה. אין נתון לרשת עצמה. 🟠</li><li><b>מחזור</b> = סניפים × מחזור משוער לסניף; מקדונלד'ס לפי אומדן עיתונאי ₪1.7 מיליארד. 🟠</li></ul>`}
+  how:`<ul><li><b>סניפים</b>: ישראל היום 08.07.2026, לפי אתרי הרשתות ביוני 2026 🟢; BBB, אצה, צ'וקה, Moses ו-Black לפי תיאור הרשת בדפי זהב או כתבה 🟡.</li><li><b>לפי מחוז</b> = סניפי הרשת × חלק המחוז בספירת דפי זהב של הקטגוריה שלה. אין נתון לרשת עצמה. 🟠</li><li><b>מחזור</b> = סניפים × מחזור משוער לסניף; מקדונלד'ס לפי אומדנים עיתונאיים של ₪1,500–2,000 מיליון, אמצע הטווח 1,750. 🟠</li></ul>`}
 };
 const PA=(S,k,c,m)=>S.partsAt?S.partsAt(k,c,m):S.parts(c,m);
 const MAPS={};const S_MET=m=>({rev:'מחזור',pos:'נקודות'})[m]||m;
-function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def);const g=n=>$(px+'-'+n);
+function makeMap(px){const S=SCOPES[px],bn0=bn;return makeMapU(px,S,S.mil?bnM:bn0,S.mil?'מיליון':'מיליארד')}
+function makeMapU(px,S,bn,UN){const ST=Object.assign({sel:null},S.def);const g=n=>$(px+'-'+n);
  g('how').innerHTML=S.how;g('catl').textContent=S.catLabel;if(Object.keys(S.cats).length<2)g('catl').parentElement.style.display='none';g('cat').setAttribute('aria-label',S.catLabel);
  const kind=()=>S.mets[ST.met].kind;
  const show=x=>kind()==='count'?fmt(x):kind()==='idx'?(x==null?'אין נתון':x.toFixed(0)):'₪'+bn(x);
@@ -1650,7 +1652,7 @@ function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def)
   g('js').textContent=`יהודה ושומרון: ${D.JS.hh}% ממשקי הבית לפי מרשם הדירות של הלמ"ס, שמתייחס ליישובים הישראליים באזור. לשכר באזור לא נמצא נתון.`;
   legend(vmin,vmax);side(vals);pick();g('head').textContent=S.headline(ST);}
  function legend(vmin,vmax){const v=ST.view,m=ST.met;let h='';
-  if(v==='heat'){h=`${kind()==='money'?'<span>₪ מיליארד בשנה:</span>':''}<span>${show(vmin)}</span><span class="ramp">${[0,.25,.5,.75,1].map(t=>`<span style="background:${ramp(t)}"></span>`).join('')}</span><span>${show(vmax)}</span>`+(kind()==='idx'?'<span><span class="sw" style="background:repeating-linear-gradient(45deg,var(--card3) 0 2px,var(--bd-control) 2px 3px)"></span>אין נתון</span>':'')}
+  if(v==='heat'){h=`${kind()==='money'?'<span>₪ '+UN+' בשנה:</span>':''}<span>${show(vmin)}</span><span class="ramp">${[0,.25,.5,.75,1].map(t=>`<span style="background:${ramp(t)}"></span>`).join('')}</span><span>${show(vmax)}</span>`+(kind()==='idx'?'<span><span class="sw" style="background:repeating-linear-gradient(45deg,var(--card3) 0 2px,var(--bd-control) 2px 3px)"></span>אין נתון</span>':'')}
   else if(v==='dots')h=`<span><span class="sw" style="background:var(--map);border-radius:50%"></span>נקודה = ${S.dotUnit} ${S.mets[m].unit} (לתצוגה; המספרים המלאים ברשימה)</span>`;
   else if(v==='pie'){h=S.pieParts(ST.cat,m).map(p=>`<span><span class="sw" style="background:${COLV[p[2]]}"></span>${esc(p[0])} <bdi>${Math.round(p[1]*100)}%</bdi></span>`).join('')+'<span>גודל העוגה = היקף</span>'}
   else if(v==='ticks')h='<span>שנתה: 80 · 100 (ארצי) · 120</span><span><span class="sw" style="background:var(--ok);border-radius:50%"></span>מעל הממוצע</span><span><span class="sw" style="background:var(--bad);border-radius:50%"></span>מתחת</span>';
@@ -1666,12 +1668,12 @@ function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def)
   h+=`<h5>פרטי המחוז</h5><table class="kvt"><tbody>${S.pick(k)}</tbody></table></div>`;return h}
  function side(vals){if(ST.view==='sankey'){g('below').innerHTML='';sankey();return}g('side').onclick=null;g('side').onkeydown=null;
   const m=ST.met,c=ST.cat,k0=kind(),rows=ORDER.filter(k=>vals[k]!=null).sort((a,b)=>SORT==='abc'?String(D[a].n).localeCompare(String(D[b].n),'he'):vals[b]-vals[a]),mx=Math.max(...rows.map(k=>vals[k])),T=rows.reduce((t,k)=>t+vals[k],0),pt=S.parts(c,m);
-  const unit=x=>k0==='count'?fmt(x):'₪'+(x/1e9).toFixed(x>=1e9?1:2);
-  let h=`<h4>${esc(S.mets[m].n)} · ${esc(S.sideHead(ST))}${k0==='money'?' · ₪ מיליארד בשנה':k0==='count'?' · '+S.mets[m].unit:''}</h4>`;
+  const unit=x=>k0==='count'?fmt(x):S.mil?'₪'+bn(x):'₪'+(x/1e9).toFixed(x>=1e9?1:2);
+  let h=`<h4>${esc(S.mets[m].n)} · ${esc(S.sideHead(ST))}${k0==='money'?' · ₪ '+UN+' בשנה':k0==='count'?' · '+S.mets[m].unit:''}</h4>`;
   if(0)h+=`<div class="mlegend" style="margin-bottom:6px">${pt.map(p=>`<span><span class="sw" style="background:${COLV[p[2]]}"></span>${esc(p[0])} <bdi>${Math.round(p[1]*100)}%</bdi></span>`).join('')}</div>`;
   h+=regionCard(vals);
   const bf=S.before(ST);g('below').innerHTML=pt&&bf?'<div class="mbl">'+bf+'</div>':'';if(bf)h+='<h5>'+(ST.sel?'כל המחוזות · ':'')+'אומדן לפי מחוז 🟠</h5>';
-  if(pt){const PT=rows.map(k=>{const q=PA(S,k,c,m)||pt;return pt.map(z=>q.find(w=>w[0]===z[0])||[z[0],0,z[2]])}),AG=pt.map((p,i)=>sum(rows.map((k,j)=>vals[k]*(PT[j][i]?PT[j][i][1]:0)))),IX=pt.map((_,i)=>i).sort((a,b)=>AG[b]-AG[a]),pm=Math.max(...PT.flatMap(q=>q.map(z=>z[1]))),u2=x=>k0==='count'?fmt(x):(x/1e9).toFixed(2),nm=k=>k==='JS'?'יו״ש':D[k].n,cl=(t,s,a)=>`<span class="${s}"${a||''}>${t}</span>`;
+  if(pt){const PT=rows.map(k=>{const q=PA(S,k,c,m)||pt;return pt.map(z=>q.find(w=>w[0]===z[0])||[z[0],0,z[2]])}),AG=pt.map((p,i)=>sum(rows.map((k,j)=>vals[k]*(PT[j][i]?PT[j][i][1]:0)))),IX=pt.map((_,i)=>i).sort((a,b)=>AG[b]-AG[a]),pm=Math.max(...PT.flatMap(q=>q.map(z=>z[1]))),u2=x=>k0==='count'?fmt(x):S.mil?bn(x):(x/1e9).toFixed(2),nm=k=>k==='JS'?'יו״ש':D[k].n,cl=(t,s,a)=>`<span class="${s}"${a||''}>${t}</span>`;
    h+=`<div class="dmx ir-nofix" style="--n:${rows.length}" role="table" aria-label="פילוח לפי מחוז">`+cl('','dmh')+rows.map(k=>`<button type="button" class="dmh mrow${ST.sel===k?' sel':''}" data-k="${k}" title="${esc(D[k].n)}: ${D[k].hh}% ממשקי הבית">${esc(nm(k))}</button>`).join('')+cl('סה"כ','dmh')
     +IX.map(i=>cl(`<i class="sw" style="background:${COLV[pt[i][2]]}"></i><span>${esc(SH[pt[i][0]]||pt[i][0])}</span>`,'dml',` title="${esc(pt[i][0])}"`)+rows.map((k,j)=>{const q=PT[j][i]?PT[j][i][1]:0;return cl(`<bdi>${u2(vals[k]*q)}</bdi><small>${Math.round(q*100)}%</small>`,'dmc'+(ST.sel===k?' sel':''),` style="--a:${(q/pm*.44).toFixed(3)}" title="${esc(D[k].n)} · ${esc(pt[i][0])}: ${unit(vals[k]*q)} (${Math.round(q*100)}% מהמחוז)"`)}).join('')+cl(`<bdi>${u2(AG[i])}</bdi><small>${Math.round(AG[i]/T*100)}%</small>`,'dmt')).join('')
     +cl('סה"כ','dml dmf')+rows.map(k=>cl(`<bdi>${u2(vals[k])}</bdi><small>${Math.round(vals[k]/T*100)}%</small>`,'dmc dmf')).join('')+cl(`<bdi>${u2(T)}</bdi><small>100%</small>`,'dmt dmf')
@@ -1689,7 +1691,7 @@ function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def)
   if(bf&&!pt)h+='<div style="margin-top:14px">'+bf+'</div>';
   h+=S.after(ST);
   g('side').innerHTML=h;}
- function sankey(){const c=ST.cat,m=ST.met,host=g('side'),K=ST.sel,k0=kind(),fv=x=>k0==='count'?'~'+fmt(x):'₪'+bn(x),U=k0==='count'?(S.mets[m].unit||''):'מיליארד בשנה';
+ function sankey(){const c=ST.cat,m=ST.met,host=g('side'),K=ST.sel,k0=kind(),fv=x=>k0==='count'?'~'+fmt(x):'₪'+bn(x),U=k0==='count'?(S.mets[m].unit||''):UN+' בשנה';
   const src=(K?[K]:ORDER).map(k=>[k,S.val(k,c,m),S.flowAt(k,c,m)]).filter(x=>x[1]!=null&&x[1]>0&&x[2]&&x[2].length);
   const ttl=`<h4>${K?'זרימה: '+esc(D[K].n)+' ← '+esc(S.flowTitle(m,c).split('← ')[1]):'זרימה: '+esc(S.flowTitle(m,c))} · ${esc(S.cats[c]?S.cats[c].n:'')} · ${esc(S.mets[m].n)}</h4>`;
   if(!src.length){host.innerHTML=ttl+'<div class="note">אין נתון לתקופה או לבחירה הזו.</div>'+regionCard(null);return}
@@ -1700,7 +1702,7 @@ function makeMap(px){const S=SCOPES[px];const ST=Object.assign({sel:null},S.def)
   const F=ST.f||(ST.f={s:new Set(),d:new Set()}),inS=[...F.s].filter(k=>src.some(q=>q[0]===k)),inD=[...F.d].filter(n=>split.some(p=>p[0]===n)),okS=k=>!inS.length||inS.includes(k),okD=n=>!inD.length||inD.includes(n),FL=inS.length||inD.length;
   const vS=k=>{const q=src.find(z=>z[0]===k);return q[1]*sum(q[2].map(p=>okD(p[0])?p[1]:0))},vD=i=>sum(src.map(q=>okS(q[0])&&q[2][i]?q[1]*q[2][i][1]:0)),FT=sum(src.map(q=>okS(q[0])?vS(q[0]):0));
   const fNote=FL?`<div class="skflt"><b>מוצג: ${inS.length?inS.map(k=>esc(D[k].n)).join(', '):'כל המחוזות'} ← ${inD.length?inD.map(n=>esc(SH[n]||n)).join(', '):'הכול'} · ${fv(FT)} (${pc0(FT/TT)} מהסה"כ)</b><button type="button" class="chip" data-skf="*">הצג הכול</button></div>`:'<div class="note">לחיצה על שם או על עמודה, בכל אחד מהצדדים, מסננת את הזרימה. לחיצה על שם נוסף מוסיפה אותו.</div>';
-  host.innerHTML=ttl+fNote+`<div class="sk ir-nofix"><svg id="${px}-skS"></svg><div id="${px}-skL"></div></div><div class="note"><b>סה"כ${K?' '+esc(D[K].n):''}: ${fv(TT)} ${k0==='count'?U:(S.moneyLbl?S.moneyLbl():'מיליארד בשנה')}</b> · ${split.map(p=>`${esc(p[0])} ${fv(TT*p[1])} (${pc0(p[1])})`).join(' · ')}</div><div class="note">${S.flowNote?S.flowNote(ST):''} ${K?'מוצג המחוז שנבחר בלבד; לחיצה נוספת עליו במפה מחזירה את כל הארץ.':'לחיצה על מחוז במפה מציגה את הפיצול שלו בלבד.'}</div>`+regionCard(null);
+  host.innerHTML=ttl+fNote+`<div class="sk ir-nofix"><svg id="${px}-skS"></svg><div id="${px}-skL"></div></div><div class="note"><b>סה"כ${K?' '+esc(D[K].n):''}: ${fv(TT)} ${k0==='count'?U:(S.moneyLbl?S.moneyLbl():UN+' בשנה')}</b> · ${split.map(p=>`${esc(p[0])} ${fv(TT*p[1])} (${pc0(p[1])})`).join(' · ')}</div><div class="note">${S.flowNote?S.flowNote(ST):''} ${K?'מוצג המחוז שנבחר בלבד; לחיצה נוספת עליו במפה מחזירה את כל הארץ.':'לחיצה על מחוז במפה מציגה את הפיצול שלו בלבד.'}</div>`+regionCard(null);
   const s=g('skS');{const nh=Math.max(src.length,split.length)*17;s.style.height=nh>380?nh+'px':'';s.parentElement.style.height=nh>380?nh+'px':''}const Wd=s.clientWidth||520,Hd=s.clientHeight||380,nodeW=10,gap=6;
   const avail=Hd-gap*(src.length-1),sc=avail/TT;
   let y=0;const sn={};src.forEach(([k,x])=>{sn[k]={y,h:x*sc};y+=x*sc+gap});
