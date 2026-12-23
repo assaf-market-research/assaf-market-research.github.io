@@ -111,7 +111,7 @@ def apply(root, pastel=False):
         s = re.sub(r'''(['"])#11111[01]\1''', r'\g<1>' + NAVY + r'\1', s)   # black as a data colour
         # the colour guard deleted an element's own inline colour when it undid a remap: slices turned black, legend dots vanished
         s = s.replace("{e.style.removeProperty(css);delete e.dataset[dk]}", "{const o=e.dataset[dk+'0'];e.style.removeProperty(css);if(o)e.style.setProperty(css==='background-color'?'background':css,o);delete e.dataset[dk];delete e.dataset[dk+'0']}")
-        s = s.replace("e.dataset[dk]=k;e.style.setProperty(css,t,'important')", "if(!e.dataset[dk])e.dataset[dk+'0']=(css==='background-color'&&e.style.getPropertyValue('background'))||e.style.getPropertyValue(css);e.dataset[dk]=k;e.style.setProperty(css,t,'important')")
+        if "dk+'0']=(css" not in s: s = s.replace("e.dataset[dk]=k;e.style.setProperty(css,t,'important')", "if(!e.dataset[dk])e.dataset[dk+'0']=(css==='background-color'&&e.style.getPropertyValue('background'))||e.style.getPropertyValue(css);e.dataset[dk]=k;e.style.setProperty(css,t,'important')")
         for o, n in (OCB, NEG, ('vals.forEach(function(x){var w=Math.max(2,', "vals.forEach(function(x){if(!x[1]){x[0].classList.remove('ocb');return}var w=Math.max(2,")): s = s.replace(o, n)
         s = HEX.sub(lambda x: m.get(x.group(0).upper(), x.group(0)), s)
         i = s.rfind('</body>'); s = s[:i] + LY + s[i:] if i > 0 and os.path.basename(f) not in ('index.html', 'enter.html') else s
