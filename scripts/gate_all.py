@@ -8,7 +8,8 @@ CHECK_JS = r'''() => {
  const r={}; const de=document.documentElement;
  r.hscroll = de.scrollWidth - de.clientWidth;
  r.top = document.querySelector('.top').getBoundingClientRect().height;
- {const T=document.querySelector('.top');const ps=getComputedStyle(T).position;r.sticky=(ps==='sticky'||ps==='fixed')?T.getBoundingClientRect().height:0;}
+ {const T=document.querySelector('.top');const ps=getComputedStyle(T).position;r.sticky=(ps==='sticky'||ps==='fixed')?T.getBoundingClientRect().height+Math.min(0,parseFloat(getComputedStyle(T).top)||0):0;}
+ // a bar with a negative top keeps only its lower part on screen
  // inner scroll of any table container
  r.inner = [...document.querySelectorAll('main table')].filter(t=>t.offsetParent).map(t=>t.parentElement).filter(b=>b.scrollWidth>b.clientWidth+2 || (getComputedStyle(b).overflowY!='visible' && b.scrollHeight>b.clientHeight+2)).map(b=>b.id||b.className).slice(0,5);
  // numeric header alignment vs first data cell
