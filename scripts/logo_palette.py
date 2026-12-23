@@ -104,8 +104,8 @@ def apply(root, pastel=False):
             for q in ("','", '","'): s = s.replace(q.join(lst), q.join(SR[:len(lst)]))
         s = re.sub(r'''(['"])#11111[01]\1''', r'\g<1>' + NAVY + r'\1', s)   # black as a data colour
         # the colour guard deleted an element's own inline colour when it undid a remap: slices turned black, legend dots vanished
-        s = s.replace("{e.style.removeProperty(css);delete e.dataset[dk]}", "{const o=e.dataset[dk+'0'];o?e.style.setProperty(css,o):e.style.removeProperty(css);delete e.dataset[dk];delete e.dataset[dk+'0']}")
-        s = s.replace("e.dataset[dk]=k;e.style.setProperty(css,t,'important')", "if(!e.dataset[dk])e.dataset[dk+'0']=e.style.getPropertyValue(css);e.dataset[dk]=k;e.style.setProperty(css,t,'important')")
+        s = s.replace("{e.style.removeProperty(css);delete e.dataset[dk]}", "{const o=e.dataset[dk+'0'];e.style.removeProperty(css);if(o)e.style.setProperty(css==='background-color'?'background':css,o);delete e.dataset[dk];delete e.dataset[dk+'0']}")
+        s = s.replace("e.dataset[dk]=k;e.style.setProperty(css,t,'important')", "if(!e.dataset[dk])e.dataset[dk+'0']=(css==='background-color'&&e.style.getPropertyValue('background'))||e.style.getPropertyValue(css);e.dataset[dk]=k;e.style.setProperty(css,t,'important')")
         s = HEX.sub(lambda x: m.get(x.group(0).upper(), x.group(0)), s)
         i = s.rfind('</body>'); s = s[:i] + LY + s[i:] if i > 0 and os.path.basename(f) not in ('index.html', 'enter.html') else s
         if s != s0: open(f, 'w', encoding='utf8').write(s); k += 1
