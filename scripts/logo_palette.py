@@ -94,6 +94,10 @@ html body .perbar :is(.lg2,.chips):not(#_a){display:inline-flex!important;flex-w
 html body .perbar .lgb:not(#_a){padding:2px 6px!important;min-height:28px!important;margin:0!important}
 html body .perbar .chip:not(#_a){padding:1px 9px!important;min-height:26px!important}
 html body .perbar .psep:not(#_a){height:16px!important;margin:0 2px!important}
+html body .perbar .pgrid:not(#_a){display:flex!important;flex-wrap:wrap;gap:4px 14px!important;width:100%}
+html body .perbar .pcat:not(#_a){display:inline-flex!important;flex-wrap:wrap;gap:4px!important;padding:0!important;border:0!important;background:none!important}
+html body .perbar .prow:not(#_a){gap:4px!important;margin:0!important}
+html body .perbar:has(.chip.rst[aria-pressed="true"]) .fchip:not(#_a#_b#_c),html body .perbar:has(.chip.rst.on) .fchip:not(#_a#_b#_c){background:transparent!important;color:#33312C!important;border-color:#8B8778!important}
 /* country ranking bars: pastel bronze (Assaf, 23.12.2026) */
 html body .amrz .rk li:not(.il):not(.av) .b i{background:#D9BC8F!important}
 /* the section links stay in sight in every tab and at every width */
@@ -150,6 +154,8 @@ def apply(root, pastel=False):
         # the colour guard deleted an element's own inline colour when it undid a remap: slices turned black, legend dots vanished
         s = s.replace("{e.style.removeProperty(css);delete e.dataset[dk]}", "{const o=e.dataset[dk+'0'];e.style.removeProperty(css);if(o)e.style.setProperty(css==='background-color'?'background':css,o);delete e.dataset[dk];delete e.dataset[dk+'0']}")
         if "dk+'0']=(css" not in s: s = s.replace("e.dataset[dk]=k;e.style.setProperty(css,t,'important')", "if(!e.dataset[dk])e.dataset[dk+'0']=(css==='background-color'&&e.style.getPropertyValue('background'))||e.style.getPropertyValue(css);e.dataset[dk]=k;e.style.setProperty(css,t,'important')")
+        # over 12 series no palette keeps a distance of 60: a name keeps one colour across the page instead
+        s = s.replace("if(items.length<2){GM.delete(g);return}", "if(items.length<2||items.length>12){GM.delete(g);return}")
         for o, n in EDITS + [NEG]:
             if n not in s: s = s.replace(o, n)
         s = re.sub(r'(<footer class="foot">(?:<div class="fcontact">)?)<span[^>]*>Made for Assaf Shachar<sup>™</sup></span>', lambda x: x.group(1) + FOOT, s)
