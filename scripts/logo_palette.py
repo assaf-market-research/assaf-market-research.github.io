@@ -55,7 +55,7 @@ HEX = re.compile(r'(?<![&\w])#[0-9a-fA-F]{6}(?![0-9a-zA-Z])')
 def make(pastel=False):
     SR = SERIES_P if pastel else SERIES
     n = collections.Counter(h.upper() for f in pages(ROOT) for h in HEX.findall(open(f, encoding='utf8').read())); m = {}
-    m.update({'#2B6CB0': '#8795AD', '#2DA78B': '#2F7F86', '#E2093C': '#D9657A', '#1D35E0': '#1B2F66'})   # neighbours on one chart that the hue shift brought too close
+    m.update({'#2B6CB0': '#8795AD', '#2DA78B': '#2F7F86', '#E2093C': '#D9657A', '#1D35E0': '#1B2F66', '#F5820F': '#C4801F'})   # neighbours on one chart that the hue shift brought too close
     ex = {'#0F62E6': 'gov', '#0E69E6': 'gov', '#0F9D8F': 'oecd', '#0B9C8F': 'oecd', '#33BF46': 'co', '#4A1FB8': 'res', '#4B1FBC': 'res', '#E37B12': 'med'}
     for h in n:
         r = rgb(h)
@@ -87,6 +87,12 @@ html body .lc svg path.ar[fill-opacity]{fill-opacity:.5}
 </style>'''
 
 
+OCB = ('background-image:linear-gradient(to right,rgba(64,96,170,.17) var(--w),transparent var(--w));background-repeat:no-repeat;background-origin:content-box;background-size:100% 1.15em;background-position:0 .2em;background-position:0 calc((1lh - 1.15em) / 2)',
+       'background-image:linear-gradient(rgba(36,89,196,.055),rgba(36,89,196,.055)),repeating-linear-gradient(to right,rgba(36,89,196,.42) 0 3px,transparent 3px 6px),repeating-linear-gradient(to right,rgba(36,89,196,.42) 0 3px,transparent 3px 6px),repeating-linear-gradient(to bottom,rgba(36,89,196,.42) 0 3px,transparent 3px 6px),repeating-linear-gradient(to bottom,rgba(36,89,196,.42) 0 3px,transparent 3px 6px);background-repeat:no-repeat;background-origin:content-box;background-size:calc(var(--w) + 4px) 1.3em,calc(var(--w) + 4px) 1px,calc(var(--w) + 4px) 1px,1px 1.3em,clamp(0px,calc((var(--w) - 24px) * 99),1px) 1.3em;--t:calc((1lh - 1.3em) / 2);background-position:-4px var(--t),-4px var(--t),-4px calc(var(--t) + 1.3em - 1px),-4px var(--t),var(--w) var(--t)')   # in-cell bars: lighter, dashed frame (Assaf, 23.12.2026)
+NEG = ('const NEG=/^\\s*[−\\-–]\\s?\\d[\\d.,]*\\s?%\\s*$/,POS=/^\\s*\\+\\s?\\d[\\d.,]*\\s?%\\s*$/',
+       'const NEG=/^[\\s\\u200e\\u200f\\u2066-\\u2069]*[−\\-–]\\s?[₪$€]?\\d[\\d.,]*\\s?%?[\\s\\u200e\\u200f\\u2066-\\u2069]*$/,POS=/^[\\s\\u200e\\u200f\\u2066-\\u2069]*\\+\\s?\\d[\\d.,]*\\s?%[\\s\\u200e\\u200f\\u2066-\\u2069]*$/')   # a hidden direction mark before the minus kept falls black
+
+
 def apply(root, pastel=False):
     d = json.load(open(F.replace('.json', '_pastel.json') if pastel else F, encoding='utf8')); m = d['map']; k = 0; SR = d['series']; NAVY = '#14224F'; LY = re.sub(r'@(\d)', lambda x: SR[int(x.group(1))], LAYER)
     S = {'gov': 'רשמי', 'oecd': 'בין-לאומי', 'co': 'חברות', 'res': 'מחקר', 'med': 'משני'}
@@ -106,6 +112,7 @@ def apply(root, pastel=False):
         # the colour guard deleted an element's own inline colour when it undid a remap: slices turned black, legend dots vanished
         s = s.replace("{e.style.removeProperty(css);delete e.dataset[dk]}", "{const o=e.dataset[dk+'0'];e.style.removeProperty(css);if(o)e.style.setProperty(css==='background-color'?'background':css,o);delete e.dataset[dk];delete e.dataset[dk+'0']}")
         s = s.replace("e.dataset[dk]=k;e.style.setProperty(css,t,'important')", "if(!e.dataset[dk])e.dataset[dk+'0']=(css==='background-color'&&e.style.getPropertyValue('background'))||e.style.getPropertyValue(css);e.dataset[dk]=k;e.style.setProperty(css,t,'important')")
+        for o, n in (OCB, NEG, ('vals.forEach(function(x){var w=Math.max(2,', "vals.forEach(function(x){if(!x[1]){x[0].classList.remove('ocb');return}var w=Math.max(2,")): s = s.replace(o, n)
         s = HEX.sub(lambda x: m.get(x.group(0).upper(), x.group(0)), s)
         i = s.rfind('</body>'); s = s[:i] + LY + s[i:] if i > 0 and os.path.basename(f) not in ('index.html', 'enter.html') else s
         if s != s0: open(f, 'w', encoding='utf8').write(s); k += 1
