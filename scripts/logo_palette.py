@@ -121,6 +121,7 @@ html body .dmx .dmc.sel{outline:1.5px solid #14224F}
 html body .dmx small{display:block;font-size:10.5px;color:#4E4C47}
 html body .dmx .dmt{font-weight:600}
 html body .tabs:has(.cnt) .tn:not(#_a){display:none!important}
+@media(max-width:700px){html{overflow-x:clip}}
 html body main :is(.plg,.vleg,.cap)>i:not(#_a),html body main :is(.plg,.vleg)>span>i:not(#_a){border-radius:50%!important}
 @media(max-width:700px){html body main table tr.tot td[colspan]:not([colspan='1']):not(#_a#_b){white-space:normal!important}}
 @media(max-width:600px){html body main .ctl .seg:not(#_a){display:flex!important;flex-wrap:wrap!important;border-radius:16px!important;overflow:visible!important}html body main .ctl .seg:not(#_a)>button{white-space:nowrap;flex:0 0 auto}}

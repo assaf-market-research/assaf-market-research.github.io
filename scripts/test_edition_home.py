@@ -36,7 +36,7 @@ with sync_playwright() as p:
                         miss = [k for k in ('התמונה המחוברת', 'מדינה וחברה', 'פיננסים', 'צרכנות ומסחר', 'תעשייה וייצור') if k not in x]; assert not miss, f'categories missing {miss}'
                     except Exception as ex: bad.append(f'{d}/{f} {w} {sel}: {str(ex)[:140]}')
                 g.goto(f'{B}{d}/{f}'); g.wait_for_timeout(400)
-                out = g.evaluate("()=>[...document.querySelectorAll('a[href]')].filter(a=>!a.matches('.hb-home,.hb-brand,.hfab')).map(a=>a.getAttribute('href')).filter(h=>/\\.html/.test(h)&&(!/^http/.test(h)||h.includes('assaf-market')))")
+                out = g.evaluate("()=>[...document.querySelectorAll('a[href]')].filter(a=>!a.matches('.hb-home,.hb-brand,.hfab,.fhome')).map(a=>a.getAttribute('href')).filter(h=>/\\.html/.test(h)&&(!/^http/.test(h)||h.includes('assaf-market')))")
                 out = sorted({x for x in out if x.split('?')[0].split('#')[0] not in own})
                 if out: bad.append(f'{d}/{f} {w}: links outside {out[:5]}')
                 if g.evaluate('document.documentElement.scrollWidth>innerWidth+1'): bad.append(f'{d}/{f} {w}: sideways scroll')

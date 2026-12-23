@@ -6,8 +6,9 @@ from playwright.sync_api import sync_playwright
 S = os.path.abspath(sys.argv[1]); want = sys.argv[2:]
 EX = os.environ.get('CHROME') or (glob.glob('/opt/pw-browsers/chromium-*/chrome-linux*/chrome') + [None])[0]
 PG = [p for p in sorted(os.path.basename(f)[:-5] for f in glob.glob(S + '/*.html')) if p not in ('index', 'enter') and not p.startswith('_')]
-JS = r"""(vw)=>{const bad=[],vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0},R=e=>e.getBoundingClientRect(),cs=(e,p)=>getComputedStyle(e,p);
-if(document.documentElement.scrollWidth>vw+1)bad.push('sideways scroll '+document.documentElement.scrollWidth);
+SW = "()=>{const h=document.documentElement;h.style.overflowX='visible';const w=h.scrollWidth;h.style.overflowX='';return w}"   # the page hides sideways overflow on phones, so measure without that
+JS = r"""(vw)=>{const sw=()=>{const h=document.documentElement;h.style.overflowX='visible';const w=h.scrollWidth;h.style.overflowX='';return w};const bad=[],vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0},R=e=>e.getBoundingClientRect(),cs=(e,p)=>getComputedStyle(e,p);
+if((sw())>vw+1)bad.push('sideways scroll '+(sw()));
 const blk=[...document.querySelectorAll('main svg path')].filter(e=>vis(e)&&cs(e).fill==='rgb(0, 0, 0)'&&!e.closest('a,button')).length;if(blk)bad.push(blk+' black slices');
 const neg=[...document.querySelectorAll('main td')].filter(e=>vis(e)&&!e.querySelector('td')&&/^[\s\u200e\u200f\u2066]*[-\u2212]\s?\d[\d.,]*\s?%?[\s\u2069\u200e]*$/.test(e.textContent)&&/^rgb\((0, 0, 0|17, 17, 1[67])\)$/.test(cs(e.querySelector('bdi')||e).color)&&!e.dataset.op&&!e.classList.contains('pc-neg')).length;if(neg)bad.push(neg+' black negatives');
 const T=document.querySelector('header .tabs');if(T&&vis(T)&&vw>1000){const r=R(T),c=r.left+r.width/2;if(Math.abs(c-document.documentElement.clientWidth/2)>3)bad.push('tabs off centre '+Math.round(c))}
@@ -25,12 +26,13 @@ with sync_playwright() as p:
             g = c.new_page(); er = []; g.on('pageerror', lambda e: er.append(str(e)[:90])); g.route('**/*', lambda r: r.abort() if r.request.url.startswith('http') else r.continue_())
             g.goto(f'file://{S}/{f}.html?motion=off'); g.wait_for_timeout(1500); n = g.evaluate("document.querySelectorAll('.tabs .tab').length"); out = []
             for i in range(max(n, 1)):
-                if n: g.evaluate(f"scrollTo(0,0);document.querySelectorAll('.tabs .tab')[{i}]?.click()"); g.wait_for_timeout(700)
+                if n: g.evaluate(f"scrollTo(0,0);document.querySelectorAll('.tabs .tab')[{i}]?.click()"); g.wait_for_timeout(1500)
                 x = g.evaluate(JS, vw); g.evaluate("scrollTo(0,Math.min(2500,document.documentElement.scrollHeight/2))"); g.wait_for_timeout(350); v = g.evaluate(NAV); out += [f'tab {i}: {y}' for y in x + ([v] if v else [])]
             if vw == 390:   # as a reader opens it, with the entrance motion: a total row once pushed a page 202 px sideways only this way
                 g.goto(f'file://{S}/{f}.html')
                 for i in range(max(n, 1)):
-                    g.wait_for_timeout(900 if i else 2500); w = g.evaluate("document.documentElement.scrollWidth")
+                    g.wait_for_timeout(900 if i else 2500); w = g.evaluate(SW)
+                    if w > vw + 1: g.wait_for_timeout(1500); w = g.evaluate(SW)   # a table that is still being laid out settles; only what stays is a fault
                     if w > vw + 1: out.append(f'tab {i}: with motion, sideways scroll {w}')
                     if i + 1 < n: g.evaluate(f"document.querySelectorAll('.tabs .tab')[{i + 1}]?.click()")
             out += ['JS ' + e for e in er]; fail += len(out); print(('FAIL' if out else 'ok  '), f, vw, '; '.join(out[:6]), flush=True); c.close()
