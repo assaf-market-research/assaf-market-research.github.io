@@ -21,6 +21,7 @@ python3 scripts/gate_light.py "$SITE"
 python3 scripts/gate_consistency.py "$SITE"
 python3 scripts/gate_semantic.py "$SITE"   # L32: semantic layer — every figure has a visible unit and period, new figures are registered, no meaning errors (21.12.2026)
 python3 scripts/test_home.py "$SITE"   # home page: fits every screen, sums, links, terms, offline
+python3 scripts/test_edition_home.py "$SITE"   # car/ and nadlan/: logo, "דף הבית" and the floating button lead to the entry page, by click and by touch (23.12.2026)
 python3 scripts/gate_stamps.py   # L16: one version everywhere, dates not stale
 node scripts/fetch/test_core.cjs
 python3 scripts/lessons_check.py "$SITE"
