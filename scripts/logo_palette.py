@@ -65,7 +65,7 @@ def make():
 
 
 LAYER = '''<style id="amr-logo-colours">/* the logo's navy and gold in the interface; headings stay black */
-:root{--br:#14224F;--br2:#14224F;--info:#2459C4;--vio:#7B4B94;--focus-ring:0 0 0 2px #2459C4}
+:root{--br:#14224F;--br2:#14224F;--info:#2459C4;--vio:#7B4B94;--c2:#E0A634;--c3:#1F8F86;--c4:#B5532A;--focus-ring:0 0 0 2px #2459C4}
 html body .tabs,html body .hb{border-color:#14224F!important}
 html body .tabs .tab{border-inline-start-color:#14224F!important}
 html body .tabs .tab[aria-selected="true"],html body nav.lk a[aria-current="true"]:not(#_a),html body .osrt button[aria-pressed="true"]:not(#_a#_b){background:#14224F!important;border-color:#14224F!important;color:#fff!important}
@@ -89,6 +89,7 @@ def apply(root):
             for old, c in (('#0F62E6', 'gov'), ('#0F9D8F', 'oecd'), ('#33BF46', 'co'), ('#4A1FB8', 'res'), ('#E37B12', 'med')): t = t.replace(old, d['sources'][c])
             return t
         s = re.sub(r'<!--amr-head-->.*?<!--/amr-head-->', head, s, flags=re.S)
+        s = s.replace("kids:'ok',foot:'warn',under:'bad'", "kids:'c3',foot:'c4',under:'c2'")   # categories are not good / bad
         for lst in OLD:   # a shared list is replaced whole, so its order stays the order of the logo palette
             for q in ("','", '","'): s = s.replace(q.join(lst), q.join(SERIES[:len(lst)]))
         s = re.sub(r'''(['"])#11111[01]\1''', r'\g<1>#14224F\1', s)   # black as a data colour
