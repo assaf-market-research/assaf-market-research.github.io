@@ -202,4 +202,8 @@ if _lp.returncode: bad39.append(_lp.stdout.strip()[-160:] or _lp.stderr.strip()[
 for f in ('fashion.html', 'food.html', 'restaurants.html'):
     if 'q.find(w=>w[0]===z[0])' not in open(os.path.join(ROOT, f), encoding='utf8').read(): bad39.append(f + ': התאמה לפי מיקום')
 check('L39', not bad39, '; '.join(bad39[:3]) or 'כל הדפים בגרפיקה מהלוגו; התאמה לפי שם')
+# L40 (23.12.2026): every pie has a selection of its own, and the release really operates every control
+bad40 = [os.path.basename(f) for f in glob.glob(os.path.join(site or '.', '*.html')) if ' var a0=-Math.PI/2,R=46,r=28;\n var sel=host._sel;' in open(f, encoding='utf8').read()]
+if 'gate_controls.py' not in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'release.sh'), encoding='utf8').read(): bad40.append('release.sh')
+check('L40', not bad40, '; '.join(bad40[:3]) or 'כל עוגה מגיבה ללחיצה, וכל פקד מופעל לפני שחרור')
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)
