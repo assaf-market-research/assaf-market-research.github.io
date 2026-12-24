@@ -36,7 +36,7 @@ with sync_playwright() as p:
         g.goto(url + '?motion=off'); g.wait_for_timeout(1500); g.evaluate(HELP); return g
     G = [(op(B + PAGE, 'site'), 'site')] + ([(op('file://' + PV, 'preview'), 'preview')] if PV else [])
     A = G[0][0]; nt = max(1, A.evaluate("document.querySelectorAll('.tabs .tab').length"))
-    for i in range(nt):
+    for i in ([int(sys.argv[sys.argv.index('--tab') + 1])] if '--tab' in sys.argv else range(nt)):   # --tab N: one tab per run, for a page too heavy for the memory at hand
         if A.evaluate(f"/\\.html/.test(document.querySelectorAll('.tabs .tab')[{i}]?.getAttribute('href')||'')"): continue   # a tab that is a link to another page
         def tab(g): g.evaluate(f"document.querySelectorAll('.tabs .tab')[{i}]?.click()"); g.wait_for_timeout(500)
         for g, _ in G: tab(g)

@@ -205,7 +205,7 @@ bdi{unicode-bidi:isolate}
 
 .ci{width:18px;height:18px;flex:none;color:var(--br2)}.fcontact .ci{width:21px;height:21px}
 /* car dashboard series colours */
-:root{--oth:#77746B;--c-groc:#111111;--c-meat:#A8373D;--c-veg:#51A97B;--c-sh:#A9383C;--c-rl:#2F66CC;--c-yo:#E0A634;--c-ca:#36CAB6;--c-vi:#7C72E0;--c-tt:#9AB565}
+:root{--oth:#77746B;--c-groc:#111111;--c-meat:#F0D000;--c-veg:#51A97B;--c-sh:#F0D000;--c-rl:#2F66CC;--c-yo:#E0A634;--c-ca:#36CAB6;--c-vi:#7C72E0;--c-tt:#9AB565}
 .cdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:0;border:1px solid rgba(252,252,250,.25)}
 .perbar{flex-direction:column;align-items:stretch}
 .prow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -239,7 +239,7 @@ bdi{unicode-bidi:isolate}
 .sector .sx-brand{font-weight:700}
 .sector .sx-ca i{background:#36CAB6}.sector .sx-ca[aria-current=page]{border-bottom-color:#36CAB6;background:rgba(54,202,182,.12)}
 </style>
-<style>.sector .sx-in i{background:#A9383C}.sector .sx-in[aria-current=page]{border-bottom-color:#A9383C;background:rgba(220,36,22,.12)}</style>
+<style>.sector .sx-in i{background:#F0D000}.sector .sx-in[aria-current=page]{border-bottom-color:#F0D000;background:rgba(220,36,22,.12)}</style>
 <style>.sector .sx-tc i{background:#8CAF63}.sector .sx-tc[aria-current=page]{color:var(--ink);border-bottom-color:#8CAF63;background:rgba(131,195,46,.12)}</style>
 
 
@@ -866,7 +866,7 @@ table.qt{width:100%;table-layout:fixed;font-size:12px}table.qt td,table.qt th{wh
 @media(max-width:600px){table.qt{table-layout:auto;font-size:12px}table.qt td:first-child{width:auto}table.cardsm td:has(> .na:only-child){display:none}table.cardsm tfoot td:not(:first-child){font-size:11px}}
 </style>
 <style>
-:root{--s1:#2F66CC;--s2:#E0A634;--s3:#5BAA77;--s4:#A8373D;--s5:#7C72E0;--s6:#36CAB6;--s7:#C4801F;--s8:#1F8F86;--s9:#8795AD;--s10:#A7568A}
+:root{--s1:#2F66CC;--s2:#E0A634;--s3:#5BAA77;--s4:#F0D000;--s5:#7C72E0;--s6:#36CAB6;--s7:#C4801F;--s8:#1F8F86;--s9:#8795AD;--s10:#A7568A}
 nav.lk a{font-weight:600}
 nav.lk a i{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:999px;background:var(--card2);color:var(--br2);font-weight:700}
 nav.lk a.on{background:var(--br);color:var(--onbr);border-color:var(--br)}
@@ -1178,7 +1178,7 @@ function chart(host,labels,series,o={}){
    if(o.min!=null)lo=o.min;else if(lo>0)lo=0;const T=o.pct?[0,25,50,75,100]:nice(lo,hi*1.04);lo=T[0];hi=T[T.length-1];
    const W=1000,H=300,X=o.bars?(i=>(i+.5)/n*W):(i=>n<2?W/2:i/(n-1)*W),Yv=v=>H-(v-lo)/(hi-lo)*H;let blab='';
    let svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${T.map(t=>`<line class="${t===0?'zl':'gl'}" x1="0" x2="${W}" y1="${Yv(t)}" y2="${Yv(t)}"/>`).join('')}`;
-   if(o.bars){const bw=W/n*0.64,acc=labels.map(()=>0);S.forEach(s=>{labels.forEach((_,i)=>{const v=V(s,i)||0;if(!v)return;const y0=Yv(acc[i]),y1=Yv(acc[i]+v);acc[i]+=v;svg+=`<rect class="cb" x="${(X(i)-bw/2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${(y0-y1).toFixed(1)}" fill="${s.c}"/>`;const sh=o.pct?v:(v/(hi-lo)*100);if(sh>=9)blab+=`<div class="bl" style="left:calc(48px + (100% - 48px) * ${(X(i)/W).toFixed(4)});top:calc((100% - 22px) * ${(((y0+y1)/2)/H).toFixed(4)})">${o.pct?f0(v)+'%':''}</div>`})})}
+   if(o.bars){const bw=W/n*0.64,bfs=Math.min(12,+(((host.clientWidth||600)-48)*.64/n/2.3).toFixed(1)),blk=c=>{const p=/^#(..)(..)(..)$/.exec(c||'');if(!p)return'#14224F';const f=h=>{const v=parseInt(h,16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4},l=.2126*f(p[1])+.7152*f(p[2])+.0722*f(p[3]);return 1.05/(l+.05)>(l+.05)/.067?'#FFFFFF':'#14224F'},acc=labels.map(()=>0);S.forEach(s=>{labels.forEach((_,i)=>{const v=V(s,i)||0;if(!v)return;const y0=Yv(acc[i]),y1=Yv(acc[i]+v);acc[i]+=v;svg+=`<rect class="cb" x="${(X(i)-bw/2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${(y0-y1).toFixed(1)}" fill="${s.c}"/>`;const sh=o.pct?v:(v/(hi-lo)*100);if(sh>=9)blab+=`<div class="bl" style="left:calc(48px + (100% - 48px) * ${(X(i)/W).toFixed(4)});top:calc((100% - 22px) * ${(((y0+y1)/2)/H).toFixed(4)});color:${blk(s.c)};font-size:${bfs}px">${o.pct&&bfs>=8.5?f0(v)+'%':''}</div>`})})}
    else if(stack&&S.length>1){const acc=labels.map(()=>0);S.forEach(s=>{const b=acc.slice();labels.forEach((_,i)=>acc[i]+=V(s,i)||0);const d='M'+labels.map((_,i)=>X(i).toFixed(1)+','+Yv(acc[i]).toFixed(1)).join('L')+'L'+labels.map((_,i)=>i).reverse().map(i=>X(i).toFixed(1)+','+Yv(b[i]).toFixed(1)).join('L')+'Z';svg+=`<path class="ar" d="${d}" fill="${s.c}"/>`});}
    else S.forEach(s=>{let d='',pen=false;labels.forEach((_,i)=>{const v=V(s,i);if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+','+Yv(v).toFixed(1);pen=true});if(S.length===1&&!o.noarea)svg+=`<path class="ar sg" d="${d}L${X(n-1)},${Yv(Math.max(lo,0))}L${X(0)},${Yv(Math.max(lo,0))}Z" fill="${s.c}"/>`;svg+=`<path class="ln" d="${d}" stroke="${s.c}"/>`});
    let trTxt='';if(trOn){const ser=stack&&S.length>1?[{n:'סה"כ',c:'var(--ink)',vals:labels.map((_,i)=>sum(S.map(s=>V(s,i))))}]:S.map(s=>({n:s.n,c:s.c,vals:labels.map((_,i)=>V(s,i))}));const parts=[];
@@ -1398,10 +1398,12 @@ html body p.read,html body .read,html body p.tk,html body .tk{background:#EEF3FB
 html body main h2{border-color:#E0A634}
 /* sort arrows: black and bold, no light-blue chip (Assaf, 23.12.2026) */
 html body th:is(.sth,.sort):not(#_a#_b#_c)::after,html body th :is(.sar,.sarr,u):not(#_a#_b#_c){color:#111110!important;-webkit-text-fill-color:#111110!important;background:none!important;opacity:1!important;font-weight:700!important}
-/* large surfaces (treemap tiles, pies, wide columns, area fills): a pastel tint of the series' own colour; lines, dots, thin bars and legends stay full (Assaf, 23.12.2026) */
-html body :is(.tm>.c,.tm>.tmc,.tmw>.tm,.tree>.tm,.col>.bar>.sg){background-image:linear-gradient(rgba(255,255,255,.48),rgba(255,255,255,.48))!important}
-html body :is(.tm>.c,.tm>.tmc,.tmw>.tm,.tree>.tm,.col>.bar>.sg),html body :is(.tm>.c,.tm>.tmc,.tmw>.tm,.tree>.tm,.col>.bar>.sg) *{-webkit-text-fill-color:#14224F;text-shadow:none!important}
-html body :is(svg.pie path,.dnc svg path,.lc svg rect.cb){fill-opacity:.56}
+/* treemap tiles, pies and area fills: a pastel tint of the series' own colour; lines, dots, thin bars and legends stay full. Column charts are in full live colour (Assaf, 23.12.2026, evening) */
+html body :is(.tm>.c,.tm>.tmc,.tmw>.tm,.tree>.tm,.ir-tm>.c){background-image:linear-gradient(rgba(255,255,255,.48),rgba(255,255,255,.48))!important}
+html body :is(.tm>.c,.tm>.tmc,.tmw>.tm,.tree>.tm,.ir-tm>.c),html body :is(.tm>.c,.tm>.tmc,.tmw>.tm,.tree>.tm,.ir-tm>.c) *{-webkit-text-fill-color:#14224F;text-shadow:none!important}
+html body :is(svg.pie path,.dnc svg path){fill-opacity:.56}html body .lc svg rect.cb{fill-opacity:1}
+/* the legal line at the end of a page is never under the floating period bar */
+html body .amr-legal:not(.card *){margin-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}@media(max-width:700px){html body .amr-legal:not(.card *){margin-bottom:calc(128px + env(safe-area-inset-bottom,0px))!important}}
 html body .lc svg path.ar[fill-opacity]{fill-opacity:.5}
 /* filter strip: one thin line instead of a tall framed box (Assaf, 23.12.2026) */
 html body .perbar:not(#_a#_b){flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:2px 12px!important;margin:6px 0 12px!important;padding:5px 0!important;border:0!important;border-block:1px solid #DCD8CD!important;border-radius:0!important}
@@ -1440,7 +1442,7 @@ html body .dmx .dmc{background:rgba(36,89,196,var(--a,0));border-radius:5px;colo
 html body .dmx .dmc.sel{outline:1.5px solid #14224F}
 html body .dmx small{display:block;font-size:10.5px;color:#4E4C47}
 html body .dmx .dmt{font-weight:600}
-html body .tabs:has(.cnt) .tn:not(#_a){display:none!important}
+html body .tabs:has(.cnt) .tn:not(#_a){display:none!important}@media(max-width:700px){html body .tabs:has(.tab:nth-child(4)) .tn:not(#_a){display:none!important}}
 @media(max-width:700px){html{overflow-x:clip}}
 html body main :is(.plg,.vleg,.cap)>i:not(#_a),html body main :is(.plg,.vleg)>span>i:not(#_a){border-radius:50%!important}
 @media(max-width:700px){html body main table tr.tot td[colspan]:not([colspan='1']):not(#_a#_b){white-space:normal!important}}
@@ -1502,4 +1504,6 @@ addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('n
 var t=0;function later(){show();clearTimeout(t);t=setTimeout(function(){fz();spy()},180)}
 if(P)new MutationObserver(later).observe(P,{attributes:true,attributeFilter:['hidden','class','style']});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.tabs'))later()});
-addEventListener('resize',later);addEventListener('load',later);addEventListener('scroll',spy,{passive:true});fz();setTimeout(fz,900)})()</script></body></html>
+addEventListener('resize',later);addEventListener('load',later);addEventListener('scroll',spy,{passive:true});fz();setTimeout(fz,900)})();
+/* at the end of the page the floating home button moves up, off the legal line */
+(function(){var l=[].filter.call(document.querySelectorAll('.amr-legal'),function(x){return !x.closest('.card')}).pop(),h=document.querySelector('.hfab'),y=0,t=0;if(!l||!h)return;function f(){t=0;var a=l.getBoundingClientRect(),b=h.getBoundingClientRect(),n=0,B=b.bottom+y;if(b.height&&B>a.top-8&&b.top+y<a.bottom+4)n=Math.ceil(B-a.top+10);if(n!==y){y=n;h.style.translate=n?'0 '+(-n)+'px':''}}function q(){if(!t)t=requestAnimationFrame(f)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);document.addEventListener('click',function(){setTimeout(q,400)});setInterval(q,700);q()})();</script></body></html>

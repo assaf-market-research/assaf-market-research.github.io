@@ -5,7 +5,7 @@ cfg = json.load(open(f'/home/claude/gen/{sid}.json', encoding='utf8'))
 pay = open('/home/claude/7zhfqfjw4j-commits/assaf-market-research/payments.html', encoding='utf8').read()
 import os
 pay = re.sub(r'<!--(xc|uni)-start-->.*?<!--\1-end-->', '', pay, flags=re.S)  # page-level layers are added by scripts/build_xc.py and scripts/build_uni.py, not copied
-SPLIT = '<script>' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'uni', 'split.js'), encoding='utf8').read() + '</script>'  # split-wide v4, the only version
+SPLIT = '<script>' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'uni', 'split.js'), encoding='utf8').read() + '</script>'  # split-wide v3, the only version
 E = lambda s: html.escape(str(s), quote=False)
 head = pay[:pay.find('<style>')].replace('<title>Assaf Market Research · שוק התשלומים</title>', f'<title>Assaf Market Research · {E(cfg["navLabel"])}</title>')
 assert cfg['navLabel'] in head
@@ -14,8 +14,8 @@ styles = [x for x in styles if '#panel-xc' not in x]  # payments' own conclusion
 scripts = re.findall(r'(<script[^>]*>)(.*?)</script>', pay, re.S)
 big = max((s for t, s in scripts), key=len); lib = big[:big.find('var GEO=')]
 small = [SPLIT if 'split-wide' in s else t + s + '</script>' for t, s in scripts if len(s) < 5000 and 'amr-polish' not in t]
-if not any('split-wide v4' in x for x in small): small.append(SPLIT)
-assert sum('split-wide' in x for x in small) == 1 and any('split-wide v4' in x for x in small)
+if not any('split-wide v3' in x for x in small): small.append(SPLIT)
+assert sum('split-wide' in x for x in small) == 1 and any('split-wide v3' in x for x in small)
 nav = re.search(r'<nav class="sector"[^>]*>(.*?)</nav>', pay, re.S).group(1).replace(' aria-current="page"', '')
 nav = re.sub(r'<a class="sx" href="[^"]+"><i style="[^"]*" aria-hidden="true"></i>[^<]*</a>', '', nav)  # drop generated links already present in payments.html; NAVX re-adds them
 NAVX = json.load(open('/home/claude/gen/_nav.json', encoding='utf8'))  # [[file,label,color],...] new dashboards
@@ -78,6 +78,6 @@ out = head + '\n'.join(styles) + '<style>\n' + css + '</style>\n</head>\n<body>\
 if cfg.get('shareL'):  # market-share wording (scripts/share_terms.py)
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts')); import share_terms; out = share_terms.apply(out)[0]
 open(f'{SITE}/{cfg["file"]}', 'w', encoding='utf8').write(out); print(cfg['file'], len(out))
-# page-level layer (frozen headers, sort keeps the page, split-wide v4): always applied, so a new dashboard starts with it
+# page-level layer (frozen headers, sort keeps the page, split-wide v3): always applied, so a new dashboard starts with it
 import subprocess
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts', 'build_uni.py'), f'{SITE}/{cfg["file"]}'], check=True)
