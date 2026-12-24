@@ -32,7 +32,7 @@ check('L08', not bad8, f'{sum(1 for s in reg if s.get("manual"))} רשומות �
 en = open(os.path.join(ROOT, 'gen', 'enter_source.html'), encoding='utf8').read()
 order = re.findall(r'<a class="c nl fly" data-g="([a-z]+)"', en)
 need = ['עושים', 'סדר', 'במספרים', 'רוחב = מספר הדשבורדים', 'כל ישראל, מקצה לקצה', 'תוכנית ל-3 שנים', 'הפעל שוב']
-check('L10', order == ['retail', 'fin', 'infra', 'ind', 'state', 'svc', 're'] and all(x in en for x in need) and os.path.exists(os.path.join(ROOT, 'design', 'enter-approved-2026-12-09.html')), 'סדר אריחים ' + ','.join(order))
+check('L10', order == ['retail', 'fin', 'infra', 'ind', 'state', 'world', 'svc', 're'] and all(x in en for x in need) and os.path.exists(os.path.join(ROOT, 'design', 'enter-approved-2026-12-09.html')), 'סדר אריחים ' + ','.join(order))
 import glob
 bad11 = []
 for f in glob.glob(os.path.join(ROOT, '*.html')):
@@ -223,4 +223,10 @@ for f in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
         if 'id="agree"' not in t or 'id="ok"' not in t: bad41.append('דף הבית בלי אישור תנאי השימוש')
     elif 'amr-legal' in t and 'off the legal line' not in t: bad41.append(n + ' בלי שוליים לשורה המשפטית')
 check('L41', not bad41, '; '.join(bad41[:3]) or 'צבעי הגרפים לפי הכללים, השורה המשפטית גלויה, ודף הבית הוא הכניסה')
+# L43 (24.12.2026): the importer filter cuts the models tab, and its test runs in every release; L44: OECD averages equal the published ones
+import subprocess
+_h = os.path.dirname(os.path.abspath(__file__)); _r = open(os.path.join(_h, 'release.sh'), encoding='utf8').read()
+check('L43', 'test_ir_links.py' in _r and 'S.imp.size>1' in _c, 'פילטר היבואן מסנן את טאב הדגמים, והבדיקה שלו רצה בכל שחרור')
+_o = subprocess.run([sys.executable, os.path.join(_h, 'test_oecd_avg.py'), ROOT], capture_output=True, text=True)
+check('L44', _o.returncode == 0 and 'test_oecd_avg.py' in _r, _o.stdout.strip()[:300])
 print('lessons failed:', fails or 'none'); sys.exit(1 if fails else 0)

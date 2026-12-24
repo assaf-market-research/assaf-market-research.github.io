@@ -67,7 +67,7 @@ def build_dashboard():
     copy_assets(ROOT, OUT)
     # the importers tab loads its data file next to the page
     import shutil
-    shutil.copyfile(os.path.join(ROOT, 'cars-ir.json'), os.path.join(OUT, 'cars-ir.json'))
+    for j in ('cars-ir.json', 'cars-world.json'): shutil.copyfile(os.path.join(ROOT, j), os.path.join(OUT, j))   # importers tab and world tab
     print(f'car/dashboard.html built from cars.html · {len(s):,} bytes')
 
 

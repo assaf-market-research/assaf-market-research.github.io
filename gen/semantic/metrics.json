@@ -452,6 +452,17 @@
    "unit": "%",
    "value": "5 rows"
   },
+  "banks.html|s8|table|מועד·אירוע·השפעה·ודאות": {
+   "definition": "",
+   "kind": "table",
+   "label": "10 מס מיוחד ורגולציה",
+   "page": "banks.html",
+   "period": true,
+   "since": "24.12.2026",
+   "status": "ok",
+   "unit": "₪ מיליארד",
+   "value": "6 rows"
+  },
   "banks.html|s9|table|מה נבדק·סוג המידע·מקור ותאריך·סטטוס": {
    "definition": "",
    "kind": "table",
@@ -3714,7 +3725,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "6 rows"
+   "value": "7 rows"
   },
   "construction.html|s-labor|table|קבוצה·אלפים·הערה": {
    "definition": "",
@@ -3747,7 +3758,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "השקעה גולמית",
-   "value": "16 rows"
+   "value": "17 rows"
   },
   "construction.html|s-starts|table|שנה·היתרים·התחלות בנייה·גמר בנייה": {
    "definition": "",
@@ -4042,7 +4053,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "4 rows"
+   "value": "5 rows"
   },
   "defense.html|x-fc|table|תרחיש · צריכה ביטחונית·2026·2027·2028": {
    "definition": "",
@@ -4338,7 +4349,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "חוב ענף",
-   "value": "11 rows"
+   "value": "17 rows"
   },
   "energy.html|s-sys|table|מדד·ערך·מקור": {
    "definition": "",
@@ -4349,7 +4360,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "%",
-   "value": "8 rows"
+   "value": "11 rows"
   },
   "energy.html|s-x_e_f1|table|שנה·סולר·בנזין 95·פער": {
    "definition": "",
@@ -7577,7 +7588,7 @@
    "since": "21.12.2026",
    "status": "ok",
    "unit": "שער הדולר",
-   "value": "7 rows"
+   "value": "9 rows"
   },
   "hitech.html|s-wage|table|שנה·הייטק·כלל המשק": {
    "definition": "",
@@ -14929,6 +14940,54 @@
    "status": "ok",
    "unit": "%",
    "value": "7 rows"
+  },
+  "world.html|_|kpi|אינפלציה שנתית": {
+   "definition": "",
+   "kind": "kpi",
+   "label": "אינפלציה שנתית",
+   "note": "11.2026 · מקום 173 מתוך 189 · חציון העולם 4.2% 🟢",
+   "page": "world.html",
+   "period": true,
+   "since": "24.12.2026",
+   "status": "ok",
+   "unit": "%",
+   "value": "1.4%"
+  },
+  "world.html|_|kpi|חלק המס במחיר הבנזין": {
+   "definition": "",
+   "kind": "kpi",
+   "label": "חלק המס במחיר הבנזין",
+   "note": "ממוצע 2026 · מקום 1 מתוך 30 · ממוצע 48.6% 🟢",
+   "page": "world.html",
+   "period": true,
+   "since": "24.12.2026",
+   "status": "ok",
+   "unit": "%",
+   "value": "61.1%"
+  },
+  "world.html|_|kpi|מסים, אחוז מהתוצר": {
+   "definition": "",
+   "kind": "kpi",
+   "label": "מסים, אחוז מהתוצר",
+   "note": "2024 · מקום 28 מתוך 38 · ממוצע OECD 33.9% 🟢",
+   "page": "world.html",
+   "period": true,
+   "since": "24.12.2026",
+   "status": "ok",
+   "unit": "%",
+   "value": "30.7%"
+  },
+  "world.html|_|kpi|ריבית בנק ישראל": {
+   "definition": "",
+   "kind": "kpi",
+   "label": "ריבית בנק ישראל",
+   "note": "11.2026 · מקום 26 מתוך 58 מדינות 🟢",
+   "page": "world.html",
+   "period": true,
+   "since": "24.12.2026",
+   "status": "ok",
+   "unit": "%",
+   "value": "3.25%"
   }
  }
 }

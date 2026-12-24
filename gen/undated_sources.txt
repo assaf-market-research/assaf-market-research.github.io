@@ -119,6 +119,7 @@ construction.html	גפן חוצצים, תשקיף 2025 (מאיה) | מדד תש�
 manufacturing.html	רשות החדשנות, מצב ההייטק 2026: מאקרו | תוצר החומרה ב-2025 | 2025 | 2026
 manufacturing.html	משרד הכלכלה והתעשייה, הצעת תקציב 2025 | תקציב פיתוח תעשייה (סעיף 76) | 2025 | 2025
 manufacturing.html	מעריב: אינטל תקים מפעל חדש בקריית גת | השקעה של ~$25 מיליארד | 2023 | 2023
+hitech.html	פורמולה מערכות, דוח שנתי 20-F ל-2025 (SEC) | מכירת סאפיינס, מיזוג מטריקס ומג'יק | 2025 | 2026
 transport.html	Bizportal: 912 מיליון נסיעות ב-2025 | נסיעות 2024–2025 | 2025 | 2026
 transport.html	Bizportal: 780 מיליון תיקופים (הלמ"ס) | תיקופים לפי עיר ורכבות קלות | 2025 | 2026
 transport.html	Bizportal: שיעור הנוסעים לעבודה (הלמ"ס, הסקר החברתי) | 16% מ-20% | 2015–2025 | 2026
@@ -149,6 +150,23 @@ cars.html	מעריב · דו"ח הרלב"ד 2025
 cars.html	כלכליסט · גניבות מחצית 1 2026
 cars.html	dunsguide · דירוג יבואנים וחברות ליסינג
 cars.html	funder · אשראי חוץ-בנקאי 2025
+cars.html	IEA: Global EV Outlook 2026 · מכוניות חשמליות וחלקן בשוק לפי מדינה, 2025 · בעיבוד Our World in Data, רישיון CC BY 4.0
+cars.html	ACEA: מסירות מכוניות באירופה לפי הנעה · 2025 וינואר–ספטמבר 2026
+cars.html	OICA: רישום מכוניות חדשות לפי מדינה · 2025
+cars.html	איגוד ODMD, טורקיה: שוק הרכב · 2025 וינואר–ספטמבר 2026
+cars.html	איגוד JADA, יפן: מכירות לפי הנעה · 2025, וינואר–ספטמבר 2026 דרך EVsmart
+cars.html	לשכת FCAI, אוסטרליה: מכירות רכב · 2025 וינואר–ספטמבר 2026, עם נתוני EVC
+cars.html	הלשכה לסטטיסטיקה של קנדה: רישום רכב חדש · 2025 וינואר–ספטמבר 2026
+cars.html	משרד התחבורה הקוריאני: רישום רכב · 2025
+cars.html	איגוד KAMA, קוריאה: שוק הרכב · ינואר–אוקטובר 2026
+cars.html	התאחדות FADA, הודו: מסירות · 2025
+cars.html	איגוד CPCA, סין: מכירות קמעונאיות · 2025 וינואר–ספטמבר 2026
+cars.html	איגוד AAI, ארצות הברית: מכירות לפי הנעה · 2025, יחד עם EIA
+cars.html	איגוד NADA, ארצות הברית: חלקי שוק · ינואר–ספטמבר 2026
+cars.html	התאחדות Fenabrave, ברזיל: רישום רכב · ינואר–ספטמבר 2026
+cars.html	התאחדות FTI, תאילנד: שוק הרכב · ינואר–ספטמבר 2026
+cars.html	איגוד MIA, ניו זילנד: רישום רכב · ינואר–ספטמבר 2026
+cars.html	ביזפורטל: שיעורי מס הקנייה על רכב חשמלי
 cars.html	כלכליסט · 1,316,302 העברות בעלות ב-2025 (משרד התחבורה)
 cars.html	N12 · כוחו של יד2 בשוק הלוחות
 cars.html	כלכליסט · דוחות אלדן 2025
@@ -196,6 +214,12 @@ business-services.html	Bizportal: פירמות ראיית החשבון הגדו�
 business-services.html	Bizportal: דירוג Duns100 למשרדי עורכי הדין 2026 | תמחור היברידי, שיעור שותפים | 2025 | 2026
 business-services.html	Bizportal: חדשות חילן | הכנסות 2025, רכישת לוג-און | 2025–2026 | 2026
 business-services.html	Bizportal: חדשות מטריקס | ירידת המניה, רכישות | 2026 | 2026
+world.html	קרן המטבע הבינלאומית: World Economic Outlook · אינפלציה שנתית, 2000–2026
+world.html	הבנק העולמי: World Development Indicators · תוצר ואוכלוסייה, 2000–2025
+world.html	האו״ם: World Population Prospects 2024 · ילדים לאישה, 2000–2026
+world.html	OECD: Corporate Income Tax Rates Database · מס חברות ב-141 מדינות, 2000–2026
+world.html	Tax Foundation: Corporate Tax Rates around the World · מס חברות בשאר המדינות
+world.html	OECD: Taxing Wages 2026 · טריז המס על עובד ממוצע, 2025
 government.html	ice | גיוס חוב ברוטו | 2025 | 2026
 state-revenue.html	אוצר: דוח הכנסות המדינה 2023–2024, פרק 5 (מס חברות). PDF. 🟢
 state-revenue.html	החשבת הכללית: דוחות כספיים מאוחדים של המדינה 2025, ביאורים 25–28 ובאור 4 (דיבידנדים). PDF. 🟡

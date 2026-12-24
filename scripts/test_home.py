@@ -98,7 +98,7 @@ for(const e of o.querySelectorAll('p,button')){const z=e.getBoundingClientRect()
         if g.evaluate("caches.keys().then(async k=>k.length?(await (await caches.open(k[0])).keys()).length:0)") >= 50: break
         g.wait_for_timeout(500)
     g.wait_for_timeout(1500); srv.shutdown(); srv.server_close(); g2 = c.new_page()
-    try: g2.goto(B + 'index.html', timeout=15000); g2.wait_for_timeout(1500); check(g2.locator('.cat h2').count() == 7 and g2.evaluate("document.fonts.check('300 30px \"Heebo\"','אבג')"), 'offline: the home page does not open whole')
+    try: g2.goto(B + 'index.html', timeout=15000); g2.wait_for_timeout(1500); check(g2.locator('.cat h2').count() == 8 and g2.evaluate("document.fonts.check('300 30px \"Heebo\"','אבג')"), 'offline: the home page does not open whole')
     except Exception as e: check(False, 'offline: ' + str(e)[:120])
     b.close()
 print('GATE home', 'PASS' if not ERR else f'FAIL ({len(ERR)})'); sys.exit(1 if ERR else 0)

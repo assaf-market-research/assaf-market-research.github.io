@@ -127,7 +127,7 @@ for f in ('index.html', 'connected.html'):
     for ph in CANON['stale_phrases']:
         if ph in T: fail(f'{f}: stale phrase "{ph}"')
 per = [int(x) for x in re.findall(r'(\d+)\s+דשבורדים', TXT['index.html'])]
-if len(per) != 7 or sum(per) != N: fail(f'home page: categories count {per}, the site has {N} dashboards')
+if len(per) != 8 or sum(per) != N: fail(f'home page: categories count {per}, the site has {N} dashboards')
 T0 = TXT['connected.html']
 for m in re.finditer(r'(\d+) שווקים', T0):
     ctx = TXT['connected.html'][max(0, m.start() - 15):m.end() + 15]
@@ -140,7 +140,7 @@ if not cov_i or not cov_h or cov_i.group(1) != cov_h.group(1): fail(f'card-spend
 # ---------- 4. index cards ----------
 def nums(s): return re.findall(r'\d[\d,]*\.?\d*', num(s))
 TYPES = ('גודל השוק:', 'עוגן כספי:', 'זרם כספי:')
-NO_MONEY = {'oecd.html'}  # Israel-vs-OECD comparison: counted as a dashboard, but it measures no market, so its card shows the indicator count
+NO_MONEY = {'oecd.html', 'world.html'}  # Israel-vs-OECD comparison: counted as a dashboard, but it measures no market, so its card shows the indicator count
 for href, b in tiles:
     f = href.split('?')[0]
     ks = [(html.unescape(re.sub('<[^>]+>', '', v)).strip(), html.unescape(re.sub('<[^>]+>', '', l)).strip()) for v, l in re.findall(r'<div class="k[^"]*"><b class="n">(.*?)</b><span>(.*?)</span>', b, re.S)]

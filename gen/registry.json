@@ -1,11 +1,33 @@
 {
  "meta": {
-  "built": "22.12.2026",
+  "built": "24.12.2026",
   "cycle_day": 18,
-  "count": 681,
+  "count": 734,
   "doc": "One entry per unique source (census unit). family: api/gov/company/research/press. tier 1=BoI+CBS, 2=other official, 3=company filings, 4=research, 5=press. importance 3 headline (hub or ≥2 dashboards), 2 body, 1 context. check_kind: מול המקור / מלוח הפרסומים / לא נבדק."
  },
  "sources": [
+  {
+   "id": "1fe903f8",
+   "unit": "ACEA::acea: מסירות מכוניות באירופה לפי הנעה · 2025 וינואר–ספטמבר 2026",
+   "family": "research",
+   "tier": 4,
+   "publisher": "ACEA",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf",
+   "label": "ACEA: מסירות מכוניות באירופה לפי הנעה · 2025 וינואר–ספטמבר 2026"
+  },
   {
    "id": "b1d7eea1",
    "unit": "BIS::WS_CBPOL",
@@ -14,7 +36,8 @@
    "publisher": "BIS",
    "dashboards": [
     "banks.html",
-    "capital-markets.html"
+    "capital-markets.html",
+    "world.html"
    ],
    "importance": 3,
    "importance_basis": "hub/≥2 dashboards",
@@ -2072,6 +2095,28 @@
    "label": "ביזפורטל: רישוי חברות תשלום (30.06.2026), תחבורה ציבורית ופנגו (2026); דבר: העברות עובדים זרים (2023)"
   },
   {
+   "id": "34b188b9",
+   "unit": "Bizportal::ביזפורטל: שיעורי מס הקנייה על רכב חשמלי",
+   "family": "press",
+   "tier": 5,
+   "publisher": "Bizportal",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.bizportal.co.il/car/news/article/20045896",
+   "label": "ביזפורטל: שיעורי מס הקנייה על רכב חשמלי"
+  },
+  {
    "id": "603bd731",
    "unit": "Bizportal::שב א דרך bizportal · הוצאות בכרטיסי חיוב ומשיכות מזומן 2025",
    "family": "press",
@@ -2661,6 +2706,29 @@
    "label": "ECDB, Footwear e-commerce Israel · 2025"
   },
   {
+   "id": "5f1d9ab7",
+   "unit": "EIA::eia: מחירי בנזין ומיסוי בארצות הברית · מחיר 2000–11.2026, מס 2025–2026",
+   "family": "gov",
+   "tier": 2,
+   "publisher": "EIA",
+   "dashboards": [
+    "cars.html",
+    "world.html"
+   ],
+   "importance": 3,
+   "importance_basis": "hub/≥2 dashboards",
+   "cadence": "annual",
+   "pub_date": "11.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-11",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.01.2027",
+   "status": "current",
+   "url": "https://www.eia.gov/tools/faqs/faq.php?id=10&t=10",
+   "label": "EIA: מחירי בנזין ומיסוי בארצות הברית · מחיר 2000–11.2026, מס 2025–2026"
+  },
+  {
    "id": "3bfd5886",
    "unit": "Euromonitor::euromonitor דרך marketresearch, childrenswear in israel · 01.2025",
    "family": "research",
@@ -3174,6 +3242,28 @@
    "label": "FUNDER, ice, PRNewswire | הודעות תוצאות דליה, נופר, OPC, סופרגז | Q3 2026 | 11.2026"
   },
   {
+   "id": "e8d16c6f",
+   "unit": "FUNDER::funder, בנק הפועלים על מטריקס q3 2026 | צמיחה בדיווח ובשער קבוע, 9 חודשים",
+   "family": "press",
+   "tier": 5,
+   "publisher": "FUNDER",
+   "dashboards": [
+    "hitech.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "18.11.2026",
+   "pub_date_quality": "day",
+   "last_period": "2026-09",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.funder.co.il/article/215116",
+   "label": "FUNDER, בנק הפועלים על מטריקס Q3 2026 | צמיחה בדיווח ובשער קבוע, 9 חודשים | 01–09.2026 | 18.11.2026"
+  },
+  {
    "id": "955cf819",
    "unit": "FUNDER::funder, דלתא מותגים 2025 · 02.2026",
    "family": "press",
@@ -3372,6 +3462,28 @@
    "label": "Funder, רמי לוי Q3 2026 · 30.11.2026"
   },
   {
+   "id": "25690f43",
+   "unit": "FUNDER::funder, תוצאות ישראמקו q3 2026 | מכירות תמר: 3.58 bcm, מהן 2.46 לשוק המקומי",
+   "family": "press",
+   "tier": 5,
+   "publisher": "FUNDER",
+   "dashboards": [
+    "energy.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "18.11.2026",
+   "pub_date_quality": "day",
+   "last_period": "2026-Q3",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.funder.co.il/article/215050",
+   "label": "FUNDER, תוצאות ישראמקו Q3 2026 | מכירות תמר: 3.58 BCM, מהן 2.46 לשוק המקומי | Q3 2026 | 18.11.2026"
+  },
+  {
    "id": "a92efd86",
    "unit": "FUNDER::funder: אישור החוק לעידוד מו פ | זיכוי מס על מו פ",
    "family": "press",
@@ -3414,6 +3526,28 @@
    "status": "closed",
    "url": "",
    "label": "funder: רשות ניירות ערך וחברות התשלום (30.06 ו-19.08.2026), BNPL (15.07.2026); רשות שוק ההון: טיוטת חוזר מטבע וירטואלי (28.07.2026); שיבולת: תזכיר מטבעות יציבים (29.06.2026); ice: שיקים 2025"
+  },
+  {
+   "id": "878be019",
+   "unit": "FUNDER::funder: תמורות בתעסוקה בענף הבינוי (אגף הכלכלן הראשי) | 352 אלף מועסקים ב-q2 2026",
+   "family": "press",
+   "tier": 5,
+   "publisher": "FUNDER",
+   "dashboards": [
+    "construction.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "11.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-11",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.funder.co.il/article/214813",
+   "label": "FUNDER: תמורות בתעסוקה בענף הבינוי (אגף הכלכלן הראשי) | 352 אלף מועסקים ב-Q2 2026 | Q2 2026 | 11.2026"
   },
   {
    "id": "b3b58532",
@@ -3684,6 +3818,28 @@
    "kpis": [
     "telecom.html: רווח נקי, 3 הנסחרות ₪2.3 מיליארד 2025; בלי רווח IBC של סלקום: ₪1.9 מיליארד 🟢"
    ]
+  },
+  {
+   "id": "b12188d3",
+   "unit": "IEA::iea: global ev outlook 2026 · מכוניות חשמליות וחלקן בשוק לפי מדינה, 2025 · בעיבוד our world in data, רישיון cc by 4.0",
+   "family": "research",
+   "tier": 4,
+   "publisher": "IEA",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2025",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://www.iea.org/reports/global-ev-outlook-2026",
+   "label": "IEA: Global EV Outlook 2026 · מכוניות חשמליות וחלקן בשוק לפי מדינה, 2025 · בעיבוד Our World in Data, רישיון CC BY 4.0"
   },
   {
    "id": "8c869a5a",
@@ -3972,6 +4128,60 @@
    "label": "OECD דרך FRED, PRINTO01ILA657S | מדד הייצור התעשייתי, שינוי שנתי | 2021–2025 | 16.03.2026"
   },
   {
+   "id": "0dc0f7c9",
+   "unit": "OECD::Consumption Tax Trends 2026",
+   "family": "research",
+   "tier": 4,
+   "publisher": "OECD",
+   "dashboards": [
+    "cars.html",
+    "world.html",
+    "oecd.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "annual",
+   "pub_date": "10.12.2026",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "current",
+   "url": "https://www.oecd.org/en/publications/consumption-tax-trends-2026_1597a636-en/full-report.html",
+   "label": "OECD: Consumption Tax Trends 2026 · שיעורי מע״מ, נכון ל-1.1.2026 · פורסם 10.12.2026",
+   "kpis": [
+    "world.html: מסים, אחוז מהתוצר 30.7% 2024 · מקום 28 מתוך 38 · ממוצע OECD 33.9% 🟢"
+   ]
+  },
+  {
+   "id": "793f12aa",
+   "unit": "OECD::Revenue Statistics",
+   "family": "research",
+   "tier": 4,
+   "publisher": "OECD",
+   "dashboards": [
+    "cars.html",
+    "world.html",
+    "oecd.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "annual",
+   "pub_date": "10.12.2026",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "current",
+   "url": "https://www.oecd.org/en/publications/revenue-statistics-2026_a8a96038-en/full-report/tax-levels-and-tax-structures-1965-2025_8f75bdd2.html",
+   "label": "OECD: Revenue Statistics 2026 · הכנסות ממסים, 2024 · פורסם 10.12.2026",
+   "kpis": [
+    "world.html: מסים, אחוז מהתוצר 30.7% 2024 · מקום 28 מתוך 38 · ממוצע OECD 33.9% 🟢"
+   ]
+  },
+  {
    "id": "fc073077",
    "unit": "OECD::oecd, מגמות ומדיניות בתיירות 2026, דרך mako",
    "family": "press",
@@ -3994,32 +4204,29 @@
    "label": "OECD, מגמות ומדיניות בתיירות 2026, דרך mako"
   },
   {
-   "id": "1eb822f0",
-   "unit": "OECD::oecd: consumption tax trends 2026, טבלה 2.a.1, שיעורי המע מ נכון ל- · שווקים: הכנסות המדינה · פורסם 12.2026",
+   "id": "4ce217f8",
+   "unit": "OECD::oecd: corporate income tax rates database · מס חברות ב-141 מדינות, 2000–2026",
    "family": "research",
    "tier": 4,
    "publisher": "OECD",
    "dashboards": [
-    "oecd.html"
+    "world.html"
    ],
-   "importance": 1,
-   "importance_basis": "family default",
+   "importance": 3,
+   "importance_basis": "KPI",
    "cadence": "annual",
-   "pub_date": "10.12.2026",
-   "pub_date_quality": "day",
-   "last_period": "2026-12",
-   "last_checked": "20.12.2026",
-   "check_kind": "מול המקור",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "2026",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
    "next_due": "18.04.2027",
-   "status": "current",
-   "url": "https://www.oecd.org/en/publications/consumption-tax-trends-2026_1597a636-en/full-report.html",
-   "label": "OECD: Consumption Tax Trends 2026, טבלה 2.A.1, שיעורי המע״מ נכון ל-1.1.2026 · שווקים: הכנסות המדינה · פורסם 12.2026",
-   "manual": {
-    "last_checked": "20.12.2026",
-    "check_kind": "מול המקור",
-    "pub_date": "10.12.2026"
-   },
-   "fetch": "OECD publication, biennial: Consumption Tax Trends, table 2.A.1 (VAT rates as of 1 January). Next edition expected 12.2028."
+   "status": "needs_date",
+   "url": "https://www.oecd.org/en/data/datasets/corporate-income-tax-rates-database.html",
+   "label": "OECD: Corporate Income Tax Rates Database · מס חברות ב-141 מדינות, 2000–2026",
+   "kpis": [
+    "world.html: מסים, אחוז מהתוצר 30.7% 2024 · מקום 28 מתוך 38 · ממוצע OECD 33.9% 🟢"
+   ]
   },
   {
    "id": "9c49d884",
@@ -4211,33 +4418,6 @@
    "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
   },
   {
-   "id": "736bf548",
-   "unit": "OECD::oecd: revenue statistics: הכנסות ממסים · dsd_rev_comp_oecd (df_rsoecd) · שווקים: הכנסות המדינה · sdmx.oecd.org ·",
-   "family": "api",
-   "tier": 2,
-   "publisher": "OECD",
-   "dashboards": [
-    "oecd.html"
-   ],
-   "importance": 2,
-   "importance_basis": "family default",
-   "cadence": "monthly",
-   "pub_date": "",
-   "pub_date_quality": "none",
-   "last_period": "",
-   "last_checked": "20.12.2026",
-   "check_kind": "מול המקור",
-   "next_due": "18.01.2027",
-   "status": "current",
-   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_REV_COMP_OECD@DF_RSOECD/latest",
-   "label": "OECD: Revenue Statistics: הכנסות ממסים · DSD_REV_COMP_OECD (DF_RSOECD) · שווקים: הכנסות המדינה · sdmx.oecd.org · נמשך 20.12.2026",
-   "manual": {
-    "last_checked": "20.12.2026",
-    "check_kind": "מול המקור"
-   },
-   "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
-  },
-  {
    "id": "14bd589d",
    "unit": "OECD::oecd: tax database: דמי ביטוח לאומי · dsd_tax_ssc (df_ssc_employee) · שווקים: הכנסות המדינה · sdmx.oecd.org ·",
    "family": "api",
@@ -4290,6 +4470,31 @@
     "check_kind": "מול המקור"
    },
    "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "aa573d27",
+   "unit": "OECD::oecd: taxing wages 2026 · טריז המס על עובד ממוצע, 2025",
+   "family": "research",
+   "tier": 4,
+   "publisher": "OECD",
+   "dashboards": [
+    "world.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "annual",
+   "pub_date": "2025",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en.html",
+   "label": "OECD: Taxing Wages 2026 · טריז המס על עובד ממוצע, 2025",
+   "kpis": [
+    "world.html: מסים, אחוז מהתוצר 30.7% 2024 · מקום 28 מתוך 38 · ממוצע OECD 33.9% 🟢"
+   ]
   },
   {
    "id": "eaf24964",
@@ -4697,6 +4902,31 @@
    "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
   },
   {
+   "id": "2e5b8d2d",
+   "unit": "OECD::oecd: סטטיסטיקה של קרנות פנסיה · dsd_fp (df_bc) · הפקדות כאחוז מהתוצר, 2024 ·",
+   "family": "api",
+   "tier": 2,
+   "publisher": "OECD",
+   "dashboards": [
+    "world.html"
+   ],
+   "importance": 3,
+   "importance_basis": "KPI",
+   "cadence": "monthly",
+   "pub_date": "2024",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "24.12.2026",
+   "check_kind": "מול המקור",
+   "next_due": "18.01.2027",
+   "status": "current",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/all/DSD_FP@DF_BC/latest",
+   "label": "OECD: סטטיסטיקה של קרנות פנסיה · DSD_FP (DF_BC) · הפקדות כאחוז מהתוצר, 2024 · נמשך 24.12.2026",
+   "kpis": [
+    "world.html: מסים, אחוז מהתוצר 30.7% 2024 · מקום 28 מתוך 38 · ממוצע OECD 33.9% 🟢"
+   ]
+  },
+  {
    "id": "e10e03b0",
    "unit": "OECD::oecd: סטטיסטיקה של קרנות פנסיה · dsd_fp (df_fps) · שווקים: שוק ההון וקרנות · sdmx.oecd.org ·",
    "family": "api",
@@ -4776,6 +5006,28 @@
     "check_kind": "מול המקור"
    },
    "fetch": "OECD SDMX: GET https://sdmx.oecd.org/public/rest/data/<agency>,<DSD@DF>,<ver>/<key>?format=csvfilewithlabels (dataflow list: /public/rest/dataflow/all/<DSD@DF>/latest). Rule: latest year with Israel and ≥28 members, same year for all; rate limit 60 downloads per hour, run from the built-in browser on data-explorer.oecd.org. Rebuild: oecd-waves extract.py → consolidate.py → site_oecd.py."
+  },
+  {
+   "id": "8ffd1050",
+   "unit": "OICA::oica: רישום מכוניות חדשות לפי מדינה · 2025",
+   "family": "research",
+   "tier": 4,
+   "publisher": "OICA",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2025",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://www.oica.net/",
+   "label": "OICA: רישום מכוניות חדשות לפי מדינה · 2025"
   },
   {
    "id": "2899ade3",
@@ -5088,24 +5340,46 @@
   {
    "id": "60f39963",
    "unit": "TV10::tv10, שופרסל 2025 (14.4 מיליארד, q4) · 03.2026",
-   "family": "company",
-   "tier": 3,
+   "family": "press",
+   "tier": 5,
    "publisher": "TV10",
    "dashboards": [
     "food.html"
    ],
-   "importance": 2,
+   "importance": 1,
    "importance_basis": "family default",
-   "cadence": "quarterly",
+   "cadence": "once",
    "pub_date": "03.2026",
    "pub_date_quality": "month",
    "last_period": "2026-03",
    "last_checked": "",
    "check_kind": "לא נבדק",
-   "next_due": "18.04.2027",
-   "status": "current",
+   "next_due": "",
+   "status": "closed",
    "url": "https://tv10.co.il/capital-market/tel-aviv/84826/",
    "label": "TV10, שופרסל 2025 (14.4 מיליארד, Q4) · 03.2026"
+  },
+  {
+   "id": "9c22e93c",
+   "unit": "Tax Foundation::tax foundation: corporate tax rates around the world · מס חברות בשאר המדינות",
+   "family": "research",
+   "tier": 4,
+   "publisher": "Tax Foundation",
+   "dashboards": [
+    "world.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "",
+   "pub_date_quality": "none",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://taxfoundation.org/publications/corporate-tax-rates-around-the-world/",
+   "label": "Tax Foundation: Corporate Tax Rates around the World · מס חברות בשאר המדינות"
   },
   {
    "id": "82f44495",
@@ -5314,6 +5588,7 @@
    "dashboards": [
     "cars.html",
     "energy.html",
+    "world.html",
     "state-revenue.html"
    ],
    "importance": 3,
@@ -6175,6 +6450,28 @@
    "label": "ice, \"אקזיט של כחצי מיליארד שקל\" (KSP) | שווי KSP | 2024 | 2024"
   },
   {
+   "id": "1666e8c6",
+   "unit": "ice::ice, ביגה מקבוצת גרג: כ-40 סניפים ·",
+   "family": "press",
+   "tier": 5,
+   "publisher": "ice",
+   "dashboards": [
+    "restaurants.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "07.12.2026",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.ice.co.il/food/news/article/1140509",
+   "label": "ice, ביגה מקבוצת גרג: כ-40 סניפים · 07.12.2026"
+  },
+  {
    "id": "3bdc169f",
    "unit": "ice::ice, גולף q1 2026 ·",
    "family": "press",
@@ -6681,6 +6978,28 @@
    "label": "ice, קסטרו Q3 2026 · 11.2026"
   },
   {
+   "id": "d456b351",
+   "unit": "ice::ice, קפה גן סיפור: 11 סניפים פעילים · 10.2026",
+   "family": "press",
+   "tier": 5,
+   "publisher": "ice",
+   "dashboards": [
+    "restaurants.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "10.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-10",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.ice.co.il/food/news/article/1134625",
+   "label": "ice, קפה גן סיפור: 11 סניפים פעילים · 10.2026"
+  },
+  {
    "id": "48cb2ec5",
    "unit": "ice::ice, קרפור q2 2026 (818 מיליון, רווח 8) · 08.2026",
    "family": "press",
@@ -6899,6 +7218,28 @@
    "status": "closed",
    "url": "https://www.ice.co.il/finance/news/article/1139191",
    "label": "ice, שופרסל Q3 2026 (מכירות למ\"ר, שכר) · 26.11.2026"
+  },
+  {
+   "id": "be4cfdd3",
+   "unit": "ice::ice, תוצאות ניו-מד q3 2026 | לוויתן: 3.6 bcm, מהם 2.1 למצרים ו-0.9 לירדן; מקומי = ההפרש",
+   "family": "press",
+   "tier": 5,
+   "publisher": "ice",
+   "dashboards": [
+    "energy.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "17.11.2026",
+   "pub_date_quality": "day",
+   "last_period": "2026-Q3",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.ice.co.il/finance/news/article/1137953",
+   "label": "ice, תוצאות ניו-מד Q3 2026 | לוויתן: 3.6 BCM, מהם 2.1 למצרים ו-0.9 לירדן; מקומי = ההפרש | Q3 2026 | 17.11.2026"
   },
   {
    "id": "b3c52615",
@@ -7175,6 +7516,28 @@
    "label": "mako, כמה עולה המבורגר (מק רויאל 41.9, BBB 45) · לא מאומת"
   },
   {
+   "id": "d6e29b63",
+   "unit": "mako::mako, מפת רשתות ההמבורגר לפי points: bbb 27, בורגרים 47, moses 17, black 7 ·",
+   "family": "press",
+   "tier": 5,
+   "publisher": "mako",
+   "dashboards": [
+    "restaurants.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "22.09.2026",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.mako.co.il/news-money/consumer/Article-5c12ecb39d7c0a1027.htm",
+   "label": "mako, מפת רשתות ההמבורגר לפי Points: BBB 27, בורגרים 47, Moses 17, Black 7 · 22.09.2026"
+  },
+  {
    "id": "cbbee42d",
    "unit": "mako::mako, מקדונלד ס ישראל: 225 סניפים, מחזור מוערך ₪1.5–2 מיליארד · 04.2024",
    "family": "press",
@@ -7221,22 +7584,22 @@
   {
    "id": "023e6e64",
    "unit": "mako::mako, שופרסל q2 2026 (3.41 מיליארד, רווח 135) · 08.2026",
-   "family": "company",
-   "tier": 3,
+   "family": "press",
+   "tier": 5,
    "publisher": "mako",
    "dashboards": [
     "food.html"
    ],
-   "importance": 2,
+   "importance": 1,
    "importance_basis": "family default",
-   "cadence": "quarterly",
+   "cadence": "once",
    "pub_date": "08.2026",
    "pub_date_quality": "month",
    "last_period": "2026-08",
    "last_checked": "",
    "check_kind": "לא נבדק",
-   "next_due": "18.04.2027",
-   "status": "current",
+   "next_due": "",
+   "status": "closed",
    "url": "https://www.mako.co.il/news-money/2026_q3/Article-7bfa28d77d240a1026.htm",
    "label": "mako, שופרסל Q2 2026 (3.41 מיליארד, רווח 135) · 08.2026"
   },
@@ -7349,6 +7712,94 @@
    "status": "closed",
    "url": "https://www.ynet.co.il/economy/article/hj74dq4rzg",
    "label": "ynet, טיב טעם: 2,500 עובדים · 07.2026"
+  },
+  {
+   "id": "55673ce3",
+   "unit": "ynet::ynet, קבוצת מימי נונו: כ-30 סניפים · 05.2026",
+   "family": "press",
+   "tier": 5,
+   "publisher": "ynet",
+   "dashboards": [
+    "restaurants.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "05.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-05",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.ynet.co.il/economy/article/yokra14766828",
+   "label": "ynet, קבוצת מימי נונו: כ-30 סניפים · 05.2026"
+  },
+  {
+   "id": "cdbf7243",
+   "unit": "ynet::ynet, קבוצת קפה קפה: 19 רשתות ו-226 סניפים, מהם 74 של קפה קפה ·",
+   "family": "press",
+   "tier": 5,
+   "publisher": "ynet",
+   "dashboards": [
+    "restaurants.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "13.12.2026",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.ynet.co.il/economy/article/by000p11olqx",
+   "label": "ynet, קבוצת קפה קפה: 19 רשתות ו-226 סניפים, מהם 74 של קפה קפה · 13.12.2026"
+  },
+  {
+   "id": "0a06fefb",
+   "unit": "ynet::ynet, קבוצת קפה קפה: בעלות רונן נימני ומיקי טיל · 06.2026",
+   "family": "press",
+   "tier": 5,
+   "publisher": "ynet",
+   "dashboards": [
+    "restaurants.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "06.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-06",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.ynet.co.il/economy/article/hy0k00goxgg",
+   "label": "ynet, קבוצת קפה קפה: בעלות רונן נימני ומיקי טיל · 06.2026"
+  },
+  {
+   "id": "9ed7aafd",
+   "unit": "ynet::ynet, קפה גן סיפור: 50% נמכרו לפי שווי ₪140 מיליון · 11.2026",
+   "family": "press",
+   "tier": 5,
+   "publisher": "ynet",
+   "dashboards": [
+    "restaurants.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "11.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-11",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.ynet.co.il/economy/article/hyofilzage",
+   "label": "ynet, קפה גן סיפור: 50% נמכרו לפי שווי ₪140 מיליון · 11.2026"
   },
   {
    "id": "865b60de",
@@ -7722,6 +8173,160 @@
    "note": "פרקי הדוח פורסמו בהדרגה ברבעון 1 2026 (תאריך מדויק לא אומת). המהדורה הבאה (2025) צפויה ב-2027."
   },
   {
+   "id": "09af428d",
+   "unit": "איגוד AAI::איגוד aai, ארצות הברית: מכירות לפי הנעה · 2025, יחד עם eia",
+   "family": "research",
+   "tier": 4,
+   "publisher": "איגוד AAI",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2025",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://www.autosinnovate.org/",
+   "label": "איגוד AAI, ארצות הברית: מכירות לפי הנעה · 2025, יחד עם EIA"
+  },
+  {
+   "id": "fed42373",
+   "unit": "איגוד CPCA::איגוד cpca, סין: מכירות קמעונאיות · 2025 וינואר–ספטמבר 2026",
+   "family": "research",
+   "tier": 4,
+   "publisher": "איגוד CPCA",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "http://www.cpcaauto.com/",
+   "label": "איגוד CPCA, סין: מכירות קמעונאיות · 2025 וינואר–ספטמבר 2026"
+  },
+  {
+   "id": "4becd5ac",
+   "unit": "איגוד JADA::איגוד jada, יפן: מכירות לפי הנעה · 2025, וינואר–ספטמבר 2026 דרך evsmart",
+   "family": "research",
+   "tier": 4,
+   "publisher": "איגוד JADA",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://www.jada.or.jp/",
+   "label": "איגוד JADA, יפן: מכירות לפי הנעה · 2025, וינואר–ספטמבר 2026 דרך EVsmart"
+  },
+  {
+   "id": "1d41b378",
+   "unit": "איגוד KAMA::איגוד kama, קוריאה: שוק הרכב · ינואר–אוקטובר 2026",
+   "family": "research",
+   "tier": 4,
+   "publisher": "איגוד KAMA",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://www.kama.or.kr/",
+   "label": "איגוד KAMA, קוריאה: שוק הרכב · ינואר–אוקטובר 2026"
+  },
+  {
+   "id": "7ab1fddd",
+   "unit": "איגוד MIA::איגוד mia, ניו זילנד: רישום רכב · ינואר–ספטמבר 2026",
+   "family": "research",
+   "tier": 4,
+   "publisher": "איגוד MIA",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://www.mia.org.nz/",
+   "label": "איגוד MIA, ניו זילנד: רישום רכב · ינואר–ספטמבר 2026"
+  },
+  {
+   "id": "f663af3c",
+   "unit": "איגוד NADA::איגוד nada, ארצות הברית: חלקי שוק · ינואר–ספטמבר 2026",
+   "family": "research",
+   "tier": 4,
+   "publisher": "איגוד NADA",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://www.nada.org/",
+   "label": "איגוד NADA, ארצות הברית: חלקי שוק · ינואר–ספטמבר 2026"
+  },
+  {
+   "id": "5877d75c",
+   "unit": "איגוד ODMD::איגוד odmd, טורקיה: שוק הרכב · 2025 וינואר–ספטמבר 2026",
+   "family": "research",
+   "tier": 4,
+   "publisher": "איגוד ODMD",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://www.odmd.org.tr/",
+   "label": "איגוד ODMD, טורקיה: שוק הרכב · 2025 וינואר–ספטמבר 2026"
+  },
+  {
    "id": "42092f74",
    "unit": "איגוד האינטרנט::איגוד האינטרנט: תשתיות וספקיות 2025 · 2025",
    "family": "research",
@@ -7808,6 +8413,28 @@
    "status": "current",
    "url": "",
    "label": "אנליסט, הודעת תוצאות Q2 2026 (FUNDER) | נכסים מנוהלים ₪126.7 מיליארד | 19.08.2026 | 20.08.2026"
+  },
+  {
+   "id": "5493f1af",
+   "unit": "אנרג'יאן ישראל::אנרג יאן ישראל, דוחות ביניים | כריש: 3.72 bcm ב-9 חודשים, 2.13 במחצית; q3 = ההפרש",
+   "family": "company",
+   "tier": 3,
+   "publisher": "אנרג'יאן ישראל",
+   "dashboards": [
+    "energy.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "quarterly",
+   "pub_date": "19.11.2026",
+   "pub_date_quality": "day",
+   "last_period": "2026-09",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "current",
+   "url": "https://6ix.com/news/energean-israel-3q-2026-accounts",
+   "label": "אנרג'יאן ישראל, דוחות ביניים | כריש: 3.72 BCM ב-9 חודשים, 2.13 במחצית; Q3 = ההפרש | 01–09.2026 | 19.11.2026"
   },
   {
    "id": "86a28827",
@@ -9551,6 +10178,28 @@
    "label": "גלובס · בנק ירושלים בשליטת משפחת שובל (2019)"
   },
   {
+   "id": "57f30e06",
+   "unit": "גלובס::גלובס · הבנקים הגישו ערר על ההכרזה כקבוצת ריכוז (08.2026)",
+   "family": "press",
+   "tier": 5,
+   "publisher": "גלובס",
+   "dashboards": [
+    "banks.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "08.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-08",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.globes.co.il/news/article.aspx?did=1001552575",
+   "label": "גלובס · הבנקים הגישו ערר על ההכרזה כקבוצת ריכוז (08.2026)"
+  },
+  {
    "id": "47f82674",
    "unit": "גלובס::גלובס · הראל, פסגות והפניקס: הלוואה של 500 מ ₪ לפריים ליס",
    "family": "press",
@@ -10043,7 +10692,7 @@
    "url": "https://www.d.co.il/h-c8930-e0-p0-l0/",
    "label": "דפי זהב, בתי קפה (3,408) ולפי אזור · 09.2026",
    "kpis": [
-    "restaurants.html: נקודות הסעדה בבחירה 22,873 מתוך ~22,873 במודל · דפי זהב ואומדן 🟡/🔴"
+    "restaurants.html: נקודות הסעדה 22,873 11 קטגוריות · דפי זהב ואומדן 🟡/🔴"
    ]
   },
   {
@@ -10068,7 +10717,7 @@
    "url": "https://www.d.co.il/h-c30455-e0-p880-l0/",
    "label": "דפי זהב, מזון מהיר (7,213) ולפי אזור · 09.2026",
    "kpis": [
-    "restaurants.html: נקודות הסעדה בבחירה 22,873 מתוך ~22,873 במודל · דפי זהב ואומדן 🟡/🔴"
+    "restaurants.html: נקודות הסעדה 22,873 11 קטגוריות · דפי זהב ואומדן 🟡/🔴"
    ]
   },
   {
@@ -10093,7 +10742,7 @@
    "url": "https://www.d.co.il/h-c30420-e0-p0-l0/",
    "label": "דפי זהב, מסעדות (8,402) ולפי אזור · 09.2026",
    "kpis": [
-    "restaurants.html: נקודות הסעדה בבחירה 22,873 מתוך ~22,873 במודל · דפי זהב ואומדן 🟡/🔴"
+    "restaurants.html: נקודות הסעדה 22,873 11 קטגוריות · דפי זהב ואומדן 🟡/🔴"
    ]
   },
   {
@@ -10118,7 +10767,7 @@
    "url": "https://www.d.co.il/h-c39460-e0-p0-l0",
    "label": "דפי זהב, פיצריות (3,410) ולפי אזור · 09.2026",
    "kpis": [
-    "restaurants.html: נקודות הסעדה בבחירה 22,873 מתוך ~22,873 במודל · דפי זהב ואומדן 🟡/🔴"
+    "restaurants.html: נקודות הסעדה 22,873 11 קטגוריות · דפי זהב ואומדן 🟡/🔴"
    ]
   },
   {
@@ -10143,8 +10792,30 @@
    "url": "https://www.d.co.il/h-c30457-e0-p760-l0/",
    "label": "דפי זהב, פלאפל, שווארמה וחומוסיות (1,730) ולפי אזור · 09.2026",
    "kpis": [
-    "restaurants.html: נקודות הסעדה בבחירה 22,873 מתוך ~22,873 במודל · דפי זהב ואומדן 🟡/🔴"
+    "restaurants.html: נקודות הסעדה 22,873 11 קטגוריות · דפי זהב ואומדן 🟡/🔴"
    ]
+  },
+  {
+   "id": "ff0812fc",
+   "unit": "האו״ם::האו ם: world population prospects 2024 · ילדים לאישה, 2000–2026",
+   "family": "research",
+   "tier": 4,
+   "publisher": "האו״ם",
+   "dashboards": [
+    "world.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "2026",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://population.un.org/wpp",
+   "label": "האו״ם: World Population Prospects 2024 · ילדים לאישה, 2000–2026"
   },
   {
    "id": "5eb257e0",
@@ -10301,6 +10972,51 @@
    "status": "needs_date",
    "url": "https://www.fibi.co.il/media/n2tl33d1/2025-12_heb-final-pdfua-part3.pdf",
    "label": "הבינלאומי · דוח שנתי 2025, חלק ג (משרות)"
+  },
+  {
+   "id": "b6a35f05",
+   "unit": "הבנק העולמי::הבנק העולמי: global fuel prices database · מחיר בנזין, 2016–04.2025",
+   "family": "research",
+   "tier": 4,
+   "publisher": "הבנק העולמי",
+   "dashboards": [
+    "cars.html",
+    "world.html"
+   ],
+   "importance": 3,
+   "importance_basis": "hub/≥2 dashboards",
+   "cadence": "annual",
+   "pub_date": "04.2025",
+   "pub_date_quality": "month",
+   "last_period": "2025-04",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "current",
+   "url": "https://datacatalog.worldbank.org/search/dataset/0066829/global-fuel-prices-database",
+   "label": "הבנק העולמי: Global Fuel Prices Database · מחיר בנזין, 2016–04.2025"
+  },
+  {
+   "id": "c0172cff",
+   "unit": "הבנק העולמי::הבנק העולמי: world development indicators · תוצר ואוכלוסייה, 2000–2025",
+   "family": "research",
+   "tier": 4,
+   "publisher": "הבנק העולמי",
+   "dashboards": [
+    "world.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2025",
+   "pub_date_quality": "year",
+   "last_period": "2025",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+   "label": "הבנק העולמי: World Development Indicators · תוצר ואוכלוסייה, 2000–2025"
   },
   {
    "id": "c49e2344",
@@ -11761,6 +12477,28 @@
    "label": "מעריב — נתוני הלמ\"ס על ההוצאה הלאומית לחינוך 2025 (14.10.2026)"
   },
   {
+   "id": "b49c10ae",
+   "unit": "הלשכה לסטטיסטיקה של קנדה::הלשכה לסטטיסטיקה של קנדה: רישום רכב חדש · 2025 וינואר–ספטמבר 2026",
+   "family": "gov",
+   "tier": 2,
+   "publisher": "הלשכה לסטטיסטיקה של קנדה",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.01.2027",
+   "status": "needs_date",
+   "url": "https://www.statcan.gc.ca/",
+   "label": "הלשכה לסטטיסטיקה של קנדה: רישום רכב חדש · 2025 וינואר–ספטמבר 2026"
+  },
+  {
    "id": "f9615eab",
    "unit": "המוסד לביטוח לאומי::המוסד לביטוח לאומי: סקירה שנתית 2025, פרק 4 גבייה . pdf, אין api.",
    "family": "gov",
@@ -11861,6 +12599,29 @@
    "label": "המנבר: תעריפי סיכון לביטוח חובה, לוח 74 · 2024"
   },
   {
+   "id": "fd40bade",
+   "unit": "הנציבות האירופית::הנציבות האירופית: weekly oil bulletin · בנזין ומס, 2005–12.2026",
+   "family": "research",
+   "tier": 4,
+   "publisher": "הנציבות האירופית",
+   "dashboards": [
+    "cars.html",
+    "world.html"
+   ],
+   "importance": 3,
+   "importance_basis": "hub/≥2 dashboards",
+   "cadence": "annual",
+   "pub_date": "12.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-12",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "current",
+   "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+   "label": "הנציבות האירופית: Weekly Oil Bulletin · בנזין ומס, 2005–12.2026"
+  },
+  {
    "id": "8f9ba33c",
    "unit": "הרשות הלאומית לבטיחות בדרכים::הרשות הלאומית לבטיחות בדרכים: מגמות 2014–2024 · gov.il",
    "family": "gov",
@@ -11925,6 +12686,72 @@
    "status": "needs_date",
    "url": "https://www.gov.il/he/pages/police_statistical_2025",
    "label": "השנתון הסטטיסטי של משטרת ישראל 2025 · gov.il"
+  },
+  {
+   "id": "e6d2c55e",
+   "unit": "התאחדות FADA::התאחדות fada, הודו: מסירות · 2025",
+   "family": "research",
+   "tier": 4,
+   "publisher": "התאחדות FADA",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2025",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://fada.in/",
+   "label": "התאחדות FADA, הודו: מסירות · 2025"
+  },
+  {
+   "id": "695aff87",
+   "unit": "התאחדות FTI::התאחדות fti, תאילנד: שוק הרכב · ינואר–ספטמבר 2026",
+   "family": "research",
+   "tier": 4,
+   "publisher": "התאחדות FTI",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://www.fti.or.th/",
+   "label": "התאחדות FTI, תאילנד: שוק הרכב · ינואר–ספטמבר 2026"
+  },
+  {
+   "id": "e61e827a",
+   "unit": "התאחדות Fenabrave::התאחדות fenabrave, ברזיל: רישום רכב · ינואר–ספטמבר 2026",
+   "family": "research",
+   "tier": 4,
+   "publisher": "התאחדות Fenabrave",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://www.fenabrave.org.br/",
+   "label": "התאחדות Fenabrave, ברזיל: רישום רכב · ינואר–ספטמבר 2026"
   },
   {
    "id": "7352fd48",
@@ -12223,6 +13050,28 @@
    "status": "closed",
    "url": "https://finance.walla.co.il/item/3121784",
    "label": "וואלה, הישראלים מוציאים ₪20 מיליארד על בתי קפה ומסעדות · 25.12.2017"
+  },
+  {
+   "id": "497c8429",
+   "unit": "וואלה::וואלה, המותג הפרטי ברשתות: רמי לוי 26.44%, שופרסל 18.1% (2025) ·",
+   "family": "press",
+   "tier": 5,
+   "publisher": "וואלה",
+   "dashboards": [
+    "food.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "10.08.2026",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://finance.walla.co.il/item/3859624",
+   "label": "וואלה, המותג הפרטי ברשתות: רמי לוי 26.44%, שופרסל 18.1% (2025) · 10.08.2026"
   },
   {
    "id": "cc211235",
@@ -12608,6 +13457,28 @@
    "label": "ישראל היום, ויקטורי 9 חודשים 2026: אונליין 6.9% · 27.11.2026"
   },
   {
+   "id": "f3b7f701",
+   "unit": "ישראל היום::ישראל היום, חוזי אלביט בגרמניה | $3.96 מיליארד + $955 מיליון; צבר $33.0 מיליארד",
+   "family": "press",
+   "tier": 5,
+   "publisher": "ישראל היום",
+   "dashboards": [
+    "defense.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "17.12.2026",
+   "pub_date_quality": "day",
+   "last_period": "2026-Q3",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.israelhayom.com/2026/12/17/germany-turns-to-israel-in-5-billion-arms-deal/",
+   "label": "ישראל היום, חוזי אלביט בגרמניה | $3.96 מיליארד + $955 מיליון; צבר $33.0 מיליארד | Q3 2026 | 17.12.2026"
+  },
+  {
    "id": "2c5cf2e5",
    "unit": "ישראל היום::ישראל היום, מוזס שופ הופכת לכשרה: 16 סניפים; bbb 2 כשרים מתוך 30 ; בורגרים כולה כשרה ·",
    "family": "press",
@@ -12698,6 +13569,28 @@
    "status": "closed",
    "url": "https://www.kan.org.il/content/kan-news/local/914667/",
    "label": "כאן, דוח שר הבריאות על העישון 2024 | 20.5% מהבוגרים מעשנים | 2024 | 2025"
+  },
+  {
+   "id": "78aef6e8",
+   "unit": "כלכליסט::כלכליסט (ctech), עומס בקשות של חוות שרתים | היקף הבקשות: 27,000 mw",
+   "family": "press",
+   "tier": 5,
+   "publisher": "כלכליסט",
+   "dashboards": [
+    "energy.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "07.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-07",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.calcalistech.com/ctechnews/article/tvp6729tr",
+   "label": "כלכליסט (CTech), עומס בקשות של חוות שרתים | היקף הבקשות: 27,000 MW | 2026 | 07.2026"
   },
   {
    "id": "acfae564",
@@ -13325,6 +14218,50 @@
    "label": "כלכליסט, פוקס Q3 2025 · 11.2025"
   },
   {
+   "id": "8a0b6d1c",
+   "unit": "כלכליסט::כלכליסט, קבוצת לאנדורה: לאומי פרטנרס רוכשת 20% לפי שווי ₪1 מיליארד · 05.2026",
+   "family": "press",
+   "tier": 5,
+   "publisher": "כלכליסט",
+   "dashboards": [
+    "restaurants.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "05.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-05",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.calcalist.co.il/shopping/article/esrurqhuv",
+   "label": "כלכליסט, קבוצת לאנדורה: לאומי פרטנרס רוכשת 20% לפי שווי ₪1 מיליארד · 05.2026"
+  },
+  {
+   "id": "27e30cd5",
+   "unit": "כלכליסט::כלכליסט, קבוצת לנדוור: כ-100 סניפים והבעלים · 10.2026",
+   "family": "press",
+   "tier": 5,
+   "publisher": "כלכליסט",
+   "dashboards": [
+    "restaurants.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "10.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-10",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.calcalist.co.il/shopping/article/s1npqtijge",
+   "label": "כלכליסט, קבוצת לנדוור: כ-100 סניפים והבעלים · 10.2026"
+  },
+  {
    "id": "113943d4",
    "unit": "כלכליסט::כלכליסט, קרפור q1 2025 (799 מיליון) · 2025",
    "family": "press",
@@ -13455,6 +14392,28 @@
    "status": "closed",
    "url": "https://www.calcalist.co.il/articles/0,7340,L-3663494,00.html",
    "label": "כלכליסט, שוק ההמבורגרים ₪2.2 מיליארד (צ'מנסקי בן שחר) · 05.07.2015"
+  },
+  {
+   "id": "99517061",
+   "unit": "כלכליסט::כלכליסט, שפל בחיבור מתקנים סולאריים | 612 mw ב-9 חודשים (נתוני רשות החשמל)",
+   "family": "press",
+   "tier": 5,
+   "publisher": "כלכליסט",
+   "dashboards": [
+    "energy.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "11.11.2026",
+   "pub_date_quality": "day",
+   "last_period": "2026-09",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.calcalist.co.il/local_news/article/by11lekz0zl",
+   "label": "כלכליסט, שפל בחיבור מתקנים סולאריים | 612 MW ב-9 חודשים (נתוני רשות החשמל) | 01–09.2026 | 11.11.2026"
   },
   {
    "id": "0245b3d9",
@@ -13624,6 +14583,28 @@
    "status": "current",
    "url": "https://www.leumi.co.il/he/node/2831",
    "label": "לאומי · הודעה לעיתונות Q3 2026"
+  },
+  {
+   "id": "6fc0c1b2",
+   "unit": "לשכת FCAI::לשכת fcai, אוסטרליה: מכירות רכב · 2025 וינואר–ספטמבר 2026, עם נתוני evc",
+   "family": "research",
+   "tier": 4,
+   "publisher": "לשכת FCAI",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://www.fcai.com.au/",
+   "label": "לשכת FCAI, אוסטרליה: מכירות רכב · 2025 וינואר–ספטמבר 2026, עם נתוני EVC"
   },
   {
    "id": "0391a426",
@@ -13999,6 +14980,29 @@
    "label": "מלכת הכביש · סמלת רוכשת את אוטו איטליה (פרארי, מזראטי)"
   },
   {
+   "id": "6b4fc6b0",
+   "unit": "ממשלת בריטניה::ממשלת בריטניה: מחירי דלק שבועיים · בנזין ומס, 2003–12.2026",
+   "family": "gov",
+   "tier": 2,
+   "publisher": "ממשלת בריטניה",
+   "dashboards": [
+    "cars.html",
+    "world.html"
+   ],
+   "importance": 3,
+   "importance_basis": "hub/≥2 dashboards",
+   "cadence": "annual",
+   "pub_date": "12.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-12",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.01.2027",
+   "status": "current",
+   "url": "https://www.gov.uk/government/statistics/weekly-road-fuel-prices",
+   "label": "ממשלת בריטניה: מחירי דלק שבועיים · בנזין ומס, 2003–12.2026"
+  },
+  {
    "id": "0fc7ae87",
    "unit": "מסמך רפורמה ברישוי עסקי מזון::מסמך רפורמה ברישוי עסקי מזון (₪29 מיליארד, ~23,500 ברישיון) · לא מתוארך",
    "family": "gov",
@@ -14272,6 +15276,28 @@
    ]
   },
   {
+   "id": "bcd32e2c",
+   "unit": "מעריב::מעריב, קבוצת ניראור: כ-50 מסעדות · 11.2025",
+   "family": "press",
+   "tier": 5,
+   "publisher": "מעריב",
+   "dashboards": [
+    "restaurants.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "once",
+   "pub_date": "11.2025",
+   "pub_date_quality": "month",
+   "last_period": "2025-11",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "",
+   "status": "closed",
+   "url": "https://www.maariv.co.il/lifestyle/travel/article-1250246",
+   "label": "מעריב, קבוצת ניראור: כ-50 מסעדות · 11.2025"
+  },
+  {
    "id": "ec81853a",
    "unit": "מעריב::מעריב, ריסייל יוקרה בקניונים · 2026",
    "family": "press",
@@ -14524,6 +15550,28 @@
    "label": "מרכז הנדל\"ן: תוכנית ₪1.4 מיליארד להאצת הבנייה | פירוט הצעדים | 2025 | 2025"
   },
   {
+   "id": "f2c3331d",
+   "unit": "מרכז הנדל״ן::מרכז הנדל ן · דוח newmark natam, מחצית ראשונה 2026 · 09.2026",
+   "family": "research",
+   "tier": 4,
+   "publisher": "מרכז הנדל״ן",
+   "dashboards": [
+    "realestate.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "09.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-09",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "current",
+   "url": "",
+   "label": "מרכז הנדל״ן · דוח Newmark Natam, מחצית ראשונה 2026 · 09.2026"
+  },
+  {
    "id": "928c3b81",
    "unit": "מרכז הנדל״ן::מרכז הנדל ן · ניתוח קבוצת יסודות על מכרזי רמ י · 2026",
    "family": "research",
@@ -14669,6 +15717,28 @@
     "government.html: הכנסות המדינה 2025 ₪551.8 מיליארד +13.8% מ-2024 (משרד האוצר) 🟢",
     "government.html: גירעון תקציבי 2025 (משרד האוצר) 4.7% מהתוצר ~₪98.6 מיליארד; 6.8% ב-2024. גירעון הממשלה הרחבה (בנק ישראל): 6.5%, הגדרה אחרת 🟢"
    ]
+  },
+  {
+   "id": "c28e6718",
+   "unit": "משרד האוצר::משרד האוצר: הכנסות המדינה ממסים, 2025 · פורסם",
+   "family": "gov",
+   "tier": 2,
+   "publisher": "משרד האוצר",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "13.01.2026",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.01.2027",
+   "status": "current",
+   "url": "https://www.gov.il/BlobFolder/news/press_13012026/he/PressReleases_files_press_13012026-file2.pdf",
+   "label": "משרד האוצר: הכנסות המדינה ממסים, 2025 · פורסם 13.01.2026"
   },
   {
    "id": "f57e8470",
@@ -15145,6 +16215,28 @@
    "label": "משרד הכלכלה והתעשייה, הצעת תקציב 2025 | תקציב פיתוח תעשייה (סעיף 76) | 2025 | 2025"
   },
   {
+   "id": "025b1f52",
+   "unit": "משרד התחבורה הקוריאני::משרד התחבורה הקוריאני: רישום רכב · 2025",
+   "family": "gov",
+   "tier": 2,
+   "publisher": "משרד התחבורה הקוריאני",
+   "dashboards": [
+    "cars.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2025",
+   "pub_date_quality": "year",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.01.2027",
+   "status": "needs_date",
+   "url": "https://www.molit.go.kr/",
+   "label": "משרד התחבורה הקוריאני: רישום רכב · 2025"
+  },
+  {
    "id": "34cb6cbb",
    "unit": "משרד התיירות::משרד התיירות, כניסות תיירים, הודעת סיכום 2025",
    "family": "gov",
@@ -15418,6 +16510,28 @@
    "label": "פואנטה, שופרסל Q3 2026 (EBITDA, הוצאות, מותג פרטי) · 26.11.2026"
   },
   {
+   "id": "c5564b65",
+   "unit": "פורמולה מערכות::פורמולה מערכות, דוח שנתי 20-f ל-2025 (sec) | מכירת סאפיינס, מיזוג מטריקס ומג יק",
+   "family": "company",
+   "tier": 3,
+   "publisher": "פורמולה מערכות",
+   "dashboards": [
+    "hitech.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "quarterly",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "2025",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045986/000121390026055948/ea0289446-20f_formula.htm",
+   "label": "פורמולה מערכות, דוח שנתי 20-F ל-2025 (SEC) | מכירת סאפיינס, מיזוג מטריקס ומג'יק | 2025 | 2026"
+  },
+  {
    "id": "1e7ec6cf",
    "unit": "פניות הציבור 2025::פניות הציבור 2025 (bizportal) · 10.2026",
    "family": "gov",
@@ -15538,6 +16652,50 @@
    "label": "פרקליטות המדינה: סיכום שנת 2023 · gov.il"
   },
   {
+   "id": "bb7581e6",
+   "unit": "קרן המטבע הבינלאומית::קרן המטבע הבינלאומית: world economic outlook · אינפלציה שנתית, 2000–2026",
+   "family": "research",
+   "tier": 4,
+   "publisher": "קרן המטבע הבינלאומית",
+   "dashboards": [
+    "world.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "2026",
+   "pub_date_quality": "year",
+   "last_period": "2026",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.04.2027",
+   "status": "needs_date",
+   "url": "https://www.imf.org/en/Publications/WEO",
+   "label": "קרן המטבע הבינלאומית: World Economic Outlook · אינפלציה שנתית, 2000–2026"
+  },
+  {
+   "id": "11d36858",
+   "unit": "קרן המטבע הבינלאומית::קרן המטבע הבינלאומית: מדדי מחירים לצרכן, חודשי · אינפלציה, עד 11.2026",
+   "family": "research",
+   "tier": 4,
+   "publisher": "קרן המטבע הבינלאומית",
+   "dashboards": [
+    "world.html"
+   ],
+   "importance": 1,
+   "importance_basis": "family default",
+   "cadence": "monthly",
+   "pub_date": "11.2026",
+   "pub_date_quality": "month",
+   "last_period": "2026-11",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.01.2027",
+   "status": "current",
+   "url": "https://data.imf.org/",
+   "label": "קרן המטבע הבינלאומית: מדדי מחירים לצרכן, חודשי · אינפלציה, עד 11.2026"
+  },
+  {
    "id": "94f25569",
    "unit": "רמי לוי::רמי לוי, דוח דירקטוריון q3 2025 (שטח, מותג פרטי) · 11.2025",
    "family": "company",
@@ -15589,6 +16747,28 @@
     "status": "current"
    },
    "note": "סבב 17.12.2026: PDF בתיקיית 05.2026; תאריך מדויק לא אומת"
+  },
+  {
+   "id": "9c519ddc",
+   "unit": "רשות החשמל::רשות החשמל, החלטה 74506 | התליית בקשות חיבור של חוות שרתים מ-8 מו א",
+   "family": "gov",
+   "tier": 2,
+   "publisher": "רשות החשמל",
+   "dashboards": [
+    "energy.html"
+   ],
+   "importance": 2,
+   "importance_basis": "family default",
+   "cadence": "annual",
+   "pub_date": "15.07.2026",
+   "pub_date_quality": "day",
+   "last_period": "",
+   "last_checked": "",
+   "check_kind": "לא נבדק",
+   "next_due": "18.01.2027",
+   "status": "current",
+   "url": "https://www.gov.il/BlobFolder/policy/74506/he/74506.pdf",
+   "label": "רשות החשמל, החלטה 74506 | התליית בקשות חיבור של חוות שרתים מ-8 מו\"א | 2026 | 15.07.2026"
   },
   {
    "id": "9930dd1e",

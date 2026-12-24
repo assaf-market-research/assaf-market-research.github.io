@@ -40,6 +40,9 @@ python3 scripts/gate_colours.py "$SITE"   # L41: columns in full colour, treemap
 python3 scripts/gate_graphics.py "$SITE"   # L39: every page and tab at 1280 and 390: no black slices, red negatives, tabs centred, links frozen, matrix rows aligned, card labels
 python3 scripts/test_polarity.py "$SITE"   # L26/L27: colour by meaning, trend per layer
 for f in "$SITE"/*.html; do n=$(basename "$f" .html); case "$n" in index|404|_frame_*) continue;; esac; python3 scripts/gate_all.py "$n" || { echo "retry $n (one retry for timing flakes)"; python3 scripts/gate_all.py "$n"; }; done   # L17: a page that fails twice stops the release
+python3 scripts/test_oecd_avg.py "$SITE"   # L44: averages equal their countries, or the average OECD publishes (24.12.2026)
 python3 scripts/gate_ir_cut.py "$SITE"   # importer room: a filter that drops "me" moves "me" into the cut
+python3 scripts/test_ir_multi.py "$SITE"   # L45: several picks in every filter, the whole list always in sight (24.12.2026)
+python3 scripts/test_ir_links.py "$SITE"   # L43: importer, brand and model filters cut the data and stay open (24.12.2026)
 python3 scripts/gate_ir_filters.py "$SITE"   # every filter, both tabs: all sections count the same, "you" in the cut, reset restores
 echo RELEASE GATES PASSED

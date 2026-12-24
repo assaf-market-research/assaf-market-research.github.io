@@ -34,7 +34,7 @@ def categories(src):
         if any(h == 'realestate.html' for h, _ in L): L += [('realestate.html?tab=cre', 'קניונים ומשרדים'), ('plans-map.html', 'מפת תכניות')]
         assert sum(1 for h, _ in L if '?' not in h and h != 'plans-map.html') == int(n), t
         out.append((text(t), int(n), L))
-    assert len(out) == 7, 'seven categories expected'
+    assert len(out) == 8, 'eight categories expected'
     return out
 
 
@@ -52,7 +52,7 @@ def main():
                     want[c] -= 1; p = SC.canon_pub(SC.first_seg(t)); L.append((ALIAS.get(p, p), CK.index(c)))
         assert not sum(want.values()) and len(L) == d['n'], f'{f}: {want}'
         return sorted(L, key=lambda s: (s[1], s[0]))
-    raw = [(f[:-5], k, f, threads(f)) for k, (_, _, L) in enumerate(G) for f, _ in L if f in dash] + [('connected', 7, 'connected.html', threads('connected.html'))]
+    raw = [(f[:-5], k, f, threads(f)) for k, (_, _, L) in enumerate(G) for f, _ in L if f in dash] + [('connected', len(G), 'connected.html', threads('connected.html'))]
     assert len(raw) == len(dash), 'every dashboard of the census is on the home page'
     for *_, L in raw: pubs.update(p for p, _ in L)
     names = [p for p, _ in pubs.most_common()]; ix = {p: i for i, p in enumerate(names)}
@@ -68,12 +68,12 @@ def main():
         d = dash.get(h); tail = f'<bdi>{d["n"]}</bdi><em> מקורות</em><i class="go">כניסה ←</i>' if d else ('טאב' if '?' in h else 'מפה')
         return f'<a {"data-k=" + h[:-5] + " " if d else ""}href="{h}" style="--i:{j}"><b>{n}</b><span class="n">{tail}</span></a>'
     CATS = (f'<a class="all" data-k="connected" href="connected.html"><h2>התמונה המחוברת</h2><small><span class="n">{len(NET)}</span><em> קשרים</em></small><i class="go2" aria-hidden="true">←</i>'
-            '<i class="pm" aria-hidden="true"></i><span class="sb">כל השווקים יחד</span></a>'
+            '<i class="pm" aria-hidden="true"></i><span class="sb">כל השווקים יחד</span></a><a class="full" href="connected.html">לתמונה המלאה ←</a>'
             + ''.join(f'<section class="cat"><button aria-expanded="false" aria-controls="m{k}"><h2>{t}</h2><small><span class="n">{n}</span><em> דשבורדים</em></small><i class="pm" aria-hidden="true"></i></button>'
                       f'<nav class="nm" aria-label="{t}">' + ''.join(f'<a href="{h}">{m}</a>' for h, m in L) + f'</nav><div class="mk" id="m{k}">' + ''.join(row(j, h, m) for j, (h, m) in enumerate(L)) + '</div></section>'
                       for k, (t, n, L) in enumerate(G)))
     PUBS = (''.join(f'<section class="g{" sc" if i > 2 else ""}"><button class="gh"><b><s>{a}</s><i>{b}</i></b><small></small></button><div class="gl"></div></section>' for i, (a, b) in enumerate(TYPES))
-            + f'<div class="np"><b class="n">{len(NET)}</b><p>קשרים מתועדים בין השווקים</p><div class="nl"><span></span><strong></strong></div><a href="connected.html">לתמונה המלאה ←</a></div>')
+            + f'<div class="np"><b class="n">{len(NET)}</b><p>קשרים מתועדים בין השווקים</p><div class="nl"><span></span><strong></strong></div></div>')
     U = cen['total']; by = [cen['bycat'][k] for k in CK]; assert sum(by) == U
     official = round(sum(by[:3]) / U * 100); dt = cen['dated']; pc = lambda n: f'{round(n / U * 100)}%'
     body = lambda i: re.search(r'<details id="' + i + r'">.*?(<div class="body[^"]*">.*?)</details>', src, re.S).group(1)
@@ -96,7 +96,7 @@ def main():
     gid = {}
     for g, lab in re.findall(r'<section class="grp" id="(g-\w+)".*?<h2 class="gh"[^>]*>(.*?)<span', src, re.S):
         gid[g] = next(k for k, (t, _, _) in enumerate(G) if t == text(lab))
-    assert len(gid) == 7
+    assert len(gid) == 8
     p = rd('scripts/templates/home.html')
     for k, v in dict(HEAD=HEAD, TAIL=TAIL, CATS=CATS, PUBS=PUBS, DLG=DLG, NET=js(NET), M=js(M), P=js([[n] for n in names]), G=js(by), GIDS=js(gid), UNIQUE=str(U), PUBN=str(cen['publishers']), OFF=str(official), NEXT=nxt, QTR=qtr).items():
         assert f'@@{k}@@' in p, k; p = p.replace(f'@@{k}@@', v)
