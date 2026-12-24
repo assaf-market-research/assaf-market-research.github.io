@@ -55,6 +55,7 @@ with sync_playwright() as p:
                     h2 = A.evaluate("__c.P().innerText+[...document.querySelectorAll('input')].map(x=>+x.checked).join('')")
                     for g, _ in G: g.evaluate("k=>__c.D(k)", k); g.wait_for_timeout(600)
                     dead = A.evaluate("__c.P().innerText+[...document.querySelectorAll('input')].map(x=>+x.checked).join('')") == h2; n = A.evaluate('__c.L().length')
+                if dead and A.evaluate("k=>{const e=__c.L()[k];return !!e&&/amrx-chip/.test(e.className)&&e.parentElement.querySelectorAll('.amrx-chip').length===1}", k): dead = False   # the legend of a chart with one series: nothing to isolate
                 if dead: bad.append(f'tab {i}: no effect: {nm[0]}')
             if PV:
                 t = [g.evaluate('__c.T()') for g, _ in G]

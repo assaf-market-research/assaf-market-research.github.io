@@ -6646,17 +6646,6 @@
    "unit": "הצעות חוק",
    "value": "4 rows"
   },
-  "government.html|s-kyr|table|שנה·נדל\"ן, דיור ותכנון·תקשורת ומדיה·שאר הענפים הכלכליים": {
-   "definition": "",
-   "kind": "table",
-   "label": "05חוקים שהתקבלו לפי שנה וענף, 2021–2026",
-   "page": "government.html",
-   "period": true,
-   "since": "21.12.2026",
-   "status": "ok",
-   "unit": "%",
-   "value": "6 rows"
-  },
   "government.html|s-kyr|table|שנה·שלטון, משפט וביטחון פנים·רווחה וביטוח לאומי·מסים והכנסות המדינה": {
    "definition": "",
    "kind": "table",
@@ -13990,24 +13979,13 @@
    "unit": "%",
    "value": "2 rows"
   },
-  "tourism.html|s-three|table|שנה·גירעון התיירות·יחס יוצאת/נכנסת": {
+  "tourism.html|s-three|table|שנה·יוצאת ($ מיליון)·נכנסת ($ מיליון)·גירעון התיירות": {
    "definition": "",
    "kind": "table",
    "label": "02שלוש תיירויות: פנים, יוצאת ונכנסת",
    "page": "tourism.html",
    "period": true,
-   "since": "21.12.2026",
-   "status": "ok",
-   "unit": "מספר",
-   "value": "12 rows"
-  },
-  "tourism.html|s-three|table|שנה·יוצאת ($ מיליון)·נכנסת ($ מיליון)": {
-   "definition": "",
-   "kind": "table",
-   "label": "02שלוש תיירויות: פנים, יוצאת ונכנסת",
-   "page": "tourism.html",
-   "period": true,
-   "since": "21.12.2026",
+   "since": "24.12.2026",
    "status": "ok",
    "unit": "$ מיליון",
    "value": "12 rows"

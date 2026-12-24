@@ -207,6 +207,12 @@ bad40 = [os.path.basename(f) for f in glob.glob(os.path.join(site or '.', '*.htm
 if 'gate_controls.py' not in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'release.sh'), encoding='utf8').read(): bad40.append('release.sh')
 check('L40', not bad40, '; '.join(bad40[:3]) or 'כל עוגה מגיבה ללחיצה, וכל פקד מופעל לפני שחרור')
 
+# L42 (24.12.2026): the fast, staged start of the car page reached only the artifacts, not GitHub, and the next release almost dropped it
+bad42 = [os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, 'uni', '*.css')) if re.search(r'(?<!\*)div:has\(>table[^…]', open(f, encoding='utf8').read())]
+_c = open(os.path.join(ROOT, 'cars.html'), encoding='utf8').read()
+if _c.count('type="text/plain" data-stage=') != 9 or 'id="stage-js"' not in _c: bad42.append('cars.html בלי טעינה בשלבים')
+if 'amrTg=mark' not in _c: bad42.append('cars.html בלי סימון הטבלאות המהיר')
+check('L42', not bad42, '; '.join(bad42[:3]) or 'הטעינה המהירה של דף הרכב נשמרת')
 # L41 (23.12.2026): no crimson as a data colour, the legal line has room under it, and the home page is the entry
 bad41 = []
 for f in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
