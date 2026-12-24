@@ -50,11 +50,11 @@ with sync_playwright() as p:
                 A.wait_for_timeout(500)
                 dead = A.evaluate('__c.H()') == h and nm[0] and not A.evaluate("__c.a")
                 if dead and any(q in nm[0] for q in ('איפוס', 'ניקוי')):   # nothing to reset right now: change a list first, then the reset must do something
-                    for g, _ in G:
-                        g.evaluate("()=>{const e=__c.L().filter(e=>e.tagName==='SELECT'&&e.options.length>1).pop();if(e)__c.D(__c.L().indexOf(e))}"); g.wait_for_timeout(400)
-                    h2 = A.evaluate('__c.H()')
-                    for g, _ in G: g.evaluate("n=>{const q=__c.L().findIndex(e=>__c.N(e)===n);if(q>-1)__c.D(q)}", nm[0]); g.wait_for_timeout(500)
-                    dead = A.evaluate('__c.H()') == h2; n = A.evaluate('__c.L().length')
+                    for g, _ in G:   # the option beside this reset, or else the last list of the page
+                        g.evaluate("""k=>{const r=__c.L()[k];if(!r)return;const b=r.closest('details,[class*=pop],[class*=dd]');const o=b&&[...b.querySelectorAll('input[type=checkbox],input[type=radio]')].find(x=>!x.checked&&!x.disabled);if(o){o.click();return}const e=__c.L().filter(e=>e.tagName==='SELECT'&&e.options.length>1).pop();if(e)__c.D(__c.L().indexOf(e))}""", k); g.wait_for_timeout(500)
+                    h2 = A.evaluate("__c.P().innerText+[...document.querySelectorAll('input')].map(x=>+x.checked).join('')")
+                    for g, _ in G: g.evaluate("k=>__c.D(k)", k); g.wait_for_timeout(600)
+                    dead = A.evaluate("__c.P().innerText+[...document.querySelectorAll('input')].map(x=>+x.checked).join('')") == h2; n = A.evaluate('__c.L().length')
                 if dead: bad.append(f'tab {i}: no effect: {nm[0]}')
             if PV:
                 t = [g.evaluate('__c.T()') for g, _ in G]

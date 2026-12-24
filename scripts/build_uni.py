@@ -1,4 +1,4 @@
-"""Page-level layer for every dashboard: frozen headers on tables over 10 rows, sort never moves the page, uniform headings (old pages), split-wide v3.
+"""Page-level layer for every dashboard: frozen headers on tables over 10 rows, sort never moves the page, uniform headings (old pages), split-wide v4.
 Usage: python3 scripts/build_uni.py [file.html ...]   (default: every dashboard in /home/claude/site). Idempotent."""
 import re,sys,glob,os
 U=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','uni')
