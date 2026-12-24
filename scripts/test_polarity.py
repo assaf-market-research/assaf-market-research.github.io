@@ -13,7 +13,7 @@ from playwright.async_api import async_playwright
 site = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OLD_TREND = "tl.setAttribute('stroke','#201F1D');tl.setAttribute('stroke-dasharray','6 5');tl.setAttribute('stroke-width','1.3')"
 bad = []
-pages = [f for f in glob.glob(os.path.join(site, '*.html')) if os.path.basename(f) not in ('index.html', 'enter.html') and not os.path.basename(f).startswith('_')]
+pages = [f for f in glob.glob(os.path.join(site, '*.html')) if os.path.basename(f) not in ('index.html', '404.html') and not os.path.basename(f).startswith('_')]
 for f in pages:
     s = open(f, encoding='utf8').read()
     if 'id="ora-site-js"' not in s or 'data-op' not in s: bad.append('no colour-by-meaning layer: ' + os.path.basename(f))

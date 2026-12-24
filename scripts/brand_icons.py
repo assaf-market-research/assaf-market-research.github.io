@@ -8,7 +8,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 PAPER = (241, 239, 232)   # #F1EFE8, the site's own background
 P = lambda f: os.path.join(ROOT, f)
-SIZES = {'icon-512.png': 512, 'icon-256.png': 256, 'icon-192.png': 192, 'apple-touch-icon.png': 180, 'maskable-512.png': 512, 'favicon-32.png': 32, 'share-logo.png': 600}
+SIZES = {'icon-512.png': 512, 'icon-256.png': 256, 'icon-192.png': 192, 'apple-touch-icon.png': 180, 'maskable-512.png': 512, 'favicon-32.png': 32, 'share-logo.png': 1200}
 
 
 def mark():
@@ -37,6 +37,12 @@ def icon(m, n, share, shape):
     tile = tile.convert('RGBA'); tile.putalpha(big.resize((n, n), Image.LANCZOS)); return tile
 
 
+def share_card(w=1200, h=627):
+    """LinkedIn asks for 1200x627. The full logo stays at its own size, so it is sharp and also survives a square crop."""
+    im = Image.open(P('logo-horizontal-lg.png')).convert('RGBA'); im.putalpha(im.getchannel('A').point(lambda v: 0 if v < 45 else v))
+    im = im.crop(im.getchannel('A').getbbox()); card = Image.new('RGB', (w, h), PAPER); card.paste(im, ((w - im.width) // 2, (h - im.height) // 2), im); return card
+
+
 def main():
     if '--check' in sys.argv:
         bad = []
@@ -50,7 +56,7 @@ def main():
     icon(m, 512, .76, 'round').save(P('icon-512.png')); icon(m, 256, .76, 'round').save(P('icon-256.png')); icon(m, 192, .76, 'round').save(P('icon-192.png'))
     icon(m, 180, .76, 'square').save(P('apple-touch-icon.png'))      # iOS rounds the corners itself; transparent corners turn black there
     icon(m, 512, .60, 'square').save(P('maskable-512.png'))          # Android cuts to a circle: the mark stays inside the safe zone
-    icon(m, 600, .74, 'square').save(P('share-logo.png'))            # the picture of link previews (scripts/share_tags.py)
+    share_card().save(P('share-logo.png'))                           # the picture of link previews (scripts/share_tags.py)
     icon(m, 32, .94, 'round').save(P('favicon-32.png'))
     icon(m, 48, .92, 'round').save(P('favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)], append_images=[icon(m, 16, 1.0, 'round'), icon(m, 32, .94, 'round')])
     print('icons written')

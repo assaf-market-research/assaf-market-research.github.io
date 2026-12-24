@@ -5,7 +5,7 @@ import glob, os, sys
 from playwright.sync_api import sync_playwright
 S = os.path.abspath(sys.argv[1]); want = sys.argv[2:]
 EX = os.environ.get('CHROME') or (glob.glob('/opt/pw-browsers/chromium-*/chrome-linux*/chrome') + [None])[0]
-PG = [p for p in sorted(os.path.basename(f)[:-5] for f in glob.glob(S + '/*.html')) if p not in ('index', 'enter') and not p.startswith('_')]
+PG = [p for p in sorted(os.path.basename(f)[:-5] for f in glob.glob(S + '/*.html')) if p not in ('index', '404') and not p.startswith('_')]
 SW = "()=>{const h=document.documentElement;h.style.overflowX='visible';const w=h.scrollWidth;h.style.overflowX='';return w}"   # the page hides sideways overflow on phones, so measure without that
 JS = r"""(vw)=>{const sw=()=>{const h=document.documentElement;h.style.overflowX='visible';const w=h.scrollWidth;h.style.overflowX='';return w};const bad=[],vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0},R=e=>e.getBoundingClientRect(),cs=(e,p)=>getComputedStyle(e,p);
 if((sw())>vw+1)bad.push('sideways scroll '+(sw()));

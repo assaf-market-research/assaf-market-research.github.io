@@ -24,7 +24,7 @@ async def main():
         b = await p.chromium.launch()
         for W in (1280, 390):
             for n in pages:
-                if n in ('index', 'enter') or n.startswith('_'): continue
+                if n in ('index', '404') or n.startswith('_'): continue
                 pg = await b.new_page(viewport={'width': W, 'height': 900})
                 await pg.add_init_script("sessionStorage.setItem('amr-terms','v2');window.name='amr-terms-v2'")
                 await pg.goto('file://' + os.path.abspath(os.path.join(site, n + '.html'))); await pg.wait_for_timeout(1200)

@@ -37,7 +37,7 @@ with sync_playwright() as p:
     for w, h in ((1280, 900), (390, 844)):
         for f in sorted(glob.glob(S + '/*.html')):
             n = os.path.basename(f)[:-5]
-            if n in ('index', 'enter') or n[0] == '_' or want and n not in want: continue
+            if n in ('index', '404') or n[0] == '_' or want and n not in want: continue
             c = b.new_context(viewport={'width': w, 'height': h}, is_mobile=w < 500, has_touch=w < 500, service_workers='block'); c.add_init_script("try{sessionStorage.setItem('amr-terms','v2');window.name='amr-terms-v2'}catch(e){}")
             c.route(lambda u: 'localhost' not in u, lambda r: r.abort()); g = c.new_page(); g.goto(B + n + '.html?motion=off'); g.wait_for_timeout(1300)
             for i in range(max(1, g.evaluate("document.querySelectorAll('.tabs .tab').length"))):

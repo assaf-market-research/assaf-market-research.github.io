@@ -182,7 +182,7 @@ for f, v in R.items():
 # ---------- 8. legal line and advice wording ----------
 ADVICE = ['להגדיל חשיפה למניות', 'הזדמנויות קנייה', 'לבנות תיק', 'מומלץ להשקיע', 'כדאי להשקיע', 'המלצת קנייה', 'מחיר יעד']
 for f in pages:
-    if f == 'enter.html' or f.startswith('_'): continue   # enter.html only forwards old links to the home page
+    if f == '404.html' or f.startswith('_'): continue   # 404.html is not a market page
     T = rd(f)
     if f == 'index.html':
         if 'אינו נותן ייעוץ השקעות' not in T or 'id="agree"' not in T: fail('index.html: the terms and their approval are missing from the home page')

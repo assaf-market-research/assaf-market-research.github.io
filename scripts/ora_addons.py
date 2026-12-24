@@ -10,7 +10,7 @@ No dollar rate or date in the bar (removed 21.12.2026 at Assaf's request, L34): 
 Usage: python3 ora_addons.py [site_dir]"""
 import re, sys, glob, os
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
-SKIP = {'enter.html', 'enter-mobile.html'}
+SKIP = {'404.html', 'enter-mobile.html'}
 BLOCK = ('<!--ora-add--><style id="ora-add">'
          '</style><script id="ora-add-js">(()=>{'
          "const refit=()=>document.querySelectorAll('#tree,.tm').forEach(h=>{if(h.id!=='tree'&&!h.querySelector(':scope>.c'))return;"

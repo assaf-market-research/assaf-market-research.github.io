@@ -190,7 +190,7 @@ check('L37', not bad37, '; '.join(bad37[:4]) or 'לכל דף תמונת שיתו
 # L38 (22.12.2026): the entry button was disabled until the box was ticked, so on a phone taps got no answer
 _et = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'entry_tap.py'), '--check'], capture_output=True, text=True)
 bad38 = [] if _et.returncode == 0 else [(_et.stdout + _et.stderr).strip()[-160:]]
-for f in ('enter.html', 'car/index.html', 'nadlan/index.html', 'police/index.html'):
+for f in ('index.html', 'car/index.html', 'nadlan/index.html', 'police/index.html'):
     t = open(os.path.join(ROOT, f), encoding='utf8').read()
     if re.search(r'id="go"[^>]*\bdisabled', t) or re.search(r'\bdisabled\s*=\s*!', t): bad38.append(f + ': כפתור כניסה חסום')
     if re.search(r'<link href="https://fonts\.googleapis\.com[^>]*rel="stylesheet">', t): bad38.append(f + ': הגופנים חוסמים את הדף')
@@ -211,7 +211,7 @@ check('L40', not bad40, '; '.join(bad40[:3]) or 'כל עוגה מגיבה ללח
 bad41 = []
 for f in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
     n = os.path.basename(f); t = open(f, encoding='utf8').read()
-    if n == 'enter.html' or n.startswith('_'): continue
+    if n == '404.html' or n.startswith('_'): continue
     if re.search(r'#A9383C|#A8373D|#AF3E4E', t, re.I): bad41.append(n + ' צבע ארגמן')
     if n == 'index.html':
         if 'id="agree"' not in t or 'id="ok"' not in t: bad41.append('דף הבית בלי אישור תנאי השימוש')

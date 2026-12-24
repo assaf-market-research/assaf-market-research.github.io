@@ -5,11 +5,11 @@ The picture is share-logo.png, written by brand_icons.py. Raise V whenever the l
 python3 scripts/share_tags.py [SITE_DIR]"""
 import glob, html, os, re, sys
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-IMG = 'https://assaf-market-research.github.io/share-logo.png?v='; V = '2026-12-22'
+IMG = 'https://assaf-market-research.github.io/share-logo.png?v='; V = '2026-12-23'
 # The apps keep a preview per address, and a preview kept before today shows a small or dark logo (/car/, /nadlan/). So on the public
 # site every address that can be copied carries s=S. Raise S together with V whenever the preview changes: every copy is then fresh.
 # The visit counter gets the address as it was before (no s, and the entry page under its old name), so its history stays one series.
-S = 2
+S = 3
 JS = ("<script>(function(){if(!/github\\.io$|^localhost$/.test(location.hostname))return;"
       "window.goatcounter={path:function(p){return p.replace(/%3Fs%3D\\d+|%26s%3D\\d+/g,'').replace(/([?&])s=\\d+(&|$)/,function(m,a,b){return b?a:''}).replace(/([?&])to=([a-z0-9-]+)/i,'$1next=$2.html')}};"
       "try{var u=new URL(location.href);if(u.searchParams.get('s')!=='SV'){u.searchParams.set('s','SV');history.replaceState(history.state,'',u)}}catch(e){}})()</script>").replace('SV', str(S))
@@ -23,10 +23,13 @@ def main():
         s = open(f, encoding='utf8').read(); t = re.sub(r'<!--share-->.*?<!--/share-->', '', s, flags=re.S); m = re.search(r'<title>(.*?)</title>', t, re.S)
         assert m, f + ': no title'
         q = lambda x: html.escape(html.unescape(x.strip()), quote=True)
+        rel = os.path.relpath(f, ROOT).replace(os.sep, '/')      # og:url: LinkedIn asks for it; it carries s, so no app falls back to an old preview
+        rel = rel[:-len('index.html')] if rel.endswith('index.html') else rel
         b = ('<!--share--><meta property="og:type" content="website"><meta property="og:locale" content="he_IL">'
              f'<meta property="og:title" content="{q(m[1])}"><meta property="og:description" content="{q(desc(t) or base)}">'
-             f'<meta property="og:image" content="{IMG}{V}"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600">'
-             '<meta property="og:image:alt" content="Assaf Market Research"><meta name="twitter:card" content="summary">' + JS + '<!--/share-->')
+             f'<meta property="og:url" content="https://assaf-market-research.github.io/{rel}?s={S}">'
+             f'<meta property="og:image" content="{IMG}{V}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">'
+             '<meta property="og:image:alt" content="Assaf Market Research"><meta name="twitter:card" content="summary_large_image">' + JS + '<!--/share-->')
         t = t[:m.end()] + b + t[m.end():]; n += 1
         if t != s: open(f, 'w', encoding='utf8').write(t)
     print(f'share tags on {n} pages')

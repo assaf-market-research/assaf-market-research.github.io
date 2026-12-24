@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
 OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'gen', 'semantic', 'corpus.json')
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
-SKIP = {'enter.html'}
+SKIP = {'404.html'}
 JS = r"""()=>{
  document.querySelectorAll('details').forEach(d=>d.open=true);
  const vis=e=>!!(e.offsetParent||e.getClientRects().length);

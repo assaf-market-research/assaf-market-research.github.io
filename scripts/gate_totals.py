@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 args = sys.argv[1:]; shots = None
 if '--shots' in args: i = args.index('--shots'); shots = args[i + 1]; del args[i:i + 2]
 site = os.path.abspath(args[0]); pages = args[1:] or sorted(os.path.basename(p) for p in glob.glob(os.path.join(site, '*.html')))
-pages = [p for p in pages if p not in ('index.html', 'enter.html') and not p.startswith('_')]
+pages = [p for p in pages if p not in ('index.html', '404.html') and not p.startswith('_')]
 JS = r"""() => { const out=[];
  document.querySelectorAll('tfoot tr, tr.tot, tr.amr-tot, .row.tot, .ft').forEach(tr => {
    const t=(tr.innerText||'').replace(/\s+/g,' ').trim(); if(!t) return;

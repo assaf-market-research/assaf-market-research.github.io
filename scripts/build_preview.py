@@ -12,7 +12,10 @@ for a in sys.argv[3:]:
     t = re.sub(r'<noscript><meta http-equiv=.*?</noscript>', '', t, flags=re.S); t = re.sub(r'<script data-goatcounter.*?</script>', '', t, flags=re.S)
     t = re.sub(r'<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*>', '', t)
     t = re.sub(r'(?<![\w/.-])((?:logo|icon)[\w-]*\.png)(\?v=[\w.-]+)?', lambda m: b64(m.group(1)) if os.path.exists(f'{S}/{m.group(1)}') else m.group(0), t)
-    t = re.sub(r'href="((?:index|[a-z-]+)\.html[^"]*)"', r'href="https://assaf-market-research.github.io/\1" target="_blank" rel="noopener"', t)
+    # a link in a preview never opens the live site or the installed app: it used to land on the old version there (24.12.2026)
+    t = re.sub(r'href="(?:https://assaf-market-research\.github\.io/)?((?:index|[a-z-]+)\.html[^"]*)"', r'href="#" data-pv="\1"', t)
+    NOTE = "<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('data-pv')||a.getAttribute('href')||'';if(!a.hasAttribute('data-pv')&&!/^(https:\\/\\/assaf-market-research\\.github\\.io|[a-z-]+\\.html)/.test(h))return;e.preventDefault();e.stopImmediatePropagation();var n=document.getElementById('pv-n')||document.body.appendChild(document.createElement('div'));n.id='pv-n';n.textContent='תצוגה מקדימה של דף אחד. הקישורים בין הדפים פעילים בתצוגת האתר המלא.';n.style.cssText='position:fixed;z-index:99999;top:12px;left:50%;transform:translateX(-50%);background:#14224F;color:#fff;padding:10px 18px;border-radius:6px;font:15px Arial;direction:rtl';clearTimeout(n.t);n.t=setTimeout(function(){n.remove()},3500)},true)</script>"
+    t = t.replace('</head>', NOTE + '</head>', 1)
     t = re.sub(r'url\((["\']?)(fonts/[\w.-]+\.woff2)\1\)', lambda m: 'url(data:font/woff2;base64,' + base64.b64encode(open(f'{S}/{m.group(2)}', 'rb').read()).decode() + ')', t)
     data = ''
     def emb(m):

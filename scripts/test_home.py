@@ -4,16 +4,22 @@
 the terms or sources windows do not open from their addresses, a market page has no way home, or the app cannot open it offline.
 
     python3 scripts/test_home.py [SITE_DIR]"""
-import functools, http.server, json, os, re, sys, threading
+import functools, glob, http.server, json, os, re, sys, threading
 from playwright.sync_api import sync_playwright
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 CEN = json.load(open(os.path.join(ROOT, 'gen', 'sources.json'), encoding='utf8')); N = {d['file'][:-5]: d['n'] for d in CEN['dash']}
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
+    def send_error(self, code, message=None, explain=None):   # as GitHub Pages does: 404.html for an address that does not exist
+        f = os.path.join(ROOT, '404.html')
+        if code != 404 or not os.path.exists(f): return super().send_error(code, message, explain)
+        d = open(f, 'rb').read(); self.send_response(404); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(d))); self.end_headers(); self.wfile.write(d)
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=ROOT)); threading.Thread(target=srv.serve_forever, daemon=True).start()
 B = f'http://localhost:{srv.server_port}/'; ERR = []
 def check(ok, m):
     if not ok: ERR.append(m); print('FAIL', m)
+for _x in re.findall(r"'\./([^'?]+)", re.search(r'CORE = \[(.*?)\]', open(os.path.join(ROOT, 'sw.js'), encoding='utf8').read(), re.S).group(1)):
+    check(os.path.exists(os.path.join(ROOT, _x)), f'sw.js lists {_x}, which does not exist')
 FIT = '''()=>{const W=innerWidth,H=innerHeight,B=document.querySelector('#web').getBoundingClientRect(),r=[],vis=e=>e.getClientRects().length&&getComputedStyle(e).visibility!='hidden';
 for(const e of document.querySelectorAll('h1,.st,.tt p,.cat>button,.cat h2,.all,.all h2,.sb,.cats:not(.has) .nm a,.cat.on .mk a,.gh,.gh b,.gh small,.gl button,.sp,.sp span,.np,.np *')){if(!vis(e))continue;const b=e.getBoundingClientRect(),h=e.matches('h1,.st,.tt p');
 if(b.left<-1||b.right>W+1||(!h&&(b.top<B.top-2||b.bottom>B.bottom+2)))r.push('out: '+e.innerText.slice(0,24));if(e.scrollWidth>e.clientWidth+2&&e.clientWidth&&!e.matches('.gl button'))r.push('cut: '+e.innerText.slice(0,24))}
@@ -82,8 +88,12 @@ for(const e of o.querySelectorAll('p,button')){const z=e.getBoundingClientRect()
             c, g = page(390 if ph else 1440, 844 if ph else 900, ph, signed=False); g.goto(B + f); g.wait_for_timeout(1300)
             check('index.html' in g.url and g.locator('#okh').inner_text() != '', f'{f}: opens without an approval ({g.url[-40:]})'); q = g.locator('#agree'); q.tap() if ph else q.click(); g.wait_for_timeout(1300)
             check('/' + f in g.url, f'{f}: after the approval landed on {g.url[-40:]}'); g.goto(B + 'index.html'); g.wait_for_timeout(700); check(g.locator('#ok').is_hidden(), f'{f}: asked again after the approval'); c.close()
+    # no entry page (24.12.2026): the file is gone, nothing leads to it, and an old address lands on the home page
+    check(not os.path.exists(os.path.join(ROOT, 'enter.html')), 'enter.html is back')
+    for f in [x for q in ('*.html', '*/*.html', '*.js', '*.webmanifest', 'uni/*') for x in glob.glob(os.path.join(ROOT, q)) if '/gen/' not in x and '/scripts/' not in x and os.path.isfile(x)]:
+        check('404' in os.path.basename(f) or 'enter.html' not in open(f, encoding='utf8', errors='ignore').read(), f'{os.path.relpath(f, ROOT)}: leads to enter.html')
     c, g = page(1440, 900, False, signed=False); g.goto(B + 'enter.html?to=cars'); g.wait_for_timeout(1300); check('index.html?to=cars' in g.url, 'an old entry link does not reach the home page'); c.close()
-    c = b.new_context(viewport={'width': 1440, 'height': 900}); c.add_init_script(CONSENT); g = c.new_page(); g.goto(B + 'index.html'); g.evaluate('navigator.serviceWorker.ready.then(()=>1)')
+    c = b.new_context(viewport={'width': 1440, 'height': 900}); c.add_init_script(CONSENT); g = c.new_page(); g.goto(B + 'index.html'); check(g.evaluate('Promise.race([navigator.serviceWorker.ready.then(()=>1),new Promise(r=>setTimeout(()=>r(0),60000))])'), 'the installed app does not install: a file on its list is missing')
     for _ in range(60):
         if g.evaluate("caches.keys().then(async k=>k.length?(await (await caches.open(k[0])).keys()).length:0)") >= 50: break
         g.wait_for_timeout(500)

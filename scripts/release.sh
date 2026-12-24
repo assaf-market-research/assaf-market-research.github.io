@@ -10,7 +10,7 @@ python3 scripts/fetch/car_segments.py --page cars.html   # importer-room group c
 python3 scripts/entry_tap.py   # L38: one source for the entry button of every entry page
 python3 scripts/build_car_standalone.py   # car/index.html is derived from cars.html, never edited by hand
 python3 scripts/build_nadlan_standalone.py   # nadlan/ (נדל״ן ובנייה only) is derived from realestate, construction and plans-map, never edited by hand
-python3 scripts/home_gate.py   # the home page is the entry: market pages without an approval go to index.html, enter.html forwards
+python3 scripts/home_gate.py   # the home page is the entry: market pages without an approval go to index.html, enter.html is gone, 404.html takes old links home
 python3 scripts/share_tags.py   # L37: title, text and light logo of link previews, on every page and edition
 missing=$(grep -L "data-goatcounter" *.html car/*.html nadlan/*.html); if [ -n "$missing" ]; then echo "visit counter missing in: $missing"; exit 1; fi
 python3 gen/sources_census.py "$SITE"
@@ -34,11 +34,12 @@ python3 scripts/test_colour_fixer.py "$SITE"
 python3 scripts/test_frame.py "$SITE"
 python3 scripts/test_entry_tap.py   # L38: on a phone every tap on the entry button gets an answer, and one tap after approval opens the site
 python3 scripts/test_wordbreak.py "$SITE"  # L29: no word broken mid-way, no cell overflow, network labels against their lines     # L28: house frame on every dashboard
-for f in *.html; do case $f in enter.html|_*) ;; *) python3 scripts/gate_controls.py "$SITE" "$f";; esac; done   # L40: every control of every tab is really operated
+for f in *.html; do case $f in 404.html|_*) ;; *) python3 scripts/gate_controls.py "$SITE" "$f";; esac; done   # L40: every control of every tab is really operated
+python3 scripts/test_home_links.py "$SITE"   # every way home leads to index.html, no entry page (24.12.2026)
 python3 scripts/gate_colours.py "$SITE"   # L41: columns in full colour, treemaps pastel with one colour per tile, no crimson data, legal line clear at the page end (23.12.2026)
 python3 scripts/gate_graphics.py "$SITE"   # L39: every page and tab at 1280 and 390: no black slices, red negatives, tabs centred, links frozen, matrix rows aligned, card labels
 python3 scripts/test_polarity.py "$SITE"   # L26/L27: colour by meaning, trend per layer
-for f in "$SITE"/*.html; do n=$(basename "$f" .html); case "$n" in index|enter|_frame_*) continue;; esac; python3 scripts/gate_all.py "$n" || { echo "retry $n (one retry for timing flakes)"; python3 scripts/gate_all.py "$n"; }; done   # L17: a page that fails twice stops the release
+for f in "$SITE"/*.html; do n=$(basename "$f" .html); case "$n" in index|404|_frame_*) continue;; esac; python3 scripts/gate_all.py "$n" || { echo "retry $n (one retry for timing flakes)"; python3 scripts/gate_all.py "$n"; }; done   # L17: a page that fails twice stops the release
 python3 scripts/gate_ir_cut.py "$SITE"   # importer room: a filter that drops "me" moves "me" into the cut
 python3 scripts/gate_ir_filters.py "$SITE"   # every filter, both tabs: all sections count the same, "you" in the cut, reset restores
 echo RELEASE GATES PASSED
