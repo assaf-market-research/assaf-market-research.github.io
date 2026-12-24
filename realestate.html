@@ -960,7 +960,7 @@ nav.sector.sbd .sx[aria-current=page]{background:#111110!important;color:#F7F6F2
 .amrz .mvr{opacity:0;transform:translateY(14px)}.amrz .mvr.in{opacity:1;transform:none;transition:opacity 520ms,transform 520ms}html.mvoff .amrz .mvw .plot{clip-path:none}html.mvoff .amrz .mvd .arc{stroke-dashoffset:0}html.mvoff .amrz .mvr{opacity:1;transform:none}
 @media(max-width:640px){.amrz .ch{height:230px}.amrz .dn{grid-template-columns:1fr}.amrz .dn svg{margin:0 auto}
 .amrz table.cardify,.amrz table.cardify tbody,.amrz table.cardify tfoot{display:block}.amrz table.cardify thead{display:none}.amrz table.cardify tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--bd,#DDD9CE);border-radius:8px;margin:0 0 8px;padding:4px}.amrz table.cardify td{border:0;padding:3px 6px}.amrz table.cardify td:first-child,.amrz table.cardify td:not(.num){grid-column:1/-1}.amrz table.cardify td:first-child{font-weight:600}.amrz table.cardify td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mut,#4E4C47);font-weight:400;white-space:normal}.amrz table.cardify td.num{text-align:right}}
-@media print{.amrz .mvw .plot{clip-path:none}.amrz .mvr{opacity:1;transform:none}.amrz .mvd .arc{stroke-dashoffset:0}}</style></head>
+@media print{.amrz .mvw .plot{clip-path:none}.amrz .mvr{opacity:1;transform:none}.amrz .mvd .arc{stroke-dashoffset:0}}</style><style>#cSwap:disabled{opacity:.45;cursor:default}</style></head>
 <style>.sector .sx-tc i{background:#8CAF63}.sector .sx-tc[aria-current=page]{color:var(--ink);border-bottom-color:#8CAF63;background:rgba(131,195,46,.12)}</style>
 <body>
 
@@ -1207,8 +1207,8 @@ function lineChart(el,opt){
   const PER=isM?(el._per||'m'):'m';
   const regroup=(s)=>{if(PER==='m')return s;const by={};const aggS=s.agg||opt.agg;s.data.forEach(([k,v])=>{if(v==null)return;const y=k.slice(0,4),mo=+k.slice(5,7);const key=PER==='q'?y+'Q'+Math.ceil(mo/3):y+'H'+(mo<=6?1:2);(by[key]=by[key]||[]).push(v)});const need=PER==='q'?3:6;
     return {...s,data:Object.entries(by).filter(([k,v])=>v.length===need).sort((a,b)=>a[0]<b[0]?-1:1).map(([k,v])=>[k,aggS==='sum'?sum(v):aggS==='last'?v[v.length-1]:sum(v)/v.length])}};
-  let ALL=opt.series.filter(s=>s.data&&s.data.length).map(regroup).filter(s=>s.data.length);if(!ALL.length)ALL=opt.series.filter(s=>s.data&&s.data.length);const iso=el._iso&&el._iso.size?el._iso:null;
-  const S=iso?ALL.filter(s=>iso.has(s.name)):ALL;el.innerHTML='';if(!S.length){el.innerHTML='<div class="note">אין נתון</div>';return}
+  let ALL=opt.series.filter(s=>s.data&&s.data.length).map(regroup).filter(s=>s.data.length);if(!ALL.length)ALL=opt.series.filter(s=>s.data&&s.data.length);/* a choice made on another city or cut does not hide the new series: names that are gone leave the choice */if(el._iso&&el._iso.size)[...el._iso].forEach(n=>{if(!ALL.some(s=>s.name===n))el._iso.delete(n)});const iso=el._iso&&el._iso.size?el._iso:null;
+  const S=iso?ALL.filter(s=>iso.has(s.name)):ALL;el.innerHTML='';if(!S.length){/* nothing to draw: the legend, trend and year table of the previous choice go too */['_lg','_tr','_yt','_ytn'].forEach(k=>{if(el[k]&&el[k].remove){el[k].remove();el[k]=null}});el.innerHTML='<div class="note">'+(opt.empty||'אין נתון')+'</div>';return}
   const xs=[...new Set(S.flatMap(s=>s.data.map(p=>p[0])))].sort();
   const xi=Object.fromEntries(xs.map((x,i)=>[x,i]));
   let stackBase={};
@@ -1470,7 +1470,7 @@ function citySeries(n,room,col,tag){const a=D.avgp[n];if(a&&a[room])return{name:
   const nc=nadBy[n];const rn=RMAPN[room];const r=nc&&nc.buy.rooms.find(x=>String(x.n)===String(rn));if(!r)return null;
   return{name:n+' · חציון אתר הנדל״ן',color:col,data:r.g.filter(x=>x[2]).map(x=>[x[0]+'Q'+Math.ceil(x[1]/3),x[2]/1000]).reverse(),src:'nad'}}
 function drawCity(){
-  const n=cState.sel,m=cState.cmp;$('cA').value=n;$('cB').value=m;$('cR').value=cState.room;
+  const n=cState.sel,m=cState.cmp;$('cA').value=n;$('cB').value=m;$('cR').value=cState.room;$('cSwap').disabled=!m;
   document.querySelectorAll('#t-city tbody tr').forEach(t=>{t.classList.toggle('sel',t.dataset.city===n||t.dataset.city===m);t.classList.toggle('pa',t.dataset.city===n);t.classList.toggle('pb',!!m&&t.dataset.city===m)});
   if(m&&m!==n){
     const RN=document.querySelector(`#cR option[value="${cState.room}"]`).textContent;
@@ -1490,7 +1490,7 @@ function drawCity(){
   const a=D.avgp[n];
   if(a){lineChart($('c-city'),{agg:'avg',series:Object.keys(RNAME).filter(k=>a[k]).map(k=>({name:RNAME[k],color:RCOL[k],data:a[k].filter(p=>p[1]&&p[2]>=5).map(p=>[p[0],p[1]])})),yFmt:v=>nf(v)});$('cc-cap').textContent='רבעון שבו נרשמו פחות מ-5 עסקאות בקבוצת חדרים הושמט, כי הממוצע שלו לא יציב. ממוצע פשוט, בלי ניכוי איכות.';}
   else{const nc=nadBy[n];const ser=nc?nc.buy.rooms.map(r=>({name:(isNaN(+r.n)?'כל החדרים':r.n+' חד׳')+' (חציון)',color:RCOL[{3:'3-2.5',4:'4-3.5',5:'5-4.5'}[r.n]]||'#3266B1',data:r.g.filter(x=>x[2]).map(x=>[x[0]+'-'+String(x[1]).padStart(2,'0'),x[2]/1000]).reverse()})).filter(s=>s.data.length):[];
-    lineChart($('c-city'),{series:ser,yFmt:v=>nf(v)});$('cc-cap').innerHTML='העיר אינה ברשימת הערים של הלמ״ס, ולכן מוצג המחיר החציוני מאתר הנדל״ן הממשלתי (אלפי ₪), מ-2021 בלבד <b class="cy">●</b>. אין לעיר הזאת סדרה רשמית של 10 שנים.';}
+    lineChart($('c-city'),{series:ser,yFmt:v=>nf(v),empty:'אין סדרת מחירים ליישוב הזה: היישוב אינו ברשימת הלמ״ס, ובאתר הנדל״ן הממשלתי אין לו מחיר חציוני לפי רבעון.'});$('cc-cap').innerHTML=!ser.length?'':'העיר אינה ברשימת הערים של הלמ״ס, ולכן מוצג המחיר החציוני מאתר הנדל״ן הממשלתי (אלפי ₪), מ-2021 בלבד <b class="cy">●</b>. אין לעיר הזאת סדרה רשמית של 10 שנים.';}
 }
 $('s3').addEventListener('click',e=>{const a=e.target.closest('[data-cl]');if(a){cState.list=a.dataset.cl;drawCities();return}const s=e.target.closest('[data-cs]');if(s){cState.sort=s.dataset.cs;cState.dir=null;drawCities();return}const sd=e.target.closest('[data-cdir]');if(sd){cState.dir=sd.dataset.cdir;drawCities();return}const r=e.target.closest('tr[data-city]');if(r&&!e.target.closest('.sbt')){pickCity(r.dataset.city);return}if(e.target.closest('#cSwap')){const t=cState.sel;if(cState.cmp){cState.sel=cState.cmp;cState.cmp=t;drawCities()}}});
 ['cA','cB','cR'].forEach(id=>$(id).addEventListener('change',()=>{cState.sel=$('cA').value;cState.cmp=$('cB').value||null;if(cState.cmp===cState.sel)cState.cmp=null;cState.room=$('cR').value;id==='cR'?drawCity():drawCities()}));

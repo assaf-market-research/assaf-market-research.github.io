@@ -18,6 +18,7 @@ HELP = r"""window.__c={P:()=>!document.querySelector('.tabs')?document.body:[...
  L(){const f=[...document.querySelectorAll('.ir-per,.locflt,.perbar')].filter(e=>!this.P().contains(e));return [this.P(),...f].flatMap(r=>[...r.querySelectorAll('select,button,[role=button],summary,input[type=checkbox],input[type=range]')]).filter(e=>{const r=e.getBoundingClientRect();return r.width>1&&r.height>1&&!e.disabled&&e.getAttribute('aria-disabled')!=='true'&&getComputedStyle(e).visibility!=='hidden'&&!e.closest(document.querySelector('.tabs')?'.js-tip,nav,th':'.js-tip')&&!(e.type==='submit'&&e.form)&&!(/\btm\b|tile|cell/.test(e.className.baseVal??e.className)&&[...e.parentElement.children].indexOf(e)>4)&&!this.rep(e)})},
  N(e){return (e.id||'')+'|'+(e.getAttribute('aria-label')||e.innerText||'').trim().slice(0,40)},
  T(){const q=this.P().cloneNode(true);q.querySelectorAll('script,style').forEach(e=>e.remove());return q.textContent.replace(/[🟢🟡🟠🔴●]/gu,'').replace(/\s+/g,' ').trim()},
+ U(){const q=this.P().cloneNode(true);q.querySelectorAll('script,style,thead,tfoot,[data-split-clone]>.note,.note[data-split-clone]').forEach(e=>e.remove());const o=[],W=document.createTreeWalker(q,4);let x;while(x=W.nextNode()){const t=x.textContent.replace(/[🟢🟡🟠🔴●]/gu,'').trim();if(t)o.push(t)}return o.sort().join('|')},
  rep(e){if(e.type==='checkbox'){const b=e.closest('details,[role=listbox],[class*=pop],[class*=menu],[class*=drop]')||e.parentElement.parentElement;return [...b.querySelectorAll('input[type=checkbox]')].indexOf(e)>5}if(e.classList.contains('cityln')){return [...e.closest('table,section').querySelectorAll('.cityln')].indexOf(e)>5}return false},
  one(e){const p=e.parentElement,b=[...p.querySelectorAll('button')].filter(x=>x.textContent.trim()!=='הכול');return b.length===1&&p.querySelectorAll('button').length===2},
  H(){let h=0;const s=this.P().outerHTML+[...document.querySelectorAll('.ir-per,.locflt,[class*=dlg],dialog,.sheet')].map(x=>x.outerHTML).join()+document.body.className+scrollY+[...document.querySelectorAll('canvas')].map(c=>{try{return c.toDataURL()}catch(e){return ''}}).join()+[...document.querySelectorAll('select')].map(x=>x.value).join()+[...document.querySelectorAll('details')].map(x=>x.open).join();for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h},
@@ -47,12 +48,21 @@ with sync_playwright() as p:
             h = A.evaluate('__c.H()'); nm = [g.evaluate('k=>__c.D(k)', k) for g, _ in G]; A.wait_for_timeout(60); ops += 1
             if A.evaluate('__c.H()') == h:
                 A.wait_for_timeout(500)
-                if A.evaluate('__c.H()') == h and nm[0] and not A.evaluate("__c.a"): bad.append(f'tab {i}: no effect: {nm[0]}')
+                dead = A.evaluate('__c.H()') == h and nm[0] and not A.evaluate("__c.a")
+                if dead and any(q in nm[0] for q in ('איפוס', 'ניקוי')):   # nothing to reset right now: change a list first, then the reset must do something
+                    for g, _ in G:
+                        g.evaluate("()=>{const e=__c.L().filter(e=>e.tagName==='SELECT'&&e.options.length>1).pop();if(e)__c.D(__c.L().indexOf(e))}"); g.wait_for_timeout(400)
+                    h2 = A.evaluate('__c.H()')
+                    for g, _ in G: g.evaluate("n=>{const q=__c.L().findIndex(e=>__c.N(e)===n);if(q>-1)__c.D(q)}", nm[0]); g.wait_for_timeout(500)
+                    dead = A.evaluate('__c.H()') == h2; n = A.evaluate('__c.L().length')
+                if dead: bad.append(f'tab {i}: no effect: {nm[0]}')
             if PV:
                 t = [g.evaluate('__c.T()') for g, _ in G]
                 if t[0] != t[1]:
-                    A.wait_for_timeout(700); t = [g.evaluate('__c.T()') for g, _ in G]
-                    if t[0] != t[1]:
+                    for _ in range(5):   # a long list settles its columns after the render
+                        A.wait_for_timeout(700); t = [g.evaluate('__c.T()') for g, _ in G]
+                        if t[0] == t[1]: break
+                    if t[0] != t[1] and len({g.evaluate('__c.U()') for g, _ in G}) > 1:   # the same rows in two columns or in three are the same content
                         q = next((j for j, (x, y) in enumerate(zip(*t)) if x != y), min(map(len, t))); dv.append(f'tab {i}: after {nm[0]} the preview differs: site "{t[0][q:q+50]}" preview "{t[1][q:q+50]}"')
             if not A.url.startswith(B + PAGE): bad.append(f'tab {i}: {nm[0]} left the page'); break
             k += 1; n = A.evaluate('__c.L().length')
